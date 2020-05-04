@@ -554,5 +554,9 @@
       margin-bottom: 30px;
     }
 
+    .footerContactBox p br {
+      display: block;
+    }
+
   }
 </style>
