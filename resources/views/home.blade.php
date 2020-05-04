@@ -107,8 +107,8 @@
           <tr>
             <td style="text-align: left;color: #ffffff;" colspan="2">
               <br><br>
-              <h6>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Our Team</h6>
-              <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;We have a large team of dedicated<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;members for done your survey!</h4>
+              <h6>Our Team</h6>
+              <h4>We have a large team of dedicated<br>members for done your survey!</h4>
             </td>
           </tr>
           <tr style="height: 2px;">
@@ -118,7 +118,7 @@
             <td style="text-align: center;">
               <h2><strong style="color: #CE367F;">500<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">SURVEY</span></h2>
             </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">&nbsp;&nbsp;&nbsp;&nbsp;More than 500 surveyes from different<br>&nbsp;&nbsp;&nbsp;&nbsp;categories. You can participate all</td>
+            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 500 surveyes from different<br>categories. You can participate all</td>
           </tr>
           <tr style="height: 2px;">
             <td></td>
@@ -127,7 +127,7 @@
             <td style="text-align: center;">
               <h2><strong style="color: #CE367F;">900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
             </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">&nbsp;&nbsp;&nbsp;&nbsp;More than 500 surveyes from different<br>&nbsp;&nbsp;&nbsp;&nbsp;categories. You can participate all</td>
+            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 500 surveyes from different<br>categories. You can participate all</td>
           </tr>
           <tr style="height: 2px;">
             <td></td>
@@ -136,7 +136,7 @@
             <td style="text-align: center;">
               <h2><strong style="color: #CE367F;">110<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">CLIENT</span></h2>
             </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">&nbsp;&nbsp;&nbsp;&nbsp;More than 500 surveyes from different<br>&nbsp;&nbsp;&nbsp;&nbsp;categories. You can participate all</td>
+            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 500 surveyes from different<br>categories. You can participate all</td>
           </tr>
         </table>
       </div>

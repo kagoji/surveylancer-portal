@@ -6,10 +6,21 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
 
 <style>
+  .footerContactBox {
+    align-items: center;
+    background-color: #f5d6e5;
+    height: 120px;
+    border-radius: 10px;
+    margin-top: -110px;
+    color: #000000;
+  }
+
   .input-group input {
-    height: 60px;border-radius: 10px;
+    height: 60px;
+    border-radius: 10px;
     padding: 0 15px;
   }
+
   .input-group-append .btn {
     background-color: #CE367F;
     border-radius: 10px !important;
@@ -17,6 +28,7 @@
     color: #fff;
     padding: 0 25px;
   }
+
   .input-group-append .btn:hover {
     background-color: #9a1756;
   }
@@ -406,5 +418,141 @@
   .borderless td,
   .borderless th {
     border: none;
+  }
+
+  .teamWrap table.table.borderless.float-right tr:first-child td {
+    padding-left: 40px;
+    padding-top: 40px;
+  }
+
+  .teamWrap table.table.borderless.float-right tr td {
+    padding-left: 30px;
+  }
+
+  @media (max-width: 767px) {
+    .footerContactBox {
+      height: auto;
+      margin: -110px 0 50px;
+      padding: 20px 0;
+    }
+
+    .teamWrap table.table.borderless.float-right tr td {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .teamWrap {
+      margin-bottom: 50px;
+    }
+
+    button.btn {
+      margin-bottom: 40px;
+    }
+
+    .input-group-append {
+      margin-left: 15px;
+      display: block;
+      padding-top: 20px;
+      text-align: right;
+      width: 100%;
+    }
+
+    .input-group-append .btn {
+      height: 60px;
+      margin-bottom: 0;
+    }
+
+    .input-group input {
+      width: 100%;
+      border-radius: 10px ! important;
+    }
+
+    .footerContactBox .text-right {
+      text-align: left !important;
+      margin-bottom: 20px;
+    }
+
+    .footerContactBox p {
+      margin-bottom: 20px;
+    }
+
+    .about-company p {
+      margin-bottom: 40px;
+    }
+
+    .links {
+      margin-bottom: 40px;
+    }
+
+    .links br {
+      display: none;
+    }
+
+    .links h4 {
+      margin-bottom: 25px;
+    }
+
+    .links ul li {
+      margin-bottom: 10px;
+    }
+
+    .copyright p {
+      flex-direction: column-reverse;
+      display: flex;
+      padding: 30px 0 0;
+    }
+
+    .copyright p span.float-right {
+      float: none !important;
+      text-align: center;
+      display: block;
+      padding-bottom: 20px;
+    }
+
+    .footer {
+      padding-bottom: 0 !important;
+    }
+
+    .carousel-item:before {
+      position: absolute;
+      content: "";
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .carousel-cap {
+      left: 30px;
+    }
+
+    .carousel-control-next,
+    .carousel-control-prev {
+      display: none;
+    }
+
+    br {
+      display: none;
+    }
+
+    .col-sm-6 {
+      height: auto !important;
+    }
+
+    .h3,
+    h3 {
+      font-size: 20px;
+      padding: 10px 0;
+    }
+
+    .carousel-cap .h1,
+    .carousel-cap h1 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .carousel-cap h6 {
+      margin-bottom: 30px;
+    }
+
   }
 </style>

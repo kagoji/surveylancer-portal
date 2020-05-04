@@ -1,7 +1,7 @@
 <br><br><br><br><br>
 <div class="mt-5 pt-5 pb-5 footer">
   <div class="container">
-    <div class="row" style="align-items: center;background-color: #f5d6e5;height: 120px;border-radius: 10px;margin-top: -110px;color: #000000; ">
+    <div class="row footerContactBox">
       <div class="col-sm-1 text-right">
         <img src="{{asset('frontend/image/22.Number&Mail-01.png')}}" class="img-responsive" style="width:60px;" alt="Image">
       </div>
