@@ -6,6 +6,15 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
 
 <style>
+  .carousel-cap .h1,
+  .carousel-cap h1 {
+    margin-bottom: 40px;
+  }
+
+  .carousel-cap h6 {
+    margin-bottom: 30px;
+  }
+
   .footerContactBox {
     align-items: center;
     background-color: #f5d6e5;
@@ -216,14 +225,9 @@
   .rightText {
     font-weight: 700;
     font-size: 18px;
-    display: flex;
     color: #CE367F;
-  }
-
-  .rightText img {
-    max-width: 20px;
-    width: 100%;
-    margin-right: 10px;
+    padding-left: 30px;
+    background: url("{{asset('frontend/image/10.Coin.png')}}") no-repeat scroll left center / 15px auto;
   }
 
   .carousel-item {

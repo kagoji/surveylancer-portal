@@ -63,7 +63,6 @@
 
     <div class="row mt-5">
       <div class="col copyright">
-
         <p class="">
           <br>
           <span class="text-white-50">© 2020 - Live Technologies Ltd. All Rights Reserved.</span><span class="text-white-50 float-right">

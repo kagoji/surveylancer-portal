@@ -195,7 +195,7 @@
           <div class="sliderText">
             <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
             <h4>Messi vs Rondado?</h4>
-            <p>Duration: 24 - 30 February<span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span></p>
+            <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
           </div>
         </div>
       </div>
@@ -206,7 +206,7 @@
           <div class="sliderText">
             <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
             <h4>Messi vs Rondado?</h4>
-            <p>Duration: 24 - 30 February<span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span></p>
+            <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
           </div>
         </div>
       </div>
@@ -217,7 +217,7 @@
           <div class="sliderText">
             <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
             <h4>Messi vs Rondado?</h4>
-            <p>Duration: 24 - 30 February<span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span></p>
+            <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
           </div>
         </div>
       </div>
@@ -228,7 +228,7 @@
           <div class="sliderText">
             <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
             <h4>Messi vs Rondado?</h4>
-            <p>Duration: 24 - 30 February<span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span></p>
+            <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
           </div>
         </div>
       </div>
@@ -239,7 +239,7 @@
           <div class="sliderText">
             <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
             <h4>Messi vs Rondado?</h4>
-            <p>Duration: 24 - 30 February<span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span></p>
+            <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
           </div>
         </div>
       </div>
@@ -250,7 +250,7 @@
           <div class="sliderText">
             <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
             <h4>Messi vs Rondado?</h4>
-            <p>Duration: 24 - 30 February<span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span></p>
+            <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
           </div>
         </div>
       </div>
@@ -407,7 +407,7 @@
           <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
           <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span> </h5>
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
             <h4>Messi vs Rondado?</h4>
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
@@ -419,7 +419,7 @@
           <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
           <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span> </h5>
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
             <h4>Messi vs Rondado?</h4>
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
@@ -431,7 +431,7 @@
           <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
           <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span> </h5>
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
             <h4>Messi vs Rondado?</h4>
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
@@ -443,7 +443,7 @@
           <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
           <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span> </h5>
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
             <h4>Messi vs Rondado?</h4>
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
@@ -455,7 +455,7 @@
           <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
           <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span> </h5>
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
             <h4>Messi vs Rondado?</h4>
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
@@ -467,7 +467,7 @@
           <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
           <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"><img src="{{asset('frontend/image/10.Coin.png')}}" alt="img"> 500 </span> </h5>
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
             <h4>Messi vs Rondado?</h4>
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
