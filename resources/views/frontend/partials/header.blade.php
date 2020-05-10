@@ -10,10 +10,10 @@
               </ul> -->
 
             <ul style="font-size: 18px;margin-top: 15px;" class="navbar-nav ml-auto">
-              <li class="nav-item"> <a href="" style="color: #CE367F;" class="nav-link">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-              <li class="nav-item"> <a href="" style="color: #ffffff;" class="nav-link">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-              <li class="nav-item"> <a href="" style="color: #ffffff;" class="nav-link">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-              <li class="nav-item"> <a href="" style="color: #ffffff;" class="nav-link">ABOUT US&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
+              <li class="nav-item"> <a href="{{route('home')}}" style="color: #CE367F;" class="nav-link">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
+              <li class="nav-item"> <a href="{{route('survey')}}" style="color: #ffffff;" class="nav-link">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
+              <li class="nav-item"> <a href="{{route('news')}}" style="color: #ffffff;" class="nav-link">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
+              <li class="nav-item"> <a href="{{route('about_us')}}" style="color: #ffffff;" class="nav-link">ABOUT US&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
               <li class="nav-item"> <a href="" style="color: #ffffff;" class="nav-link">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
               <li class="nav-item"> <a href="" style="color: #ffffff;" class="nav-link">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
               <li class="nav-item" style="margin-top: -7px;"> <a href="" class="nav-link"><button type="button" class="btn btn-warning">LOG IN</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>

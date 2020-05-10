@@ -10,13 +10,10 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/',array('as'=>'home' , 'uses' =>'HomeController@home'));
+//Route::get('/','HomeController@home')->name('home');
+Route::get('survey','HomeController@survey_index')->name('survey');
+Route::get('news','HomeController@news_index')->name('news');
+Route::get('about_us','HomeController@about_us_index')->name('about_us');
 
-Route::get('/home', function () {
-    return view('welcome');
-});
-Route::get('/homes', function () {
-    return view('homes');
-});
-Route::get('/', function () {
-    return view('home');
-});
+?>
