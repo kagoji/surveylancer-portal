@@ -246,19 +246,19 @@
   }
 
   .navbar-dark .navbar-brand {
-    font-family: 'Source Serif Pro', serif
+    /*font-family: 'Source Serif Pro', serif*/
   }
 
   .navbar-nav .nav-link {
-    font-family: 'Source Serif Pro', serif
+    /*font-family: 'Source Serif Pro', serif*/
   }
 
   .display-4 {
-    font-family: 'Source Serif Pro', serif
+    /*font-family: 'Source Serif Pro', serif*/
   }
 
   .lead {
-    font-family: 'Source Serif Pro', serif
+    /*font-family: 'Source Serif Pro', serif*/
   }
 
   .navbar.scrolled {
@@ -267,7 +267,7 @@
   }
 
   .font-weight-light {
-    font-family: 'Source Serif Pro', serif
+    /*font-family: 'Source Serif Pro', serif*/
   }
 
   .col-center {
