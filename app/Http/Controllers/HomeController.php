@@ -19,8 +19,8 @@ class HomeController extends Controller
      */
     public function home()
     {
-    	$data['page_title'] = $this->page_title;
-    	return view('home', $data);
+        $data['page_title'] = $this->page_title;
+        return view('home', $data);
     }
     /**
      * Survey Page
@@ -41,7 +41,7 @@ class HomeController extends Controller
     	return view('frontend.pages.news' , $data);
     }
     /**
-     * News Page
+     * About Us Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
     public function about_us_index()
@@ -49,6 +49,24 @@ class HomeController extends Controller
     	$data['page_title'] = $this->page_title;
     	return view('frontend.pages.about_us' , $data);
     }
-    
+    /**
+     * Profile Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function profile_index()
+    {
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.profile' , $data);
+    }
+    /**
+     * Reward Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function reward_index()
+    {
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.reward' , $data);
+    }
+      
 
 }
