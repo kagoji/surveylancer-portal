@@ -11,6 +11,7 @@
     position: relative;
     background: url("{{asset('frontend/image/cha.jpg')}}") no-repeat scroll top left / cover;
   }
+
   .bannerWrap:before {
     position: absolute;
     content: "";
@@ -61,13 +62,62 @@
     color: #fff;
     font-size: 20px;
     text-transform: uppercase;
+    text-decoration: none;
   }
 
   .bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child {
     margin-right: 0;
   }
-  .bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child a:before {
-    display: none
+
+.bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child a {
+  pointer-events: none;
+}
+
+.bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child a:before {
+    display: none;
+  }
+
+  .topLeft {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+  }
+
+  .topLeft .img1 {
+    position: absolute;
+    top: -340px;
+    left: -120px;
+  }
+
+  .topLeft .img2 {
+    position: absolute;
+    top: -190px;
+    left: -190px;
+    max-width: 500px;
+  }
+
+  .bottomRight {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .bottomRight .img1 {
+    position: absolute;
+    bottom: 0;
+    right: -390px;
+  }
+
+  .bottomRight .img2 {
+    position: absolute;
+    bottom: -230px;
+    right: -400px;
   }
 
   /*  ==========================       bannerWrap       =====================  */

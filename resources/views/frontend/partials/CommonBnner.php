@@ -1,7 +1,15 @@
 <div class="bannerWrap aboutBannerWrap">
     <div class="topLeft">
-        <img src="{{asset('frontend/image/Rectangle 142.png')}}" alt="img" class="img1">
-        <img src="{{asset('frontend/image/Rectangle 157.png')}}" alt="img" class="img2">
+        <!-- <img src="{{asset('frontend/image/Rectangle 142.png')}}" alt="img" class="img1">
+        <img src="{{asset('frontend/image/Rectangle 143.png')}}" alt="img" class="img2"> -->
+        <img src="http://localhost/surveylancer_website/public/frontend/image/Rectangle 142.png" alt="img" class="img1">
+        <img src="http://localhost/surveylancer_website/public/frontend/image/Rectangle 143.png" alt="img" class="img2">
+    </div>
+    <div class="bottomRight">
+        <!-- <img src="{{asset('frontend/image/Rectangle 145.png')}}" alt="img" class="img1">
+        <img src="{{asset('frontend/image/Rectangle 146.png')}}" alt="img" class="img2"> -->
+        <img src="http://localhost/surveylancer_website/public/frontend/image/Rectangle 145.png" alt="img" class="img1">
+        <img src="http://localhost/surveylancer_website/public/frontend/image/Rectangle 146.png" alt="img" class="img2">
     </div>
     <div class="bannerInner">
         <div class="container">
