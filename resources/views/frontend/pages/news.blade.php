@@ -1,21 +1,150 @@
-@extends('frontend.layouts.app')
-@section('title', 'Survey')
+@extends('frontend.layouts.CommonApp')
+@section('title', 'News')
 @section('content')
 <!-- Page Content -->
 
-<div>
-  <p>Survey News</p>
-<p>HOME > NEWS</p>
-<p>Recent Survey News</p>
-<p>We are specialist in both economics and information technology and we apply our full range of talent to creating the perfect solution for each client's needs.</p>
-<p>Entertainment</p>
-<p>Games</p>
-<p>Sports</p>
-<p>Food</p>
-<p>Lifestyle</p>
-<p>Healtcare</p>
-<p>Social</p>
+
+
+
+<br><br>
+<div class="container text-center ourFeatures secMarginBottom">
+  <h1 style="color: #CE367F;">Recent Survey News</h1>
+  <br>
+  <h5 style="color: #666666;">We are specialist in both economics and information technology and we apply our full range of talent to creating the perfect solution for each client's needs.</h5>
+  <br><br><br>
+  <div class="row">
+    <div class="col-sm-2">
+      <button style="" type="button" class="btn btn-survey-page">Entertainment</button>
+    </div>
+    <div class="col-sm-2">
+      <button style="" type="button" class="btn btn-survey-page">Sports</button>
+    </div>
+    <div class="col-sm-2">
+      <button type="button" class="btn btn-survey-page">Games</button>
+    </div>
+    <div class="col-sm-2">
+      <button  style="background-color: #CE367F;" type="button" class="btn btn-survey-page">Food</button>
+    </div>
+    <div class="col-sm-2">
+      <button style="" type="button" class="btn btn-survey-page">Lifestyle</button>
+    </div>
+    <div class="col-sm-2">
+      <button style="" type="button" class="btn btn-survey-page">Healthcare</button>
+    </div>
+  </div>
 </div>
+
+<div class="container text-left surveyCatagory secMarginBottom">
+  <div class="row">
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+          <div class="sliderText">
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
+            <h4>Messi vs Rondado?</h4>
+            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+          <div class="sliderText">
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
+            <h4>Messi vs Rondado?</h4>
+            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+          <div class="sliderText">
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
+            <h4>Messi vs Rondado?</h4>
+            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+          </div>
+        </div>
+    </div>
+  </div>
+  <br><br>
+  <div class="row">
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+          <div class="sliderText">
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
+            <h4>Messi vs Rondado?</h4>
+            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+          <div class="sliderText">
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
+            <h4>Messi vs Rondado?</h4>
+            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+          <div class="sliderText">
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
+            <h4>Messi vs Rondado?</h4>
+            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+          </div>
+        </div>
+    </div>
+  </div>
+  <br><br>
+  <div class="row">
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+          <div class="sliderText">
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
+            <h4>Messi vs Rondado?</h4>
+            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+          <div class="sliderText">
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
+            <h4>Messi vs Rondado?</h4>
+            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+          <div class="sliderText">
+            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
+            <h4>Messi vs Rondado?</h4>
+            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+          </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+
 
 <div class="container-fluid teamWrap">
   <div class="row">

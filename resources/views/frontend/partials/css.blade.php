@@ -6,6 +6,121 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
 
 <style>
+  /*  ==========================       bannerWrap       =====================  */
+  .bannerWrap {
+    position: relative;
+    background: url("{{asset('frontend/image/burger.jpg')}}") no-repeat scroll top left / cover;
+  }
+
+  .bannerWrap:before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.3);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2));
+  }
+
+  .bannerWrap .bannerInner {}
+
+  .bannerWrap .bannerInner .bannerContent {
+    text-align: center;
+    padding: 200px 0 180px;
+  }
+
+  .bannerWrap .bannerInner .bannerContent .bannerTitle {
+    color: #fff;
+    font-size: 44px;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .bannerWrap .bannerInner .bannerContent .breadcrumb {
+    background-color: transparent;
+    justify-content: center;
+  }
+
+  .bannerWrap .bannerInner .bannerContent .breadcrumb li {
+    margin-right: 55px;
+  }
+
+  .bannerWrap .bannerInner .bannerContent .breadcrumb li a:before {
+    position: absolute;
+    right: -35px;
+    content: "\f054";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .bannerWrap .bannerInner .bannerContent .breadcrumb li a {
+    position: relative;
+    color: #fff;
+    font-size: 20px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child {
+    margin-right: 0;
+  }
+
+.bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child a {
+  pointer-events: none;
+}
+
+.bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child a:before {
+    display: none;
+  }
+
+  .topLeft {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+  }
+
+  .topLeft .img1 {
+    position: absolute;
+    top: -340px;
+    left: -120px;
+  }
+
+  .topLeft .img2 {
+    position: absolute;
+    top: -190px;
+    left: -190px;
+    max-width: 500px;
+  }
+
+  .bottomRight {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .bottomRight .img1 {
+    position: absolute;
+    bottom: 0;
+    right: -390px;
+  }
+
+  .bottomRight .img2 {
+    position: absolute;
+    bottom: -230px;
+    right: -400px;
+  }
+
+  /*  ==========================       bannerWrap       =====================  */
   .carousel-cap .h1,
   .carousel-cap h1 {
     margin-bottom: 40px;
@@ -563,4 +678,23 @@
     }
 
   }
+
+
+
+
+
+ 
+.btn-survey-page {
+    background: #F8F8FA;
+    color: #000000;
+    font-size: 21px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+ 
+.btn-survey-page:hover {
+    background: #CE367F;
+}
+ 
+
 </style>

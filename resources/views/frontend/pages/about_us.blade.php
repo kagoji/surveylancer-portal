@@ -1,9 +1,9 @@
-@extends('frontend.layouts.app')
-@section('title', 'Survey')
+@extends('frontend.layouts.CommonApp')
+@section('title', 'About_Us')
 @section('content')
 <!-- Page Content -->
-
-<div class="container shadow p-3 mb-5 bg-white rounded">
+<br><br>
+<div class="container shadow p-3 mb-5 rounded">
   <div class="row">
 
     <div class="col-sm-5 float-left">
@@ -27,7 +27,9 @@
 
         <p style="text-align: left;color: #000000;">A field of applied statistics of human research surveys, survey methodology studies the sampling of individual units from a population.</p>
 
-        Number 1 Survey Site Of Bangladesh
+        <div style="border-left: 10px solid #CE367F;background-color: #ffffff;padding: 20px;color: #555555;">
+          <h4><strong>Number 1 Survey<br>Site Of Bangladesh</strong></h4>
+        </div>
 
       </div>
 
@@ -36,7 +38,28 @@
 </div>
 
 
+<br><br>
+<div class="container text-left surveyCatagory secMarginBottom">
+  <div class="row">
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/test01.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+        </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/test02.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+        </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/test03.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+        </div>
+    </div>
+  </div>
+</div>
 
+<br><br>
 <div class="container shadow p-3 mb-5 bg-white rounded">
   <div class="row">
 
