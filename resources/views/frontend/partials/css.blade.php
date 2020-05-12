@@ -23,7 +23,10 @@
     background: linear-gradient(0deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2));
   }
 
-  .bannerWrap .bannerInner {}
+  .bannerWrap .bannerInner {
+    position: relative;
+    z-index: 1;
+  }
 
   .bannerWrap .bannerInner .bannerContent {
     text-align: center;
@@ -69,11 +72,11 @@
     margin-right: 0;
   }
 
-.bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child a {
-  pointer-events: none;
-}
+  .bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child a {
+    pointer-events: none;
+  }
 
-.bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child a:before {
+  .bannerWrap .bannerInner .bannerContent .breadcrumb li:last-child a:before {
     display: none;
   }
 
@@ -84,6 +87,7 @@
     overflow: hidden;
     width: 100%;
     height: 100%;
+    z-index: 1;
   }
 
   .topLeft .img1 {
@@ -106,6 +110,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
+    z-index: 1;
   }
 
   .bottomRight .img1 {
