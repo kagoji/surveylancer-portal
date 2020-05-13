@@ -77,13 +77,22 @@ class HomeController extends Controller
         return view('frontend.pages.surveydetails' , $data);
     }
     /**
-     * SurveyDetails_ Page
+     * SurveyQuestion_ Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
     public function surveyquestion_index()
     {
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.surveyquestion' , $data);
+    }
+    /**
+     * surveynewsdetails Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveynewsdetails_index()
+    {
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.surveynewsdetails' , $data);
     }
       
 

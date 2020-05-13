@@ -703,5 +703,15 @@
     background: #CE367F;
 }
  
-
+.surveyquestion_option{
+  background-color: #faeaf3;
+  color: #000000;
+  width: 300px;
+  padding: 20px;
+  margin: 20px;
+}
+.surveyquestion_option:hover {
+    background-color: #CE367F;
+    color: #ffffff;
+  }
 </style>

@@ -19,5 +19,6 @@ Route::get('profile','HomeController@profile_index')->name('profile');
 Route::get('reward','HomeController@reward_index')->name('reward');
 Route::get('surveydetails','HomeController@surveydetails_index')->name('surveydetails');
 Route::get('surveyquestion','HomeController@surveyquestion_index')->name('surveyquestion');
+Route::get('surveynewsdetails','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
 
 ?>

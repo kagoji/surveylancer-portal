@@ -37,6 +37,7 @@
 <div class="container text-left surveyCatagory secMarginBottom">
   <div class="row">
     <div class="col-sm-4">
+      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
       <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -46,6 +47,7 @@
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
         </div>
+      </a>
     </div>
     <div class="col-sm-4">
       <div class="sliderItem">

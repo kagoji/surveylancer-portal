@@ -1,4 +1,4 @@
-@extends('frontend.layouts.CommonApp')
+@extends('frontend.layouts.SurveyApp')
 @section('title', 'Survey Details')
 @section('content')
 <!-- Page Content -->
