@@ -15,7 +15,6 @@
 
 <body>
         @include('frontend.partials.header')
-        @include('frontend.partials.CommonBnner')
         @include('frontend.partials.slider')
         @yield('content')
         @include('frontend.partials.footer')

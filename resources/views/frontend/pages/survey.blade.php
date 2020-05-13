@@ -34,8 +34,10 @@
 
 <div class="container text-left surveyCatagory secMarginBottom">
   <div class="row">
+    @for($i=0; $i<3; $i++)
     <div class="col-sm-4">
-      <div class="sliderItem">
+      <a style="text-decoration: none;" href="{{route('surveydetails')}}">
+        <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
           <div class="sliderText">
@@ -44,33 +46,15 @@
             <p style="color: #666666">Duration: 24 February - 28 February</p>
           </div>
         </div>
+      </a>
     </div>
-    <div class="col-sm-4">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4 style="color: #000000;">Messi vs Rondado?</h4>
-            <p style="color: #666666">Duration: 24 February - 28 February</p>
-          </div>
-        </div>
-    </div>
-    <div class="col-sm-4">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4 style="color: #000000;">Messi vs Rondado?</h4>
-            <p style="color: #666666">Duration: 24 February - 28 February</p>
-          </div>
-        </div>
-    </div>
+    @endfor
   </div>
   <br><br>
   <div class="row">
+    @for($i=0; $i<3; $i++)
     <div class="col-sm-4">
+      <a style="text-decoration: none;" href="{{route('surveydetails')}}">
       <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -80,29 +64,10 @@
             <p style="color: #666666">Duration: 24 February - 28 February</p>
           </div>
         </div>
+      </a>
     </div>
-    <div class="col-sm-4">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4 style="color: #000000;">Messi vs Rondado?</h4>
-            <p style="color: #666666">Duration: 24 February - 28 February</p>
-          </div>
-        </div>
-    </div>
-    <div class="col-sm-4">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4 style="color: #000000;">Messi vs Rondado?</h4>
-            <p style="color: #666666">Duration: 24 February - 28 February</p>
-          </div>
-        </div>
-    </div>
+    @endfor
+  
   </div>
   <br><br>
   <div class="row">

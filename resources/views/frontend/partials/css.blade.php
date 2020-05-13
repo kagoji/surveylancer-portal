@@ -337,6 +337,13 @@
     text-transform: capitalize;
   }
 
+  .surveydetails_coin {
+    font-weight: 600;
+    font-size: 30px;
+    color: #CE367F;
+    padding-left: 40px;
+    background: url("{{asset('frontend/image/10.Coin.png')}}") no-repeat scroll left center / 25px auto;
+  }
   .rightText {
     font-weight: 700;
     font-size: 18px;
