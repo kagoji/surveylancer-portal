@@ -14,6 +14,7 @@
 </head>
 
 <body>
+    
         @include('frontend.partials.header')
         @include('frontend.partials.slider')
         @yield('content')
