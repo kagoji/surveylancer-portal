@@ -9,7 +9,7 @@
   /*  ==========================       bannerWrap       =====================  */
   .bannerWrap {
     position: relative;
-    background: url("{{asset('frontend/image/cha.jpg')}}") no-repeat scroll top left / cover;
+    background: url("{{asset('frontend/image/burger.jpg')}}") no-repeat scroll top left / cover;
   }
 
   .bannerWrap:before {
@@ -30,7 +30,7 @@
 
   .bannerWrap .bannerInner .bannerContent {
     text-align: center;
-    padding: 240px 0 180px;
+    padding: 200px 0 180px;
   }
 
   .bannerWrap .bannerInner .bannerContent .bannerTitle {
@@ -126,11 +126,6 @@
   }
 
   /*  ==========================       bannerWrap       =====================  */
-
-
-
-
-
   .carousel-cap .h1,
   .carousel-cap h1 {
     margin-bottom: 40px;
@@ -347,6 +342,13 @@
     text-transform: capitalize;
   }
 
+  .surveydetails_coin {
+    font-weight: 600;
+    font-size: 30px;
+    color: #CE367F;
+    padding-left: 40px;
+    background: url("{{asset('frontend/image/10.Coin.png')}}") no-repeat scroll left center / 25px auto;
+  }
   .rightText {
     font-weight: 700;
     font-size: 18px;
@@ -687,5 +689,34 @@
       display: block;
     }
 
+  }
+
+
+
+
+
+ 
+.btn-survey-page {
+    background: #F8F8FA;
+    color: #000000;
+    font-size: 21px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+ 
+.btn-survey-page:hover {
+    background: #CE367F;
+}
+ 
+.surveyquestion_option{
+  background-color: #faeaf3;
+  color: #000000;
+  width: 300px;
+  padding: 20px;
+  margin: 20px;
+}
+.surveyquestion_option:hover {
+    background-color: #CE367F;
+    color: #ffffff;
   }
 </style>

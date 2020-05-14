@@ -14,15 +14,8 @@
 </head>
 
 <body>
+    
         @include('frontend.partials.header')
-
-        
-        <!-- This Is Banner -->
-
-        @include('frontend.partials.CommonBnner')
-
-        <!-- This Is Banner -->
-
         @include('frontend.partials.slider')
         @yield('content')
         @include('frontend.partials.footer')

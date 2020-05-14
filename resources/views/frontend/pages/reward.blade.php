@@ -1,5 +1,5 @@
-@extends('frontend.layouts.app')
-@section('title', 'Survey')
+@extends('frontend.layouts.CommonApp')
+@section('title', 'Rewards')
 @section('content')
 <!-- Page Content -->
 

@@ -1,8 +1,9 @@
-@extends('frontend.layouts.app')
-@section('title', 'Survey')
+@extends('frontend.layouts.CommonApp')
+@section('title', 'Profile')
 @section('content')
 <!-- Page Content -->
 
-<h1>Profile Page</h1>
+<h1>Profile Page 1</h1>
+
 
 @endsection
