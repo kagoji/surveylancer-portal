@@ -53,6 +53,10 @@
 
   .progileInfo .profileImg .uploadImg i {}
 
+  .progileInfo .profileImg .uploadImg:hover i {
+    color: #CE367F;
+  }
+
   .progileInfo .profileImg .uploadImg input[type='file'] {
     display: none;
   }
@@ -83,6 +87,7 @@
     font-size: 18px;
     color: #5c5974;
     text-align: center;
+    margin-bottom: 20px;
   }
 
   .progileInfo .userInfoTab {
@@ -100,6 +105,7 @@
     color: #5c5974;
     font-size: 18px;
     font-weight: 500;
+    display: inline-block;
   }
 
   .progileInfo .userInfoTab .nav .nav-item .nav-link i {
@@ -114,6 +120,34 @@
   .progileInfo .userInfoTab .nav .nav-item .nav-link.active i {
     color: #CE367F;
   }
+
+  .profileBodyContent {}
+
+  .profileBodyContent .userTabMainContent {}
+
+  .historyTabContent {}
+
+  .historyTabContent .userTabInfo {}
+
+  .historyTabContent .userTabInfo .infoTab {}
+
+  .historyTabContent .userTabInfo .infoTab .nav {}
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item {}
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link {}
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item {}
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item p {}
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active .item p {}
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon {}
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon i {}
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active .item .icon i {}
 
   /*  ==========================       profileMainContent       =====================  */
 
