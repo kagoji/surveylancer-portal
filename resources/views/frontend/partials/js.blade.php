@@ -134,5 +134,31 @@
             });
         }
         clientSliderContent();
+
+        function sdfsdfsdfsdf() {
+            $('.sdfsdfsdfxsdf').slick({
+                arrows: true,
+                slidesToShow: 5,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 2000,
+                dots: false,
+                swipeToSlide: true,
+                responsive: [{
+                        breakpoint: 991,
+                        settings: {
+
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            arrows: false,
+                        }
+                    }
+                ]
+            });
+        }
+        sdfsdfsdfsdf();
     });
 </script>

@@ -6,6 +6,106 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
 
 <style>
+  /*  ==========================       profileMainContent       =====================  */
+
+  .profileMainContent {
+    padding: 120px 50px;
+  }
+
+  .progileInfo {
+    background: #fff;
+    border-radius: 15px;
+    padding: 100px;
+  }
+
+  .progileInfo .profileImg {}
+
+  .progileInfo .profileImg .imgBox {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 1px solid;
+    margin: 0 auto 50px;
+    position: relative;
+  }
+
+  .progileInfo .profileImg .imgBox img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+
+  .progileInfo .profileImg .uploadImg {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    background: #fff;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 35px;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .progileInfo .profileImg .uploadImg i {}
+
+  .progileInfo .profileImg .uploadImg input[type='file'] {
+    display: none;
+  }
+
+  .progileInfo .userName {
+    text-align: center;
+    color: #CE367F;
+    font-size: 30px;
+    margin-bottom: 15px;
+  }
+
+  .progileInfo .phone {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+
+  .progileInfo .progress {
+    height: 15px;
+  }
+
+  .progileInfo .progress-bar {
+    border-radius: 20px;
+    background: #2de6b4 !important;
+  }
+
+  .progileInfo .proComplete {
+    font-size: 18px;
+    color: #5c5974;
+    text-align: center;
+  }
+
+  .progileInfo .userInfoTab {
+    display: block;
+  }
+
+  .progileInfo .userInfoTab .nav {
+    display: block;
+  }
+
+  .progileInfo .userInfoTab .nav .nav-item {}
+
+  .progileInfo .userInfoTab .nav .nav-item .nav-link {
+    background: transparent;
+    color: #5c5974;
+  }
+
+  .progileInfo .userInfoTab .nav .nav-item .nav-link.active {}
+
+  /*  ==========================       profileMainContent       =====================  */
+
+
+
   /*  ==========================       bannerWrap       =====================  */
   .bannerWrap {
     position: relative;
@@ -349,6 +449,7 @@
     padding-left: 40px;
     background: url("{{asset('frontend/image/10.Coin.png')}}") no-repeat scroll left center / 25px auto;
   }
+
   .rightText {
     font-weight: 700;
     font-size: 18px;
@@ -561,6 +662,11 @@
   }
 
   @media (max-width: 767px) {
+
+    #mainNavbar {
+      background: rgb(34, 31, 31);
+    }
+
     .footerContactBox {
       height: auto;
       margin: -110px 0 50px;
@@ -695,27 +801,28 @@
 
 
 
- 
-.btn-survey-page {
+
+  .btn-survey-page {
     background: #F8F8FA;
     color: #000000;
     font-size: 21px;
     padding-left: 20px;
     padding-right: 20px;
-}
- 
-.btn-survey-page:hover {
+  }
+
+  .btn-survey-page:hover {
     background: #CE367F;
-}
- 
-.surveyquestion_option{
-  background-color: #faeaf3;
-  color: #000000;
-  width: 300px;
-  padding: 20px;
-  margin: 20px;
-}
-.surveyquestion_option:hover {
+  }
+
+  .surveyquestion_option {
+    background-color: #faeaf3;
+    color: #000000;
+    width: 300px;
+    padding: 20px;
+    margin: 20px;
+  }
+
+  .surveyquestion_option:hover {
     background-color: #CE367F;
     color: #ffffff;
   }
