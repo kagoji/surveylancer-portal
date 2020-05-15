@@ -98,9 +98,22 @@
   .progileInfo .userInfoTab .nav .nav-item .nav-link {
     background: transparent;
     color: #5c5974;
+    font-size: 18px;
+    font-weight: 500;
   }
 
-  .progileInfo .userInfoTab .nav .nav-item .nav-link.active {}
+  .progileInfo .userInfoTab .nav .nav-item .nav-link i {
+    margin-right: 20px;
+    color: #aaa7c4;
+  }
+
+  .progileInfo .userInfoTab .nav .nav-item .nav-link.active {
+    color: #CE367F;
+  }
+
+  .progileInfo .userInfoTab .nav .nav-item .nav-link.active i {
+    color: #CE367F;
+  }
 
   /*  ==========================       profileMainContent       =====================  */
 
