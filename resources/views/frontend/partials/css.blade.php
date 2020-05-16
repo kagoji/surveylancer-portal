@@ -9,13 +9,15 @@
   /*  ==========================       profileMainContent       =====================  */
 
   .profileMainContent {
-    padding: 120px 50px;
+    padding: 120px 50px 50px;
   }
 
   .progileInfo {
     background: #fff;
     border-radius: 15px;
     padding: 100px;
+    box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
+    height: 100%;
   }
 
   .progileInfo .profileImg {}
@@ -49,6 +51,7 @@
     font-size: 35px;
     cursor: pointer;
     margin: 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
   }
 
   .progileInfo .profileImg .uploadImg i {}
@@ -121,7 +124,9 @@
     color: #CE367F;
   }
 
-  .profileBodyContent {}
+  .profileBodyContent {
+    padding-left: 20px;
+  }
 
   .profileBodyContent .userTabMainContent {}
 
@@ -129,25 +134,85 @@
 
   .historyTabContent .userTabInfo {}
 
-  .historyTabContent .userTabInfo .infoTab {}
+  .historyTabContent .userTabInfo .infoTab {
+    box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
+    margin-bottom: 50px;
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 30px 70px;
+  }
 
   .historyTabContent .userTabInfo .infoTab .nav {}
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item {}
 
-  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link {}
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link {
+    background-color: transparent;
+    color: #363062;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 0;
+    margin-right: 50px;
+  }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item {}
 
-  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item p {}
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item p {
+    transition: all 0.5s;
+    margin-bottom: 25px;
+  }
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active {
+    color: #CE367F;
+  }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active .item p {}
 
-  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon {}
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #363062;
+    border-radius: 50%;
+    margin: 0 auto;
+    font-size: 24px;
+    transition: all 0.5s;
+  }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon i {}
 
-  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active .item .icon i {}
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active .item .icon {
+    background-color: #fbe8ec;
+    border-color: #fbe8ec;
+  }
+
+  .historyInfoContent {}
+
+  .historyInfoContent .tab-content {
+    box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 70px;
+  }
+
+  .historyInfoContent .tab-content .formInfo {
+    margin-bottom: 70px;
+    padding-right: 70px;
+  }
+
+  .historyInfoContent .tab-content .formInfo .inputLabel {margin-right: 50px;
+    font-size: 18px;}
+
+  .historyInfoContent .tab-content .formInfo .userInput {
+    background-color: #f7f0f2;
+    color: #4c4b4b;
+    padding: 15px 30px;
+    border: none;
+    font-weight: 500;
+  }
 
   /*  ==========================       profileMainContent       =====================  */
 
