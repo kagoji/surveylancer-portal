@@ -54,7 +54,8 @@
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
   }
 
-  .progileInfo .profileImg .uploadImg i {}
+  .progileInfo .profileImg .uploadImg i {
+    transition: all 0.5s;}
 
   .progileInfo .profileImg .uploadImg:hover i {
     color: #CE367F;
