@@ -154,7 +154,7 @@
     font-size: 18px;
     font-weight: 500;
     padding: 0;
-    margin-right: 50px;
+    margin-right: 70px;
   }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item {}
