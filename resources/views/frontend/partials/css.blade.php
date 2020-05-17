@@ -55,7 +55,8 @@
   }
 
   .progileInfo .profileImg .uploadImg i {
-    transition: all 0.5s;}
+    transition: all 0.5s;
+  }
 
   .progileInfo .profileImg .uploadImg:hover i {
     color: #CE367F;
@@ -204,8 +205,10 @@
     padding-right: 70px;
   }
 
-  .historyInfoContent .tab-content .formInfo .inputLabel {margin-right: 50px;
-    font-size: 18px;}
+  .historyInfoContent .tab-content .formInfo .inputLabel {
+    margin-right: 50px;
+    font-size: 18px;
+  }
 
   .historyInfoContent .tab-content .formInfo .userInput {
     background-color: #f7f0f2;
@@ -775,6 +778,47 @@
   }
 
   @media (max-width: 767px) {
+
+
+    .profileMainContent {
+      padding: 50px 0px 80px;
+    }
+
+    .progileInfo {
+      padding: 30px;
+    }
+
+    .profileBodyContent {
+      padding-left: 0;
+      margin-top: 50px;
+    }
+
+    .historyTabContent .userTabInfo .infoTab {
+      padding: 30px;
+    }
+
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item {
+      width: 50%;
+    }
+
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link {
+      margin: 30px 0;
+    }
+
+    .historyInfoContent .tab-content {
+      padding: 30px;
+    }
+
+    .historyInfoContent .tab-content .formInfo {
+      padding-right: 0;
+      display: block !important;
+      margin-bottom: 40px;
+    }
+
+    .historyInfoContent .tab-content .formInfo .inputLabel {
+      margin-right: 0;
+      margin-bottom: 15px;
+    }
 
     #mainNavbar {
       background: rgb(34, 31, 31);
