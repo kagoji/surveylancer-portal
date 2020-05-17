@@ -777,6 +777,60 @@
     padding-left: 30px;
   }
 
+  @media (max-width: 1024px) {
+    .progileInfo {
+      padding: 20px;
+    }
+
+    .progileInfo .profileImg .imgBox {
+      width: 200px;
+      height: 200px;
+    }
+
+    .profileMainContent {
+      padding: 50px 20px 0;
+    }
+
+    .profileBodyContent {
+      padding-left: 0;
+    }
+
+    .historyTabContent .userTabInfo .infoTab {
+      padding: 30px 40px;
+    }
+
+    .historyInfoContent .tab-content {
+      padding: 40px;
+    }
+
+    .historyInfoContent .tab-content .formInfo {
+      margin-bottom: 50px;
+      padding-right: 0;
+      display: block !important;
+    }
+
+    .historyInfoContent .tab-content .formInfo .inputLabel {
+      margin-right: 0;
+      margin-bottom: 15px;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .progileInfo .profileImg .imgBox {
+      width: 160px;
+      height: 160px;
+    }
+  }
+
+  @media (max-height: 320px) {
+    div#navLinks ul.navbar-nav.ml-auto {
+      max-height: 230px;
+      overflow-x: hidden;
+      overflow-y: scroll;
+      padding-bottom: 30px;
+    }
+  }
+
   @media (max-width: 767px) {
 
 
@@ -807,12 +861,6 @@
 
     .historyInfoContent .tab-content {
       padding: 30px;
-    }
-
-    .historyInfoContent .tab-content .formInfo {
-      padding-right: 0;
-      display: block !important;
-      margin-bottom: 40px;
     }
 
     .historyInfoContent .tab-content .formInfo .inputLabel {

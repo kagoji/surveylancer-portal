@@ -8,7 +8,7 @@
 <div class="profileMainContent">
     <div class="container-fluid">
         <div class="row">
-            <div class="col-md-4 col-sm-4 col-12">
+            <div class="col-md-4 col-sm-12 col-12">
                 <div class="progileInfo">
                     <div class="profileImg">
                         <div class="imgBox">
@@ -40,7 +40,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-8 col-sm-8 col-12">
+            <div class="col-md-8 col-sm-12 col-12">
                 <div class="profileBodyContent">
                     <div class="userTabMainContent">
                         <div class="tab-content" id="pills-tabContent">
