@@ -20,5 +20,7 @@ Route::get('reward','HomeController@reward_index')->name('reward');
 Route::get('surveydetails','HomeController@surveydetails_index')->name('surveydetails');
 Route::get('surveyquestion','HomeController@surveyquestion_index')->name('surveyquestion');
 Route::get('surveynewsdetails','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
+Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
+Route::get('surveyer_signUp','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
 
 ?>

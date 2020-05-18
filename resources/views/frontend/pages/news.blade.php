@@ -50,6 +50,7 @@
       </a>
     </div>
     <div class="col-sm-4">
+      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
       <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -59,8 +60,10 @@
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
         </div>
+      </a>
     </div>
     <div class="col-sm-4">
+      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
       <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -70,11 +73,13 @@
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
         </div>
+      </a>
     </div>
   </div>
   <br><br>
   <div class="row">
     <div class="col-sm-4">
+      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
       <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -84,8 +89,10 @@
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
         </div>
+      </a>
     </div>
     <div class="col-sm-4">
+      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
       <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -95,8 +102,10 @@
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
         </div>
+      </a>
     </div>
     <div class="col-sm-4">
+      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
       <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -106,11 +115,13 @@
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
         </div>
+      </a>
     </div>
   </div>
   <br><br>
   <div class="row">
     <div class="col-sm-4">
+      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
       <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -120,8 +131,10 @@
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
         </div>
+      </a>
     </div>
     <div class="col-sm-4">
+      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
       <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -131,8 +144,10 @@
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
         </div>
+      </a>
     </div>
     <div class="col-sm-4">
+      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
       <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -142,6 +157,7 @@
             <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
           </div>
         </div>
+      </a>
     </div>
   </div>
 </div>
@@ -201,83 +217,92 @@
 </div>
 
 
+<br><br><br><br>
 <div class="container-fluid seeTrending">
-  <h6 class=" text-center">SURVEY LIST</h6>
-  <h3 class=" text-center" style="color: #CE367F;"><strong>Most Tendering Surveys</strong></h3>
+  <h6 class=" text-center">NEWS</h6>
+  <h3 class=" text-center" style="color: #CE367F;"><strong>See Trending Survey Result!</strong></h3>
   <br>
   <div class="SurveyResultSliderWrap">
     <div class="SurveyResultSlider row">
 
       <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+          <div class="sliderItem">
+            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+            <div class="sliderText">
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 400 </span> </h5>
+              <h4>Best in Tea or Coffee?</h4>
+              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+            </div>
           </div>
-        </div>
+        </a>
+      </div>
+      <div class="col-12">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+          <div class="sliderItem">
+            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+            <div class="sliderText">
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
+              <h4>Best in Tea or Coffee?</h4>
+              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+          <div class="sliderItem">
+            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+            <div class="sliderText">
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
+              <h4>Best in Tea or Coffee?</h4>
+              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+          <div class="sliderItem">
+            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+            <div class="sliderText">
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
+              <h4>Best in Tea or Coffee?</h4>
+              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+          <div class="sliderItem">
+            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+            <div class="sliderText">
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
+              <h4>Best in Tea or Coffee?</h4>
+              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+            </div>
+          </div>
+        </a>
       </div>
 
       <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+          <div class="sliderItem">
+            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+            <div class="sliderText">
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
+              <h4>Best in Tea or Coffee?</h4>
+              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+            </div>
           </div>
-        </div>
-      </div>
-
-      <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
+        </a>
       </div>
 
     </div>

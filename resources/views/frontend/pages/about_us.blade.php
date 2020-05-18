@@ -93,12 +93,13 @@
 
     <div class="col-sm-6">
       <div class="">
-        <img style="float:right;width: 90%;" src="{{asset('frontend/image/Group 877.png')}}">
+        <img style="float:right;width: 90%;" src="{{asset('frontend/image/46.Strategy illustration-01.png')}}">
       </div>
     </div>
   </div>
 </div>
 
+<br>
 <div class="container-fluid teamWrap">
   <div class="row">
 

@@ -8,14 +8,14 @@
   <div class="row">
       <div class="col-sm-8">
         <br>
-        <h5 style="margin-left: 20px;">SPORTS</h5>
-        <h1 style="color: #CE367F;margin-left: 20px;">Who is the best players?</h1>
+        <h5 style="margin-left: 20px;">FOOD</h5>
+        <h1 style="color: #CE367F;margin-left: 20px;">Which drink is best?</h1>
         <br><br>
       </div>
       <div class="col-sm-4">
         <div class="text-right">
           <br><br>
-          <h4><span>Survey Points&nbsp;&nbsp;</span> <span style="color: #CE367F;" class="float-right surveydetails_coin"> 600&nbsp;&nbsp;</span> </h4>
+          <h4><span>Survey Points&nbsp;&nbsp;</span> <span style="color: #CE367F;" class="float-right surveydetails_coin"> 400&nbsp;&nbsp;</span> </h4>
         </div>
       </div>
   </div>
@@ -44,25 +44,25 @@
       <div class="col-sm-3">
         <div style="width: 99%;height: 135px;border-radius: 10px;" class="bg-white text-center">
           <br><br>
-        <h2 style="">Messi: <strong style="color: #FFB925;">40%</strong></h2>
+        <h2 style="">Tea: <strong style="color: #FFB925;">40%</strong></h2>
         </div>
       </div>
       <div class="col-sm-3">
         <div style="width: 99%;height: 135px;border-radius: 10px;" class="bg-white text-center">
           <br><br>
-        <h2 style="">Ronaldo: <strong style="color: #FFB925;">10%</strong></h2>
+        <h2 style="">Coffee: <strong style="color: #FFB925;">10%</strong></h2>
         </div>
       </div>
       <div class="col-sm-3">
         <div style="width: 99%;height: 135px;border-radius: 10px;" class="bg-white text-center">
           <br><br>
-        <h2 style="">Pale: <strong style="color: #FFB925;">30%</strong></h2>
+        <h2 style="">Coke: <strong style="color: #FFB925;">30%</strong></h2>
         </div>
       </div>
       <div class="col-sm-3">
         <div style="width: 99%;height: 135px;border-radius: 10px;" class="bg-white text-center">
           <br><br>
-        <h2 style="">Maradona: <strong style="color: #FFB925;">20%</strong></h2>
+        <h2 style="">Sour: <strong style="color: #FFB925;">20%</strong></h2>
         </div>
       </div>
   </div>

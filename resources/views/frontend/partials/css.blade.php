@@ -1031,4 +1031,8 @@
     background-color: #CE367F;
     color: #ffffff;
   }
+
+  .userInputnotification {
+    
+  }
 </style>

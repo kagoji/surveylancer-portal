@@ -53,8 +53,8 @@
       <div class="col-lg-3 col-xs-12 links">
         <h4 class="mt-lg-0 mt-sm-3">Quick Links</h4><br>
         <ul class="m-0 p-0">
-          <li> <a href="#">Home</a></li>
-          <li> <a href="#">About us</a></li>
+          <li> <a href="{{route('home')}}">Home</a></li>
+          <li> <a href="{{route('about_us')}}">About us</a></li>
           <li> <a href="#">Case Study</a></li>
           <li> <a href="#">FAQ</a></li>
         </ul>

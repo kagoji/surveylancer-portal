@@ -94,6 +94,24 @@ class HomeController extends Controller
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.surveynewsdetails' , $data);
     }
+    /**
+     * surveyer_login Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyer_login_index()
+    {
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.surveyer_login' , $data);
+    }
+    /**
+     * surveyer_signUp_index Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyer_signUp_index()
+    {
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.surveyer_signUp' , $data);
+    }
       
 
 }

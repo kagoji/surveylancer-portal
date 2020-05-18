@@ -22,19 +22,22 @@
                     <h3 class="userName">Rifat Hasan</h3>
                     <p class="phone">01679647589</p>
                     <div class="progress">
-                        <div class="progress-bar bg-info" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 85%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                     <p class="proComplete">Profile Complete 85%</p>
                     <div class="userInfoTab">
                         <ul class="nav nav-pills" id="pills-tab" role="tablist">
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="fa fa-camera"></i> History</a>
+                                <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="far fa-user-circle"></i> Profile</a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-profile" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-camera"></i> History</a>
+                                <a class="nav-link" id="pills-history-tab" data-toggle="pill" href="#pills-history" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-history"></i> History</a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pills-contact" role="tab" aria-controls="pills-contact" aria-selected="false"><i class="fa fa-camera"></i> History</a>
+                                <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> Rewards</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="pills-notification-tab" data-toggle="pill" href="#pills-notification" role="tab" aria-controls="pills-contact" aria-selected="false"><i class="fas fa-bell"></i> Notification</a>
                             </li>
                         </ul>
                     </div>
@@ -62,7 +65,7 @@
                                                 <li class="nav-item" role="presentation">
                                                     <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pillsrofile" role="tab" aria-controls="pills-profile" aria-selected="false">
                                                         <div class="item">
-                                                            <p>Basic info</p>
+                                                            <p>Contact info</p>
                                                             <div class="icon">
                                                                 <i class="fas fa-phone-volume"></i>
                                                             </div>
@@ -72,9 +75,29 @@
                                                 <li class="nav-item" role="presentation">
                                                     <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pillsontact" role="tab" aria-controls="pills-contact" aria-selected="false">
                                                         <div class="item">
-                                                            <p>Basic info</p>
+                                                            <p>Education</p>
                                                             <div class="icon">
                                                                 <i class="fas fa-graduation-cap"></i>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <a class="nav-link" id="pills-work-tab" data-toggle="pill" href="#pillswork" role="tab" aria-controls="pills-contact" aria-selected="false">
+                                                        <div class="item">
+                                                            <p>Work</p>
+                                                            <div class="icon">
+                                                                <i class="fas fa-briefcase"></i>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <a class="nav-link" id="pills-family-tab" data-toggle="pill" href="#pillsfamily" role="tab" aria-controls="pills-contact" aria-selected="false">
+                                                        <div class="item">
+                                                            <p>Family</p>
+                                                            <div class="icon">
+                                                                <i class="fas fa-users"></i>
                                                             </div>
                                                         </div>
                                                     </a>
@@ -98,82 +121,199 @@
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div class="inputLabel">
-                                                                    Name
+                                                                    Gender
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    Rifat Hasan
+                                                                    Male
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div class="inputLabel">
-                                                                    Name
+                                                                    Blood
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    Rifat Hasan
+                                                                    AB+
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div class="inputLabel">
-                                                                    Name
+                                                                    Nationality
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    Rifat Hasan
+                                                                    Bangladesh
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div class="inputLabel">
-                                                                    Name
+                                                                    Date of Birth
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    Rifat Hasan
+                                                                    01/11/1971
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div class="inputLabel">
-                                                                    Name
+                                                                    Religion
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    Rifat Hasan
+                                                                    Muslim
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div class="inputLabel">
-                                                                    Name
+                                                                    Language
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    Rifat Hasan
+                                                                    English
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="pillsrofile" role="tabpanel" aria-labelledby="pills-profile-tab">
-                                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Atque odio voluptatem harum libero non autem impedit animi culpa nihil ea vero expedita officia sit ex, praesentium obcaecati ducimus natus necessitatibus sint accusamus nostrum dolorum voluptatibus. Debitis omnis culpa perferendis alias quae delectus? Maiores sapiente ut molestias dolore mollitia provident, ab tempora a itaque explicabo aliquid ad nobis, quam amet quaerat, asperiores laborum nesciunt et voluptas? Magnam quidem natus aspernatur beatae eveniet nisi ea molestiae delectus, ipsum placeat, voluptatum qui reprehenderit enim. Alias facilis dicta, ipsa ea nisi sequi, beatae, distinctio et minus repellat recusandae quos officia mollitia sed voluptatum iure!
+                                                    <h1>Contact</h1>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Atque odio voluptatem harum libero non autem impedit animi culpa nihil ea vero expedita officia sit ex, praesentium obcaecati ducimus natus necessitatibus sint accusamus nostrum dolorum voluptatibus. Debitis omnis culpa perferendis alias quae delectus? Maiores sapiente ut molestias dolore mollitia provident, ab tempora a itaque explicabo aliquid ad nobis, quam amet quaerat, asperiores laborum nesciunt et voluptas? Magnam quidem natus aspernatur beatae eveniet nisi ea molestiae delectus, ipsum placeat, voluptatum qui reprehenderit enim. Alias facilis dicta, ipsa ea nisi sequi, beatae, distinctio et minus repellat recusandae quos officia mollitia sed voluptatum iure!
                                                 </div>
                                                 <div class="tab-pane fade" id="pillsontact" role="tabpanel" aria-labelledby="pills-contact-tab">
-                                                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Necessitatibus consectetur excepturi odit fugit optio, et ratione esse dolorum architecto ullam ea odio rerum illo sapiente quaerat quam minima magnam. Impedit nesciunt ab dignissimos? Dignissimos eos nulla culpa quam nostrum sed atque cupiditate mollitia inventore ex! Consequuntur, reiciendis! Ullam, ab! Eos?
+                                                    <h1>Education</h1> Lorem ipsum dolor sit amet consectetur, adipisicing elit. Necessitatibus consectetur excepturi odit fugit optio, et ratione esse dolorum architecto ullam ea odio rerum illo sapiente quaerat quam minima magnam. Impedit nesciunt ab dignissimos? Dignissimos eos nulla culpa quam nostrum sed atque cupiditate mollitia inventore ex! Consequuntur, reiciendis! Ullam, ab! Eos?
+                                                </div>
+                                                <div class="tab-pane fade" id="pillswork" role="tabpanel" aria-labelledby="pills-work-tab">
+                                                    <h1>Work</h1> Lorem ipsum dolor sit amet consectetur, adipisicing elit. Necessitatibus consectetur excepturi odit fugit optio, et ratione esse dolorum architecto ullam ea odio rerum illo sapiente quaerat quam minima magnam. Impedit nesciunt ab dignissimos? Dignissimos eos nulla culpa quam nostrum sed atque cupiditate mollitia inventore ex! Consequuntur, reiciendis! Ullam, ab! Eos?
+                                                </div>
+                                                <div class="tab-pane fade" id="pillsfamily" role="tabpanel" aria-labelledby="pills-family-tab">
+                                                    <h1>Family</h1> Lorem ipsum dolor sit amet consectetur, adipisicing elit. Necessitatibus consectetur excepturi odit fugit optio, et ratione esse dolorum architecto ullam ea odio rerum illo sapiente quaerat quam minima magnam. Impedit nesciunt ab dignissimos? Dignissimos eos nulla culpa quam nostrum sed atque cupiditate mollitia inventore ex! Consequuntur, reiciendis! Ullam, ab! Eos?
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
-                                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ullam blanditiis, iure quidem non placeat deserunt atque error nostrum molestiae cumque neque quibusdam ad possimus sequi ducimus? Deleniti amet iure quae vitae consectetur harum architecto qui soluta ipsa hic. Ipsum, molestias debitis officia saepe enim totam possimus omnis sint eaque similique.
+                            <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab">
+                                <div class="historyInfoContent">
+                                    <div class="tab-content" id="pills-tabContent">
+                                        <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
+                                                <div class="col-md-12 col-sm-6 col-12">
+                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
+                                                        <div style="" class="inputLabel">
+                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/cha_small.png')}}" data-holder-rendered="true">
+                                                        </div>
+                                                        <div class="">
+                                                            <h5 style="color:#CE367F;"><b>Best Coffee in Dhaka City?</b></h5>
+                                                            <h6 style=""> Duration: 21 - 29 May, 2020 </h6>
+                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
+                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;margin-top: 15px;" class="row">
+                                                <div class="col-md-12 col-sm-6 col-12">
+                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
+                                                        <div style="" class="inputLabel">
+                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/burger_small.png')}}" data-holder-rendered="true">
+                                                        </div>
+                                                        <div class="">
+                                                            <h5 style="color:#CE367F;"><b>Best Burger in Dhaka City?</b></h5>
+                                                            <h6 style=""> Duration: 21 - 29 May, 2020 </h6>
+                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
+                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;margin-top: 15px;" class="row">
+                                                <div class="col-md-12 col-sm-6 col-12">
+                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
+                                                        <div style="" class="inputLabel">
+                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/cha_small.png')}}" data-holder-rendered="true">
+                                                        </div>
+                                                        <div class="">
+                                                            <h5 style="color:#CE367F;"><b>Best Coffee in Dhaka City?</b></h5>
+                                                            <h6 style=""> Duration: 21 - 29 May, 2020 </h6>
+                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
+                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">
+                            <div class="tab-pane fade" id="pills-rewards" role="tabpanel" aria-labelledby="pills-rewards-tab">
+                                <h1>Rewards</h1>
                                 Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nihil reiciendis iusto officiis at unde magni nemo, neque perferendis veritatis eveniet.
                             </div>
+                            <!-- Notification Section START-->
+                            <div class="tab-pane fade" id="pills-notification" role="tabpanel" aria-labelledby="pills-notification-tab">
+                                <div class="historyInfoContent">
+                                    <div class="tab-content" id="pills-tabContent">
+                                        <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
+                                                <div class="col-md-12 col-sm-6 col-12">
+                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
+                                                        <div style="" class="inputLabel">
+                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/messi_small.png')}}" data-holder-rendered="true">
+                                                        </div>
+                                                        <div class="">
+                                                            <h6 style=""> New Survey Arrival! </h6>
+                                                            <h5 style="color:#CE367F;"><b>Best Player in World?</b></h5>
+                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
+                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;margin-top: 15px;" class="row">
+                                                <div class="col-md-12 col-sm-6 col-12">
+                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
+                                                        <div style="" class="inputLabel">
+                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/messi_small.png')}}" data-holder-rendered="true">
+                                                        </div>
+                                                        <div class="">
+                                                            <h6 style=""> New Survey Arrival! </h6>
+                                                            <h5 style="color:#CE367F;"><b>Best Player in World?</b></h5>
+                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
+                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;margin-top: 15px;" class="row">
+                                                <div class="col-md-12 col-sm-6 col-12">
+                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
+                                                        <div style="" class="inputLabel">
+                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/messi_small.png')}}" data-holder-rendered="true">
+                                                        </div>
+                                                        <div class="">
+                                                            <h6 style=""> New Survey Arrival! </h6>
+                                                            <h5 style="color:#CE367F;"><b>Best Player in World?</b></h5>
+                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
+                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            <!-- Notification Section END-->
                         </div>
                     </div>
                 </div>
