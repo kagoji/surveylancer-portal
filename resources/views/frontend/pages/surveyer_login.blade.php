@@ -33,13 +33,13 @@
     <!-- Container containing all contents -->
             <form class="form-horizontal">
                             <!-- Select Items -->
-                <!-- <div class="form-group row justify-content-center px-3">
+                <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <select class="selectpicker" data-live-search="true">
+                      <select class="selectpicker form-control" data-live-search="true">
                         <option data-tokens="ketchup mustard">Surveyer</option>
                       </select>
                     </div>
-                </div>  -->
+                </div>  
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
@@ -64,7 +64,7 @@
                          <!-- Log in Button -->
                 <br>
                 <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0"> <a href="{{route('profile')}}" style="background-color: #ffffff;color: #CE367F;height: 45px;" type="button" class="btn  form-control border-info placeicon"><b>Log&nbsp;In</b></a> </div>
+                    <div class="col-9 px-0"> <a href="" style="background-color: #ffffff;color: #CE367F;height: 45px;" type="button" class="btn  form-control border-info placeicon"><b>Log&nbsp;In</b></a> </div>
                 </div>
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9">

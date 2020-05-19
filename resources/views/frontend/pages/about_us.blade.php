@@ -43,17 +43,17 @@
   <div class="row">
     <div class="col-sm-4">
       <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/test01.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/test01.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
         </div>
     </div>
     <div class="col-sm-4">
       <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/test02.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/test02.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
         </div>
     </div>
     <div class="col-sm-4">
       <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/test03.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/test03.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
         </div>
     </div>
   </div>
