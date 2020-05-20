@@ -47,6 +47,72 @@
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
+                      <input style="height: 45px;" type="password" placeholder="&#xf674; &nbsp; Email" class="form-control border-info fas"> 
+                    </div>
+                </div>
+                            <!-- Select Items -->
+                 <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" type="text" placeholder="&#xf1ab; &nbsp; Age" class="form-control border-info placeicon fas"> 
+                    </div>
+                </div> 
+                            <!-- User Name Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" type="text" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas"> 
+                    </div>
+                </div> 
+                            <!-- Password Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" type="password" placeholder=" Distic" class="form-control border-info fas"> 
+                    </div>
+                </div>
+                            <!-- Select Items -->
+                 <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" type="text" placeholder=" Postalcode" class="form-control border-info placeicon fas"> 
+                    </div>
+                </div> 
+                            <!-- User Name Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" type="text" placeholder=" Address" class="form-control border-info placeicon fas"> 
+                    </div>
+                </div> 
+                            <!-- Password Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" type="password" placeholder=" NID" class="form-control border-info fas"> 
+                    </div>
+                </div>
+                            <!-- Select Items -->
+                 <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" type="text" placeholder=" Gender" class="form-control border-info placeicon fas"> 
+                    </div>
+                </div> 
+                            <!-- User Name Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" type="text" placeholder=" Religion" class="form-control border-info placeicon fas"> 
+                    </div>
+                </div> 
+                            <!-- Password Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" type="password" placeholder=" Occupation" class="form-control border-info fas"> 
+                    </div>
+                </div>
+                            <!-- Select Items -->
+                 <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" type="text" placeholder=" Zone" class="form-control border-info placeicon fas"> 
+                    </div>
+                </div> 
+                            <!-- Password Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
                       <input style="height: 45px;" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas"> 
                     </div>
                 </div> 
