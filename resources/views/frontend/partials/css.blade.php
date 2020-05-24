@@ -17,6 +17,7 @@
     overflow: hidden;
     box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
     padding-bottom: 100px;
+    margin-bottom: 70px;
   }
 
   .rewardsContent .rewardsInfo .rewardsImg {
@@ -36,7 +37,7 @@
     font-size: 24px;
     font-weight: 600;
     color: #fff;
-    max-width: 480px;
+    max-width: 85%;
     width: 100%;
     margin: 0 auto;
     transform: translateY(-50%);
@@ -49,7 +50,7 @@
     font-size: 24px;
     font-weight: 600;
     color: #616161;
-    max-width: 480px;
+    max-width: 85%;
     width: 100%;
     margin: 0 auto 50px;
     border-radius: 15px;
@@ -910,6 +911,33 @@
   }
 
   @media (max-width: 1024px) {
+    .rewardsContent {
+      padding: 50px 10px;
+    }
+
+    .rewardsBodyContent {
+      padding: 30px 30px 0;
+    }
+
+    .rewardsContent .rewardsInfo {
+      padding-bottom: 20px;
+    }
+
+    .rewardsBodyContent .reBodyTop .collectReward span {
+      display: block;
+      float: none !important;
+      margin-top: 30px;
+    }
+
+    .rewardsBodyContent .reBodyTop .collectReward {
+      font-size: 24px;
+    }
+
+    .rewardItemWrap .rewardItem p {
+      padding: 0 10px;
+      font-size: 18px;
+    }
+
     .progileInfo {
       padding: 20px;
     }

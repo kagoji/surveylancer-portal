@@ -5,7 +5,7 @@
 <div class="rewardsContent">
     <div class="container-fluid">
         <div class="row">
-            <div class="col-md-4 col-sm-12 col-12">
+            <div class="col-lg-4 col-md-12 col-sm-12 col-12">
                 <div class="rewardsInfo">
                     <div class="rewardsImg">
                         <img src="{{asset('frontend/image/52.Reward-01.png')}}" alt="img" class="img-fluid">
@@ -14,7 +14,7 @@
                     <p class="surveyAttended text-center">Survey Attended: 5</p>
                 </div>
             </div>
-            <div class="col-md-8 col-sm-12 col-12">
+            <div class="col-lg-8 col-md-12 col-sm-12 col-12">
                 <div class="rewardsBodyContent">
                     <div class="reBodyTop">
                         <h4 class="collectReward">
@@ -22,7 +22,7 @@
                     </div>
                     <div class="rewardItemWrap">
                         <div class="row">
-                            <div class="col-md-4 col-sm-6 col-12">
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
                                         <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
@@ -32,7 +32,7 @@
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
-                            <div class="col-md-4 col-sm-6 col-12">
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
                                         <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
@@ -42,7 +42,7 @@
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
-                            <div class="col-md-4 col-sm-6 col-12">
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
                                         <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
@@ -52,7 +52,7 @@
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
-                            <div class="col-md-4 col-sm-6 col-12">
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
                                         <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
@@ -62,7 +62,7 @@
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
-                            <div class="col-md-4 col-sm-6 col-12">
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
                                         <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
@@ -72,7 +72,7 @@
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
-                            <div class="col-md-4 col-sm-6 col-12">
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
                                         <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
@@ -82,7 +82,7 @@
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
-                            <div class="col-md-4 col-sm-6 col-12">
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
                                         <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
@@ -92,7 +92,7 @@
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
-                            <div class="col-md-4 col-sm-6 col-12">
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
                                         <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
@@ -102,7 +102,7 @@
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
-                            <div class="col-md-4 col-sm-6 col-12">
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
                                         <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
