@@ -19,7 +19,7 @@
                             </label>
                         </div>
                     </div>
-                    <h3 class="userName">Rifat Hasan</h3>
+                    <h3 class="userName">{{Session::get('name')}}</h3>
                     <p class="phone">01679647589</p>
                     <div class="progress">
                         <div class="progress-bar bg-info" role="progressbar" style="width: 85%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
@@ -110,17 +110,17 @@
                                                     <div class="row">
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
-                                                                <div class="inputLabel">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Name
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    Rifat Hasan
+                                                                    {{Session::get('name')}}
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
-                                                                <div class="inputLabel">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Gender
                                                                 </div>
                                                                 <div class="form-control userInput">
@@ -130,7 +130,7 @@
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
-                                                                <div class="inputLabel">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Blood
                                                                 </div>
                                                                 <div class="form-control userInput">
@@ -140,7 +140,7 @@
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
-                                                                <div class="inputLabel">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Nationality
                                                                 </div>
                                                                 <div class="form-control userInput">
@@ -150,8 +150,8 @@
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
-                                                                <div class="inputLabel">
-                                                                    Date of Birth
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    Birth Date
                                                                 </div>
                                                                 <div class="form-control userInput">
                                                                     01/11/1971
@@ -160,7 +160,7 @@
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
-                                                                <div class="inputLabel">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Religion
                                                                 </div>
                                                                 <div class="form-control userInput">
@@ -170,7 +170,7 @@
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
-                                                                <div class="inputLabel">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Language
                                                                 </div>
                                                                 <div class="form-control userInput">
@@ -253,8 +253,100 @@
                                 </div>
                             </div>
                             <div class="tab-pane fade" id="pills-rewards" role="tabpanel" aria-labelledby="pills-rewards-tab">
-                                <h1>Rewards</h1>
-                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nihil reiciendis iusto officiis at unde magni nemo, neque perferendis veritatis eveniet.
+                                <div class="rewardItemWrap">
+                        <div class="row">
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">1 GB internet data</p>
+                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/48.T-shirt-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Polo T-Shirt</p>
+                                    <p class="text-center"> <span class="rightText"> 1200 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/49.Mug-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Stylish Coffee Mug</p>
+                                    <p class="text-center"> <span class="rightText"> 850 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/50.Clock-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Alarm Clock</p>
+                                    <p class="text-center"> <span class="rightText"> 700 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/51.Purse-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Women Bag</p>
+                                    <p class="text-center"> <span class="rightText"> 600 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/51.Football-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Football</p>
+                                    <p class="text-center"> <span class="rightText"> 800 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/48.T-shirt-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Men's Shirt</p>
+                                    <p class="text-center"> <span class="rightText"> 750 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">4 GB internet data</p>
+                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/50.Clock-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Wall Clock</p>
+                                    <p class="text-center"> <span class="rightText"> 400 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                             </div>
                             <!-- Notification Section START-->
                             <div class="tab-pane fade" id="pills-notification" role="tabpanel" aria-labelledby="pills-notification-tab">

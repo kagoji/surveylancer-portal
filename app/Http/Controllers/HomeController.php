@@ -3,12 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Notification;
-use App\Notifications\contactmsg;
 
 class HomeController extends Controller
 {
-	public function __construct(Request $request)
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    // public function __construct()
+    // {
+    //     $this->middleware('auth');
+    // }
+
+    public function __construct(Request $request)
     {
         $this->page_title = ucfirst($request->route()->getName());
         // \App\System::AccessLogWrite();
@@ -28,8 +36,8 @@ class HomeController extends Controller
      */
     public function survey_index()
     {
-    	$data['page_title'] = $this->page_title;
-    	return view('frontend.pages.survey' , $data);
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.survey' , $data);
     }
     /**
      * News Page
@@ -37,8 +45,8 @@ class HomeController extends Controller
      */
     public function news_index()
     {
-    	$data['page_title'] = $this->page_title;
-    	return view('frontend.pages.news' , $data);
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.news' , $data);
     }
     /**
      * About Us Page
@@ -46,8 +54,8 @@ class HomeController extends Controller
      */
     public function about_us_index()
     {
-    	$data['page_title'] = $this->page_title;
-    	return view('frontend.pages.about_us' , $data);
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.about_us' , $data);
     }
     /**
      * Profile Page
@@ -112,6 +120,4 @@ class HomeController extends Controller
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.surveyer_signUp' , $data);
     }
-      
-
 }

@@ -31,25 +31,34 @@
         <br><br><br>
         
     <!-- Container containing all contents -->
-            <form class="form-horizontal">
+             @if(Session::has('conf_msg'))
+                  <div class="alert alert-danger">
+                        <strong>Invalid Login</strong>
+                  </div>
+             @endif
+
+            <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
                             <!-- Select Items -->
+                            {{ csrf_field() }}
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <select class="selectpicker form-control" data-live-search="true">
-                        <option data-tokens="ketchup mustard">Surveyer</option>
+                      <select class="selectpicker form-control" name="user_type" data-live-search="true" required="">
+                        <option data-tokens="ketchup mustard" value="surveyer">Surveyer</option>
                       </select>
                     </div>
                 </div>  
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas"> 
+                       <!-- value="01777777777" -->
+                      <input style="height: 45px;" name="mobile" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas" required=""> 
                     </div>
                 </div> 
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas"> 
+                      <!-- value="123456" -->
+                      <input style="height: 45px;" name="password" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas" required=""> 
                     </div>
                 </div> 
                           <!-- CheckBox Forgot Password-->
@@ -64,7 +73,10 @@
                          <!-- Log in Button -->
                 <br>
                 <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0"> <a href="" style="background-color: #ffffff;color: #CE367F;height: 45px;" type="button" class="btn  form-control border-info placeicon"><b>Log&nbsp;In</b></a> </div>
+                    <div class="col-9 px-0"> 
+                     <!--  <a href="" style="background-color: #ffffff;color: #CE367F;height: 45px;" type="button" class="btn  form-control border-info placeicon"><b>Log&nbsp;In</b></a> -->
+                      <button type="submit" name="" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Log In</button>
+                     </div>
                 </div>
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9">

@@ -11,16 +11,24 @@
                   <li class="nav-item"> <a href="" class="nav-link">CONTACTS</a> </li>
               </ul> -->
 
-            <ul style="font-size: 18px;margin-top: 15px;" class="navbar-nav ml-auto">
-              <li class="nav-item"> <a href="{{route('home')}}" style="color: #CE367F;" class="nav-link">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-              <li class="nav-item"> <a href="{{route('survey')}}" style="color: #ffffff;" class="nav-link">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-              <li class="nav-item"> <a href="{{route('news')}}" style="color: #ffffff;" class="nav-link">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-              <li class="nav-item"> <a href="{{route('about_us')}}" style="color: #ffffff;" class="nav-link">ABOUT US&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-              <li class="nav-item"> <a href="{{route('profile')}}" style="color: #ffffff;" class="nav-link">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-              <li class="nav-item"> <a href="{{route('reward')}}" style="color: #ffffff;" class="nav-link">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
-              <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_login')}}" class="nav-link"><button type="button" class="btn btn-warning">LOG IN</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
-              <li class="nav-item"> <a href="" style="color: #ffffff;" class="nav-link"><i class="fas fa-search"></i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-              <li class="nav-item"> <a href="" style="color: #ffffff;" class="nav-link"><i class="fas fa-bars">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i></a> </li>
+            <ul style="font-size: 18px;margin-top: 15px;" class="navbar-nav ml-auto menus_itm">
+              <li class="nav-item menus_itm"> <a href="{{route('home')}}" class="nav-lin"><span class="{{ Request::is('home') ? 'menus_itm_highlight' : '' }}">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+
+              <li class="nav-item"> <a href="{{route('survey')}}" class="nav-lin"><span class="{{ Request::is('survey') ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+
+              <li class="nav-item"> <a href="{{route('news')}}" class="nav-lin"><span class="{{ Request::is('news') ? 'menus_itm_highlight' : '' }}">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+
+              <li class="nav-item menus_itm"> <a href="{{route('about_us')}}" class="nav-lin"><span class="{{ Request::is('about_us') ? 'menus_itm_highlight' : '' }}">ABOUT US&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+
+              <li class="nav-item menus_itm"> <a href="{{route('profile')}}" class="nav-lin"><span class="{{ Request::is('profile') ? 'menus_itm_highlight' : '' }}">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+
+              <li class="nav-item menus_itm"> <a href="{{route('reward')}}" class="nav-lin"><span class="{{ Request::is('reward') ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
+
+              <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_login')}}" class="nav-lin"><button type="button" class="btn btn-warning"><span class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+
+              <li class="nav-item menus_itm"> <a href="" class="nav-lin"><i class="fas fa-search"></i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
+
+              <li class="nav-item  menus_itm"> <a href="" class="nav-lin"><i class="fas fa-bars">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i></a> </li>
             </ul>
           </div>
         </nav>

@@ -6,6 +6,138 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
 
 <style>
+  /*  ==========================       rewardsContent       =====================  */
+  .rewardsContent {
+    padding: 120px 50px 50px;
+  }
+
+  .rewardsContent .rewardsInfo {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
+    padding-bottom: 100px;
+    margin-bottom: 70px;
+  }
+
+  .rewardsContent .rewardsInfo .rewardsImg {
+    background: #ce367f;
+    text-align: center;
+    padding: 50px 0 40px;
+  }
+
+  .rewardsContent .rewardsInfo .rewardsImg img {
+    max-width: 350px;
+    width: 100%;
+  }
+
+  .rewardsContent .rewardsInfo .rewardPoints {
+    background: #ffb925;
+    padding: 25px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    max-width: 85%;
+    width: 100%;
+    margin: 0 auto;
+    transform: translateY(-50%);
+    border-radius: 15px;
+    box-shadow: 0px 10px 50px 10px rgba(255, 185, 37, 0.3);
+  }
+
+  .rewardsContent .rewardsInfo .surveyAttended {
+    padding: 25px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #616161;
+    max-width: 85%;
+    width: 100%;
+    margin: 0 auto 50px;
+    border-radius: 15px;
+    border: 2px solid #ffb925;
+  }
+
+  .rewardsBodyContent {
+    box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 70px 70px 20px;
+  }
+
+  .rewardsBodyContent .reBodyTop {}
+
+  .rewardsBodyContent .reBodyTop .collectReward {
+    color: #363062;
+    font-size: 30px;
+    margin-bottom: 50px;
+  }
+
+  .rewardsBodyContent .reBodyTop .collectReward img {
+    max-width: 40px;
+    width: 100%;
+  }
+
+  .rewardsBodyContent .reBodyTop .collectReward span {
+    color: #79778a;
+  }
+
+  .rewardItemWrap {}
+
+  .rewardItemWrap .rewardItem {
+    background: #f7f0f2;
+    border-radius: 15px;
+    padding: 20px 0 0;
+    margin-bottom: 50px;
+    overflow: hidden;
+    transition: all 0.5s;
+  }
+
+  .rewardItemWrap .rewardItem:hover {
+    box-shadow: 0px 30px 50px 10px rgba(206, 206, 206, 0.3);
+    transform: translateY(-5px);
+  }
+
+  .rewardItemWrap .rewardItem .reIcon {
+    text-align: center;
+  }
+
+  .rewardItemWrap .rewardItem .reIcon img {
+    max-width: 80px;
+    width: 100%;
+  }
+
+  .rewardItemWrap .rewardItem p {
+    font-weight: 500;
+    font-size: 20px;
+    color: #363062;
+    margin: 0 0 10px;
+  }
+
+  .rewardItemWrap .rewardItem p .rightText {
+    color: #363062;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .rewardItemWrap .rewardItem .claim {
+    background: #ce367f;
+    padding: 10px 0;
+    display: block;
+    font-weight: 500;
+    font-size: 24px;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all 0.5s;
+  }
+
+  .rewardItemWrap .rewardItem .claim:hover {
+    background: #b72068;
+  }
+
+  /*  ==========================       rewardsContent       =====================  */
+
   /*  ==========================       profileMainContent       =====================  */
 
   .profileMainContent {
@@ -206,7 +338,7 @@
   }
 
   .historyInfoContent .tab-content .formInfo .inputLabel {
-    margin-right: 50px;
+    /*margin-right: 50px;*/
     font-size: 18px;
   }
 
@@ -1034,5 +1166,16 @@
 
   .userInputnotification {
     
+  }
+       /*menus headers*/
+  .nav-lin{
+    padding: 8px;
+  }
+  .menus_itm li a {
+   color: #ffffff;
+   text-decoration: none;
+  }
+  .menus_itm_highlight {
+    color: #CE367F;
   }
 </style>

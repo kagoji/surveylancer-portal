@@ -10,7 +10,10 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('/',array('as'=>'home' , 'uses' =>'HomeController@home'));
+// Route::get('/',array('as'=>'home' , 'uses' =>'HomeController@home'));
+Route::get('/','HomeController@home')->name('home');
+Route::get('/home','HomeController@home')->name('home');
+
 
 Route::get('survey','HomeController@survey_index')->name('survey');
 Route::get('news','HomeController@news_index')->name('news');
@@ -23,4 +26,17 @@ Route::get('surveynewsdetails','HomeController@surveynewsdetails_index')->name('
 Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
 Route::get('surveyer_signUp','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
 
-?>
+
+Route::POST('apilogin','apiAuthController@index');
+Route::get('surveyer_logout','apiAuthController@logout')->name('surveyer_logout');
+// Route::get('/apilogin', function () {
+//     return 22;
+// });
+
+Auth::routes();
+
+// <!-- Route::get('/home', 'HomeController@index')->name('home');
+
+// Auth::routes();
+
+// Route::get('/home', 'HomeController@index')->name('home'); -->
