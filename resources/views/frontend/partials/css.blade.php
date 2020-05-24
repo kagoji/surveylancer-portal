@@ -138,10 +138,7 @@
 
   /*  ==========================       rewardsContent       =====================  */
 
-<<<<<<< HEAD
-=======
 
->>>>>>> a9bd08b41a55c4c235d0d01e22c70a99ae533c14
   /*  ==========================       profileMainContent       =====================  */
 
   .profileMainContent {
@@ -342,7 +339,7 @@
   }
 
   .historyInfoContent .tab-content .formInfo .inputLabel {
-    /*margin-right: 50px;*/
+    margin-right: 50px;
     font-size: 18px;
   }
 
@@ -1195,22 +1192,5 @@
     color: #ffffff;
   }
 
-<<<<<<< HEAD
-  .userInputnotification {
-    
-  }
-       /*menus headers*/
-  .nav-lin{
-    padding: 8px;
-  }
-  .menus_itm li a {
-   color: #ffffff;
-   text-decoration: none;
-  }
-  .menus_itm_highlight {
-    color: #CE367F;
-  }
-=======
   .userInputnotification {}
->>>>>>> a9bd08b41a55c4c235d0d01e22c70a99ae533c14
 </style>
