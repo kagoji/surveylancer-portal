@@ -20,7 +20,7 @@
                         </div>
                     </div>
                     <h3 class="userName">{{Session::get('name')}}</h3>
-                    <p class="phone">01679647589</p>
+                    <p class="phone">{{Session::get('email')}} <br> {{Session::get('user_mobile')}}</p>
                     <div class="progress">
                         <div class="progress-bar bg-info" role="progressbar" style="width: 85%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
@@ -175,6 +175,16 @@
                                                                 </div>
                                                                 <div class="form-control userInput">
                                                                     English
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    NID
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    4170321654
                                                                 </div>
                                                             </div>
                                                         </div>

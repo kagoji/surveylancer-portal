@@ -31,89 +31,97 @@
         <br><br><br>
         
     <!-- Container containing all contents -->
-            <form class="form-horizontal">
+
+              @if(Session::has('conf_msg'))
+                  <div class="alert alert-danger">
+                        <strong>Invalid Sign Up</strong>
+                  </div>
+              @endif
+
+            <form class="form-horizontal" role="form" method="POST" action="{{ url('apisignup') }}">
                             <!-- Select Items -->
+                            {{ csrf_field() }}
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="text" placeholder="&#xf2bd; &nbsp; Name" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="surveyer_name" type="text" placeholder="&#xf2bd; &nbsp; Name" class="form-control border-info placeicon fas"> 
                     </div>
                 </div> 
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas"> 
                     </div>
                 </div> 
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="password" placeholder="&#xf674; &nbsp; Email" class="form-control border-info fas"> 
+                      <input style="height: 45px;" name="surveyer_email" type="text" placeholder="&#xf674; &nbsp; Email" class="form-control border-info fas"> 
                     </div>
                 </div>
                             <!-- Select Items -->
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="text" placeholder="&#xf1ab; &nbsp; Age" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="surveyer_age" type="text" placeholder="&#xf1ab; &nbsp; Age" class="form-control border-info placeicon fas"> 
                     </div>
                 </div> 
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="text" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="surveyer_join_date" type="text" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas"> 
                     </div>
                 </div> 
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="password" placeholder=" Distic" class="form-control border-info fas"> 
+                      <input style="height: 45px;" name="surveyer_district" type="text" placeholder="Distic" class="form-control border-info fas"> 
                     </div>
                 </div>
                             <!-- Select Items -->
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="text" placeholder=" Postalcode" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="surveyer_post_code" type="text" placeholder="Postalcode" class="form-control border-info placeicon fas"> 
                     </div>
                 </div> 
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="text" placeholder=" Address" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="surveyer_address" type="text" placeholder="Address" class="form-control border-info placeicon fas"> 
                     </div>
                 </div> 
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="password" placeholder=" NID" class="form-control border-info fas"> 
+                      <input style="height: 45px;" name="surveyer_nid" type="text" placeholder="NID" class="form-control border-info fas"> 
                     </div>
                 </div>
                             <!-- Select Items -->
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="text" placeholder=" Gender" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="surveyer_gender" type="text" placeholder="Gender" class="form-control border-info placeicon fas"> 
                     </div>
                 </div> 
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="text" placeholder=" Religion" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="surveyer_religion" type="text" placeholder="Religion" class="form-control border-info placeicon fas"> 
                     </div>
                 </div> 
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="password" placeholder=" Occupation" class="form-control border-info fas"> 
+                      <input style="height: 45px;" name="surveyer_occupation" type="text" placeholder="Occupation" class="form-control border-info fas"> 
                     </div>
                 </div>
                             <!-- Select Items -->
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="text" placeholder=" Zone" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="surveyer_zone" type="text" placeholder="Zone" class="form-control border-info placeicon fas"> 
                     </div>
                 </div> 
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas"> 
+                      <input style="height: 45px;" name="password" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas"> 
                     </div>
                 </div> 
                           <!-- CheckBox Forgot Password-->
@@ -128,12 +136,15 @@
                          <!-- Log in Button -->
                 <br>
                 <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0"> <a href="{{route('profile')}}" style="background-color: #ffffff;color: #CE367F;height: 45px;" type="button" class="btn  form-control border-info placeicon"><b>Sign&nbsp;Up</b></a> </div>
+                    <div class="col-9 px-0"> 
+                      <!-- <a href="{{route('profile')}}" style="background-color: #ffffff;color: #CE367F;height: 45px;" name="" type="button" class="btn  form-control border-info placeicon"><b>Sign&nbsp;Up</b></a> -->
+                      <button type="submit" name="" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Sign&nbsp;Up</button> 
+                    </div>
                 </div>
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9">
                         <div class="row">
-                            <div class="col-12 px-0 text-center"> <span class="text-dark">Don't have an account?&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="text-white"><b>Sign&nbsp;In</b></a></span> 
+                            <div class="col-12 px-0 text-center"> <span class="text-dark">Already have an account?&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="text-white"><b>Sign&nbsp;In</b></a></span> 
 
                             </div>
                         </div>

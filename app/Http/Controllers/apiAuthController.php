@@ -17,63 +17,61 @@ class apiAuthController extends Controller
        $curl = curl_init();
 
       curl_setopt_array($curl, array(
-     CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getAccessToken?user_app_key=43423234&imei_no=532334",
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_ENCODING => "",
-  CURLOPT_MAXREDIRS => 10,
-  CURLOPT_TIMEOUT => 0,
-  CURLOPT_FOLLOWLOCATION => true,
-  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-  CURLOPT_CUSTOMREQUEST => "GET",
-  CURLOPT_POSTFIELDS =>"{\r\n\t\t\"accessinfo\":{\r\n\t\t\t\"imei_no\":\"\",\r\n\t\t\t\"token\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9zdXJ2ZXlsYW5jZXIuY29tXC9hcGlcL3YxXC9nZXRBY2Nlc3NUb2tlbiIsImlhdCI6MTU2OTM5NDU0OSwiZXhwIjoxNTcwNjA0MTQ5LCJuYmYiOjE1NjkzOTQ1NDksImp0aSI6IlUxdThYR1JQYVRRRmdMc0wiLCJzdWIiOjIsInBydiI6Ijg3ZTBhZjFlZjlmZDE1ODEyZmRlYzk3MTUzYTE0ZTBiMDQ3NTQ2YWEifQ.fwnNqzNWVYXqafXWxn3gxJcb7jPqiuy6liesbZDDgaI\"\r\n\t\t},\r\n\t\t\"campaigninfo\":{\r\n\t\t\"campaign_id\":\"1\"\r\n\t\t}\r\n\t}'",
-  CURLOPT_HTTPHEADER => array(
-    "Content-Type: text/plain"
-  ),
-));
+      CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getAccessToken?user_app_key=43423234&imei_no=532334",
+      CURLOPT_RETURNTRANSFER => true,
+      CURLOPT_ENCODING => "",
+      CURLOPT_MAXREDIRS => 10,
+      CURLOPT_TIMEOUT => 0,
+      CURLOPT_FOLLOWLOCATION => true,
+      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+      CURLOPT_CUSTOMREQUEST => "GET",
+      CURLOPT_POSTFIELDS =>"{\r\n\t\t\"accessinfo\":{\r\n\t\t\t\"imei_no\":\"\",\r\n\t\t\t\"token\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9zdXJ2ZXlsYW5jZXIuY29tXC9hcGlcL3YxXC9nZXRBY2Nlc3NUb2tlbiIsImlhdCI6MTU2OTM5NDU0OSwiZXhwIjoxNTcwNjA0MTQ5LCJuYmYiOjE1NjkzOTQ1NDksImp0aSI6IlUxdThYR1JQYVRRRmdMc0wiLCJzdWIiOjIsInBydiI6Ijg3ZTBhZjFlZjlmZDE1ODEyZmRlYzk3MTUzYTE0ZTBiMDQ3NTQ2YWEifQ.fwnNqzNWVYXqafXWxn3gxJcb7jPqiuy6liesbZDDgaI\"\r\n\t\t},\r\n\t\t\"campaigninfo\":{\r\n\t\t\"campaign_id\":\"1\"\r\n\t\t}\r\n\t}'",
+      CURLOPT_HTTPHEADER => array(
+        "Content-Type: text/plain"
+        ),
+      ));
 
-$response = curl_exec($curl);
+      $response = curl_exec($curl);
 
-curl_close($curl);
+      curl_close($curl);
 
-return $response;
+      return $response;
     }
 
 
 
     private function checkLogin($user_type,$mobile,$password){
 
-//dd($user_type,$mobile,$password);
-$data = json_encode(array(
-           "userinfo"  =>  array(   
-              "user_mobile" => $mobile, 
-              "password" => $password, 
-              "user_role" => $user_type, 
+        //dd($user_type,$mobile,$password);
+        $data = json_encode(array(
+            "userinfo"  =>  array(   
+            "user_mobile" => $mobile, 
+            "password" => $password, 
+            "user_role" => $user_type, 
            )));
 
-$curl = curl_init();
+        $curl = curl_init();
 
-curl_setopt_array($curl, array(
-  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/surveyLogin",
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_ENCODING => "",
-  CURLOPT_MAXREDIRS => 10,
-  CURLOPT_TIMEOUT => 0,
-  CURLOPT_FOLLOWLOCATION => true,
-  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-  CURLOPT_CUSTOMREQUEST => "POST",
-  CURLOPT_POSTFIELDS => $data,
-  CURLOPT_HTTPHEADER => array(
-    "Content-Type: application/json",
-    "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
-  ),
-));
+          curl_setopt_array($curl, array(
+          CURLOPT_URL => "http://cms.surveylancer.com/api/v2/surveyLogin",
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 0,
+          CURLOPT_FOLLOWLOCATION => true,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_POSTFIELDS => $data,
+          CURLOPT_HTTPHEADER => array(
+            "Content-Type: application/json",
+            "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+            ),
+          ));
 
-$response = curl_exec($curl);
+        $response = curl_exec($curl);
 
-curl_close($curl);
-return $response;
-
-
+        curl_close($curl);
+        return $response;
 
     }
 
@@ -99,12 +97,16 @@ return $response;
        // dd($user);
         // Auth::login($user);
         $loginData = $loginVal->logininfo; 
-         Session::put('hasLogin','Yes');
-          Session::put('id',$loginData->id);
-           Session::put('name',$loginData->name);
+            Session::put('hasLogin','Yes');
+            Session::put('id',$loginData->id);
+            Session::put('name',$loginData->name);
             Session::put('email',$loginData->email);
             Session::put('user_mobile',$loginData->user_mobile);
             Session::put('district',$loginData->district);
+            Session::put('nid',$loginData->nid);
+            Session::put('user_role',$loginData->user_role);
+            Session::put('surveyer_id',$loginData->surveyer_id);
+            Session::put('requester_id',$loginData->requester_id);
         return redirect('profile');
        }
        elseif(property_exists($loginVal,'errors')){
@@ -119,14 +121,91 @@ return $response;
     }
 
     public function logout(){
-        Session::put('hasLogin','No');
-          Session::put('id','');
-           Session::put('name','');
+
+            Session::put('hasLogin','No');
+            Session::put('id','');
+            Session::put('name','');
             Session::put('email','');
             Session::put('user_mobile','');
             Session::put('district','');
+            Session::put('nid','');
+            Session::put('user_role','');
+            Session::put('surveyer_id','');
+            Session::put('requester_id','');
+
          return redirect('surveyer_login');
     }
+
+
+
+    // private function checkSignUp($surveyer_name,$surveyer_mobile,$surveyer_email,$surveyer_age,$surveyer_join_date,$surveyer_district,$surveyer_post_code,$surveyer_address,$surveyer_nid,$surveyer_gender,$surveyer_religion,$surveyer_occupation,$surveyer_zone,$password){
+
+    public function checkSignUp(Request $request){
+      
+          //dd($user_type,$mobile,$password);
+          $data = json_encode(array(
+              "userinfo"  =>  array(   
+              "surveyer_name" => $request->surveyer_name, 
+              "surveyer_mobile" => $request->surveyer_mobile, 
+              "surveyer_email" => $request->surveyer_email, 
+              "surveyer_age" => $request->surveyer_age, 
+              "surveyer_join_date" => $request->surveyer_join_date, 
+              "surveyer_district" => $request->surveyer_district, 
+              "surveyer_post_code" => $request->surveyer_post_code, 
+              "surveyer_address" => $request->surveyer_address, 
+              "surveyer_nid" => $request->surveyer_nid, 
+              "surveyer_gender" => $request->surveyer_gender, 
+              "surveyer_religion" => $request->surveyer_religion, 
+              "surveyer_occupation" => $request->surveyer_occupation, 
+              "surveyer_zone" => $request->surveyer_zone, 
+              "password" => $request->password, 
+           )));
+
+
+            $curl = curl_init();
+
+          curl_setopt_array($curl, array(
+          CURLOPT_URL => "http://cms.surveylancer.com/api/v2/surveyerRegistration",
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 0,
+          CURLOPT_FOLLOWLOCATION => true,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_POSTFIELDS =>$data,
+          CURLOPT_HTTPHEADER => array(
+            "Content-Type: application/json",
+            "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+            ),
+          ));
+
+          $response = curl_exec($curl);
+
+          curl_close($curl);
+          // dd($response);
+          $response_signup = json_decode($response);
+
+          if(property_exists($response_signup,'surveyerinfo')){
+
+            
+            $signUpData = $response_signup->surveyerinfo; 
+                Session::put('hasLogin','Yes');
+                Session::put('name',$signUpData->surveyer_name);
+                Session::put('user_mobile',$signUpData->surveyer_mobile);
+                Session::put('email',$signUpData->surveyer_email);
+              return redirect('profile');
+          }
+
+          if(property_exists($response_signup,'errors')){
+    
+              Session::flash('conf_msg','Invalid Sign Up');
+              return redirect('surveyer_signUp');
+          }
+
+
+      }
+
 
     /**
      * Show the form for creating a new resource.

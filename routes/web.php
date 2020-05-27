@@ -32,6 +32,9 @@ Route::get('surveyer_logout','apiAuthController@logout')->name('surveyer_logout'
 // Route::get('/apilogin', function () {
 //     return 22;
 // });
+Route::POST('apisignup','apiAuthController@checkSignUp');
+
+
 
 Auth::routes();
 
