@@ -207,6 +207,125 @@ class apiAuthController extends Controller
       }
 
 
+    public function category_count(Request $request){
+      
+          //dd($user_type,$mobile,$password);
+          $data = json_encode(array(
+              "userinfo"  =>  array(   
+              "participate_mobile" => $request->participate_mobile,
+           )));
+
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+                ),
+              ));
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+            
+            $datas = json_decode($response);
+
+            $datas2=$datas->categoryinfo;
+         
+           return view('home',compact('datas2'));
+          // dd($datas2);
+
+      }
+
+    public function getCategoryCampaignInfo(Request $request){
+      
+          // //dd($request);
+          // $data = json_encode(array(
+          //     "categoryinfo"  =>  array(   
+          //     "category_id" => $request->category_id,
+          //  )));
+
+          //   $curl = curl_init();
+
+          //     curl_setopt_array($curl, array(
+          //       CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+          //       CURLOPT_RETURNTRANSFER => true,
+          //       CURLOPT_ENCODING => "",
+          //       CURLOPT_MAXREDIRS => 10,
+          //       CURLOPT_TIMEOUT => 0,
+          //       CURLOPT_FOLLOWLOCATION => true,
+          //       CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          //       CURLOPT_CUSTOMREQUEST => "POST",
+          //       CURLOPT_POSTFIELDS =>$data,
+          //       CURLOPT_HTTPHEADER => array(
+          //         "Content-Type: application/json",
+          //         "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+          //         ),
+          //       ));
+
+
+          //     $response = curl_exec($curl);
+
+          //     curl_close($curl);
+            //dd($response);
+            // $data1 = json_decode($response);
+
+            // $data2=$data1->campaign_info;
+         
+            // return view('frontend.pages.survey',compact('data2'));
+           
+
+      }
+
+    public function getCampaignQuestionInfo(Request $request){
+      
+          //dd($request);
+          $data = json_encode(array(
+              "campaigninfo"  =>  array(   
+              "campaign_id" => 2,
+           )));
+
+            $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCampaignQuestionInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+                  ),
+                ));
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+
+            //dd($response);
+            $data_q = json_decode($response);
+
+            $data_ques=$data_q->all_question;
+         
+            return view('frontend.pages.surveyquestion',compact('data_ques'));
+           
+
+      }
+
+
     /**
      * Show the form for creating a new resource.
      *

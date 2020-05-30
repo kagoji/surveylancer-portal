@@ -141,7 +141,7 @@
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Nationality
+                                                                    Nation
                                                                 </div>
                                                                 <div class="form-control userInput">
                                                                     Bangladesh
@@ -151,7 +151,7 @@
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Birth Date
+                                                                    Birthdate
                                                                 </div>
                                                                 <div class="form-control userInput">
                                                                     01/11/1971
@@ -171,7 +171,7 @@
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Language
+                                                                    Speech
                                                                 </div>
                                                                 <div class="form-control userInput">
                                                                     English

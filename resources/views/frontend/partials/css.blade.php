@@ -1193,4 +1193,16 @@
   }
 
   .userInputnotification {}
+
+         /*menus headers*/
+  .nav-lin{
+    padding: 8px;
+  }
+  .menus_itm li a {
+   color: #ffffff;
+   text-decoration: none;
+  }
+  .menus_itm_highlight {
+    color: #CE367F;
+  }
 </style>

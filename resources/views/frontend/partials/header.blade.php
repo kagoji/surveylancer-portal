@@ -14,13 +14,19 @@
             <ul style="font-size: 18px;margin-top: 15px;" class="navbar-nav ml-auto menus_itm">
               <li class="nav-item"> <a href="{{route('home')}}" class="nav-lin"><span class="{{ Request::is('home') ? 'menus_itm_highlight' : '' }}">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
-              <li class="nav-item"> <a href="{{route('survey')}}" class="nav-lin"><span class="{{ Request::is('survey') ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="{{route('survey')}}" class="nav-lin"><span class="{{ Request::is('survey') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion') ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
               <li class="nav-item"> <a href="{{route('news')}}" class="nav-lin"><span class="{{ Request::is('news') ? 'menus_itm_highlight' : '' }}">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
               <li class="nav-item"> <a href="{{route('about_us')}}" class="nav-lin"><span class="{{ Request::is('about_us') ? 'menus_itm_highlight' : '' }}">ABOUT US&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
+              @if(Session::get('hasLogin')== 'Yes')
               <li class="nav-item"> <a href="{{route('profile')}}" class="nav-lin"><span class="{{ Request::is('profile') ? 'menus_itm_highlight' : '' }}">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              @endif
+
+              @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+              <li class="nav-item"> <a href="{{route('surveyer_login')}}" class="nav-lin"><span class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              @endif
 
               <li class="nav-item"> <a href="{{route('reward')}}" class="nav-lin"><span class="{{ Request::is('reward') ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
 

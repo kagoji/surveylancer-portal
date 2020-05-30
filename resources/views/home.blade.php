@@ -4,6 +4,8 @@
 <!-- Page Content -->
 
 
+
+
 <div class="container text-center" style="margin-top: -40px;color: #ffffff;">
   <div class="row">
 
@@ -58,8 +60,23 @@
   </div>
 </div>
 
-
-<br><br>
+<!--   @if(isset($datas2))
+@foreach($datas2 as $data)
+<p>ID:
+    {{ $data->id }}
+    <br>Category Name:
+  {{ $data->category_name }}
+    <br>Category Image:
+  {{ $data->category_image }}
+    <br>Category Campain:
+  {{ $data->total_campaign }}
+    <br>Category Count:
+    <a href="{{route('survey')}}">{{ $data->total_active_campaign }}</a>
+</p>
+  <br><br>
+@endforeach
+@endif
+<br><br> -->
 <div class="container text-center ourFeatures secMarginBottom">
   <h6>OUR FEATURES</h6>
   <h3 style="color: #CE367F;"><strong>Earn Free Money<br>Boost Your Business</strong></h3>
@@ -149,6 +166,7 @@
   <h6>SURVEY CATEGORIES</h6>
   <h3 style="color: #CE367F;"><strong>ALL CATEGORIES</strong></h3>
   <br>
+
   <div class="row">
     <div class="col-sm-4">
       <img src="{{asset('frontend/image/Group_01.png')}}" class="img-responsive" style="width:100%;" alt="Image">

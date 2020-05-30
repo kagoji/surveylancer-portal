@@ -25,10 +25,42 @@ class HomeController extends Controller
      * Home
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function home()
+    public function home(Request $request)
     {
+
+        $data_var = json_encode(array(
+              "userinfo"  =>  array(   
+              "participate_mobile" => $request->participate_mobile,
+           )));
+
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_var,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+                ),
+              ));
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+            
+            $datas = json_decode($response);
+
+            $datas2=$datas->categoryinfo;
+
+
         $data['page_title'] = $this->page_title;
-        return view('home', $data);
+        return view('home', compact('datas2','data'));
     }
     /**
      * Survey Page
@@ -36,8 +68,76 @@ class HomeController extends Controller
      */
     public function survey_index()
     {
+        // Telecom Category START
+
+            $data_Telec = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 1,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Telec,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Telecom_ = json_decode($response);
+            $data_Telecom=$data_Telecom_->campaign_info;
+        
+           // Telecom Category END
+
+        // FOOD Category START
+
+            $data_Food = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 2,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Food,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Food_ = json_decode($response);
+            $data_Food=$data_Food_->campaign_info;
+        
+           // FOOD Category END
+
+
+
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.survey' , $data);
+        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food'));
     }
     /**
      * News Page
@@ -90,8 +190,43 @@ class HomeController extends Controller
      */
     public function surveyquestion_index()
     {
+                  //dd($request);
+          $data_q = json_encode(array(
+              "campaigninfo"  =>  array(   
+              "campaign_id" => 2,
+           )));
+
+            $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCampaignQuestionInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_q,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+                  ),
+                ));
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+
+            //dd($response);
+            $data_q = json_decode($response);
+
+            $data_ques=$data_q->all_question;
+         
+
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.surveyquestion' , $data);
+        return view('frontend.pages.surveyquestion' , compact('data_ques','data'));
+
     }
     /**
      * surveynewsdetails Page

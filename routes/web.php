@@ -33,6 +33,9 @@ Route::get('surveyer_logout','apiAuthController@logout')->name('surveyer_logout'
 //     return 22;
 // });
 Route::POST('apisignup','apiAuthController@checkSignUp');
+Route::get('category_count','apiAuthController@category_count');
+Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo');
+Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo');
 
 
 

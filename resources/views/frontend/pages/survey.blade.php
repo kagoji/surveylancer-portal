@@ -2,94 +2,153 @@
 @section('title', 'Survey')
 @section('content')
 <!-- Page Content -->
-
-
-<br><br><br>
 <div class="container text-center ourFeatures secMarginBottom">
-  <h1 style="color: #CE367F;">Choose a Survey Category</h1>
-  <br>
-  <h5 style="color: #666666;">We are specialist in both economics and information technology and we apply our full range of talent to creating the perfect solution for each client's needs.</h5>
-  <br><br><br>
-  <div class="row">
-    <div class="col-sm-2">
-      <button style="" type="button" class="btn btn-survey-page">Entertainment</button>
+    <div class="historyTabContent">
+        <div class="userTabInfo">
+            <br>
+            <h1 style="color: #CE367F;">Choose a Survey Category</h1>
+            <br>
+            <h5 style="color: #666666;">We are specialist in both economics and information technology and we apply our full range of talent to creating the perfect solution for each client's needs.</h5>
+            <br><br><br>
+            <div class="infoTab">
+                <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pillshome" role="tab" aria-controls="pills-home" aria-selected="true">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Telecom</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pillsrofile" role="tab" aria-controls="pills-profile" aria-selected="false">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Food</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pillsontact" role="tab" aria-controls="pills-contact" aria-selected="false">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Sports</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="pills-work-tab" data-toggle="pill" href="#pillswork" role="tab" aria-controls="pills-contact" aria-selected="false">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Lifestyle</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="pills-family-tab" data-toggle="pill" href="#pillsfun" role="tab" aria-controls="pills-contact" aria-selected="false">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Fun</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="pills-family-tab" data-toggle="pill" href="#pillsEntertainment" role="tab" aria-controls="pills-contact" aria-selected="false">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Entertainment</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="historyInfoContent">
+                <div class="tab-content" id="pills-tabContent">
+                    <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+                        <!-- <div class="row"> -->
+                                                                              
+                      <div class="container text-left surveyCatagory secMarginBottom">
+                        <div class="row">
+                        
+                        @if($data_Telecom)
+                        @foreach($data_Telecom as $data)
+
+                          <div class="col-sm-4">
+                            <a style="text-decoration: none;" href="{{route('surveyquestion')}}">
+                              <div class="sliderItem">
+                                <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
+
+                                <div class="sliderText">
+                                  <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->campaign_target_user }} </span> </h5>
+                                  <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
+                                  <p style="color: #666666;">Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</p>
+                                </div>
+                              </div>
+                            </a>
+                          </div>
+
+                        @endforeach
+                        @endif
+
+                        </div>
+                      </div>
+
+
+                    </div>
+                    <!-- </div> -->
+                    <div class="tab-pane fade" id="pillsrofile" role="tabpanel" aria-labelledby="pills-profile-tab">
+                                                                                                      
+                      <div class="container text-left surveyCatagory secMarginBottom">
+                        <div class="row">
+                        
+                        @if($data_Food)
+                        @foreach($data_Food as $data)
+
+                          <div class="col-sm-4">
+                            <a style="text-decoration: none;" href="{{route('surveyquestion')}}">
+                              <div class="sliderItem">
+                                <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
+
+                                <div class="sliderText">
+                                  <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->campaign_target_user }} </span> </h5>
+                                  <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
+                                  <p style="color: #666666;">Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</p>
+                                </div>
+                              </div>
+                            </a>
+                          </div>
+
+                        @endforeach
+                        @endif
+
+                        </div>
+                      </div>
+
+
+                    </div>
+                    <div class="tab-pane fade" id="pillsontact" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <h1>Sports</h1> No Data available!
+                    </div>
+                    <div class="tab-pane fade" id="pillswork" role="tabpanel" aria-labelledby="pills-work-tab">
+                        <h1>Lifestyle</h1> No Data available!
+                    </div>
+                    <div class="tab-pane fade" id="pillsfun" role="tabpanel" aria-labelledby="pills-family-tab">
+                        <h1>Fun</h1> No Data available!
+                    </div>
+                    <div class="tab-pane fade" id="pillsEntertainment" role="tabpanel" aria-labelledby="pills-family-tab">
+                        <h1>Entertainment</h1> No Data available!
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="col-sm-2">
-      <button style="" type="button" class="btn btn-survey-page">Food</button>
-    </div>
-    <div class="col-sm-2">
-      <button style="background-color: #CE367F;color: #ffffff;" type="button" class="btn btn-survey-page">Sports</button>
-    </div>
-    <div class="col-sm-2">
-      <button style="" type="button" class="btn btn-survey-page">Lifestyle</button>
-    </div>
-    <div class="col-sm-2">
-      <button style="" type="button" class="btn btn-survey-page">Healthcare</button>
-    </div>
-    <div class="col-sm-2">
-      <button style="" type="button" class="btn btn-survey-page">Social</button>
-    </div>
-  </div>
 </div>
-
-<div class="container text-left surveyCatagory secMarginBottom">
-  <div class="row">
-    @for($i=0; $i<3; $i++)
-    <div class="col-sm-4">
-      <a style="text-decoration: none;" href="{{route('surveydetails')}}">
-        <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4 style="color: #000000;">Messi vs Rondado?</h4>
-            <p style="color: #666666">Duration: 24 February - 28 February</p>
-          </div>
-        </div>
-      </a>
-    </div>
-    @endfor
-  </div>
-  <br><br>
-  <div class="row">
-    @for($i=0; $i<3; $i++)
-    <div class="col-sm-4">
-      <a style="text-decoration: none;" href="{{route('surveydetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4 style="color: #000000;">Messi vs Rondado?</h4>
-            <p style="color: #666666">Duration: 24 February - 28 February</p>
-          </div>
-        </div>
-      </a>
-    </div>
-    @endfor
-  
-  </div>
-  <br><br>
-    <div class="row">
-    @for($i=0; $i<3; $i++)
-    <div class="col-sm-4">
-      <a style="text-decoration: none;" href="{{route('surveydetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4 style="color: #000000;">Messi vs Rondado?</h4>
-            <p style="color: #666666">Duration: 24 February - 28 February</p>
-          </div>
-        </div>
-      </a>
-    </div>
-    @endfor
-  
-  </div>
-</div>
-
 
 
 <div class="container-fluid teamWrap">
