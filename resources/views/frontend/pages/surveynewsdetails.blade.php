@@ -80,9 +80,9 @@
       </div>
       <div class="col-sm-12 text-center">
         <br>
-        <a href="{{route('surveyquestion')}}" style="border:2px solid #FFB925;color: #000000;padding: 20px;width: 300px;" type="button" class="btn btn-lg">Want&nbsp;To&nbsp;Share&nbsp;Your&nbsp;Opinion!</a>
+        <a href="{{route('survey')}}" style="border:2px solid #FFB925;color: #000000;padding: 20px;width: 300px;" type="button" class="btn btn-lg">Want&nbsp;To&nbsp;Share&nbsp;Your&nbsp;Opinion!</a>
         <br><br><br>
-        <a href="{{route('surveyquestion')}}" style="background-color: #CE367F;color: #ffffff;padding: 20px;width: 300px;" type="button" class="btn btn-lg">Take&nbsp;The&nbsp;Survey</a>
+        <a href="{{route('survey')}}" style="background-color: #CE367F;color: #ffffff;padding: 20px;width: 300px;" type="button" class="btn btn-lg">Take&nbsp;The&nbsp;Survey</a>
       </div>
       
   </div>

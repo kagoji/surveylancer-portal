@@ -14,7 +14,7 @@
                     <h1 class=""><strong>Which Burger is<br>the best Burger in Dhaka</strong></h1>
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
-                    <a href="{{route('surveydetails')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    <a href="{{route('survey')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
                     &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}"  style="background: none;color: #ffffff;border:1px solid #ffffff;" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
                 </div>
             </div> <!-- Slide Two - Set the background image for this slide in the line below -->
@@ -24,7 +24,7 @@
                     <h1 class=""><strong>Which Burger is<br>the best Burger in Dhaka</strong></h1>
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
-                    <a href="{{route('surveydetails')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    <a href="{{route('survey')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
                     &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}"  style="background: none;color: #ffffff;border:1px solid #ffffff;" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
                 </div>
             </div> <!-- Slide Three - Set the background image for this slide in the line below -->
@@ -34,7 +34,7 @@
                     <h1 class=""><strong>Which Burger is<br>the best Burger in Dhaka</strong></h1>
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
-                    <a href="{{route('surveydetails')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    <a href="{{route('survey')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
                     &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}"  style="background: none;color: #ffffff;border:1px solid #ffffff;" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
                 </div>
             </div>

@@ -320,7 +320,7 @@ class apiAuthController extends Controller
 
             $data_ques=$data_q->all_question;
          
-            return view('frontend.pages.surveyquestion',compact('data_ques'));
+            // return view('frontend.pages.surveyquestion',compact('data_ques'));
            
 
       }

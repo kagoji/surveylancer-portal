@@ -16,6 +16,9 @@ Route::get('/home','HomeController@home')->name('home');
 
 
 Route::get('survey','HomeController@survey_index')->name('survey');
+Route::get('/surveyquestion_form/{survey_id}','HomeController@surveyquestion_form');
+
+
 Route::get('news','HomeController@news_index')->name('news');
 Route::get('about_us','HomeController@about_us_index')->name('about_us');
 Route::get('profile','HomeController@profile_index')->name('profile');
@@ -35,7 +38,7 @@ Route::get('surveyer_logout','apiAuthController@logout')->name('surveyer_logout'
 Route::POST('apisignup','apiAuthController@checkSignUp');
 Route::get('category_count','apiAuthController@category_count');
 Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo');
-Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo');
+// Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo');
 
 
 
