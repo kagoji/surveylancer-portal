@@ -17,6 +17,7 @@ Route::get('/home','HomeController@home')->name('home');
 
 Route::get('survey','HomeController@survey_index')->name('survey');
 Route::get('/surveyquestion_form/{survey_id}','HomeController@surveyquestion_form');
+Route::get('/surveyprofile_form/{surveyer_mobile}','HomeController@surveyprofile_form');
 
 
 Route::get('news','HomeController@news_index')->name('news');

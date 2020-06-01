@@ -21,7 +21,8 @@
               <li class="nav-item"> <a href="{{route('about_us')}}" class="nav-lin"><span class="{{ Request::is('about_us') ? 'menus_itm_highlight' : '' }}">ABOUT US&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
               @if(Session::get('hasLogin')== 'Yes')
-              <li class="nav-item"> <a href="{{route('profile')}}" class="nav-lin"><span class="{{ Request::is('profile') ? 'menus_itm_highlight' : '' }}">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+                  <!-- {{$mbl=Session::get('user_mobile')}} -->
+              <li class="nav-item"> <a href='{{url("surveyprofile_form/$mbl")}}' class="nav-lin"><span class="{{ Request::is("surveyprofile_form/$mbl") ? 'menus_itm_highlight' : '' }}">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
               @endif
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)

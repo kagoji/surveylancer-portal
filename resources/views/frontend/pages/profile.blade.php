@@ -12,15 +12,18 @@
                 <div class="progileInfo">
                     <div class="profileImg">
                         <div class="imgBox">
-                            <img src="{{asset('frontend/image/me.jpg')}}" alt="img">
+                            @if($profileData->surveyer_profile_image)
+                            <img src="{{ $profileData->surveyer_profile_image }}" alt="img">
+                            @endif
                             <label for="uploadImg" class="uploadImg">
                                 <i class="fa fa-camera"></i>
                                 <input type="file" id="uploadImg">
                             </label>
                         </div>
                     </div>
-                    <h3 class="userName">{{Session::get('name')}}</h3>
-                    <p class="phone">{{Session::get('email')}} <br> {{Session::get('user_mobile')}}</p>
+                    <h3 class="userName">{{ $profileData->surveyer_name }}</h3>
+                    <p class="phone">{{ $profileData->surveyer_mobile }}
+                        <!-- <br> {{Session::get('user_mobile')}} --></p>
                     <div class="progress">
                         <div class="progress-bar bg-info" role="progressbar" style="width: 85%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
@@ -114,7 +117,7 @@
                                                                     Name
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    {{Session::get('name')}}
+                                                                    {{ $profileData->surveyer_name }}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -124,7 +127,7 @@
                                                                     Gender
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    Male
+                                                                    {{ $profileData->participate_gender }}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -151,10 +154,10 @@
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Birthdate
+                                                                    Age
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    01/11/1971
+                                                                    {{ $profileData->participate_age }}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -164,17 +167,17 @@
                                                                     Religion
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    Muslim
+                                                                    {{ $profileData->participate_religion }}
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Speech
+                                                                    Job
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    English
+                                                                    {{ $profileData->participate_occupation }}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -278,10 +281,60 @@
                             <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
-                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
+                                        <img src="{{asset('frontend/image/48.T-shirt-01.png')}}" alt="img" class="img-fluid">
                                     </div>
-                                    <p class="text-center">1 GB internet data</p>
+                                    <p class="text-center">Polo T-Shirt</p>
+                                    <p class="text-center"> <span class="rightText"> 1200 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/49.Mug-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Coffee Mug</p>
+                                    <p class="text-center"> <span class="rightText"> 900 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/50.Clock-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Alarm Clock</p>
+                                    <p class="text-center"> <span class="rightText"> 600 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/51.Purse-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Women Purse</p>
+                                    <p class="text-center"> <span class="rightText"> 700 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/51.Football-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Football</p>
                                     <p class="text-center"> <span class="rightText"> 500 </span></p>
+                                    <a href="#" class="claim">Claim</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="{{asset('frontend/image/48.T-shirt-01.png')}}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">Mens Shirt</p>
+                                    <p class="text-center"> <span class="rightText"> 800 </span></p>
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
@@ -290,68 +343,18 @@
                                     <div class="reIcon">
                                         <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
                                     </div>
-                                    <p class="text-center">1 GB internet data</p>
-                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
+                                    <p class="text-center">5 GB internet</p>
+                                    <p class="text-center"> <span class="rightText"> 750 </span></p>
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">
                                     <div class="reIcon">
-                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
+                                        <img src="{{asset('frontend/image/50.Clock-01.png')}}" alt="img" class="img-fluid">
                                     </div>
-                                    <p class="text-center">1 GB internet data</p>
-                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">1 GB internet data</p>
-                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">1 GB internet data</p>
-                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">1 GB internet data</p>
-                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">1 GB internet data</p>
-                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">1 GB internet data</p>
-                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
+                                    <p class="text-center">World Clock</p>
+                                    <p class="text-center"> <span class="rightText"> 400 </span></p>
                                     <a href="#" class="claim">Claim</a>
                                 </div>
                             </div>
