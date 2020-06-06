@@ -1188,8 +1188,8 @@
   }
 
   .surveyquestion_option:hover {
-    background-color: #CE367F;
-    color: #ffffff;
+    background-color: #f5d6e8;
+    color: #CE367F;
   }
 
   .userInputnotification {}

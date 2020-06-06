@@ -2,7 +2,15 @@
 @section('title', 'Survey Question')
 @section('content')
 <!-- Page Content -->
+<style type="text/css">
+  input[type=radio]:checked + label {
 
+    color: #CE367F;
+
+    font-style: normal;
+
+}
+</style>
 
 <div style="margin-top: -70px;position: relative;border-radius: 8px;" class="container text-left ourFeatures secMarginBottom bg-white">
   <div class="row">
@@ -22,16 +30,20 @@
               <h1 style="color: #CE367F;margin-left: 20px;">{{ $questionData[$counter]->question_title }}</h1>
 
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $questionData[$counter]->question_option_1 }}
+                  <input type="radio" name="optradio">
+                  <label>A.&nbsp;{{ $questionData[$counter]->question_option_1 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $questionData[$counter]->question_option_2 }}
+                  <input type="radio" name="optradio">
+                  <label>B.&nbsp;{{ $questionData[$counter]->question_option_2 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $questionData[$counter]->question_option_3 }}
+                  <input type="radio" name="optradio">
+                  <label>C.&nbsp;{{ $questionData[$counter]->question_option_3 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $questionData[$counter]->question_option_4 }}
+                  <input type="radio" name="optradio">
+                  <label>D.&nbsp;{{ $questionData[$counter]->question_option_4 }}</label>
                 </label>
           @endif
                 @php
@@ -53,7 +65,9 @@
       <div class="col-sm-3">
         <div class="text-right">
           <br>
-          <h5 style="color: #666666;"><span>1 Question of 5&nbsp;&nbsp;</span></h5>
+          @if($counter <= $countArray)
+          <h5 style="color: #666666;"><span>{{$counter}} Question of {{$countArray}}&nbsp;&nbsp;</span></h5>
+          @endif
         </div>
       </div>
   </div>

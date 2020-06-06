@@ -20,8 +20,8 @@
             <form class="form-horizontal" role="form" method="POST" action="{{ url('/ParticipateAddAndAssign') }}">
                             <!-- Select Items -->
                             {{ csrf_field() }}
-                          <input type="" name="">
-
+<!--                           <input type="" name="">
+ -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="participate_name" type="text" placeholder="&#xf2bd; &nbsp; Name" class="form-control border-info placeicon fas"> 
@@ -48,14 +48,14 @@
                             <!-- Select Items -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="campaign_id" type="text" placeholder="Zone" class="form-control border-info placeicon fas" value="{{$surveyId}}" readonly > 
+                      <input style="height: 45px;" name="campaign_id" type="text" placeholder="surveyId" class="form-control border-info placeicon fas" value="{{$surveyId}}" readonly hidden> 
                     </div>
                 </div> 
 
                             <!-- Select Items -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="Zone" class="form-control border-info placeicon fas" value="{{Session::get('user_mobile')}}" readonly > 
+                      <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="user_mobile" class="form-control border-info placeicon fas" value="{{Session::get('user_mobile')}}" readonly hidden> 
                     </div>
                 </div> 
  
