@@ -8,56 +8,43 @@
   <div class="row">
 
 
-      @php
-         $counter = $counter++;
-      @endphp
+     
 
       <div class="col-sm-9">
-        <form class="form-horizontal" role="form" method="POST" action="{{ url('participateQuestionAnswerStore') }}">
+        <form class="form-horizontal" role="form" method="POST" action="{{ url('/participateQuestionAnswerStore') }}">
           <br>
-          <input type="hidden" name="jsonQuestionData" value="{{$response_ques}}">
-          <input type="hidden" name="countQuestion" value="{{$countArray}}">
-          <input type="hidden" name="counter" value="{{$counter}}">
+          {{ csrf_field() }}
+          
+          @if(isset($message))
+                <h1>{{$message}}</h1>
+         @endif
           @if($questionData)
-              <h1 style="color: #CE367F;margin-left: 20px;">{{ $questionData[0]->question_title }}</h1>
+              <h1 style="color: #CE367F;margin-left: 20px;">{{ $questionData[$counter]->question_title }}</h1>
 
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $questionData[0]->question_option_1 }}
+                  <input type="radio" name="optradio">{{ $questionData[$counter]->question_option_1 }}
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $questionData[0]->question_option_2 }}
+                  <input type="radio" name="optradio">{{ $questionData[$counter]->question_option_2 }}
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $questionData[0]->question_option_3 }}
+                  <input type="radio" name="optradio">{{ $questionData[$counter]->question_option_3 }}
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $questionData[0]->question_option_4 }}
+                  <input type="radio" name="optradio">{{ $questionData[$counter]->question_option_4 }}
                 </label>
-
-              <button style="background-color: #CE367F;color: #ffffff;width: 300px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Submit&nbsp;&&nbsp;Next</button>
-            <br><br><br><br>
-         <!--  @foreach($questionData as $data)
-
-            <h1 style="color: #CE367F;margin-left: 20px;">{{ $data->question_title }}</h1>
-
-                <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $data->question_option_1 }}
-                </label>
-                <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $data->question_option_2 }}
-                </label>
-                <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $data->question_option_3 }}
-                </label>
-                <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">{{ $data->question_option_4 }}
-                </label>
+          @endif
+                @php
+                  $counter = $counter + 1;
+                
+                @endphp
+              <input type="hidden" name="counter" value="{{$counter}}">
+              <input type="hidden" name="questionDataJson" value="{{$questionDataJson}}">
+             <input type="hidden" name="countArray" value="{{$countArray}}">
 
               <button style="background-color: #CE367F;color: #ffffff;width: 300px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Submit&nbsp;&&nbsp;Next</button>
             <br><br><br><br>
-
-        @endforeach -->
-        @endif
+        
 
         </form>
       </div>

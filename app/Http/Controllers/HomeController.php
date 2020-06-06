@@ -128,8 +128,10 @@ class HomeController extends Controller
         $questionData=$questionDatas->all_question;
         //dd($questionData);
         $countArray = count($questionData);
+        
+        $questionDataJson = json_encode($questionData);
         $counter = 0;
-        return view('frontend.pages.surveyquestion',compact('response_addParticipate','questionData','response_ques','countArray','counter'));
+        return view('frontend.pages.surveyquestion',compact('response_addParticipate','questionData','countArray','counter','questionDataJson'));
 
       }
 

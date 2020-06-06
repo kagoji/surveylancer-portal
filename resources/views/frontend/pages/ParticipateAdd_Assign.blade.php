@@ -17,9 +17,11 @@
         
     <!-- Container containing all contents -->
 
-            <form class="form-horizontal" role="form" method="POST" action="{{ url('/ParticipateAddAndAssign') }}/{{$surveyId}}">
+            <form class="form-horizontal" role="form" method="POST" action="{{ url('/ParticipateAddAndAssign') }}">
                             <!-- Select Items -->
                             {{ csrf_field() }}
+                          <input type="" name="">
+
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="participate_name" type="text" placeholder="&#xf2bd; &nbsp; Name" class="form-control border-info placeicon fas"> 
