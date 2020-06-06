@@ -62,17 +62,13 @@
                             <!-- Select Items -->
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      
-                      <div class="dropdown">
-                        <button style="text-align: left;height: 45px;" class="btn form-control dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          Age
-                        </button>
-                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                          <a class="dropdown-item" href="#">18-25</a>
-                          <a class="dropdown-item" href="#">25-40</a>
-                          <a class="dropdown-item" href="#">40+</a>
-                        </div>
-                      </div>
+
+                      <select name="surveyer_age" id="cars" class="form-control border-info fas">
+                          <option value="">Age</option>
+                          <option value="18-25">18-25</option>
+                          <option value="26-40">26-40</option>
+                          <option value="40+">40+</option>
+                      </select>
 
                       <!-- <input style="height: 45px;" name="surveyer_age" type="text" placeholder="&#xf1ab; &nbsp; Age" class="form-control border-info placeicon fas">  -->
                     </div>
@@ -111,16 +107,12 @@
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
 
-
-                      <div class="dropdown">
-                        <button style="text-align: left;height: 45px;" class="btn form-control dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          Gender
-                        </button>
-                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                          <a class="dropdown-item" href="#">Male</a>
-                          <a class="dropdown-item" href="#">Female</a>
-                        </div>
-                      </div>
+                      <select name="surveyer_gender" id="cars" class="form-control border-info fas">
+                          <option value="">Gender</option>
+                          <option value="Male">Male</option>
+                          <option value="Female">Female</option>
+                          <option value="Others">Others</option>
+                      </select>
 
                       <!-- <input style="height: 45px;" name="surveyer_gender" type="text" placeholder="Gender" class="form-control border-info placeicon fas">  -->
                     </div>
@@ -129,16 +121,12 @@
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
 
-
-                      <div class="dropdown">
-                        <button style="text-align: left;height: 45px;" class="btn form-control dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                          Religion
-                        </button>
-                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                          <a class="dropdown-item" href="#">Islam</a>
-                          <a class="dropdown-item" href="#">Hindu</a>
-                        </div>
-                      </div>
+                      <select name="surveyer_religion" id="cars" class="form-control border-info fas">
+                          <option value="">Religion</option>
+                          <option value="Islam">Islam</option>
+                          <option value="Hindu">Hindu</option>
+                          <option value="Others">Others</option>
+                      </select>
 
                       <!-- <input style="height: 45px;" name="surveyer_religion" type="text" placeholder="Religion" class="form-control border-info placeicon fas">  -->
                     </div>

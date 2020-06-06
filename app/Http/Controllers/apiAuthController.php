@@ -328,6 +328,64 @@ class apiAuthController extends Controller
       }
 
 
+    public function participateQuestionAnswerStore(Request $request){
+      
+         $response_ques = $request->jsonQuestionData;
+         $countQuestion = $request->countQuestion;
+          $counter = $request->counter;
+
+         return view('frontend.pages.surveyquestion',compact('questionData','response_ques','countArray','counter'));
+
+          //dd($user_type,$mobile,$password);
+          $data = json_encode(array(
+              "userinfo"  =>  array(   
+              "participate_mobile" => $request->participate_mobile, 
+           ),
+              "campaigninfo"  =>  array(   
+              "campaign_id" => $request->campaign_id, 
+              "campaign_participate_longitude" => $request->campaign_participate_longitude, 
+              "campaign_participate_latitude" => $request->campaign_participate_latitude, 
+           ),
+              "questionanswerinfo"  =>  array(   
+              "question_position" => $request->question_position, 
+              "question_answer_title" => $request->question_answer_title, 
+              "question_option_1" => $request->question_option_1, 
+              "question_option_2" => $request->question_option_2, 
+              "question_option_3" => $request->question_option_3, 
+              "question_option_4" => $request->question_option_4, 
+              "question_option_new" => $request->question_option_new, 
+           )));
+
+
+            $curl = curl_init();
+           
+              curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+                  ),
+                ));
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+          // dd($response);
+          $response_ = json_decode($response);
+
+
+
+
+      }
+
     /**
      * Show the form for creating a new resource.
      *

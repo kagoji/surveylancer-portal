@@ -80,7 +80,7 @@
                         @foreach($data_Telecom as $data)
 
                           <div class="col-sm-4">
-                            <a style="text-decoration: none;" href="/surveyquestion_form/{{$data->campaign_id}}">
+                            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_id}}">
                               <div class="sliderItem">
                                 <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -111,7 +111,7 @@
                         @foreach($data_Food as $data)
 
                           <div class="col-sm-4">
-                            <a style="text-decoration: none;" href="/surveyquestion_form/{{$data->campaign_id}}">
+                            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_id}}">
                               <div class="sliderItem">
                                 <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
 

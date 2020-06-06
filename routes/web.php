@@ -16,7 +16,12 @@ Route::get('/home','HomeController@home')->name('home');
 
 
 Route::get('survey','HomeController@survey_index')->name('survey');
-Route::get('/surveyquestion_form/{survey_id}','HomeController@surveyquestion_form');
+Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_Assign');
+
+Route::POST('/ParticipateAddAndAssign/{surveyId}','HomeController@ParticipateAddAndAssign');
+
+// Route::get('/surveyquestion_form/{survey_id}','HomeController@surveyquestion_form');
+
 Route::get('/surveyprofile_form/{surveyer_mobile}','HomeController@surveyprofile_form');
 
 
@@ -40,6 +45,7 @@ Route::POST('apisignup','apiAuthController@checkSignUp');
 Route::get('category_count','apiAuthController@category_count');
 Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo');
 // Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo');
+Route::POST('participateQuestionAnswerStore','apiAuthController@participateQuestionAnswerStore');
 
 
 
