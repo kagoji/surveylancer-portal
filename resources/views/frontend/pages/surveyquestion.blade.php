@@ -30,19 +30,19 @@
               <h1 style="color: #CE367F;margin-left: 20px;">{{ $questionData[$counter]->question_title }}</h1>
 
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">
+                  <input type="radio" name="question_option_1">
                   <label>A.&nbsp;{{ $questionData[$counter]->question_option_1 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">
+                  <input type="radio" name="question_option_2">
                   <label>B.&nbsp;{{ $questionData[$counter]->question_option_2 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">
+                  <input type="radio" name="question_option_3">
                   <label>C.&nbsp;{{ $questionData[$counter]->question_option_3 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="optradio">
+                  <input type="radio" name="question_option_4">
                   <label>D.&nbsp;{{ $questionData[$counter]->question_option_4 }}</label>
                 </label>
           @endif

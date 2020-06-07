@@ -16,24 +16,20 @@ class apiAuthController extends Controller
     private function getToken(){
        $curl = curl_init();
 
-      curl_setopt_array($curl, array(
-      CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getAccessToken?user_app_key=43423234&imei_no=532334",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 0,
-      CURLOPT_FOLLOWLOCATION => true,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "GET",
-      CURLOPT_POSTFIELDS =>"{\r\n\t\t\"accessinfo\":{\r\n\t\t\t\"imei_no\":\"\",\r\n\t\t\t\"token\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9zdXJ2ZXlsYW5jZXIuY29tXC9hcGlcL3YxXC9nZXRBY2Nlc3NUb2tlbiIsImlhdCI6MTU2OTM5NDU0OSwiZXhwIjoxNTcwNjA0MTQ5LCJuYmYiOjE1NjkzOTQ1NDksImp0aSI6IlUxdThYR1JQYVRRRmdMc0wiLCJzdWIiOjIsInBydiI6Ijg3ZTBhZjFlZjlmZDE1ODEyZmRlYzk3MTUzYTE0ZTBiMDQ3NTQ2YWEifQ.fwnNqzNWVYXqafXWxn3gxJcb7jPqiuy6liesbZDDgaI\"\r\n\t\t},\r\n\t\t\"campaigninfo\":{\r\n\t\t\"campaign_id\":\"1\"\r\n\t\t}\r\n\t}'",
-      CURLOPT_HTTPHEADER => array(
-        "Content-Type: text/plain"
-        ),
-      ));
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getAccessToken?user_app_key=43423234&imei_no=532334&",
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 0,
+          CURLOPT_FOLLOWLOCATION => true,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "GET",
+        ));
 
-      $response = curl_exec($curl);
+        $response = curl_exec($curl);
 
-      curl_close($curl);
+        curl_close($curl);
 
       return $response;
     }
@@ -41,6 +37,12 @@ class apiAuthController extends Controller
 
 
     private function checkLogin($user_type,$mobile,$password){
+
+
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
 
         //dd($user_type,$mobile,$password);
         $data = json_encode(array(
@@ -64,7 +66,7 @@ class apiAuthController extends Controller
           CURLOPT_POSTFIELDS => $data,
           CURLOPT_HTTPHEADER => array(
             "Content-Type: application/json",
-            "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+            "Authorization: Bearer ".$token_datas
             ),
           ));
 
@@ -144,6 +146,12 @@ class apiAuthController extends Controller
 
     public function checkSignUp(Request $request){
       
+
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
           //dd($user_type,$mobile,$password);
           $data = json_encode(array(
               "userinfo"  =>  array(   
@@ -178,7 +186,7 @@ class apiAuthController extends Controller
           CURLOPT_POSTFIELDS =>$data,
           CURLOPT_HTTPHEADER => array(
             "Content-Type: application/json",
-            "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+            "Authorization: Bearer ".$token_datas
             ),
           ));
 
@@ -212,37 +220,37 @@ class apiAuthController extends Controller
     public function category_count(Request $request){
       
           //dd($user_type,$mobile,$password);
-          $data = json_encode(array(
-              "userinfo"  =>  array(   
-              "participate_mobile" => $request->participate_mobile,
-           )));
+          // $data = json_encode(array(
+          //     "userinfo"  =>  array(   
+          //     "participate_mobile" => $request->participate_mobile,
+          //  )));
 
-            $curl = curl_init();
-            curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryInfo",
-              CURLOPT_RETURNTRANSFER => true,
-              CURLOPT_ENCODING => "",
-              CURLOPT_MAXREDIRS => 10,
-              CURLOPT_TIMEOUT => 0,
-              CURLOPT_FOLLOWLOCATION => true,
-              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-              CURLOPT_CUSTOMREQUEST => "POST",
-              CURLOPT_POSTFIELDS =>$data,
-              CURLOPT_HTTPHEADER => array(
-                "Content-Type: application/json",
-                "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
-                ),
-              ));
+          //   $curl = curl_init();
+          //   curl_setopt_array($curl, array(
+          //     CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryInfo",
+          //     CURLOPT_RETURNTRANSFER => true,
+          //     CURLOPT_ENCODING => "",
+          //     CURLOPT_MAXREDIRS => 10,
+          //     CURLOPT_TIMEOUT => 0,
+          //     CURLOPT_FOLLOWLOCATION => true,
+          //     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          //     CURLOPT_CUSTOMREQUEST => "POST",
+          //     CURLOPT_POSTFIELDS =>$data,
+          //     CURLOPT_HTTPHEADER => array(
+          //       "Content-Type: application/json",
+          //       "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+          //       ),
+          //     ));
 
-            $response = curl_exec($curl);
+          //   $response = curl_exec($curl);
 
-            curl_close($curl);
+          //   curl_close($curl);
             
-            $datas = json_decode($response);
+          //   $datas = json_decode($response);
 
-            $datas2=$datas->categoryinfo;
+          //   $datas2=$datas->categoryinfo;
          
-           return view('home',compact('datas2'));
+          //  return view('home',compact('datas2'));
           // dd($datas2);
 
       }
@@ -289,6 +297,13 @@ class apiAuthController extends Controller
 
     public function getCampaignQuestionInfo(Request $request){
       
+
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+
           //dd($request);
           $data = json_encode(array(
               "campaigninfo"  =>  array(   
@@ -309,7 +324,7 @@ class apiAuthController extends Controller
                 CURLOPT_POSTFIELDS =>$data,
                 CURLOPT_HTTPHEADER => array(
                   "Content-Type: application/json",
-                  "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTAyOTEzMjIsImV4cCI6MTU5MTUwMDkyMiwibmJmIjoxNTkwMjkxMzIyLCJqdGkiOiJqRUdjUmJtSE40QU5oYVZiIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.MLctvA2wHpm3b-R1UeriP-V87EN8CHPAmbNJu5b7Bks"
+                  "Authorization: Bearer ".$token_datas
                   ),
                 ));
 
