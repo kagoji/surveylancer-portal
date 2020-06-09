@@ -210,9 +210,10 @@ private function getToken(){
 
 
 
-    public function surveyprofile_form($id){
+    public function surveyprofile_form($id,$campaign_id){
 
-
+// $category_id=$campaign_id;
+// dd($campaign_id);
          $tokenValues = $this->getToken();
 
          $token_data = json_decode($tokenValues);
@@ -262,8 +263,6 @@ private function getToken(){
         ///////////////////TO DO(nije participate add kore)
         ///////////History
 
-         $surveyer_mbl = $id;
-      // dd($survey_id);
 
             $data_toDoHistory = json_encode([
                 "accessinfo"=>[
@@ -301,9 +300,92 @@ private function getToken(){
               $toDoHistory_all_content=$toDoHistory->all_content;
               //dd($toDoHistory_all_content->campaign_name);
 
+        ///////////////////TO Lancer(Participate)
+        ///////////History
 
 
-        return view('frontend.pages.profile',compact('profileData','toDoHistory_all_content'));
+            $data_participateLancerHistory = json_encode([
+                "accessinfo"=>[
+                  "imei_no"=>"532334",
+                  "token"=>$token_datas
+                ],
+                "userinfo"=>[
+                "participate_mobile"=>$surveyer_mbl
+                ]
+              ]);
+
+                    $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCampaignParticipateInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+                        CURLOPT_POSTFIELDS =>$data_participateLancerHistory,
+                        CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+              $response_LancerHistory = curl_exec($curl);
+
+              curl_close($curl);
+              $LancerHistory = json_decode($response_LancerHistory);
+
+              $LancerHistory_all_content=$LancerHistory->campaign_participate_info;
+              //dd($toDoHistory_all_content->campaign_name);
+
+        ///////////////////TO Lancer(Participate)
+        ///////////History
+
+$campaign_id = $campaign_id;
+            $data_question_answer_info = json_encode([
+                "accessinfo"=>[
+                  "imei_no"=>"532334",
+                  "token"=>$token_datas
+                ],
+                "userinfo"=>[
+                "participate_mobile"=>$surveyer_mbl
+                ],
+                "campaigninfo"=>[
+                "campaign_id"=>$campaign_id
+                ]
+              ]);
+
+                    $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateQuestionAnswerInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+                        CURLOPT_POSTFIELDS =>$data_question_answer_info,
+                        CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+              $response_ParticipateQuestionAnswer = curl_exec($curl);
+
+              curl_close($curl);
+              $ParticipateQuestionAnswer = json_decode($response_ParticipateQuestionAnswer);
+
+              //dd($ParticipateQuestionAnswer->question_answer_info);
+              $getParticipateQuestionAnswerInfo=$ParticipateQuestionAnswer->question_answer_info;
+
+
+
+        return view('frontend.pages.profile',compact('profileData','toDoHistory_all_content','LancerHistory_all_content','getParticipateQuestionAnswerInfo'));
 
     }
 

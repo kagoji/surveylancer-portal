@@ -214,125 +214,84 @@
                                 <div class="historyInfoContent">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+                                            @foreach($toDoHistory_all_content as $data[0])
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
-
-                                                
-
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
                                                         <div style="" class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="{{ $toDoHistory_all_content[0]->campaign_image }}" data-holder-rendered="true">
+                                                            <img style="width: 160px;height: 160px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="">
-                                                            <h5 style="color:#CE367F;"><b>{{ $toDoHistory_all_content[0]->campaign_title }}</b></h5>
-                                                            <h6 style=""> Duration: {{ $toDoHistory_all_content[0]->campaign_start_date }} to {{ $toDoHistory_all_content[0]->campaign_end_date }}</h6>
-                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
+                                                            <h5 style="color:#CE367F;"><b>{{ $data[0]->campaign_title }}</b></h5>
+                                                            <h6 style=""> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
+                                                            <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
                                                             <h6 style=""> Submission Date: 25 Feb 2020 </h6>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
                                             </div>
+                                            <br>
+                                                @endforeach
                                             
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="pills-rewards" role="tabpanel" aria-labelledby="pills-rewards-tab">
-                                <div class="rewardItemWrap">
-                        <div class="row">
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
+                            
+                            <div class="tab-pane fade" id="pills-rewards" role="tabpanel" aria-labelledby="pills-history-tab">
+                                <div class="historyInfoContent">
+                                    <div class="tab-content" id="pills-tabContent">
+                                        <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+                                            @foreach($LancerHistory_all_content as $data[0])
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
+                                                <div class="col-md-12 col-sm-6 col-12">
+                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
+                                                        <div style="" class="inputLabel">
+                                                            <img style="width: 160px;height: 160px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
+                                                        </div>
+                                                        <div class="">
+                                                            <h5 style="color:#CE367F;"><b>{{ $data[0]->campaign_title }}</b></h5>
+                                                            <h6 style=""> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
+                                                            <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
+                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                
+                                <a style="text-decoration: none;" href="/surveyprofile_form/{{ $profileData->surveyer_mobile }}/{{$data[0]->campaign_id}}">
+                                    <button style="background: #CE367F;margin:  15px;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">View</button>
+                                </a>
+                                      <!-- The Modal -->
+                                      <div class="modal fade" id="myModal">
+                                        <div class="modal-dialog modal-lg">
+                                          <div class="modal-content">
+                                          
+                                            <!-- Modal Header -->
+                                            <div class="modal-header">
+                                              <h4 class="modal-title">Modal Heading</h4>
+                                              <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                            </div>
+                                            
+                                            <!-- Modal body -->
+                                            <div class="modal-body">
+                                              <!--  -->
+                                            </div>
+                                            
+                                            <!-- Modal footer -->
+                                            <div class="modal-footer">
+                                              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                            </div>
+                                            
+                                          </div>
+                                        </div>
+                                      </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                                @endforeach
+                                            
+                                        </div>
                                     </div>
-                                    <p class="text-center">1 GB internet data</p>
-                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
-                                    <a href="#" class="claim">Claim</a>
                                 </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/48.T-shirt-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">Polo T-Shirt</p>
-                                    <p class="text-center"> <span class="rightText"> 1200 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/49.Mug-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">Coffee Mug</p>
-                                    <p class="text-center"> <span class="rightText"> 900 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/50.Clock-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">Alarm Clock</p>
-                                    <p class="text-center"> <span class="rightText"> 600 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/51.Purse-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">Women Purse</p>
-                                    <p class="text-center"> <span class="rightText"> 700 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/51.Football-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">Football</p>
-                                    <p class="text-center"> <span class="rightText"> 500 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/48.T-shirt-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">Mens Shirt</p>
-                                    <p class="text-center"> <span class="rightText"> 800 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/47.Data-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">5 GB internet</p>
-                                    <p class="text-center"> <span class="rightText"> 750 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-                                <div class="rewardItem">
-                                    <div class="reIcon">
-                                        <img src="{{asset('frontend/image/50.Clock-01.png')}}" alt="img" class="img-fluid">
-                                    </div>
-                                    <p class="text-center">World Clock</p>
-                                    <p class="text-center"> <span class="rightText"> 400 </span></p>
-                                    <a href="#" class="claim">Claim</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                             </div>
                             <!-- Notification Section START-->
                             <div class="tab-pane fade" id="pills-notification" role="tabpanel" aria-labelledby="pills-notification-tab">

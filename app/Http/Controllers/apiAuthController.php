@@ -110,7 +110,7 @@ class apiAuthController extends Controller
             Session::put('surveyer_id',$loginData->surveyer_id);
             Session::put('requester_id',$loginData->requester_id);
 
-        return redirect("surveyprofile_form/$mobile");
+        return redirect("surveyprofile_form/$mobile/1");
             // return \Redirect::route('surveyprofile_form/', ['surveyer_mobile'=>$mobile]);
        }
        elseif(property_exists($loginVal,'errors')){
