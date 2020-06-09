@@ -15,8 +15,9 @@
 <div style="margin-top: -70px;position: relative;border-radius: 8px;" class="container text-left ourFeatures secMarginBottom bg-white">
   <div class="row">
 
+mobile={{ $response_addParticipate->participate_mobile }}
 
-     
+
 
       <div class="col-sm-9">
         <form class="form-horizontal" role="form" method="POST" action="{{ url('/participateQuestionAnswerStore') }}">
@@ -50,6 +51,8 @@
                   $counter = $counter + 1;
                 
                 @endphp
+              <input type="hidden" name="participate_mobile" value="{{ $response_addParticipate->participate_mobile }}">
+
               <input type="hidden" name="counter" value="{{$counter}}">
               <input type="hidden" name="questionDataJson" value="{{$questionDataJson}}">
              <input type="hidden" name="countArray" value="{{$countArray}}">

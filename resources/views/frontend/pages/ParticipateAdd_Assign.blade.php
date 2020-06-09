@@ -1,4 +1,4 @@
-@extends('frontend.layouts.login_signupApp')
+@extends('frontend.layouts.CommonApp')
 @section('title', 'ParticipateAdd')
 @section('content')
 <!-- Page Content -->
@@ -63,12 +63,23 @@
                 <br>
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0"> 
-                      <!-- <a href="{{route('profile')}}" style="background-color: #ffffff;color: #CE367F;height: 45px;" name="" type="button" class="btn  form-control border-info placeicon"><b>Sign&nbsp;Up</b></a> -->
-                      <button type="submit" name="" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon"><b>Submit</b></button> 
+                      <button type="submit" name="" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit With Participate Info</button> 
                     </div>
                 </div>
-<br><br><br>
             </form>
+
+            <form class="form-horizontal" role="form" method="POST" action="{{ url('/ParticipateAddAndAssign') }}">
+                            <!-- Select Items -->
+                            {{ csrf_field() }}
+                      <!--     <input type="" name=""> -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0"> 
+                      
+                      <button type="submit" name="" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit Without Participate Info</button> 
+                    </div>
+                </div>
+                <br><br><br>
+            </form> 
                    
          </div>
       </div>

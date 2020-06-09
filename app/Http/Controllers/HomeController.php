@@ -120,6 +120,7 @@ private function getToken(){
             curl_close($curl);
           // dd($respo);
           $response_addParticipate = json_decode($respo);
+          //dd($response_addParticipate->participate_mobile);
 
           //END-ADD-PARTICIPATION//
 
@@ -217,6 +218,8 @@ private function getToken(){
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
+
+///////////////////Profile Section//////////////////
       $surveyer_mbl = $id;
       // dd($survey_id);
 
@@ -255,7 +258,52 @@ private function getToken(){
 
         $profileData=$questionDatas->surveyerinfo;
          //dd($profileData);
-        return view('frontend.pages.profile',compact('profileData'));
+
+        ///////////////////TO DO(nije participate add kore)
+        ///////////History
+
+         $surveyer_mbl = $id;
+      // dd($survey_id);
+
+            $data_toDoHistory = json_encode([
+                "accessinfo"=>[
+                  "imei_no"=>"532334",
+                  "token"=>$token_datas
+                ],
+                "userinfo"=>[
+                "surveyer_mobile"=>$surveyer_mbl
+                ]
+              ]);
+
+                    $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getSurveyerCampaignInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+                        CURLOPT_POSTFIELDS =>$data_toDoHistory,
+                        CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+              $response_toDoHistory = curl_exec($curl);
+
+              curl_close($curl);
+              $toDoHistory = json_decode($response_toDoHistory);
+
+              $toDoHistory_all_content=$toDoHistory->all_content;
+              //dd($toDoHistory_all_content->campaign_name);
+
+
+
+        return view('frontend.pages.profile',compact('profileData','toDoHistory_all_content'));
 
     }
 

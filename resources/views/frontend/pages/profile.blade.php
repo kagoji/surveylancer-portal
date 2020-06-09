@@ -34,10 +34,10 @@
                                 <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="far fa-user-circle"></i> Profile</a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="pills-history-tab" data-toggle="pill" href="#pills-history" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-history"></i> History</a>
+                                <a class="nav-link" id="pills-history-tab" data-toggle="pill" href="#pills-history" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-history"></i> History-ToDo</a>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> Rewards</a>
+                                <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> History-Lancer</a>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link" id="pills-notification-tab" data-toggle="pill" href="#pills-notification" role="tab" aria-controls="pills-contact" aria-selected="false"><i class="fas fa-bell"></i> Notification</a>
@@ -215,52 +215,25 @@
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
+
+                                                
+
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
                                                         <div style="" class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/cha_small.png')}}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="{{ $toDoHistory_all_content[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="">
-                                                            <h5 style="color:#CE367F;"><b>Best Coffee in Dhaka City?</b></h5>
-                                                            <h6 style=""> Duration: 21 - 29 May, 2020 </h6>
+                                                            <h5 style="color:#CE367F;"><b>{{ $toDoHistory_all_content[0]->campaign_title }}</b></h5>
+                                                            <h6 style=""> Duration: {{ $toDoHistory_all_content[0]->campaign_start_date }} to {{ $toDoHistory_all_content[0]->campaign_end_date }}</h6>
                                                             <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
                                                             <h6 style=""> Submission Date: 25 Feb 2020 </h6>
                                                         </div>
                                                     </div>
                                                 </div>
+                                                
                                             </div>
                                             
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;margin-top: 15px;" class="row">
-                                                <div class="col-md-12 col-sm-6 col-12">
-                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
-                                                        <div style="" class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/burger_small.png')}}" data-holder-rendered="true">
-                                                        </div>
-                                                        <div class="">
-                                                            <h5 style="color:#CE367F;"><b>Best Burger in Dhaka City?</b></h5>
-                                                            <h6 style=""> Duration: 21 - 29 May, 2020 </h6>
-                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
-                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;margin-top: 15px;" class="row">
-                                                <div class="col-md-12 col-sm-6 col-12">
-                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
-                                                        <div style="" class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/cha_small.png')}}" data-holder-rendered="true">
-                                                        </div>
-                                                        <div class="">
-                                                            <h5 style="color:#CE367F;"><b>Best Coffee in Dhaka City?</b></h5>
-                                                            <h6 style=""> Duration: 21 - 29 May, 2020 </h6>
-                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
-                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
