@@ -48,14 +48,14 @@
                             <!-- Select Items -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="campaign_id" type="text" placeholder="surveyId" class="form-control border-info placeicon fas" value="{{$surveyId}}" readonly hidden> 
+                      <input style="height: 45px;" name="campaign_id" type="text" placeholder="surveyId" class="form-control border-info placeicon fas" value="{{$surveyId}}" readonly > 
                     </div>
                 </div> 
 
                             <!-- Select Items -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="user_mobile" class="form-control border-info placeicon fas" value="{{Session::get('user_mobile')}}" readonly hidden> 
+                      <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="user_mobile" class="form-control border-info placeicon fas" value="{{Session::get('user_mobile')}}" readonly > 
                     </div>
                 </div> 
  
@@ -63,23 +63,16 @@
                 <br>
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0"> 
-                      <button type="submit" name="" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit With Participate Info</button> 
+                      <button type="submit" name="submitbutton" value="with_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit With Participate Info</button> 
+                      <p>&nbsp;</p>
+                      <button type="submit" name="submitbutton" value="without_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit Without Participate Info</button>
+                      <p>&nbsp;</p>
+                      <br>
                     </div>
                 </div>
             </form>
 
-            <form class="form-horizontal" role="form" method="POST" action="{{ url('/ParticipateAddAndAssign') }}">
-                            <!-- Select Items -->
-                            {{ csrf_field() }}
-                      <!--     <input type="" name=""> -->
-                <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0"> 
-                      
-                      <button type="submit" name="" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit Without Participate Info</button> 
-                    </div>
-                </div>
-                <br><br><br>
-            </form> 
+            
                    
          </div>
       </div>

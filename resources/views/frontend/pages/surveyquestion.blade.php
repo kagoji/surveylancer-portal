@@ -15,7 +15,7 @@
 <div style="margin-top: -70px;position: relative;border-radius: 8px;" class="container text-left ourFeatures secMarginBottom bg-white">
   <div class="row">
 
-mobile={{ $response_addParticipate->participate_mobile }}
+
 
 
 
@@ -31,27 +31,36 @@ mobile={{ $response_addParticipate->participate_mobile }}
               <h1 style="color: #CE367F;margin-left: 20px;">{{ $questionData[$counter]->question_title }}</h1>
 
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_1">
+                  <input type="radio" name="question_option_1"  value="{{ $questionData[$counter]->question_option_1 }}">
                   <label>A.&nbsp;{{ $questionData[$counter]->question_option_1 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_2">
+                  <input type="radio" name="question_option_2" value="{{ $questionData[$counter]->question_option_2 }}">
                   <label>B.&nbsp;{{ $questionData[$counter]->question_option_2 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_3">
+                  <input type="radio" name="question_option_3"  value="{{ $questionData[$counter]->question_option_3 }}">
                   <label>C.&nbsp;{{ $questionData[$counter]->question_option_3 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_4">
+                  <input type="radio" name="question_option_4" value="{{ $questionData[$counter]->question_option_4 }}">
                   <label>D.&nbsp;{{ $questionData[$counter]->question_option_4 }}</label>
                 </label>
+              <input  name="question_position" value="{{ $questionData[$counter]->question_position }}">
+              <input  name="question_answer_title" value="{{ $questionData[$counter]->question_title }}">
+              <input  name="campaign_id" value="{{ $questionData[$counter]->question_campaign_id }}">
           @endif
                 @php
                   $counter = $counter + 1;
                 
                 @endphp
-              <input type="hidden" name="participate_mobile" value="{{ $response_addParticipate->participate_mobile }}">
+
+                @if($participate_mbl==121)
+                <input  name="participate_mobile" value="{{ Session::get('user_mobile') }}">
+                @elseif($participate_mbl!=121)
+                <input  name="participate_mobile" value="{{$participate_mbl}}">
+                @endif
+
 
               <input type="hidden" name="counter" value="{{$counter}}">
               <input type="hidden" name="questionDataJson" value="{{$questionDataJson}}">

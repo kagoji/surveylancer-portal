@@ -401,6 +401,7 @@ class apiAuthController extends Controller
             curl_close($curl);
           // dd($response);
           $response_sendAns = json_decode($response);
+          $participate_mbl=$request->participate_mobile;
 
 
 
@@ -415,10 +416,10 @@ class apiAuthController extends Controller
           if($counter>= $countArray){
             $questionData = '';
             $message = "End all questions";
-            return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns'));
+            return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl'));
           }
 
-         return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','response_sendAns'));
+         return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','response_sendAns','participate_mbl'));
 
       }
 
