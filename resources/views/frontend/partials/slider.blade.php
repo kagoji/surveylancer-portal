@@ -15,7 +15,11 @@
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
                     <a href="{{route('survey')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                            
+                    @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                           
                     &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}"  style="background: none;color: #ffffff;border:1px solid #ffffff;" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                     @endif
                 </div>
             </div> <!-- Slide Two - Set the background image for this slide in the line below -->
             <div class="carousel-item" style="background-image: url('{{asset('frontend/image/filipe-de-rodrigues-JHUkH7nZvTQ-unsplash.jpg')}}')">
@@ -25,7 +29,11 @@
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
                     <a href="{{route('survey')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                            
+                    @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                           
                     &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}"  style="background: none;color: #ffffff;border:1px solid #ffffff;" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                     @endif
                 </div>
             </div> <!-- Slide Three - Set the background image for this slide in the line below -->
             <div class="carousel-item" style="background-image: url('{{asset('frontend/image/filipe-de-rodrigues-JHUkH7nZvTQ-unsplash.jpg')}}')">
@@ -35,7 +43,11 @@
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
                     <a href="{{route('survey')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                            
+                    @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                           
                     &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}"  style="background: none;color: #ffffff;border:1px solid #ffffff;" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                     @endif
                 </div>
             </div>
         </div>

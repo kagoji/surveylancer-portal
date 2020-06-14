@@ -448,6 +448,44 @@ $campaign_id = $campaign_id;
               $getParticipateQuestionAnswerInfo=$ParticipateQuestionAnswer->question_answer_info;
 
 
+              
+              ///////DETAILS (Surveyer nije E Participate)//////
+// $data_participateLancerHistoryDetails = json_encode([
+//   "accessinfo"=>[
+//     "imei_no"=>"532334",
+//     "token"=>$token_datas
+//   ],
+//   "userinfo"=>[
+//   "participate_mobile"=>$surveyer_mbl
+//   ]
+// ]);
+
+// $curl = curl_init();
+
+// curl_setopt_array($curl, array(
+//   CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getSurveyerAllContentCountdown",
+//   CURLOPT_RETURNTRANSFER => true,
+//   CURLOPT_ENCODING => "",
+//   CURLOPT_MAXREDIRS => 10,
+//   CURLOPT_TIMEOUT => 0,
+//   CURLOPT_FOLLOWLOCATION => true,
+//   CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+//   CURLOPT_CUSTOMREQUEST => "POST",
+//                         CURLOPT_POSTFIELDS =>$data_participateLancerHistoryDetails,
+//                         CURLOPT_HTTPHEADER => array(
+//                 "Content-Type: application/json",
+//                 "Authorization: Bearer ".$token_datas
+//                 ),
+//               ));
+
+// $response_Details = curl_exec($curl);
+
+// curl_close($curl);
+
+// $LancerHistoryDetails = json_decode($response_Details);
+
+// $LancerHistory_all_content=$LancerHistoryDetails->campaign_participate_info;
+
 
         return view('frontend.pages.profile',compact('profileData','toDoHistory_all_content','LancerHistory_all_content','getParticipateQuestionAnswerInfo'));
 

@@ -363,8 +363,8 @@ class apiAuthController extends Controller
               ],
               "campaigninfo"=>[
                 "campaign_id"=>$request->campaign_id,
-                "campaign_participate_longitude"=>null,
-                "campaign_participate_latitude"=>null
+                "campaign_participate_longitude"=>34432432,
+                "campaign_participate_latitude"=>34432432
               ],
               "questionanswerinfo"=>[
                 "question_position"=>$request->question_position,
@@ -380,7 +380,7 @@ class apiAuthController extends Controller
             );
 
             $curl = curl_init();
-
+//dd($data);
             curl_setopt_array($curl, array(
               CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
               CURLOPT_RETURNTRANSFER => true,
@@ -399,8 +399,10 @@ class apiAuthController extends Controller
             $response = curl_exec($curl);
 
             curl_close($curl);
-          // dd($response);
           $response_sendAns = json_decode($response);
+
+          // dd($response_sendAns);
+
           $participate_mbl=$request->participate_mobile;
 
 

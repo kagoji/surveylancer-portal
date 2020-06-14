@@ -80,7 +80,13 @@
                         @foreach($data_Telecom as $data)
 
                           <div class="col-sm-4">
+                            @if(Session::get('hasLogin')== 'Yes')
                             <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_id}}">
+                            
+
+                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            <a style="text-decoration: none;" href="{{route('surveyer_login')}}">
+                            @endif
                               <div class="sliderItem">
                                 <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
 
@@ -111,7 +117,14 @@
                         @foreach($data_Food as $data)
 
                           <div class="col-sm-4">
+                            
+                            @if(Session::get('hasLogin')== 'Yes')
                             <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_id}}">
+                            
+
+                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            <a style="text-decoration: none;" href="{{route('surveyer_login')}}">
+                            @endif
                               <div class="sliderItem">
                                 <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
 

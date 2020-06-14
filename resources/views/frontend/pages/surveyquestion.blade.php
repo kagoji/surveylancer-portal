@@ -46,9 +46,9 @@
                   <input type="radio" name="question_option_4" value="{{ $questionData[$counter]->question_option_4 }}">
                   <label>D.&nbsp;{{ $questionData[$counter]->question_option_4 }}</label>
                 </label>
-              <input  name="question_position" value="{{ $questionData[$counter]->question_position }}">
-              <input  name="question_answer_title" value="{{ $questionData[$counter]->question_title }}">
-              <input  name="campaign_id" value="{{ $questionData[$counter]->question_campaign_id }}">
+              <input type="hidden"  name="question_position" value="{{ $questionData[$counter]->question_position }}">
+              <input type="hidden"  name="question_answer_title" value="{{ $questionData[$counter]->question_title }}">
+              <input type="hidden"  name="campaign_id" value="{{ $questionData[$counter]->question_campaign_id }}">
           @endif
                 @php
                   $counter = $counter + 1;
@@ -56,9 +56,9 @@
                 @endphp
 
                 @if($participate_mbl==121)
-                <input  name="participate_mobile" value="{{ Session::get('user_mobile') }}">
+                <input type="hidden"  name="participate_mobile" value="{{ Session::get('user_mobile') }}">
                 @elseif($participate_mbl!=121)
-                <input  name="participate_mobile" value="{{$participate_mbl}}">
+                <input type="hidden"  name="participate_mobile" value="{{$participate_mbl}}">
                 @endif
 
 
@@ -66,9 +66,11 @@
               <input type="hidden" name="questionDataJson" value="{{$questionDataJson}}">
              <input type="hidden" name="countArray" value="{{$countArray}}">
 
-              <button style="background-color: #CE367F;color: #ffffff;width: 300px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Submit&nbsp;&&nbsp;Next</button>
-            <br><br><br><br>
-        
+              @if(!isset($message))
+
+              <button style="background-color: #CE367F;color: #ffffff;width: 300px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Submit&nbsp;&&nbsp;Next</button> <br><br><br><br>
+
+              @endif   
 
         </form>
       </div>

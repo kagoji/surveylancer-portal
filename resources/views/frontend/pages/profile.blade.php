@@ -255,9 +255,9 @@
                                                             <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
                                                             <h6 style=""> Submission Date: 25 Feb 2020 </h6>
                                 
-                                <a style="text-decoration: none;" href="/surveyprofile_form/{{ $profileData->surveyer_mobile }}/{{$data[0]->campaign_id}}">
+                                <!-- <a style="text-decoration: none;" href="/surveyprofile_form/{{ $profileData->surveyer_mobile }}/{{$data[0]->campaign_id}}"> -->
                                     <button style="background: #CE367F;margin:  15px;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">View</button>
-                                </a>
+                                <!-- </a> -->
                                       <!-- The Modal -->
                                       <div class="modal fade" id="myModal">
                                         <div class="modal-dialog modal-lg">

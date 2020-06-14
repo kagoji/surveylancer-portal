@@ -16,7 +16,9 @@
 
     <div class="col-sm-6" style="background-color: #CE367F;border-top-right-radius: 13px;">
       <br>
+      <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_login')}}">
       <h3>Register as a Freelancer<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
+      </a>
     </div>
   </div>
 </div>
@@ -308,8 +310,10 @@
 
           <p style="text-align: left;">A field of applied statistics of human research surveys, survey methodology studies the sampling of individual units from a population and associated techniques of survey data collection, such as questionnaire construction and methods for improving the number and accuracy of responses to surveys.</p>
           <h6>&nbsp;</h6>
-
-          <button type="button" class="btn" style="float:left;border:2px solid #CE367F;">FREELANCER REGISTER</button>
+          
+          <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_signUp')}}">
+            <button type="button" class="btn" style="float:left;border:2px solid #CE367F;">FREELANCER REGISTER</button>
+          </a>
         </div>
 
       </div>
