@@ -23,7 +23,7 @@
                     </div>
                     <h3 class="userName">{{ $profileData->surveyer_name }}</h3>
                     <p class="phone">{{ $profileData->surveyer_mobile }}
-                        <!-- <br> {{Session::get('user_mobile')}} --></p>
+                        <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                     <div class="progress">
                         <div class="progress-bar bg-info" role="progressbar" style="width: 85%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
@@ -194,16 +194,130 @@
                                                     </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="pillsrofile" role="tabpanel" aria-labelledby="pills-profile-tab">
-                                                    <h1>Contact</h1>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Atque odio voluptatem harum libero non autem impedit animi culpa nihil ea vero expedita officia sit ex, praesentium obcaecati ducimus natus necessitatibus sint accusamus nostrum dolorum voluptatibus. Debitis omnis culpa perferendis alias quae delectus? Maiores sapiente ut molestias dolore mollitia provident, ab tempora a itaque explicabo aliquid ad nobis, quam amet quaerat, asperiores laborum nesciunt et voluptas? Magnam quidem natus aspernatur beatae eveniet nisi ea molestiae delectus, ipsum placeat, voluptatum qui reprehenderit enim. Alias facilis dicta, ipsa ea nisi sequi, beatae, distinctio et minus repellat recusandae quos officia mollitia sed voluptatum iure!
+                                                    <div class="row">
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    Mobile
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    {{ $profileData->surveyer_mobile }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    Email
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    {{ $profileData->surveyer_email }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    District
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    {{ $profileData->surveyer_district }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    Postcode
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="pillsontact" role="tabpanel" aria-labelledby="pills-contact-tab">
-                                                    <h1>Education</h1> Lorem ipsum dolor sit amet consectetur, adipisicing elit. Necessitatibus consectetur excepturi odit fugit optio, et ratione esse dolorum architecto ullam ea odio rerum illo sapiente quaerat quam minima magnam. Impedit nesciunt ab dignissimos? Dignissimos eos nulla culpa quam nostrum sed atque cupiditate mollitia inventore ex! Consequuntur, reiciendis! Ullam, ab! Eos?
+                                                    <div class="row">
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    School
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    College
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    University
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="pillswork" role="tabpanel" aria-labelledby="pills-work-tab">
-                                                    <h1>Work</h1> Lorem ipsum dolor sit amet consectetur, adipisicing elit. Necessitatibus consectetur excepturi odit fugit optio, et ratione esse dolorum architecto ullam ea odio rerum illo sapiente quaerat quam minima magnam. Impedit nesciunt ab dignissimos? Dignissimos eos nulla culpa quam nostrum sed atque cupiditate mollitia inventore ex! Consequuntur, reiciendis! Ullam, ab! Eos?
+                                                    <div class="row">
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    Company Name
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    Designation
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="pillsfamily" role="tabpanel" aria-labelledby="pills-family-tab">
-                                                    <h1>Family</h1> Lorem ipsum dolor sit amet consectetur, adipisicing elit. Necessitatibus consectetur excepturi odit fugit optio, et ratione esse dolorum architecto ullam ea odio rerum illo sapiente quaerat quam minima magnam. Impedit nesciunt ab dignissimos? Dignissimos eos nulla culpa quam nostrum sed atque cupiditate mollitia inventore ex! Consequuntur, reiciendis! Ullam, ab! Eos?
+                                                    <div class="row">
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    Family Member
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    Family details
+                                                                </div>
+                                                                <div class="form-control userInput">
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -253,7 +367,7 @@
                                                             <h5 style="color:#CE367F;"><b>{{ $data[0]->campaign_title }}</b></h5>
                                                             <h6 style=""> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
                                                             <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
-                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                                            <h6 style=""> Submission Date: {{ $data[0]->updated_at }}</h6>
                                 
                                 <!-- <a style="text-decoration: none;" href="/surveyprofile_form/{{ $profileData->surveyer_mobile }}/{{$data[0]->campaign_id}}"> -->
                                     <button style="background: #CE367F;margin:  15px;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">View</button>

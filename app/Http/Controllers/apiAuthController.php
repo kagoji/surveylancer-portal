@@ -36,7 +36,7 @@ class apiAuthController extends Controller
 
 
 
-    private function checkLogin($user_type,$mobile,$password){
+    private function checkLogin($mobile,$password){
 
 
          $tokenValues = $this->getToken();
@@ -49,7 +49,6 @@ class apiAuthController extends Controller
             "userinfo"  =>  array(   
             "user_mobile" => $mobile, 
             "password" => $password, 
-            "user_role" => $user_type, 
            )));
 
         $curl = curl_init();
@@ -73,6 +72,7 @@ class apiAuthController extends Controller
         $response = curl_exec($curl);
 
         curl_close($curl);
+        //dd($response);
         return $response;
 
     }
@@ -88,8 +88,11 @@ class apiAuthController extends Controller
         $mobile = $request->mobile;
         $password = $request->password;
 
-       $loginValRaw = $this->checkLogin($user_type,$mobile,$password);
+       $loginValRaw = $this->checkLogin($mobile,$password);
        $loginVal = json_decode($loginValRaw);
+       
+       $user_role=$loginVal->logininfo->user_role;
+       //dd($user_role);
       
        if(property_exists($loginVal,'success')){
         $user = json_encode(array(
@@ -110,7 +113,7 @@ class apiAuthController extends Controller
             Session::put('surveyer_id',$loginData->surveyer_id);
             Session::put('requester_id',$loginData->requester_id);
 
-        return redirect("surveyprofile_form/$mobile/1");
+        return redirect("surveyprofile_form/$mobile/$user_role");
             // return \Redirect::route('surveyprofile_form/', ['surveyer_mobile'=>$mobile]);
        }
        elseif(property_exists($loginVal,'errors')){
@@ -204,7 +207,7 @@ class apiAuthController extends Controller
                 Session::put('name',$signUpData->surveyer_name);
                 Session::put('user_mobile',$signUpData->surveyer_mobile);
                 Session::put('email',$signUpData->surveyer_email);
-              return redirect('profile');
+              return redirect('surveyer_login');
           }
 
           if(property_exists($response_signup,'errors')){

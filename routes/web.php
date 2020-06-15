@@ -22,7 +22,7 @@ Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign')
 
 // Route::get('/surveyquestion_form/{survey_id}','HomeController@surveyquestion_form');
 
-Route::get('/surveyprofile_form/{surveyer_mobile}/{campaign_id}','HomeController@surveyprofile_form');
+Route::get('/surveyprofile_form/{surveyer_mobile}/{user_role}','HomeController@surveyprofile_form');
 
 
 Route::get('news','HomeController@news_index')->name('news');

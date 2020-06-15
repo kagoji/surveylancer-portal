@@ -40,13 +40,14 @@
             <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
                             <!-- Select Items -->
                             {{ csrf_field() }}
-                <div class="form-group row justify-content-center px-3">
+                <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <select class="selectpicker form-control" name="user_type" data-live-search="true" required="">
                         <option data-tokens="ketchup mustard" value="surveyer">Surveyer</option>
+                        <option data-tokens="ketchup mustard" value="surveyer">Participate</option>
                       </select>
                     </div>
-                </div>  
+                </div> -->  
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
