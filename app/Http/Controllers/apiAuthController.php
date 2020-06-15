@@ -207,7 +207,7 @@ class apiAuthController extends Controller
                 Session::put('name',$signUpData->surveyer_name);
                 Session::put('user_mobile',$signUpData->surveyer_mobile);
                 Session::put('email',$signUpData->surveyer_email);
-              return redirect('surveyer_login');
+              return redirect('home');
           }
 
           if(property_exists($response_signup,'errors')){

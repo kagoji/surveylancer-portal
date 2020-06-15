@@ -290,7 +290,7 @@ if ($user_role=='surveyer') {
       $surveyer_mbl = $id;
       // dd($survey_id);
 
-            $data = json_encode([
+            $dataSurveyer = json_encode([
                 "accessinfo"=>[
                   "imei_no"=>"532334",
                   "token"=>$token_datas
@@ -311,7 +311,7 @@ if ($user_role=='surveyer') {
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => "POST",
-            CURLOPT_POSTFIELDS =>$data,
+            CURLOPT_POSTFIELDS =>$dataSurveyer,
             CURLOPT_HTTPHEADER => array(
                 "Content-Type: application/json",
                 "Authorization: Bearer ".$token_datas
@@ -325,55 +325,11 @@ if ($user_role=='surveyer') {
 
         $profileData=$questionDatas->surveyerinfo;
          //dd($questionDatas);
-}
 
-if ($user_role=='participate') {
-  //dd(21);
-
-///////////////////Participate Profile Section//////////////////
-      $participate_mbl = $id;
-      // dd($survey_id);
-
-            $data = json_encode([
-                "accessinfo"=>[
-                  "imei_no"=>"532334",
-                  "token"=>$token_datas
-                ],
-                "userinfo"=>[
-                "participate_mobile"=>$participate_mbl
-                ]
-              ]);
-
-            $curl = curl_init();
-
-            curl_setopt_array($curl, array(
-            CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateInfo",
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => "",
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "POST",
-            CURLOPT_POSTFIELDS =>$data,
-            CURLOPT_HTTPHEADER => array(
-                "Content-Type: application/json",
-                "Authorization: Bearer ".$token_datas
-                ),
-              ));
-
-        $response_participate = curl_exec($curl);
-
-        curl_close($curl);
-        $profile_participate_Datas = json_decode($response_participate);
-
-        $profileData=$profile_participate_Datas->participateinfo;
-         //dd($questionDatas);
-}
-        ///////////////////TO DO(nije participate add kore)
+                ///////////////////TO DO(nije participate add kore)
         ///////////History
 
-
+//dd($id);
             $data_toDoHistory = json_encode([
                 "accessinfo"=>[
                   "imei_no"=>"532334",
@@ -408,7 +364,53 @@ if ($user_role=='participate') {
               $toDoHistory = json_decode($response_toDoHistory);
 
               $toDoHistory_all_content=$toDoHistory->all_content;
-              //dd($toDoHistory_all_content->campaign_name);
+              //dd($toDoHistory);
+}
+
+if ($user_role=='participate') {
+  //dd(21);
+
+///////////////////Participate Profile Section//////////////////
+      $participate_mbl = $id;
+      // dd($survey_id);
+
+            $dataParticipate = json_encode([
+                "accessinfo"=>[
+                  "imei_no"=>"532334",
+                  "token"=>$token_datas
+                ],
+                "userinfo"=>[
+                "participate_mobile"=>$participate_mbl
+                ]
+              ]);
+
+            $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+            CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateInfo",
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "POST",
+            CURLOPT_POSTFIELDS =>$dataParticipate,
+            CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+        $response_participate = curl_exec($curl);
+
+        curl_close($curl);
+        $profile_participate_Datas = json_decode($response_participate);
+
+        $profileData=$profile_participate_Datas->participateinfo;
+         //dd($profile_participate_Datas);
+}
+
 
         ///////////////////TO Lancer(Participate)
         ///////////History

@@ -50,7 +50,7 @@
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas" required=""> 
                     </div>
                 </div> 
                             <!-- Password Input -->
@@ -80,17 +80,17 @@
                     </div>
                 </div> 
                             <!-- Password Input -->
-                <div class="form-group row justify-content-center px-3">
+                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="surveyer_district" type="text" placeholder="Distic" class="form-control border-info fas"> 
                     </div>
                 </div>
-                            <!-- Select Items -->
+
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="surveyer_post_code" type="text" placeholder="Postalcode" class="form-control border-info placeicon fas"> 
                     </div>
-                </div> 
+                </div>  
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
@@ -98,11 +98,11 @@
                     </div>
                 </div> 
                             <!-- Password Input -->
-                <div class="form-group row justify-content-center px-3">
+                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="surveyer_nid" type="text" placeholder="NID" class="form-control border-info fas"> 
                     </div>
-                </div>
+                </div> 
                             <!-- Select Items -->
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
@@ -134,11 +134,17 @@
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_occupation" type="text" placeholder="Occupation" class="form-control border-info fas"> 
+                      <!-- <input style="height: 45px;" name="surveyer_occupation" type="text" placeholder="Occupation" class="form-control border-info fas">  -->
+                      <select name="surveyer_occupation" id="cars" class="form-control border-info fas">
+                          <option value="">Occupation</option>
+                          <option value="Student">Student</option>
+                          <option value="Work">Service Holder</option>
+                          <option value="Business">Business</option>
+                      </select>
                     </div>
                 </div>
                             <!-- Select Items -->
-                 <div class="form-group row justify-content-center px-3">
+                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="surveyer_zone" type="text" placeholder="Zone" class="form-control border-info placeicon fas"> 
                     </div>
@@ -146,7 +152,7 @@
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="password" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas"> 
+                      <input style="height: 45px;" name="password" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas" required=""> 
                     </div>
                 </div> 
                           <!-- CheckBox Forgot Password-->

@@ -3,7 +3,32 @@
 @section('content')
 <!-- Page Content -->
 
-
+@php
+    
+    if(Session::get('user_role')=='surveyer'){
+        $profile_image=$profileData->surveyer_profile_image;
+        $profile_name=$profileData->surveyer_name;
+        $profile_mobile=$profileData->surveyer_mobile;
+        $profile_gender=$profileData->participate_gender;
+        $profile_age=$profileData->participate_age;
+        $profile_religion=$profileData->participate_religion;
+        $profile_occupation=$profileData->participate_occupation;
+        $profile_email=$profileData->surveyer_email;
+        $profile_district=$profileData->surveyer_district;
+    }    
+    if(Session::get('user_role')=='participate'){
+        $profile_image=$profileData->participate_profile_image;
+        $profile_name=$profileData->participate_name;
+        $profile_mobile=$profileData->participate_mobile;
+        $profile_gender=$profileData->participate_gender;
+        $profile_age=$profileData->participate_age;
+        $profile_religion=$profileData->participate_religion;
+        $profile_occupation=$profileData->participate_occupation;
+        $profile_email=$profileData->participate_email;
+        $profile_district=$profileData->participate_district;
+    }
+ 
+@endphp
 <!-- class="profileMainContent" -->
 <div class="rewardsContent">
     <div class="container-fluid">
@@ -12,8 +37,8 @@
                 <div class="progileInfo">
                     <div class="profileImg">
                         <div class="imgBox">
-                            @if($profileData->surveyer_profile_image)
-                            <img src="{{ $profileData->surveyer_profile_image }}" alt="img">
+                            @if($profile_image)
+                            <img src="{{ $profile_image }}" alt="img">
                             @endif
                             <label for="uploadImg" class="uploadImg">
                                 <i class="fa fa-camera"></i>
@@ -21,8 +46,8 @@
                             </label>
                         </div>
                     </div>
-                    <h3 class="userName">{{ $profileData->surveyer_name }}</h3>
-                    <p class="phone">{{ $profileData->surveyer_mobile }}
+                    <h3 class="userName">{{ $profile_name }}</h3>
+                    <p class="phone">{{ $profile_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                     <div class="progress">
                         <div class="progress-bar bg-info" role="progressbar" style="width: 85%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
@@ -117,7 +142,7 @@
                                                                     Name
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    {{ $profileData->surveyer_name }}
+                                                                    {{ $profile_name }}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -127,10 +152,11 @@
                                                                     Gender
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    {{ $profileData->participate_gender }}
+                                                                    {{ $profile_gender }}
                                                                 </div>
                                                             </div>
                                                         </div>
+
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
@@ -157,7 +183,7 @@
                                                                     Age
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    {{ $profileData->participate_age }}
+                                                                    {{ $profile_age }}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -167,17 +193,18 @@
                                                                     Religion
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    {{ $profileData->participate_religion }}
+                                                                    {{ $profile_religion }}
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                        
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Job
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    {{ $profileData->participate_occupation }}
+                                                                    {{ $profile_occupation }}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -201,17 +228,18 @@
                                                                     Mobile
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    {{ $profileData->surveyer_mobile }}
+                                                                    {{ $profile_mobile }}
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                        
                                                         <div class="col-md-6 col-sm-6 col-12">
                                                             <div class="formInfo d-flex align-items-center">
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Email
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    {{ $profileData->surveyer_email }}
+                                                                    {{ $profile_email }}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -221,7 +249,7 @@
                                                                     District
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    {{ $profileData->surveyer_district }}
+                                                                    {{ $profile_district }}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -231,7 +259,7 @@
                                                                     Postcode
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    
+                                                                    1234
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -245,7 +273,7 @@
                                                                     School
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    
+                                                                    Dhanmondi School
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -255,7 +283,7 @@
                                                                     College
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    
+                                                                    Dhanmondi College
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -265,7 +293,7 @@
                                                                     University
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    
+                                                                    Dhaka University
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -279,7 +307,7 @@
                                                                     Company Name
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    
+                                                                    Survey Lancer
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -289,7 +317,7 @@
                                                                     Designation
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    
+                                                                    Surveyer
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -303,7 +331,7 @@
                                                                     Family Member
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    
+                                                                    5
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -313,7 +341,7 @@
                                                                     Family details
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    
+                                                                    none
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -328,6 +356,9 @@
                                 <div class="historyInfoContent">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+                                            @php
+                                             if(Session::get('user_role')=='surveyer'){
+                                            @endphp
                                             @foreach($toDoHistory_all_content as $data[0])
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
                                                 <div class="col-md-12 col-sm-6 col-12">
@@ -346,6 +377,11 @@
                                             </div>
                                             <br>
                                                 @endforeach
+
+                                                @php
+
+                                            }
+                                            @endphp
                                             
                                         </div>
                                     </div>
@@ -369,40 +405,43 @@
                                                             <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
                                                             <h6 style=""> Submission Date: {{ $data[0]->updated_at }}</h6>
                                 
-                                <!-- <a style="text-decoration: none;" href="/surveyprofile_form/{{ $profileData->surveyer_mobile }}/{{$data[0]->campaign_id}}"> -->
-                                    <button style="background: #CE367F;margin:  15px;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">View</button>
-                                <!-- </a> -->
+                                
+                                    <!-- <button style="background: #CE367F;margin:  15px;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">View</button> -->
                                       <!-- The Modal -->
-                                      <div class="modal fade" id="myModal">
-                                        <div class="modal-dialog modal-lg">
-                                          <div class="modal-content">
-                                          
-                                            <!-- Modal Header -->
-                                            <div class="modal-header">
-                                              <h4 class="modal-title">Modal Heading</h4>
-                                              <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                            </div>
-                                            
-                                            <!-- Modal body -->
-                                            <div class="modal-body">
-                                              <!--  -->
-                                            </div>
-                                            
-                                            <!-- Modal footer -->
-                                            <div class="modal-footer">
-                                              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                            </div>
-                                            
-                                          </div>
-                                        </div>
-                                      </div>
+                                      
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <br>
                                                 @endforeach
-                                            
+
+
+  <div id="myModal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <!-- Modal content-->
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Modal Header</h4>
+      </div>
+      <div class="modal-body">
+        <p>Some text in the modal.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script type="text/javascript">
+     $(window).load(function(){        
+   $('#myModal').modal('show');
+    }); 
+</script>
+
+
                                         </div>
                                     </div>
                                 </div>
@@ -472,5 +511,7 @@
         </div>
     </div>
 </div>
+
+
 
 @endsection
