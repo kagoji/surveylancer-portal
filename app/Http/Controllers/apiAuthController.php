@@ -91,7 +91,6 @@ class apiAuthController extends Controller
        $loginValRaw = $this->checkLogin($mobile,$password);
        $loginVal = json_decode($loginValRaw);
        
-       $user_role=$loginVal->logininfo->user_role;
        //dd($user_role);
       
        if(property_exists($loginVal,'success')){
@@ -100,6 +99,7 @@ class apiAuthController extends Controller
            "mobile"  =>  $mobile 
            ));
        // dd($user);
+       $user_role=$loginVal->logininfo->user_role;
         // Auth::login($user);
         $loginData = $loginVal->logininfo; 
             Session::put('hasLogin','Yes');
@@ -156,67 +156,244 @@ class apiAuthController extends Controller
          $token_datas=$token_data->token;
 
           //dd($user_type,$mobile,$password);
-          $data = json_encode(array(
-              "userinfo"  =>  array(   
-              "surveyer_name" => $request->surveyer_name, 
-              "surveyer_mobile" => $request->surveyer_mobile, 
-              "surveyer_email" => $request->surveyer_email, 
-              "surveyer_age" => $request->surveyer_age, 
-              "surveyer_join_date" => $request->surveyer_join_date, 
-              "surveyer_district" => $request->surveyer_district, 
-              "surveyer_post_code" => $request->surveyer_post_code, 
-              "surveyer_address" => $request->surveyer_address, 
-              "surveyer_nid" => $request->surveyer_nid, 
-              "surveyer_gender" => $request->surveyer_gender, 
-              "surveyer_religion" => $request->surveyer_religion, 
-              "surveyer_occupation" => $request->surveyer_occupation, 
-              "surveyer_zone" => $request->surveyer_zone, 
-              "password" => $request->password, 
-           )));
+          if ($request->surveyer_type=='surveyer') {
+              $data = json_encode(array(
+                  "userinfo"  =>  array(   
+                  "surveyer_name" => $request->surveyer_name, 
+                  "surveyer_mobile" => $request->surveyer_mobile, 
+                  "surveyer_email" => $request->surveyer_email, 
+                  "surveyer_age" => $request->surveyer_age, 
+                  "surveyer_join_date" => $request->surveyer_join_date, 
+                  "surveyer_district" => $request->surveyer_district, 
+                  "surveyer_post_code" => $request->surveyer_post_code, 
+                  "surveyer_address" => $request->surveyer_address, 
+                  "surveyer_nid" => $request->surveyer_nid, 
+                  "surveyer_gender" => $request->surveyer_gender, 
+                  "surveyer_religion" => $request->surveyer_religion, 
+                  "surveyer_occupation" => $request->surveyer_occupation, 
+                  "surveyer_zone" => $request->surveyer_zone, 
+                  "password" => $request->password, 
+               )));
 
 
-            $curl = curl_init();
+                $curl = curl_init();
 
-          curl_setopt_array($curl, array(
-          CURLOPT_URL => "http://cms.surveylancer.com/api/v2/surveyerRegistration",
-          CURLOPT_RETURNTRANSFER => true,
-          CURLOPT_ENCODING => "",
-          CURLOPT_MAXREDIRS => 10,
-          CURLOPT_TIMEOUT => 0,
-          CURLOPT_FOLLOWLOCATION => true,
-          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-          CURLOPT_CUSTOMREQUEST => "POST",
-          CURLOPT_POSTFIELDS =>$data,
-          CURLOPT_HTTPHEADER => array(
-            "Content-Type: application/json",
-            "Authorization: Bearer ".$token_datas
-            ),
-          ));
+              curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/surveyerRegistration",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
 
-          $response = curl_exec($curl);
+              $response = curl_exec($curl);
 
-          curl_close($curl);
-          // dd($response);
-          $response_signup = json_decode($response);
+              curl_close($curl);
+              // dd($response);
+              $response_signup = json_decode($response);
 
-          if(property_exists($response_signup,'surveyerinfo')){
+              if(property_exists($response_signup,'surveyerinfo')){
+
+                
+                $signUpData = $response_signup->surveyerinfo; 
+                    Session::put('hasLogin','Yes');
+                    // Session::put('name',$signUpData->surveyer_name);
+                    // Session::put('user_mobile',$signUpData->surveyer_mobile);
+                    // Session::put('email',$signUpData->surveyer_email);
+                  return redirect('surveyer_login');
+              }
+
+              if(property_exists($response_signup,'errors')){
+        
+                  Session::flash('conf_msg','Invalid Sign Up');
+                  return redirect('surveyer_signUp');
+              }
+          }
+        
+          if ($request->surveyer_type=='participate') {
+            //dd(456);
+                $data_participate_registration = json_encode(array(
+                  "userinfo"  =>  array(   
+                  "participate_name" => $request->surveyer_name, 
+                  "participate_mobile" => $request->surveyer_mobile, 
+                  "participate_email" => $request->surveyer_email, 
+                  "participate_age" => $request->surveyer_age, 
+                  "participate_join_date" => $request->surveyer_join_date, 
+                  "participate_district" => $request->surveyer_district, 
+                  "participate_post_code" => $request->surveyer_post_code, 
+                  "participate_address" => $request->surveyer_address, 
+                  "participate_nid" => $request->surveyer_nid, 
+                  "participate_gender" => $request->surveyer_gender, 
+                  "participate_religion" => $request->surveyer_religion, 
+                  "participate_occupation" => $request->surveyer_occupation, 
+                  "participate_zone" => $request->surveyer_zone, 
+                  "password" => $request->password, 
+               )));
+
+
+                $curl = curl_init();
+
+              curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateRegistration",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_participate_registration,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+              $response_participate_registration = curl_exec($curl);
+
+              curl_close($curl);
+              // dd($response);
+              $response_participate_signup = json_decode($response_participate_registration);
+
+              if(property_exists($response_participate_signup,'participateinfo')){
+
+                
+                // $signUpData = $response_signup->participateinfo; 
+                //     Session::put('hasLogin','Yes');
+                //     Session::put('name',$signUpData->participate_name);
+                //     Session::put('user_mobile',$signUpData->participate_mobile);
+                //     Session::put('email',$signUpData->participate_email);
+                  return redirect("surveyer_login");
+              }
+
+              if(property_exists($response_participate_signup,'errors')){
+        
+                  Session::flash('conf_msg','Invalid Sign Up');
+                  return redirect('surveyer_signUp');
+              }
+
+          }
+
+
+      }
+
+
+
+    public function profileUpdate(Request $request){
+      
+//dd(k);
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+         $mobile=$request->surveyer_mobile;
+         $user_role=$request->surveyer_type;
+
+          //dd($user_role,$mobile);
+          if ($request->surveyer_type=='surveyer') {
+              $data_surv = json_encode(array(
+                  "userinfo"  =>  array(   
+                  "surveyer_name" => $request->surveyer_name, 
+                  "surveyer_mobile" => $request->surveyer_mobile, 
+                  "surveyer_email" => $request->surveyer_email, 
+                  "surveyer_age" => $request->surveyer_age, 
+                  "surveyer_district" => $request->surveyer_district, 
+                  "surveyer_post_code" => $request->surveyer_post_code, 
+                  "surveyer_address" => $request->surveyer_address, 
+                  "surveyer_nid" => $request->surveyer_nid, 
+                  "surveyer_gender" => $request->surveyer_gender, 
+                  "surveyer_religion" => $request->surveyer_religion, 
+                  "surveyer_occupation" => $request->surveyer_occupation, 
+                  "surveyer_zone" => $request->surveyer_zone, 
+               )));
+
+//dd($data);
+                $curl = curl_init();
+
+                  curl_setopt_array($curl, array(
+                  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/surveyerUpdate",
+                  CURLOPT_RETURNTRANSFER => true,
+                  CURLOPT_ENCODING => "",
+                  CURLOPT_MAXREDIRS => 10,
+                  CURLOPT_TIMEOUT => 0,
+                  CURLOPT_FOLLOWLOCATION => true,
+                  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                  CURLOPT_CUSTOMREQUEST => "POST",
+                    CURLOPT_POSTFIELDS =>$data_surv,
+                    CURLOPT_HTTPHEADER => array(
+                      "Content-Type: application/json",
+                      "Authorization: Bearer ".$token_datas
+                      ),
+                    ));
+
+                $response_surv_profile = curl_exec($curl);
+
+                curl_close($curl);
+
+              // dd($response);
+              $result_response_surv_profile = json_decode($response_surv_profile);
+              //dd($data_surv);
+
+          }
+        
+          if ($request->surveyer_type=='participate') {
+            //dd(456);
+                $data_participate_registration = json_encode(array(
+                  "userinfo"  =>  array(   
+                  "participate_name" => $request->surveyer_name, 
+                  "participate_mobile" => $request->surveyer_mobile, 
+                  "participate_email" => $request->surveyer_email, 
+                  "participate_age" => $request->surveyer_age, 
+                  "participate_district" => $request->surveyer_district, 
+                  "participate_post_code" => $request->surveyer_post_code, 
+                  "participate_address" => $request->surveyer_address, 
+                  "participate_nid" => $request->surveyer_nid, 
+                  "participate_gender" => $request->surveyer_gender, 
+                  "participate_religion" => $request->surveyer_religion, 
+                  "participate_occupation" => $request->surveyer_occupation, 
+                  "participate_zone" => $request->surveyer_zone, 
+               )));
+
+
+                $curl = curl_init();
+
+              curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateProfileUpdate",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_participate_registration,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+              $response_participate_registration = curl_exec($curl);
+
+              curl_close($curl);
+              // dd($response);
+              $result_participate_signup = json_decode($response_participate_registration);
+              //dd($result_participate_signup);
 
             
-            $signUpData = $response_signup->surveyerinfo; 
-                Session::put('hasLogin','Yes');
-                Session::put('name',$signUpData->surveyer_name);
-                Session::put('user_mobile',$signUpData->surveyer_mobile);
-                Session::put('email',$signUpData->surveyer_email);
-              return redirect('home');
-          }
-
-          if(property_exists($response_signup,'errors')){
-    
-              Session::flash('conf_msg','Invalid Sign Up');
-              return redirect('surveyer_signUp');
           }
 
 
+        return redirect("surveyprofile_form/$mobile/$user_role");
       }
 
 

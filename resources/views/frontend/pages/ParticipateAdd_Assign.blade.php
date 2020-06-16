@@ -68,12 +68,22 @@
                       @endphp
                       <button type="submit" name="submitbutton" value="with_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit With Participate Info</button> 
                       <p>&nbsp;</p>
-                      @php
-                        }
-                      @endphp
+                      
                       <button type="submit" name="submitbutton" value="without_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit Without Participate Info</button>
                       <p>&nbsp;</p>
-                      <br>
+                      <br>@php
+                        }
+                      @endphp
+
+                      @php
+                        if(Session::get('user_role')!='surveyer'){
+                      @endphp
+                      
+                      <button type="submit" name="submitbutton" value="without_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit</button>
+                      <p>&nbsp;</p>
+                      <br>@php
+                        }
+                      @endphp
                     </div>
                 </div>
             </form>

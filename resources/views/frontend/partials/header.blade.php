@@ -22,9 +22,9 @@
 
               @if(Session::get('hasLogin')== 'Yes')
                   <!-- {{$mbl=Session::get('user_mobile')}} -->
-                  <!-- {{$user_role=Session::get('user_role')}} -->
+                  <!-- {{$typ=$user_role=Session::get('user_role')}} -->
                   <!-- {{$campaign_id=1}} -->
-              <li class="nav-item"> <a href='{{url("surveyprofile_form/$mbl/$user_role")}}' class="nav-lin"><span class="{{ Request::is("surveyprofile_form/$mbl/$campaign_id") ? 'menus_itm_highlight' : '' }}">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href='{{url("surveyprofile_form/$mbl/$user_role")}}' class="nav-lin"><span class="{{ Request::is("surveyprofile_form/$mbl/$typ") ? 'menus_itm_highlight' : '' }}">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
               @endif
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)

@@ -46,6 +46,7 @@ Route::get('category_count','apiAuthController@category_count');
 Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo');
 // Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo');
 Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQuestionAnswerStore');
+Route::POST('profileUpdate','apiAuthController@profileUpdate');
 
 
 

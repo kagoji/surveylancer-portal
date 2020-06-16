@@ -15,6 +15,10 @@
         $profile_occupation=$profileData->participate_occupation;
         $profile_email=$profileData->surveyer_email;
         $profile_district=$profileData->surveyer_district;
+        $profile_nid=$profileData->surveyer_nid;
+        $profile_post_code=$profileData->surveyer_post_code;
+        $profile_address=$profileData->surveyer_address;
+        $profile_zone=$profileData->surveyer_zone;
     }    
     if(Session::get('user_role')=='participate'){
         $profile_image=$profileData->participate_profile_image;
@@ -26,6 +30,10 @@
         $profile_occupation=$profileData->participate_occupation;
         $profile_email=$profileData->participate_email;
         $profile_district=$profileData->participate_district;
+        $profile_nid=$profileData->participate_nid;
+        $profile_post_code=$profileData->participate_post_code;
+        $profile_address=$profileData->participate_address;
+        $profile_zone=$profileData->participate_zone;
     }
  
 @endphp
@@ -58,11 +66,18 @@
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="far fa-user-circle"></i> Profile</a>
                             </li>
+                             @php
+                                if(Session::get('user_role')=='surveyer'){
+                            @endphp
+
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link" id="pills-history-tab" data-toggle="pill" href="#pills-history" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-history"></i> History-ToDo</a>
                             </li>
+                            @php
+                                }
+                            @endphp
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> History-Lancer</a>
+                                <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> History</a>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link" id="pills-notification-tab" data-toggle="pill" href="#pills-notification" role="tab" aria-controls="pills-contact" aria-selected="false"><i class="fas fa-bell"></i> Notification</a>
@@ -76,6 +91,8 @@
                     <div class="userTabMainContent">
                         <div class="tab-content" id="pills-tabContent">
                             <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+                                <form class="form-horizontal" role="form" method="POST" action="{{ url('profileUpdate') }}">
+                                            {{ csrf_field() }}
                                 <div class="historyTabContent">
                                     <div class="userTabInfo">
                                         <div class="infoTab">
@@ -134,6 +151,9 @@
                                         </div>
                                         <div class="historyInfoContent">
                                             <div class="tab-content" id="pills-tabContent">
+
+                                            <input type="hidden" name="surveyer_type" value="{{Session::get('user_role')}}">
+
                                                 <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                                     <div class="row">
                                                         <div class="col-md-6 col-sm-6 col-12">
@@ -141,8 +161,9 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Name
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    {{ $profile_name }}
+                                                                <!-- aita nicher class form-control userInput -->
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ $profile_name }}"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -151,8 +172,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Gender
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    {{ $profile_gender }}
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -162,8 +183,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Blood
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    AB+
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value="AB+"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -172,8 +193,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Nation
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    Bangladesh
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_nation" type="text" class="form-control border-info placeicon fas" value="Bangladesh"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -182,8 +203,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Age
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    {{ $profile_age }}
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -192,8 +213,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Religion
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    {{ $profile_religion }}
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}">
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -203,8 +224,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Job
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    {{ $profile_occupation }}
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -213,11 +234,12 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     NID
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    4170321654
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ $profile_nid }}"> 
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                         
                                                     </div>
                                                 </div>
                                                 <div class="tab-pane fade" id="pillsrofile" role="tabpanel" aria-labelledby="pills-profile-tab">
@@ -227,8 +249,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Mobile
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    {{ $profile_mobile }}
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_mobile" type="text" class="form-control border-info placeicon fas" value="{{ $profile_mobile }}" readonly> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -238,8 +260,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Email
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    {{ $profile_email }}
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_email" type="text" class="form-control border-info placeicon fas" value="{{ $profile_email }}">
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -248,8 +270,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     District
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    {{ $profile_district }}
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_district" type="text" class="form-control border-info placeicon fas"  value="{{ $profile_district }}"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -258,8 +280,28 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Postcode
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    1234
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas"  value="{{ $profile_post_code }}"> 
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    Address
+                                                                </div>
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_address" type="text" class="form-control border-info placeicon fas"  value="{{ $profile_address }}"> 
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="formInfo d-flex align-items-center">
+                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    Zone
+                                                                </div>
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_zone" type="text" class="form-control border-info placeicon fas"  value="{{ $profile_zone }}"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -273,7 +315,7 @@
                                                                     School
                                                                 </div>
                                                                 <div class="form-control userInput">
-                                                                    Dhanmondi School
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_school" type="text" class="form-control border-info placeicon fas"  value="Dhanmondi School"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -282,8 +324,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     College
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    Dhanmondi College
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="Dhanmondi College"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -292,8 +334,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     University
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    Dhaka University
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="Dhaka University"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -306,8 +348,9 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Company Name
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    Survey Lancer
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="Survey Lancer"> 
+                                                                    
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -316,8 +359,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Designation
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    Surveyer
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="Surveyer"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -330,8 +373,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Family Member
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    5
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas"  value="5"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -340,8 +383,8 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     Family details
                                                                 </div>
-                                                                <div class="form-control userInput">
-                                                                    none
+                                                                <div class="">
+                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="none"> 
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -351,14 +394,17 @@
                                         </div>
                                     </div>
                                 </div>
+                                <button type="submit" name="" style="background-color: #CE367F;color: #ffffff;height: 45px;" class="btn  form-control border-info placeicon">Update Profile</button>
+                                            </form>
                             </div>
                             <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab">
                                 <div class="historyInfoContent">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                             @php
-                                             if(Session::get('user_role')=='surveyer'){
+                                             if(Session::get('user_role')=='surveyer' && $toDoHistory_all_content!=''){
                                             @endphp
+                                            
                                             @foreach($toDoHistory_all_content as $data[0])
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
                                                 <div class="col-md-12 col-sm-6 col-12">
@@ -392,6 +438,10 @@
                                 <div class="historyInfoContent">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+                                            @php
+                                             if($LancerHistory_all_content!='There are no participate campaign info'){
+                                            @endphp
+
                                             @foreach($LancerHistory_all_content as $data[0])
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
                                                 <div class="col-md-12 col-sm-6 col-12">
@@ -415,6 +465,10 @@
                                             </div>
                                             <br>
                                                 @endforeach
+                                                
+                                                @php
+                                                    }
+                                                @endphp
 
 
   <div id="myModal" class="modal fade" role="dialog">

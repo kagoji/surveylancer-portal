@@ -450,7 +450,7 @@ if ($user_role=='participate') {
               $LancerHistory = json_decode($response_LancerHistory);
 
               $LancerHistory_all_content=$LancerHistory->campaign_participate_info;
-              //dd($toDoHistory_all_content->campaign_name);
+              //dd($LancerHistory_all_content);
 
         
 
