@@ -19,6 +19,7 @@
         $profile_post_code=$profileData->surveyer_post_code;
         $profile_address=$profileData->surveyer_address;
         $profile_zone=$profileData->surveyer_zone;
+
     }    
     if(Session::get('user_role')=='participate'){
         $profile_image=$profileData->participate_profile_image;
@@ -36,6 +37,22 @@
         $profile_zone=$profileData->participate_zone;
     }
  
+
+            if($profile_image) $point1=7;else{$point1=0;}
+            if($profile_name) $point2=10;else{$point2=0;}
+            if($profile_mobile) $point3=10;else{$point3=0;}
+            if($profile_gender) $point4=7;else{$point4=0;}
+            if($profile_age) $point5=7;else{$point5=0;}
+            if($profile_religion) $point6=7;else{$point6=0;}
+            if($profile_occupation) $point7=7;else{$point7=0;}
+            if($profile_email) $point8=10;else{$point8=0;}
+            if($profile_district) $point9=7;else{$point9=0;}
+            if($profile_nid) $point10=7;else{$point10=0;}
+            if($profile_post_code) $point11=7;else{$point11=0;}
+            if($profile_address) $point12=7;else{$point12=0;}
+            if($profile_zone) $point13=7;else{$point13=0;}
+
+            $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$point9+$point10+$point11+$point12+$point13;
 @endphp
 <!-- class="profileMainContent" -->
 <div class="rewardsContent">
@@ -58,9 +75,9 @@
                     <p class="phone">{{ $profile_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                     <div class="progress">
-                        <div class="progress-bar bg-info" role="progressbar" style="width: 85%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="progress-bar bg-info" role="progressbar" style="width: @php echo $totalPoint @endphp%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
-                    <p class="proComplete">Profile Complete 85%</p>
+                    <p class="proComplete">Profile Complete @php echo $totalPoint @endphp %</p>
                     <div class="userInfoTab">
                         <ul class="nav nav-pills" id="pills-tab" role="tablist">
                             <li class="nav-item" role="presentation">
@@ -314,7 +331,7 @@
                                                                 <div style="width: 140px;text-align:center;" class="inputLabel">
                                                                     School
                                                                 </div>
-                                                                <div class="form-control userInput">
+                                                                <div class="">
                                                                     <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_school" type="text" class="form-control border-info placeicon fas"  value="Dhanmondi School"> 
                                                                 </div>
                                                             </div>
@@ -454,9 +471,10 @@
                                                             <h6 style=""> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
                                                             <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
                                                             <h6 style=""> Submission Date: {{ $data[0]->updated_at }}</h6>
+                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->category_id}}" class="btn myModalBtn" id="myBtn">View Details</button>
                                 
                                 
-                                    <!-- <button style="background: #CE367F;margin:  15px;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">View</button> -->
+                                     
                                       <!-- The Modal -->
                                       
                                                         </div>
@@ -464,36 +482,40 @@
                                                 </div>
                                             </div>
                                             <br>
-                                                @endforeach
-                                                
-                                                @php
-                                                    }
-                                                @endphp
 
 
-  <div id="myModal" class="modal fade" role="dialog">
-  <div class="modal-dialog">
-    <!-- Modal content-->
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal">&times;</button>
-        <h4 class="modal-title">Modal Header</h4>
+                                            @endforeach
+                                                    
+                                            @php
+                                                }
+                                            @endphp
+
+
+
+
+
+
+  <!-- Modal -->
+  <div class="modal fade myModal" id="myModal" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div style="background-color: #CE367F;color: #ffffff;" class="modal-header align-items-center">
+          <button type="button" class="close " data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">History Details</h4>
+        </div>
+        <div class="modal-body">
+          <div id="show_table"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
       </div>
-      <div class="modal-body">
-        <p>Some text in the modal.</p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-      </div>
+      
     </div>
-
   </div>
-</div>
-<script type="text/javascript">
-     $(window).load(function(){        
-   $('#myModal').modal('show');
-    }); 
-</script>
+
 
 
                                         </div>
@@ -566,6 +588,37 @@
     </div>
 </div>
 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+  $(".myModalBtn").click(function(){
+   var mobile = jQuery(this).data('mobile');
+   var campain = jQuery(this).data('campain');
+
+             $.ajax({
+                    url: '/show-detailse',
+                    type: "POST",
+                    dataType: 'json',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    data: {
+                        mobile: mobile,
+                        campain: campain
+                    },
+                    success: function (response) {
+                     ///   alert('hi');
+                        $('#show_table').html(response);
+                        $(".myModal").modal();
+                    },
+                    
+                });
+
+  
+  //  $(".myModal").modal();
+  });
+});
+</script>
 
 
 @endsection

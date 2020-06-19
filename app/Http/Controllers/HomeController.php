@@ -460,6 +460,78 @@ if ($user_role=='participate') {
     }
 
 
+    public function show_detailse(Request $request){
+
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+
+      $user_mobile = $request->mobile;
+      $category_id = $request->campain;
+      // $profileData = json_decode($request->profileDataJson);
+      // $toDoHistory_all_content = json_decode($request->toDoHistory_all_contentJson);
+      // $LancerHistory_all_content = json_decode($request->LancerHistory_all_contentJson);
+      
+            $data = json_encode([
+                "accessinfo"=>[
+                  "imei_no"=>"532334",
+                  "token"=>$token_datas
+                ],
+                "userinfo"=>[
+                "participate_mobile"=>$user_mobile
+                ],
+                "campaigninfo"=>[
+                "campaign_id"=>$category_id
+                ]
+              ]);
+                    $curl = curl_init();
+
+                    curl_setopt_array($curl, array(
+                      CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateQuestionAnswerInfo",
+                      CURLOPT_RETURNTRANSFER => true,
+                      CURLOPT_ENCODING => "",
+                      CURLOPT_MAXREDIRS => 10,
+                      CURLOPT_TIMEOUT => 0,
+                      CURLOPT_FOLLOWLOCATION => true,
+                      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                      CURLOPT_CUSTOMREQUEST => "POST",
+                        CURLOPT_POSTFIELDS =>$data,
+                        CURLOPT_HTTPHEADER => array(
+                      "Content-Type: application/json",
+                      "Authorization: Bearer ".$token_datas
+                      ),
+                    ));
+
+              $response = curl_exec($curl);
+
+              curl_close($curl);
+
+               $LancerHistory_detail = json_decode($response);
+
+              $LancerHistory_details=$LancerHistory_detail->question_answer_info;
+              $LancerHistory_det=$LancerHistory_detail->campaign_info;
+              //dd($LancerHistory_det);
+
+              $temp =  strval(  view( 'table_template', compact( 'LancerHistory_details','LancerHistory_det' ) ));
+               return response()->json( $temp );
+              // return  view( 'table_template', compact( 'LancerHistory_details','LancerHistory_det' ) )->render(); ;
+
+            //  return $response;
+              // $LancerHistory_detail = json_decode($response);
+
+              // $LancerHistory_details=$LancerHistory_detail->question_answer_info;
+              // $LancerHistory_det=$LancerHistory_detail->campaign_info;
+              
+              //dd($LancerHistory_details);
+
+
+      //$apiResp = ['name'=>'fahad','age'=>16];
+      // return view('frontend.pages.profile',compact('profileData','toDoHistory_all_content','LancerHistory_all_content','LancerHistory_details','LancerHistory_det'));
+    }
+
+
 
 
     public function home(Request $request)
