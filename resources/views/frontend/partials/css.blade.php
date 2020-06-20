@@ -6,6 +6,111 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
 
 <style>
+  /*   ====================================        surveyCatagory            ==================================   */
+  .surveyCatagory {}
+
+  .surveyCatagory .container {
+    max-width: 1600px;
+  }
+
+  .surveyCatagory .survayTop {
+    margin-bottom: 70px;
+  }
+
+  .surveyCatagory .survayTop h6 {}
+
+  .surveyCatagory .survayTop h3 {}
+
+  .surveyCatagoryItem {}
+
+  .surveyCatagoryItem .itemInner {
+    display: inline-block;
+    position: relative;
+    width: 100%;
+    box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    border-radius: 20px;
+    padding: 20px 70px 70px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: all 0.5s;
+  }
+
+
+
+  .surveyCatagoryItem .itemInner:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 20px 50px 0px rgba(0, 0, 0, 0.2);
+  }
+
+  .surveyCatagoryItem .itemInner:after {
+    position: absolute;
+    content: "";
+    bottom: 0;
+    left: 0;
+    width: 150px;
+    height: 150px;
+    background: #f9d3db;
+    border-radius: 50%;
+    transform: translate(-50%, 50%);
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon {}
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon .icon {
+    position: relative;
+    padding: 0 0 20px;
+    margin-bottom: 20px;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon .icon:before {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    content: "";
+    width: 200px;
+    height: 3px;
+    background: darkgrey;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon .icon img {
+    max-width: 100px;
+    width: 100%;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon .surveyCatTitle {
+    font-size: 30px;
+    color: #5c5974;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatCount {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 30px;
+    color: #fff;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatCount:before {
+    position: absolute;
+    content: "";
+    top: -50%;
+    right: -50%;
+    width: 150px;
+    height: 150px;
+    background: #5c5974;
+    z-index: -1;
+    border-radius: 50%;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatCount h4 {
+    font-size: 30px;
+  }
+
+
+  /*   ====================================        surveyCatagory            ==================================   */
+
+
   /*  ==========================       rewardsContent       =====================  */
   .rewardsContent {
     padding: 120px 50px 50px;
@@ -1194,14 +1299,16 @@
 
   .userInputnotification {}
 
-         /*menus headers*/
-  .nav-lin{
+  /*menus headers*/
+  .nav-lin {
     padding: 8px;
   }
+
   .menus_itm li a {
-   color: #ffffff;
-   text-decoration: none;
+    color: #ffffff;
+    text-decoration: none;
   }
+
   .menus_itm_highlight {
     color: #CE367F;
   }
