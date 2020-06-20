@@ -49,6 +49,7 @@ Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQues
 Route::POST('profileUpdate','apiAuthController@profileUpdate');
 
 
+Route::post('/show-detailse','HomeController@show_detailse');
 
 Auth::routes();
 
