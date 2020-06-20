@@ -430,6 +430,22 @@
   </div>
 
 
+
+  <div class="surveyCatagoryWrap">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h6 class="text-center">SURVEY CATEGORIES</h6>
+          <h3 class="text-center" style="color: #CE367F;"><strong>ALL CATEGORIES</strong></h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
   <div class="container-fluid text-center">
     <h6>SURVEY CATEGORIES</h6>
     <h3 style="color: #CE367F;"><strong>ALL CATEGORIES</strong></h3>
