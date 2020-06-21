@@ -6,6 +6,110 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
 
 <style>
+
+
+  /*   ====================================        surveyCatagory            ==================================   */
+  .surveyCatagory {}
+
+  .surveyCatagory .container {
+    /* max-width: 1600px; */
+  }
+
+  .surveyCatagory .survayTop {
+    margin-bottom: 70px;
+  }
+
+  .surveyCatagory .survayTop h6 {}
+
+  .surveyCatagory .survayTop h3 {}
+
+  .surveyCatagoryItem {}
+
+  .surveyCatagoryItem .itemInner {
+    display: inline-block;
+    position: relative;
+    width: 100%;
+    box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    border-radius: 20px;
+    padding: 20px 50px 40px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: all 0.5s;
+  }
+
+
+
+  .surveyCatagoryItem .itemInner:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 20px 50px 0px rgba(0, 0, 0, 0.2);
+  }
+
+  .surveyCatagoryItem .itemInner:after {
+    position: absolute;
+    content: "";
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 100px;
+    background: #f9d3db;
+    border-radius: 50%;
+    transform: translate(-50%, 50%);
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon {}
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon .icon {
+    position: relative;
+    padding: 0 0 15px;
+    margin-bottom: 15px;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon .icon:before {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    content: "";
+    width: 200px;
+    height: 3px;
+    background: darkgrey;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon .icon img {
+    max-width: 65px;
+    width: 100%;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon .surveyCatTitle {
+    font-size: 24px;
+    color: #5c5974;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatCount {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 20px;
+    color: #fff;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatCount:before {
+    position: absolute;
+    content: "";
+    top: -90px;
+    right: -90px;
+    width: 180px;
+    height: 180px;
+    background: #5c5974;
+    z-index: -1;
+    border-radius: 50%;
+  }
+
+  .surveyCatagoryItem .itemInner .surveyCatCount h4 {
+    font-size: 30px;
+  }
+
+
   /*  ==========================       rewardsContent       =====================  */
   .rewardsContent {
     padding: 120px 50px 50px;
