@@ -10,7 +10,7 @@
   .surveyCatagory {}
 
   .surveyCatagory .container {
-    max-width: 1600px;
+    /* max-width: 1600px; */
   }
 
   .surveyCatagory .survayTop {
@@ -30,7 +30,7 @@
     box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);
     margin-bottom: 30px;
     border-radius: 20px;
-    padding: 20px 70px 70px;
+    padding: 20px 50px 40px;
     text-decoration: none;
     overflow: hidden;
     transition: all 0.5s;
@@ -48,8 +48,8 @@
     content: "";
     bottom: 0;
     left: 0;
-    width: 150px;
-    height: 150px;
+    width: 100px;
+    height: 100px;
     background: #f9d3db;
     border-radius: 50%;
     transform: translate(-50%, 50%);
@@ -59,8 +59,8 @@
 
   .surveyCatagoryItem .itemInner .surveyCatIcon .icon {
     position: relative;
-    padding: 0 0 20px;
-    margin-bottom: 20px;
+    padding: 0 0 15px;
+    margin-bottom: 15px;
   }
 
   .surveyCatagoryItem .itemInner .surveyCatIcon .icon:before {
@@ -74,12 +74,12 @@
   }
 
   .surveyCatagoryItem .itemInner .surveyCatIcon .icon img {
-    max-width: 100px;
+    max-width: 70px;
     width: 100%;
   }
 
   .surveyCatagoryItem .itemInner .surveyCatIcon .surveyCatTitle {
-    font-size: 30px;
+    font-size: 24px;
     color: #5c5974;
   }
 
@@ -87,17 +87,17 @@
     position: absolute;
     top: 0;
     right: 0;
-    padding: 30px;
+    padding: 20px;
     color: #fff;
   }
 
   .surveyCatagoryItem .itemInner .surveyCatCount:before {
     position: absolute;
     content: "";
-    top: -50%;
-    right: -50%;
-    width: 150px;
-    height: 150px;
+    top: -90px;
+    right: -90px;
+    width: 180px;
+    height: 180px;
     background: #5c5974;
     z-index: -1;
     border-radius: 50%;
