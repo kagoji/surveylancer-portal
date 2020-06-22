@@ -54,6 +54,32 @@
 
             $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$point9+$point10+$point11+$point12+$point13;
 @endphp
+
+
+<!-- ////////////MODAL////////////// -->
+
+  <div class="modal fade myModal" id="myModal" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div style="background-color: #CE367F;color: #ffffff;" class="modal-header align-items-center">
+          <button type="button" class="close " data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">History Details</h4>
+        </div>
+        <div class="modal-body">
+          <div class="show_table"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+<!-- ////////////MODAL////////////// -->
+
+
 <!-- class="profileMainContent" -->
 <div class="rewardsContent">
     <div class="container-fluid">
@@ -422,18 +448,19 @@
                                              if(Session::get('user_role')=='surveyer' && $toDoHistory_all_content!=''){
                                             @endphp
                                             
-                                            @foreach($toDoHistory_all_content as $data[0])
+                                            @foreach($toDoHistory_all_content as $datas[0])
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
                                                         <div style="" class="inputLabel">
-                                                            <img style="width: 160px;height: 160px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
+                                                            <img style="width: 160px;height: 160px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $datas[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="">
-                                                            <h5 style="color:#CE367F;"><b>{{ $data[0]->campaign_title }}</b></h5>
-                                                            <h6 style=""> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
-                                                            <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
+                                                            <h5 style="color:#CE367F;"><b>{{ $datas[0]->campaign_title }}</b></h5>
+                                                            <h6 style=""> Duration: {{ $datas[0]->campaign_start_date }} to {{ $datas[0]->campaign_end_date }}</h6>
+                                                            <h6 style=""> Category: <span style="color: #FFB925;">{{ $datas[0]->category_name }}</span> </h6>
                                                             <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="11" class="btn myModalBtn" >View Details</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -471,7 +498,7 @@
                                                             <h6 style=""> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
                                                             <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
                                                             <h6 style=""> Submission Date: {{ $data[0]->updated_at }}</h6>
-                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->category_id}}" class="btn myModalBtn" id="myBtn">View Details</button>
+                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->category_id}}" data-role="12" class="btn myModalBtn" >View Details</button>
                                 
                                 
                                      
@@ -496,25 +523,7 @@
 
 
   <!-- Modal -->
-  <div class="modal fade myModal" id="myModal" role="dialog">
-    <div class="modal-dialog">
-    
-      <!-- Modal content-->
-      <div class="modal-content">
-        <div style="background-color: #CE367F;color: #ffffff;" class="modal-header align-items-center">
-          <button type="button" class="close " data-dismiss="modal">&times;</button>
-          <h4 class="modal-title">History Details</h4>
-        </div>
-        <div class="modal-body">
-          <div id="show_table"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-        </div>
-      </div>
-      
-    </div>
-  </div>
+
 
 
 
@@ -588,28 +597,32 @@
     </div>
 </div>
 
+
+
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script>
 $(document).ready(function(){
   $(".myModalBtn").click(function(){
    var mobile = jQuery(this).data('mobile');
    var campain = jQuery(this).data('campain');
+   var role = jQuery(this).data('role');
 
              $.ajax({
                     url: '/show-detailse',
                     type: "POST",
-                    dataType: 'json',
+                    // dataType: 'json',
                     headers: {
                         'X-CSRF-TOKEN': '{{ csrf_token() }}'
                     },
                     data: {
                         mobile: mobile,
-                        campain: campain
+                        campain: campain,
+                        role: role
                     },
                     success: function (response) {
-                     ///   alert('hi');
-                        $('#show_table').html(response);
-                        $(".myModal").modal();
+                        //alert('hi');
+                        $('.show_table').html(response);
+                        $('.myModal').modal();
                     },
                     
                 });

@@ -164,41 +164,103 @@
 </div>
 
 
-<div class="container-fluid text-center surveyCatagory secMarginBottom">
-  <h6>SURVEY CATEGORIES</h6>
-  <h3 style="color: #CE367F;"><strong>ALL CATEGORIES</strong></h3>
-  <br>
-
-  <div class="row">
-    <div class="col-sm-4">
-      <img src="{{asset('frontend/image/Group_01.png')}}" class="img-responsive" style="width:100%;" alt="Image">
+<div class="surveyCatagory secMarginBottom">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="survayTop text-center">
+          <h6>SURVEY CATEGORIES</h6>
+          <h3 style="color: #CE367F;"><strong>ALL CATEGORIES</strong></h3>
+        </div>
+      </div>
     </div>
-    <div class="col-sm-4">
-      <img src="{{asset('frontend/image/Group_937.png')}}" class="img-responsive" style="width:100%;" alt="Image">
+    <div class="row">
+      <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
+        <a href="{{route('survey')}}" class="itemInner">
+          <div class="surveyCatIcon">
+            <div class="icon">
+              <img src="{{asset('frontend/image/11.Food-01.png')}}" alt="img" class="img-fluid">
+            </div>
+            <h3 class="surveyCatTitle">FOOD</h3>
+          </div>
+          <div class="surveyCatCount">
+            <h4>2</h4>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
+        <a href="{{route('survey')}}" class="itemInner">
+          <div class="surveyCatIcon">
+            <div class="icon">
+              <img src="{{asset('frontend/image/12Sports.png')}}" alt="img" class="img-fluid">
+            </div>
+            <h3 class="surveyCatTitle">SPORTS</h3>
+          </div>
+          <div class="surveyCatCount">
+            <h4>0</h4>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
+        <a href="{{route('survey')}}" class="itemInner">
+          <div class="surveyCatIcon">
+            <div class="icon">
+              <img src="{{asset('frontend/image/13.Lifestyle-01.png')}}" alt="img" class="img-fluid">
+            </div>
+            <h3 class="surveyCatTitle">LIFESTYLE</h3>
+          </div>
+          <div class="surveyCatCount">
+            <h4>0</h4>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
+        <a href="{{route('survey')}}" class="itemInner">
+          <div class="surveyCatIcon">
+            <div class="icon">
+              <img src="{{asset('frontend/image/15.Health care-01.png')}}" alt="img" class="img-fluid">
+            </div>
+            <h3 class="surveyCatTitle">HEALTHCARE</h3>
+          </div>
+          <div class="surveyCatCount">
+            <h4>0</h4>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
+        <a href="{{route('survey')}}" class="itemInner">
+          <div class="surveyCatIcon">
+            <div class="icon">
+              <img src="{{asset('frontend/image/16.Social-01.png')}}" alt="img" class="img-fluid">
+            </div>
+            <h3 class="surveyCatTitle">TELECOM</h3>
+          </div>
+          <div class="surveyCatCount">
+            <h4>1</h4>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
+        <a href="{{route('survey')}}" class="itemInner">
+          <div class="surveyCatIcon">
+            <div class="icon">
+              <img src="{{asset('frontend/image/18.Game-01.png')}}" alt="img" class="img-fluid">
+            </div>
+            <h3 class="surveyCatTitle">GAMES</h3>
+          </div>
+          <div class="surveyCatCount">
+            <h4>0</h4>
+          </div>
+        </a>
+      </div>
     </div>
-    <div class="col-sm-4">
-      <img src="{{asset('frontend/image/Group_938.png')}}" class="img-responsive" style="width:100%;" alt="Image">
-    </div>
-    <!-- <div class="col-sm-3"> 
-      <img src="{{asset('frontend/image/38.Just fpr fun-01.png')}}" class="img-responsive" style="width:100%" alt="Image">
-    </div>  -->
   </div>
-  <div class="row">
-    <div class="col-sm-4">
-      <img src="{{asset('frontend/image/Group_939.png')}}" class="img-responsive" style="width:100%;" alt="Image">
-    </div>
-    <div class="col-sm-4">
-      <img src="{{asset('frontend/image/Group_940.png')}}" class="img-responsive" style="width:100%;" alt="Image">
-    </div>
-    <div class="col-sm-4">
-      <img src="{{asset('frontend/image/Group_941.png')}}" class="img-responsive" style="width:100%" alt="Image">
-    </div>
-    <!-- <div class="col-sm-3"> 
-      <img src="{{asset('frontend/image/42.Gaming-01.png')}}" class="img-responsive" style="width:100%" alt="Image">
-    </div>  -->
-  </div>
-  <button style="background-color: #CE367F;color: #ffffff;" type="button" class="btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>More</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
 </div>
+
+<div class="container-fluid text-center surveyCatagory secMarginBottom">
+  <button style="background-color: #CE367F;color: #ffffff;margin-top: -100px;" type="button" class="btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>More</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
+</div>
+
 
 
 <div class="container-fluid mostTrending">
@@ -364,10 +426,10 @@
           <div class="imgBox"><img src="{{asset('frontend/image/me.jpg')}}" alt=""></div>
         </div>
         <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me.jpg')}}" alt=""></div>
+          <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
         </div>
         <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me.jpg')}}" alt=""></div>
+          <div class="imgBox"><img src="{{asset('frontend/image/me02.jpg')}}" alt=""></div>
         </div>
         <div class="sliderItem">
           <div class="imgBox"><img src="{{asset('frontend/image/me.jpg')}}" alt=""></div>
