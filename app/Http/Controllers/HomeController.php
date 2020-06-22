@@ -568,11 +568,12 @@ if ($user_role=='participate') {
 
                 $LancerHistory_detail = json_decode($response);
 
-                $L_details=$LancerHistory_detail->all_content;
+                $result_numberOfQuestions=$LancerHistory_detail->numberOfQuestions;
+                $result_all_content=$LancerHistory_detail->all_content;
                 $role=11;
                 //dd($L_details);
 
-              $temps =  strval(  view( 'table_template', compact('L_details','role' ) ));
+              $temps =  strval(  view( 'table_template', compact('result_numberOfQuestions','result_all_content','role' ) ));
                return response()->json( $temps );
             # code...
         }
