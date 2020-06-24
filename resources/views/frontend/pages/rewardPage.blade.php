@@ -1,0 +1,51 @@
+@extends('frontend.layouts.CommonApp')
+@section('title', 'Rewards')
+@section('content')
+<!-- Page Content -->
+<div class="rewardsContent">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-4 col-md-12 col-sm-12 col-12">
+                <div class="rewardsInfo">
+                    <div class="rewardsImg">
+                        <img src="{{asset('frontend/image/52.Reward-01.png')}}" alt="img" class="img-fluid">
+                    </div>
+                    <!-- {{Session::get('user_mobile')}} -->
+                    <p class="rewardPoints text-center">Reward Points: 0</p>
+                    <p class="surveyAttended text-center">Survey Attended: 0</p>
+                </div>
+            </div>
+            <div class="col-lg-8 col-md-12 col-sm-12 col-12">
+                <div class="rewardsBodyContent">
+                    <div class="reBodyTop">
+                        <h4 class="collectReward">
+                            <img src="{{asset('frontend/image/44.Reward-01.png')}}" alt="img" class="img-fluid">Collect Your Reward <span class="float-right">History</span></h4>
+                    </div>
+                    <div class="rewardItemWrap">
+                        <div class="row">
+                        @if($data_result_gift)
+                        @foreach($data_result_gift as $data)
+
+                            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                <div class="rewardItem">
+                                    <div class="reIcon">
+                                        <img src="http://cms.surveylancer.com/{{ $data->gift_image }}" alt="img" class="img-fluid">
+                                    </div>
+                                    <p class="text-center">{{ $data->gift_name }}</p>
+                                    <p class="text-center"> <span class="rightText"> {{ $data->gift_points }}0 </span></p>
+                                    <a href="{{route('surveyer_login')}}" class="claim">Claim</a>
+                                </div>
+                            </div>
+
+                        @endforeach
+                        @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@endsection

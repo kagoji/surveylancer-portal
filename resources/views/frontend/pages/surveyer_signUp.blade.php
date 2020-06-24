@@ -1,0 +1,282 @@
+@extends('frontend.layouts.login_signupApp')
+@section('title', 'Sign Up')
+@section('content')
+<!-- Page Content -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+
+
+<div style="background-color: #F8F2F3;" class="container-fluid shadow p-3 mb-5 rounded">
+  <br><br><br><br><br>
+  <div class="row">
+
+    <div class="col-sm-1 float-center">
+      <div class="">
+      </div>
+    </div>
+
+    <div style="border-radius: 8px;" class="col-sm-5 bg-white text-center">
+      <div class="">
+        <h2><strong>&nbsp;</strong></h2>
+        <p>&nbsp;</p>
+        <h2 style="color: #333333;" class="text-left"><strong>Hello Welcome!</strong></h2>
+        <h3 style="color: #444444;" class="text-left">Do Survey and Earn Money from <span style="color: #CE367F;">Survey Lancer</span></h3>
+        <img  style="width: 80%;" src="{{asset('frontend/image/Group 877.png')}}"><br><br>
+      </div>
+    </div>
+
+    <div style="background-color: #CE367F;border-radius: 8px;" class="col-sm-5">
+
+      <div style="">
+        <br><br>
+        <h2 style="color: #ffffff;text-align: center;"><strong>Sign Up</strong></h2>
+        <br><br>
+        
+    <!-- Container containing all contents -->
+
+              @if(Session::has('conf_msg'))
+                  <div class="alert alert-danger">
+                        <strong>Invalid Sign Up</strong>
+                  </div>
+              @endif
+
+            <form class="form-horizontal" role="form" method="POST" action="{{ url('apisignup') }}">
+                            <!-- Select Items -->
+                            {{ csrf_field() }}
+
+
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+
+                      <select name="surveyer_type" id="cars" class="form-control border-info fas" required="">
+                          <option value="">Type</option>
+                          <option value="surveyer">Surveyer</option>
+                          <option value="participate">Participate</option>
+                      </select>
+                    </div>
+                </div> 
+                
+                 <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" name="surveyer_name" type="text" placeholder="&#xf2bd; &nbsp; Name" class="form-control border-info placeicon fas" required=""> 
+                    </div>
+                </div> 
+                            <!-- User Name Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas" required=""> 
+                    </div>
+                </div> 
+                            <!-- Password Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" name="surveyer_email" type="text" placeholder="&#xf674; &nbsp; Email" class="form-control border-info fas" required=""> 
+                    </div>
+                </div>
+                            <!-- Select Items -->
+                 <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+
+                      <select name="surveyer_age" id="cars" class="form-control border-info fas" required="">
+                          <option value="">Age</option>
+                          <option value="18-25">18-25</option>
+                          <option value="26-40">26-40</option>
+                          <option value="40+">40+</option>
+                      </select>
+
+                      <!-- <input style="height: 45px;" name="surveyer_age" type="text" placeholder="&#xf1ab; &nbsp; Age" class="form-control border-info placeicon fas">  -->
+                    </div>
+                </div> 
+                            <!-- User Name Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" required=""> 
+                    </div>
+                </div> 
+                            <!-- Password Input -->
+                 <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                       
+                      <select name="surveyer_district" id="cars" class="form-control border-info fas" required="">
+                          <option value="">District</option>
+                          <option value="Bagerhat">Bagerhat</option>
+                          <option value="Barguna">Barguna</option>
+                          <option value="Barishal">Barishal</option>
+                          <option value="Bandarban">Bandarban</option>
+                          <option value="Bhola">Bhola</option>
+                          <option value="Bogura">Bogura</option>
+                          <option value="Brahmanbaria">Brahmanbaria</option>
+                          <option value="Chuadanga">Chuadanga</option>
+                          <option value="Chandpur">Chandpur</option>
+                          <option value="Chattogram">Chattogram</option>
+                          <option value="Cumilla">Cumilla</option>
+                          <option value="Coxsbazar">Coxsbazar</option>
+                          <option value="Chapainawabganj">Chapainawabganj</option>
+                          <option value="Dhaka">Dhaka</option>
+                          <option value="Dinajpur">Dinajpur</option>
+                          <option value="Faridpur">Faridpur</option>
+                          <option value="Feni">Feni</option>
+                          <option value="Gazipur">Gazipur</option>
+                          <option value="Gaibandha">Gaibandha</option>
+                          <option value="Gopalganj">Gopalganj</option>
+                          <option value="Habiganj">Habiganj</option>
+                          <option value="Jamalpur">Jamalpur</option>
+                          <option value="Joypurhat">Joypurhat</option>
+                          <option value="Jhalokati">Jhalokati</option>
+                          <option value="Jashore">Jashore</option>
+                          <option value="Jhenaidah">Jhenaidah</option>
+                          <option value="Khulna">Khulna</option>
+                          <option value="Kushtia">Kushtia</option>
+                          <option value="Kishoreganj">Kishoreganj</option>
+                          <option value="Kurigram">Kurigram</option>
+                          <option value="Khagrachhari">Khagrachhari</option>
+                          <option value="Lakshmipur">Lakshmipur</option>
+                          <option value="Lalmonirhat">Lalmonirhat</option>
+                          <option value="Madaripur">Madaripur</option>
+                          <option value="Manikganj">Manikganj</option>
+                          <option value="Munshiganj">Munshiganj</option>
+                          <option value="Mymensingh">Mymensingh</option>
+                          <option value="Moulvibazar">Moulvibazar</option>
+                          <option value="Magura">Magura</option>
+                          <option value="Meherpur">Meherpur</option>
+                          <option value="Narail">Narail</option>
+                          <option value="Narayanganj">Narayanganj</option>
+                          <option value="Naogaon">Naogaon</option>
+                          <option value="Natore">Natore</option>
+                          <option value="Narsingdi">Narsingdi</option>
+                          <option value="Netrokona">Netrokona</option>
+                          <option value="Nilphamari">Nilphamari</option>
+                          <option value="Noakhali">Noakhali</option>
+                          <option value="Panchagarh">Panchagarh</option>
+                          <option value="Pabna">Pabna</option>
+                          <option value="Patuakhali">Patuakhali</option>
+                          <option value="Pirojpur">Pirojpur</option>
+                          <option value="Rajbari">Rajbari</option>
+                          <option value="Rajshahi">Rajshahi</option>
+                          <option value="Rangpur">Rangpur</option>
+                          <option value="Rangamati">Rangamati</option>
+                          <option value="Sirajgonj">Sirajgonj</option>
+                          <option value="Shariatpur">Shariatpur</option>
+                          <option value="Sherpur">Sherpur</option>
+                          <option value="Sunamganj">Sunamganj</option>
+                          <option value="Sylhet">Sylhet</option>
+                          <option value="Satkhira">Satkhira</option>
+                          <option value="Tangail">Tangail</option>
+                          <option value="Thakurgaon">Thakurgaon</option>
+
+                      </select>
+                    </div>
+                </div>
+
+                 <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" name="surveyer_post_code" type="text" placeholder="Postalcode" class="form-control border-info placeicon fas" required=""> 
+                    </div>
+                </div>  
+                            <!-- User Name Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" name="surveyer_address" type="text" placeholder="Address" class="form-control border-info placeicon fas" required=""> 
+                    </div>
+                </div> 
+                            <!-- Password Input -->
+                 <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" name="surveyer_nid" type="text" placeholder="NID" class="form-control border-info fas" required=""> 
+                    </div>
+                </div> 
+                            <!-- Select Items -->
+                 <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+
+                      <select name="surveyer_gender" id="cars" class="form-control border-info fas" required="">
+                          <option value="">Gender</option>
+                          <option value="Male">Male</option>
+                          <option value="Female">Female</option>
+                          <option value="Others">Others</option>
+                      </select>
+
+                      <!-- <input style="height: 45px;" name="surveyer_gender" type="text" placeholder="Gender" class="form-control border-info placeicon fas">  -->
+                    </div>
+                </div> 
+                            <!-- User Name Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+
+                      <select name="surveyer_religion" id="cars" class="form-control border-info fas" required="">
+                          <option value="">Religion</option>
+                          <option value="Islam">Islam</option>
+                          <option value="Hindu">Hindu</option>
+                          <option value="Others">Others</option>
+                      </select>
+
+                      <!-- <input style="height: 45px;" name="surveyer_religion" type="text" placeholder="Religion" class="form-control border-info placeicon fas">  -->
+                    </div>
+                </div> 
+                            <!-- Password Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <!-- <input style="height: 45px;" name="surveyer_occupation" type="text" placeholder="Occupation" class="form-control border-info fas">  -->
+                      <select name="surveyer_occupation" id="cars" class="form-control border-info fas" required="">
+                          <option value="">Occupation</option>
+                          <option value="Student">Student</option>
+                          <option value="Work">Service Holder</option>
+                          <option value="Business">Business</option>
+                      </select>
+                    </div>
+                </div>
+                            <!-- Select Items -->
+                  <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" name="surveyer_zone" type="text" placeholder="Zone" class="form-control border-info placeicon fas" required=""> 
+                    </div>
+                </div> 
+                            <!-- Password Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" name="password" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas" required=""> 
+                    </div>
+                </div> 
+                          <!-- CheckBox Forgot Password-->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9">
+                        <div class="row">
+                            <div class="col-12 px-0 text-right"> <span><a href="#" class="text-white">Forgot Password?</a></span> 
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                         <!-- Log in Button -->
+                <br>
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0"> 
+                      <!-- <a href="{{route('profile')}}" style="background-color: #ffffff;color: #CE367F;height: 45px;" name="" type="button" class="btn  form-control border-info placeicon"><b>Sign&nbsp;Up</b></a> -->
+                      <button type="submit" name="" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Sign&nbsp;Up</button> 
+                    </div>
+                </div>
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9">
+                        <div class="row">
+                            <div class="col-12 px-0 text-center"> <span class="text-dark">Already have an account?&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="text-white"><b>Sign&nbsp;In</b></a></span> 
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+                   
+         </div>
+      </div>
+
+
+
+
+    <div class="col-sm-1 float-center">
+      <div class="">
+      </div>
+    </div>
+  </div>
+</div>
+<br>
+
+
+@endsection
