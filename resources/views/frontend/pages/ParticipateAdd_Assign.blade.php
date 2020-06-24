@@ -60,16 +60,18 @@
                 </div> 
  
                          <!-- Log in Button -->
-                <br>
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0"> 
                       @php
                         if(Session::get('user_role')=='surveyer'){
                       @endphp
-                      <button type="submit" name="submitbutton" value="with_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit With Participate Info</button> 
-                      <p>&nbsp;</p>
+                      <button type="submit" name="submitbutton" value="with_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit</button> 
                       
-                      <button type="submit" name="submitbutton" value="without_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit Without Participate Info</button>
+                      <br><br>
+                      <p style="text-align: center;color: #ffffff;">OR</p>
+
+                      
+                      <button type="submit" name="submitbutton" value="without_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Participate as Individual Surveyor</button>
                       <p>&nbsp;</p>
                       <br>@php
                         }

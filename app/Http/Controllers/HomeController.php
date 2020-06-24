@@ -744,8 +744,144 @@ if ($user_role=='participate') {
      */
     public function reward_index()
     {
-        $data['page_title'] = $this->page_title;
-        return view('frontend.pages.reward' , $data);
+       /////////////////////////////////
+
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+            $data = json_encode([
+              "accessinfo"=>[
+                "imei_no"=>"532334",
+                "token"=>$token_datas
+              ]
+            ]);
+
+
+            $curl = curl_init();
+
+              curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getGiftInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+                
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+
+            
+            $data_res = json_decode($response);
+            $data_result_gift=$data_res->gift_info;
+        
+
+
+
+        //$data['page_title'] = $this->page_title;
+
+        return view('frontend.pages.rewardPage' , compact('data_result_gift'));
+
+        // $data['page_title'] = $this->page_title;
+        // return view('frontend.pages.rewardPage' , $data);
+    }
+
+    public function reward_page($id,$user_role)
+    {
+
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+          $surveyer_mobile = $id;
+//dd($surveyer_mobile);
+
+            $data_Telec = json_encode(array(
+              "userinfo"  =>  array(   
+              "participate_mobile" => $surveyer_mobile,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateLevel",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Telec,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Tele = json_decode($response);
+            $data_Level=$data_Tele->participate_info;
+            //dd($data_Level->participate_total_earn_points);
+            //dd($data_Tele->total_participate_campaign);
+
+            /////////////////////////////////
+
+            $data = json_encode([
+              "accessinfo"=>[
+                "imei_no"=>"532334",
+                "token"=>$token_datas
+              ]
+            ]);
+
+
+            $curl = curl_init();
+
+              curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getGiftInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+                
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+
+            
+            $data_res = json_decode($response);
+            $data_result_gift=$data_res->gift_info;
+        
+
+
+
+        //$data['page_title'] = $this->page_title;
+
+        return view('frontend.pages.reward' , compact('data_result_gift','data_Level','data_Tele'));
     }
     /**
      * SurveyDetails_ Page

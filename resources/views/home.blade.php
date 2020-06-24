@@ -432,7 +432,7 @@
           <div class="imgBox"><img src="{{asset('frontend/image/me02.jpg')}}" alt=""></div>
         </div>
         <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me.jpg')}}" alt=""></div>
+          <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
         </div>
       </div>
       <div class="clientTextSlider">

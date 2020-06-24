@@ -23,12 +23,15 @@ Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign')
 // Route::get('/surveyquestion_form/{survey_id}','HomeController@surveyquestion_form');
 
 Route::get('/surveyprofile_form/{surveyer_mobile}/{user_role}','HomeController@surveyprofile_form');
+Route::get('/reward_page/{surveyer_mobile}/{user_role}','HomeController@reward_page');
 
 
 Route::get('news','HomeController@news_index')->name('news');
 Route::get('about_us','HomeController@about_us_index')->name('about_us');
 Route::get('profile','HomeController@profile_index')->name('profile');
-Route::get('reward','HomeController@reward_index')->name('reward');
+
+Route::get('rewardPage','HomeController@reward_index')->name('rewardPage');
+
 Route::get('surveydetails','HomeController@surveydetails_index')->name('surveydetails');
 Route::get('surveyquestion','HomeController@surveyquestion_index')->name('surveyquestion');
 Route::get('surveynewsdetails','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
