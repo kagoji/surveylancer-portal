@@ -7,20 +7,7 @@
         "laravel"
     ],
     "license": "MIT",
-    "require": {
-<<<<<<< HEAD
-        "php": "^7.1.3",
-        "fideloper/proxy": "^4.0",
-        "laravel/framework": "5.6.*",
-        "laravel/tinker": "^1.0"
-=======
-        "php": "^7.1",
-        "fideloper/proxy": "^4.0",
-        "laravel/framework": "^6.2",
-        "laravel/tinker": "^1.0",
-        "laravel/ui": "^1.2"
->>>>>>> 541882693bef28075e923d9c0cca37e66d72ab9b
-    },
+    "require": 
     "require-dev": {
         "filp/whoops": "^2.0",
         "fzaninotto/faker": "^1.4",
