@@ -1,12 +1,27 @@
+##############################
+# IDE PhpStorm
+#############################
+/.idea
+
+
+##############################
+# Laravel
+#############################
+
 /node_modules
 /public/hot
+config/database.php
+public/streaming
+/public/videos
+/public/blog-images
+public/blog_videos
 /public/storage
-/storage/*.key
+/public/upload
+/storage
 /vendor
 .env
-.env.backup
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
+composer.lock
 npm-debug.log
-yarn-error.log
+composer.phar
+*.log
+
