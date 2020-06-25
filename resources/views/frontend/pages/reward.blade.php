@@ -11,9 +11,11 @@
                         <img src="{{asset('frontend/image/52.Reward-01.png')}}" alt="img" class="img-fluid">
                     </div>
                     <!-- {{Session::get('user_mobile')}} -->
-                    <p class="rewardPoints text-center">Reward Points: {{$data_Level->participate_total_earn_points}}</p>
+                    <p class="rewardPoints text-center">Reward Points: {{$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
 
                     <p class="surveyAttended text-center">Survey Attended: {{ $data_Tele->total_participate_campaign }}</p>
+                    <p class="surveyAttended text-center">Total Earn: {{ $data_Level->participate_total_earn_points }}
+                        <br>Total Paid: {{ $data_Level->participate_total_paid_points }}</p>
                 </div>
             </div>
             <div class="col-lg-8 col-md-12 col-sm-12 col-12">
