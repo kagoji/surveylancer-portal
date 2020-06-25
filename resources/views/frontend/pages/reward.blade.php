@@ -33,7 +33,7 @@
                                         <img src="http://cms.surveylancer.com/{{ $data->gift_image }}" alt="img" class="img-fluid">
                                     </div>
                                     <p class="text-center">{{ $data->gift_name }}</p>
-                                    <p class="text-center"> <span class="rightText"> {{ $data->gift_points }}0 </span></p>
+                                    <p class="text-center"> <span class="rightText"> {{ $data->gift_points }} </span></p>
                                     <a href="#" class="claim" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Claim</a>
                                 </div>
                             </div>
