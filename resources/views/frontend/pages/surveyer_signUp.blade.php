@@ -76,7 +76,7 @@
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
 
-                      <select name="surveyer_age" id="cars" class="form-control border-info fas" required="">
+                      <select name="surveyer_age" id="cars" class="form-control border-info fas" >
                           <option value="">Age</option>
                           <option value="18-25">18-25</option>
                           <option value="26-40">26-40</option>
@@ -89,14 +89,14 @@
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" required=""> 
+                      <input style="height: 45px;" name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" > 
                     </div>
                 </div> 
                             <!-- Password Input -->
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                        
-                      <select name="surveyer_district" id="cars" class="form-control border-info fas" required="">
+                      <select name="surveyer_district" id="cars" class="form-control border-info fas" >
                           <option value="">District</option>
                           <option value="Bagerhat">Bagerhat</option>
                           <option value="Barguna">Barguna</option>
@@ -169,26 +169,26 @@
 
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_post_code" type="text" placeholder="Postalcode" class="form-control border-info placeicon fas" required=""> 
+                      <input style="height: 45px;" name="surveyer_post_code" type="text" placeholder="Postalcode" class="form-control border-info placeicon fas" > 
                     </div>
                 </div>  
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_address" type="text" placeholder="Address" class="form-control border-info placeicon fas" required=""> 
+                      <input style="height: 45px;" name="surveyer_address" type="text" placeholder="Address" class="form-control border-info placeicon fas" > 
                     </div>
                 </div> 
                             <!-- Password Input -->
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_nid" type="text" placeholder="NID" class="form-control border-info fas" required=""> 
+                      <input style="height: 45px;" name="surveyer_nid" type="text" placeholder="NID" class="form-control border-info fas" > 
                     </div>
                 </div> 
                             <!-- Select Items -->
                  <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
 
-                      <select name="surveyer_gender" id="cars" class="form-control border-info fas" required="">
+                      <select name="surveyer_gender" id="cars" class="form-control border-info fas" >
                           <option value="">Gender</option>
                           <option value="Male">Male</option>
                           <option value="Female">Female</option>
@@ -202,7 +202,7 @@
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
 
-                      <select name="surveyer_religion" id="cars" class="form-control border-info fas" required="">
+                      <select name="surveyer_religion" id="cars" class="form-control border-info fas" >
                           <option value="">Religion</option>
                           <option value="Islam">Islam</option>
                           <option value="Hindu">Hindu</option>
@@ -216,7 +216,7 @@
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <!-- <input style="height: 45px;" name="surveyer_occupation" type="text" placeholder="Occupation" class="form-control border-info fas">  -->
-                      <select name="surveyer_occupation" id="cars" class="form-control border-info fas" required="">
+                      <select name="surveyer_occupation" id="cars" class="form-control border-info fas" >
                           <option value="">Occupation</option>
                           <option value="Student">Student</option>
                           <option value="Work">Service Holder</option>
@@ -227,7 +227,7 @@
                             <!-- Select Items -->
                   <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_zone" type="text" placeholder="Zone" class="form-control border-info placeicon fas" required=""> 
+                      <input style="height: 45px;" name="surveyer_zone" type="text" placeholder="Zone" class="form-control border-info placeicon fas" > 
                     </div>
                 </div> 
                             <!-- Password Input -->

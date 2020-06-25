@@ -48,7 +48,7 @@
               <li class="nav-item"> <a href='{{url("reward_page/$mbl/$user_role")}}' class="nav-lin"><span class="{{ Request::is("reward_page/$mbl/$user_role") ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
               @endif
 
-
+<li>&nbsp;</li>
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
               <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_login')}}" class="nav-lin"><button type="button" class="btn btn-warning"><span class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>

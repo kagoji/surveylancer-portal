@@ -597,7 +597,7 @@ class apiAuthController extends Controller
           $counter = $request->counter;
           if($counter>= $countArray){
             $questionData = '';
-            $message = "End all questions";
+            $message = "Completed";
             return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl'));
           }
 

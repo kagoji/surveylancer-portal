@@ -22,7 +22,7 @@
     </div>
   </div>
 </div>
-<div class="container shadow p-3 mb-5 bg-white rounded">
+<div style="box-shadow: 5px 5px 5px #cccccc;" class="container shadow p-3 mb-5 bg-white rounded">
   <div class="row">
 
     <div class="col-sm-6">
@@ -85,16 +85,16 @@
   <br>
   <div class="row">
     <div class="col-sm-3">
-      <img src="{{asset('frontend/image/31.png')}}" class="img-responsive" style="width:100%;" alt="Image">
+      <img src="{{asset('frontend/image/31.png')}}" class="img-responsive" style="width:100%;box-shadow: 5px 5px 5px #cccccc;" alt="Image">
     </div>
     <div class="col-sm-3">
-      <img src="{{asset('frontend/image/32-01.png')}}" class="img-responsive" style="width:100%;" alt="Image">
+      <img src="{{asset('frontend/image/32-01.png')}}" class="img-responsive" style="width:100%;box-shadow: 5px 5px 5px #cccccc;" alt="Image">
     </div>
     <div class="col-sm-3">
-      <img src="{{asset('frontend/image/33-01.png')}}" class="img-responsive" style="width:100%" alt="Image">
+      <img src="{{asset('frontend/image/33-01.png')}}" class="img-responsive" style="width:100%;box-shadow: 5px 5px 5px #cccccc;" alt="Image">
     </div>
     <div class="col-sm-3">
-      <img src="{{asset('frontend/image/34-01.png')}}" class="img-responsive" style="width:100%" alt="Image">
+      <img src="{{asset('frontend/image/34-01.png')}}" class="img-responsive" style="width:100%;box-shadow: 5px 5px 5px #cccccc;" alt="Image">
     </div>
   </div>
 </div>
@@ -115,12 +115,12 @@
   <div class="row">
 
     <div class="col-sm-6 float-left" style="">
-      <img class="" src="{{asset('frontend/image/Group-936.png')}}" class="img-responsive" style="width: 129%;height: auto;margin-left: -27%;" alt="Image">
+      <img class="" src="{{asset('frontend/image/Group-936.png')}}" class="img-responsive" style="width: 130%;height: auto;margin-left: -28%;" alt="Image">
     </div>
 
     <div class="col-sm-6" style="margin-left: -16px;">
       <br>
-      <div style="height: 750px;background-color: #332D5E;border-bottom-left-radius: 20px;margin-right: -28px;">
+      <div style="height: 750px;background-color: #332D5E;border-bottom-left-radius: 20px;margin-right: -30px;">
 
         <table style="height: 450px;" class="table borderless float-right" align="center">
           <tr>
