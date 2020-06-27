@@ -51,6 +51,8 @@ Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo'
 Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQuestionAnswerStore');
 Route::POST('profileUpdate','apiAuthController@profileUpdate');
 
+Route::get('/giftClaim/{mbl}/{gift_id}/{typ}','HomeController@giftClaim');
+
 
 Route::post('/show-detailse','HomeController@show_detailse');
 

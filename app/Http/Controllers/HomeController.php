@@ -968,4 +968,55 @@ if ($user_role=='participate') {
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.surveyer_signUp' , $data);
     }
+
+
+    public function giftClaim($mbl,$gift_id,$typ){
+      
+//dd(12);
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+         $mbl=$mbl;
+         $gift_id=$gift_id;
+
+          //dd($user_role,$mobile);
+              $data_q = json_encode(array(
+              "userinfo"  =>  array(   
+              "participate_mobile" => $mbl,
+              "request_gift_id" => $gift_id,
+              "earn_paid_description" => 'hello'
+           )));
+
+//dd($data_q);
+                $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateGiftClaim",
+                  CURLOPT_RETURNTRANSFER => true,
+                  CURLOPT_ENCODING => "",
+                  CURLOPT_MAXREDIRS => 10,
+                  CURLOPT_TIMEOUT => 0,
+                  CURLOPT_FOLLOWLOCATION => true,
+                  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                  CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_q,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+                $response_gift = curl_exec($curl);
+
+                curl_close($curl);
+
+              $result_giftClaim = json_decode($response_gift);
+
+
+        return redirect("reward_page/$mbl/$typ");
+      }
+
+
 }

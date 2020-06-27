@@ -11,7 +11,7 @@
                         <img src="{{asset('frontend/image/52.Reward-01.png')}}" alt="img" class="img-fluid">
                     </div>
                     <!-- {{Session::get('user_mobile')}} -->
-                    <p class="rewardPoints text-center">Reward Points: {{$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
+                    <p class="rewardPoints text-center">Reward Points: {{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
 
                     <p class="surveyAttended text-center">Survey Attended: {{ $data_Tele->total_participate_campaign }}</p>
                     <p class="surveyAttended text-center">Total Earn: {{ $data_Level->participate_total_earn_points }}
@@ -35,8 +35,26 @@
                                         <img src="http://cms.surveylancer.com/{{ $data->gift_image }}" alt="img" class="img-fluid">
                                     </div>
                                     <p class="text-center">{{ $data->gift_name }}</p>
-                                    <p class="text-center"> <span class="rightText"> {{ $data->gift_points }} </span></p>
+                                    <p class="text-center"> <span class="rightText"> {{ $gift_point=$data->gift_points }} </span></p>
+                                    @php
+                                         $mbl=Session::get('user_mobile');
+                                         $gift_id=$data->gift_id;
+                                         $typ=$user_role=Session::get('user_role');
+                                         if($rewards_point>$gift_point){
+                                    @endphp
+
+                                    <a href='{{url("giftClaim/$mbl/$gift_id/$typ")}}' class="claim" type="button" class="btn btn-primary" >Claim</a>
+
+                                    @php
+
+                                        }else{
+
+                                    @endphp
                                     <a href="#" class="claim" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Claim</a>
+
+                                    @php
+                                        }
+                                    @endphp
                                 </div>
                             </div>
 
@@ -50,34 +68,31 @@
     </div>
 </div>
 
-<!-- 
-                        <button style="background: #CE367F;margin:  15px;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">View</button>
- -->
-                                      <!-- The Modal -->
-                                      <div class="modal fade" id="myModal">
-                                        <div class="modal-dialog modal-lg">
-                                          <div class="modal-content">
-                                          
-                                            <!-- Modal Header -->
-                                            <div class="modal-header">
-                                              <h4 class="modal-title">Rewards History</h4>
-                                              <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                            </div>
-                                            
-                                            <!-- Modal body -->
-                                            <div class="modal-body">
-                                              <!--  -->
-                                              Sorry Not enough points.
-                                            </div>
-                                            
-                                            <!-- Modal footer -->
-                                            <div class="modal-footer">
-                                              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                            </div>
-                                            
-                                          </div>
-                                        </div>
-                                      </div>
+        <div class="modal fade" id="myModal">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+              
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title"></h4>
+                  <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                
+                <!-- Modal body -->
+                <div class="modal-body">
+                  <!--  -->
+                  Sorry Not enough points.
+                </div>
+                
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+                
+              </div>
+            </div>
+        </div>                                      
 
+                                                           
 
 @endsection
