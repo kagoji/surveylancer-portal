@@ -1013,7 +1013,7 @@ if ($user_role=='participate') {
                 curl_close($curl);
 
               $result_giftClaim = json_decode($response_gift);
-
+//dd($result_giftClaim);
 
         return redirect("reward_page/$mbl/$typ");
       }
