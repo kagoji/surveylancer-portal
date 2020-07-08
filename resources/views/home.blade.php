@@ -17,7 +17,7 @@
     <div class="col-sm-6" style="background-color: #CE367F;border-top-right-radius: 13px;">
       <br>
       <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_login')}}">
-      <h3>Register as a Freelancer<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
+        <h3>Register as a Freelancer<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
       </a>
     </div>
   </div>
@@ -79,22 +79,46 @@
 @endforeach
 @endif
 <br><br> -->
-<div class="container text-center ourFeatures secMarginBottom">
-  <h6>OUR FEATURES</h6>
-  <h3 style="color: #CE367F;"><strong>Earn Free Money<br>Boost Your Business</strong></h3>
+<div class="container ourFeatures secMarginBottom">
+  <h6 class="text-center ">OUR FEATURES</h6>
+  <h3 style="color: #CE367F;" class="text-center "><strong>Earn Free Money<br>Boost Your Business</strong></h3>
   <br>
   <div class="row">
-    <div class="col-sm-3">
-      <img src="{{asset('frontend/image/31.png')}}" class="img-responsive" style="width:100%;box-shadow: 5px 5px 5px #cccccc;" alt="Image">
+    <div class="col-md-3 col-sm-6 col-12">
+      <div class="ourFeatureItem">
+        <h5>What is <br> Survey Lancer?</h5>
+        <div class="icon">
+          <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+        </div>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      </div>
     </div>
-    <div class="col-sm-3">
-      <img src="{{asset('frontend/image/32-01.png')}}" class="img-responsive" style="width:100%;box-shadow: 5px 5px 5px #cccccc;" alt="Image">
+    <div class="col-md-3 col-sm-6 col-12">
+      <div class="ourFeatureItem">
+        <h5>What is <br> Survey Lancer?</h5>
+        <div class="icon">
+          <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+        </div>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      </div>
     </div>
-    <div class="col-sm-3">
-      <img src="{{asset('frontend/image/33-01.png')}}" class="img-responsive" style="width:100%;box-shadow: 5px 5px 5px #cccccc;" alt="Image">
+    <div class="col-md-3 col-sm-6 col-12">
+      <div class="ourFeatureItem">
+        <h5>What is <br> Survey Lancer?</h5>
+        <div class="icon">
+          <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+        </div>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      </div>
     </div>
-    <div class="col-sm-3">
-      <img src="{{asset('frontend/image/34-01.png')}}" class="img-responsive" style="width:100%;box-shadow: 5px 5px 5px #cccccc;" alt="Image">
+    <div class="col-md-3 col-sm-6 col-12">
+      <div class="ourFeatureItem">
+        <h5>What is <br> Survey Lancer?</h5>
+        <div class="icon">
+          <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+        </div>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -276,7 +300,7 @@
             <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
               <h4>Messi vs Rondado?</h4>
               <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
@@ -289,7 +313,7 @@
             <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
               <h4>Messi vs Rondado?</h4>
               <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
@@ -302,7 +326,7 @@
             <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
               <h4>Messi vs Rondado?</h4>
               <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
@@ -315,7 +339,7 @@
             <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
               <h4>Messi vs Rondado?</h4>
               <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
@@ -328,7 +352,7 @@
             <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
               <h4>Messi vs Rondado?</h4>
               <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
@@ -341,7 +365,7 @@
             <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
               <h4>Messi vs Rondado?</h4>
               <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
@@ -372,7 +396,7 @@
 
           <p style="text-align: left;">A field of applied statistics of human research surveys, survey methodology studies the sampling of individual units from a population and associated techniques of survey data collection, such as questionnaire construction and methods for improving the number and accuracy of responses to surveys.</p>
           <h6>&nbsp;</h6>
-          
+
           <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_signUp')}}">
             <button type="button" class="btn" style="float:left;border:2px solid #CE367F;">FREELANCER REGISTER</button>
           </a>

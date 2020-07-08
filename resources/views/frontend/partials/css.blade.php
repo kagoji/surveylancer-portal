@@ -6,9 +6,57 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
 
 <style>
-
-
   /*   ====================================        surveyCatagory            ==================================   */
+  .ourFeatures {}
+
+  .ourFeatureItem {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);
+    transition: all 0.5s;
+    margin-bottom: 30px;
+  }
+
+  .ourFeatureItem:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 20px 50px 0px rgba(0, 0, 0, 0.2);
+  }
+
+  .ourFeatureItem h5 {
+    font-size: 20px;
+    color: #5c5974;
+    font-weight: 700;
+  }
+
+  .ourFeatureItem .icon {
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  .ourFeatureItem .icon img {
+    max-width: 70px;
+    width: 100%;
+  }
+
+  .ourFeatureItem .icon:before {
+    position: absolute;
+    content: "";
+    bottom: -15px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: #333;
+  }
+
+  .ourFeatureItem p {
+    margin-bottom: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+
+
   .surveyCatagory {}
 
   .surveyCatagory .container {
@@ -1298,14 +1346,16 @@
 
   .userInputnotification {}
 
-         /*menus headers*/
-  .nav-lin{
+  /*menus headers*/
+  .nav-lin {
     padding: 8px;
   }
+
   .menus_itm li a {
-   color: #ffffff;
-   text-decoration: none;
+    color: #ffffff;
+    text-decoration: none;
   }
+
   .menus_itm_highlight {
     color: #CE367F;
   }
