@@ -176,7 +176,7 @@
   .rewardsContent .rewardsInfo .rewardsImg {
     background: #ce367f;
     text-align: center;
-    padding: 40px 0 20px;
+    padding: 15px 0 20px;
   }
 
   .rewardsContent .rewardsInfo .rewardsImg img {
@@ -187,26 +187,26 @@
   .rewardsContent .rewardsInfo .rewardPoints {
     background: #ffb925;
     padding: 10px 0;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     color: #fff;
     max-width: 85%;
     width: 100%;
     margin: 0 auto;
     transform: translateY(-50%);
-    border-radius: 15px;
+    border-radius: 6px;
     box-shadow: 0px 10px 50px 10px rgba(255, 185, 37, 0.3);
   }
 
   .rewardsContent .rewardsInfo .surveyAttended {
     padding: 8px 0;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     color: #616161;
     max-width: 85%;
     width: 100%;
     margin: 0 auto 50px;
-    border-radius: 15px;
+    border-radius: 6px;
     border: 2px solid #ffb925;
   }
 
@@ -239,8 +239,8 @@
 
   .rewardItemWrap .rewardItem {
     background: #f7f0f2;
-    border-radius: 15px;
-    padding: 20px 0 0;
+    border-radius: 10px;
+    padding: 12px 0 0;
     margin-bottom: 30px;
     overflow: hidden;
     transition: all 0.5s;
@@ -253,7 +253,7 @@
 
   .rewardItemWrap .rewardItem .reIcon {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
   }
 
   .rewardItemWrap .rewardItem .reIcon img {
@@ -858,7 +858,7 @@
     font-weight: 700;
     font-size: 18px;
     color: #CE367F;
-    padding-left: 30px;
+    padding-left: 20px;
     background: url("{{asset('frontend/image/10.Coin.png')}}") no-repeat scroll left center / 15px auto;
   }
 

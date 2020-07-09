@@ -95,27 +95,27 @@
     </div>
     <div class="col-md-3 col-sm-6 col-12">
       <div class="ourFeatureItem">
-        <h5>What is <br> Survey Lancer?</h5>
+        <h5>How it <br> Works!</h5>
         <div class="icon">
-          <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+          <img src="{{asset('frontend/image/4.How it works-01.png')}}" class="img-responsive" alt="Image">
         </div>
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
       </div>
     </div>
     <div class="col-md-3 col-sm-6 col-12">
       <div class="ourFeatureItem">
-        <h5>What is <br> Survey Lancer?</h5>
+        <h5>Latest news <br> of Survey</h5>
         <div class="icon">
-          <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+          <img src="{{asset('frontend/image/5.Latest News-01.png')}}" class="img-responsive" alt="Image">
         </div>
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
       </div>
     </div>
     <div class="col-md-3 col-sm-6 col-12">
       <div class="ourFeatureItem">
-        <h5>What is <br> Survey Lancer?</h5>
+        <h5>Use Surveylancer <br> to Boost Business</h5>
         <div class="icon">
-          <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+          <img src="{{asset('frontend/image/6.Use Surveylancer-01.png')}}" class="img-responsive" alt="Image">
         </div>
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
       </div>

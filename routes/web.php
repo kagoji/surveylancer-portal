@@ -15,6 +15,8 @@ Route::get('/','HomeController@home')->name('home');
 Route::get('/home','HomeController@home')->name('home');
 
 
+Route::get('visitor/{id}','HomeController@Visitor_question_show');
+
 Route::get('survey','HomeController@survey_index')->name('survey');
 Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_Assign');
 
@@ -37,10 +39,13 @@ Route::get('surveyquestion','HomeController@surveyquestion_index')->name('survey
 Route::get('surveynewsdetails','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
 Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
 Route::get('surveyer_signUp','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
+Route::get('forgotpassword','HomeController@forgotpassword')->name('forgotpassword');
 
 
 Route::POST('apilogin','apiAuthController@index');
 Route::get('surveyer_logout','apiAuthController@logout')->name('surveyer_logout');
+
+Route::POST('apipasswordchange','apiAuthController@api_passwordchange_index');
 // Route::get('/apilogin', function () {
 //     return 22;
 // });
@@ -49,6 +54,8 @@ Route::get('category_count','apiAuthController@category_count');
 Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo');
 // Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo');
 Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQuestionAnswerStore');
+
+Route::POST('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerStore');
 Route::POST('profileUpdate','apiAuthController@profileUpdate');
 
 Route::get('/giftClaim/{mbl}/{gift_id}/{typ}','HomeController@giftClaim');

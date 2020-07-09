@@ -14,7 +14,14 @@
                     <h1 class=""><strong>Which Burger is<br>the best Burger in Dhaka</strong></h1>
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
-                    <a href="{{route('survey')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+
+                    @if(Session::get('hasLogin')== 'Yes')
+                    <a href="{{url('/ParticipateAdd_Assign/3')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+
+                    @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                    <a href="{{url('visitor/2')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    @endif
+
                             
                     @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
                            
@@ -28,7 +35,13 @@
                     <h1 class=""><strong>Which Burger is<br>the best Burger in Dhaka</strong></h1>
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
-                    <a href="{{route('survey')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+
+                    @if(Session::get('hasLogin')== 'Yes')
+                    <a href="{{url('/ParticipateAdd_Assign/3')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+
+                    @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                    <a href="{{url('visitor/2')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    @endif
                             
                     @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
                            
@@ -42,7 +55,13 @@
                     <h1 class=""><strong>Which Burger is<br>the best Burger in Dhaka</strong></h1>
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
-                    <a href="{{route('survey')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+
+                    @if(Session::get('hasLogin')== 'Yes')
+                    <a href="{{url('/ParticipateAdd_Assign/3')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+
+                    @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                    <a href="{{url('visitor/2')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    @endif
                             
                     @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
                            

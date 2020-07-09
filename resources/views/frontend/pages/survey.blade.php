@@ -85,7 +85,11 @@
                             
 
                             @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                            <a style="text-decoration: none;" href="{{route('surveyer_login')}}">
+                            @php
+                            $campaign_id=$data->campaign_id;
+
+                            @endphp
+                            <a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
                             @endif
                               <div class="sliderItem">
                                 <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
@@ -123,7 +127,12 @@
                             
 
                             @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                            <a style="text-decoration: none;" href="{{route('surveyer_login')}}">
+                            
+                            @php
+                            $campaign_id=$data->campaign_id;
+
+                            @endphp
+                            <a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
                             @endif
                               <div class="sliderItem">
                                 <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">

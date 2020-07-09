@@ -3,7 +3,7 @@
 @section('content')
 <!-- Page Content -->
 <div class="rewardsContent">
-    <div class="container-fluid">
+    <div class="container">
         <div class="row">
             <div class="col-lg-4 col-md-12 col-sm-12 col-12">
                 <div class="rewardsInfo">
@@ -13,9 +13,9 @@
                     <!-- {{Session::get('user_mobile')}} -->
                     <p class="rewardPoints text-center">Reward Points: {{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
 
-                    <p class="surveyAttended text-center">Survey Attended: {{ $data_Tele->total_participate_campaign }}</p>
-                    <p class="surveyAttended text-center">Total Earn: {{ $data_Level->participate_total_earn_points }}
-                        <br>Total Paid: {{ $data_Level->participate_total_paid_points }}</p>
+                    <p class="surveyAttended text-center">Survey Attended: {{ $data_Tele->total_participate_campaign }}
+                        <br>Total Earn: {{ $data_Level->participate_total_earn_points }}
+                        <br>Purchase Gift: {{ $data_Level->participate_total_paid_points }}</p>
                 </div>
             </div>
             <div class="col-lg-8 col-md-12 col-sm-12 col-12">

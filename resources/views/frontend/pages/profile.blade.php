@@ -536,53 +536,47 @@
                                 <div class="historyInfoContent">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+
+
+
+
+                                            
+
+                                            @foreach($PushHistory_all_content as $data[0])
+
+
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
                                                         <div style="" class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/messi_small.png')}}" data-holder-rendered="true">
+                                                            <img style="width: 140px;height: 140px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->push_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="">
-                                                            <h6 style=""> New Survey Arrival! </h6>
-                                                            <h5 style="color:#CE367F;"><b>Best Player in World?</b></h5>
-                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
-                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                                            <h5 style="color:#CE367F;"><b>{{ $data[0]->push_title }}</b></h5>
+                                                            <h6 style=""> Date: {{ $data[0]->created_at }}</h6>
+                                                            <!-- <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->push_title }}</span> </h6>
+                                                            <h6 style=""> Submission Date: {{ $data[0]->push_title }}</h6> -->
+                                                            <!-- <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->push_title}}" data-role="12" class="btn myModalBtn" >View Details</button> -->
+                                                    @php
+                                                        $campaign_id=$data[0]->push_campaign_id;
+
+                                                    @endphp
+                                                            <a href='{{url("/ParticipateAdd_Assign/$campaign_id")}}' type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Start Survey</a>
+                                
+                                
+                                     
+                                      <!-- The Modal -->
+                                      
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;margin-top: 15px;" class="row">
-                                                <div class="col-md-12 col-sm-6 col-12">
-                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
-                                                        <div style="" class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/messi_small.png')}}" data-holder-rendered="true">
-                                                        </div>
-                                                        <div class="">
-                                                            <h6 style=""> New Survey Arrival! </h6>
-                                                            <h5 style="color:#CE367F;"><b>Best Player in World?</b></h5>
-                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
-                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;margin-top: 15px;" class="row">
-                                                <div class="col-md-12 col-sm-6 col-12">
-                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
-                                                        <div style="" class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="{{asset('frontend/image/messi_small.png')}}" data-holder-rendered="true">
-                                                        </div>
-                                                        <div class="">
-                                                            <h6 style=""> New Survey Arrival! </h6>
-                                                            <h5 style="color:#CE367F;"><b>Best Player in World?</b></h5>
-                                                            <h6 style=""> Category: <span style="color: #FFB925;">Food</span> </h6>
-                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            <br>
+
+
+                                            @endforeach
+
+
                                         </div>
                                     </div>
                                 </div>

@@ -287,6 +287,66 @@ class apiAuthController extends Controller
 
 
 
+    public function api_passwordchange_index(Request $request){
+      
+
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+          //dd($user_type,$mobile,$password);
+              $data = json_encode(array(
+                  "userinfo"  =>  array(   
+                  "user_mobile" => $request->user_mobile, 
+                  "password" => $request->password, 
+                  "confirm_password" => $request->confirm_password,
+               )));
+
+
+                $curl = curl_init();
+
+              curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/passwordChange",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+              $response = curl_exec($curl);
+
+              curl_close($curl);
+              // dd($response);
+              $response_passwordChange = json_decode($response);
+
+             // dd($response_passwordChange);
+
+
+              if(property_exists($response_passwordChange,'success')){
+                
+                  Session::flash('conf_msg_success','Password change successfully.');
+                  return redirect('forgotpassword');
+              }
+
+              if(property_exists($response_passwordChange,'errors')){
+        
+                  Session::flash('conf_msg','Invalid Mobile Number.');
+                  return redirect('forgotpassword');
+              }
+      
+
+
+      }
+
     public function profileUpdate(Request $request){
       
 //dd(k);
@@ -587,7 +647,7 @@ class apiAuthController extends Controller
 
 
 
-        ///// end submit
+        ///// end submit/////////////////////////////////////////////////////////
 
 
          $questionDataJson = $request->questionDataJson;
@@ -602,6 +662,88 @@ class apiAuthController extends Controller
           }
 
          return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','response_sendAns','participate_mbl'));
+
+      }
+
+    public function VisitorQuestionAnswerStore(Request $request){
+      
+       
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+        
+        ////  Start submit
+
+
+          $data = json_encode(
+            [
+
+              "accessinfo"=>[
+                "imei_no"=>"532334",
+                "token"=>$token_datas
+              ],
+
+              "campaigninfo"=>[
+                "campaign_id"=>$request->campaign_id
+              ],
+              "questionanswerinfo"=>[
+                "question_position"=>$request->question_position,
+                "question_answer_title"=>$request->question_answer_title,
+                "question_option_1"=>$request->question_option_1,
+                "question_option_2"=>$request->question_option_2,
+                "question_option_3"=>$request->question_option_3,
+                "question_option_4"=>$request->question_option_4,
+
+                "question_option_new"=>null
+              ]
+             ]
+            );
+
+            $curl = curl_init();
+//dd($data);
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/anonymousQuestionAnswerStore",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data,
+              CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+              ));
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+          $response_sendAns = json_decode($response);
+
+           //dd($response_sendAns);
+           //dd($data);
+
+
+
+
+        ///// end submit/////////////////////////////////////////////////////////
+
+
+         $questionDataJson = $request->questionDataJson;
+        
+         $questionData = json_decode($request->questionDataJson);
+         $countArray = $request->countArray;
+          $counter = $request->counter;
+          if($counter>= $countArray){
+            $questionData = '';
+            $message = "Completed";
+            return view('frontend.pages.visitorSurvey',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns'));
+          }
+
+         return view('frontend.pages.visitorSurvey',compact('questionData','questionDataJson','countArray','counter','response_sendAns'));
 
       }
 

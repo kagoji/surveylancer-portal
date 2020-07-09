@@ -5,7 +5,7 @@
 <div class="rewardsContent">
     <div class="container">
         <div class="row">
-            <div class="col-lg-3 col-md-12 col-sm-12 col-12">
+            <div class="col-lg-4 col-md-12 col-sm-12 col-12">
                 <div class="rewardsInfo">
                     <div class="rewardsImg">
                         <img src="{{asset('frontend/image/52.Reward-01.png')}}" alt="img" class="img-fluid">
@@ -13,9 +13,10 @@
                     <!-- {{Session::get('user_mobile')}} -->
                     <p class="rewardPoints text-center">Reward Points: 0</p>
                     <p class="surveyAttended text-center">Survey Attended: 0</p>
+                    <p class="">&nbsp;</p>
                 </div>
             </div>
-            <div class="col-lg-9 col-md-12 col-sm-12 col-12">
+            <div class="col-lg-8 col-md-12 col-sm-12 col-12">
                 <div class="rewardsBodyContent">
                     <div class="reBodyTop">
                         <h4 class="collectReward">

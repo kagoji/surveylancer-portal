@@ -228,6 +228,64 @@ private function getToken(){
 
       }
 
+
+
+
+    public function Visitor_question_show($id){
+      
+
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+
+                $data_campaign_id = json_encode(array(
+                      "campaigninfo"  =>  array(   
+                      "campaign_id" => $id,
+                   )));
+
+                  $curl = curl_init();
+
+                  curl_setopt_array($curl, array(
+                  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCampaignQuestionInfo",
+                  CURLOPT_RETURNTRANSFER => true,
+                  CURLOPT_ENCODING => "",
+                  CURLOPT_MAXREDIRS => 10,
+                  CURLOPT_TIMEOUT => 0,
+                  CURLOPT_FOLLOWLOCATION => true,
+                  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                  CURLOPT_CUSTOMREQUEST => "POST",
+                  CURLOPT_POSTFIELDS =>$data_campaign_id,
+                  CURLOPT_HTTPHEADER => array(
+                    "Content-Type: application/json",
+                    "Authorization: Bearer ".$token_datas
+                    ),
+                  ));
+
+                $response_ques = curl_exec($curl);
+
+                curl_close($curl);
+                $questionDatas = json_decode($response_ques);
+
+                $questionData=$questionDatas->all_question;
+                //dd($questionData);
+                $countArray = count($questionData);
+                
+                $questionDataJson = json_encode($questionData);
+                $response_addParticipate=123;
+                $counter = 0;
+                $participate_mbl=121;
+
+        $data['page_title'] = $this->page_title;
+                return view('frontend.pages.visitorSurvey',compact('response_addParticipate','questionData','countArray','counter','questionDataJson','participate_mbl','data'));
+
+
+          
+
+
+      }
+
     public function surveyquestion_form($id){
 
       $survey_id = $id;
@@ -452,10 +510,48 @@ if ($user_role=='participate') {
               $LancerHistory_all_content=$LancerHistory->campaign_participate_info;
               //dd($LancerHistory_all_content);
 
-        
 
 
-        return view('frontend.pages.profile',compact('profileData','toDoHistory_all_content','LancerHistory_all_content'));
+///////////////////TO Lancer(Participate)
+        ///////////History
+
+
+            $data_push = json_encode([
+                "accessinfo"=>[
+                  "imei_no"=>"532334",
+                  "token"=>$token_datas
+                ]
+              ]);
+
+                    $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getPushHistory",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+                        CURLOPT_POSTFIELDS =>$data_push,
+                        CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+              $response_LancerHistory = curl_exec($curl);
+
+              curl_close($curl);
+              $PushHistory = json_decode($response_LancerHistory);
+
+              $PushHistory_all_content=$PushHistory->push_history_info->data;
+              //dd($PushHistory_all_content);
+
+
+
+        return view('frontend.pages.profile',compact('profileData','toDoHistory_all_content','LancerHistory_all_content','PushHistory_all_content'));
 
     }
 
@@ -967,6 +1063,15 @@ if ($user_role=='participate') {
     {
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.surveyer_signUp' , $data);
+    }
+    /**
+     * surveyer_login Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function forgotpassword()
+    {
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.forgotpassword' , $data);
     }
 
 

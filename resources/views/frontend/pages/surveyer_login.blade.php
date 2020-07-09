@@ -2,7 +2,19 @@
 @section('title', 'Login')
 @section('content')
 <!-- Page Content -->
-
+        <style> 
+           
+            input[type="text"]::placeholder {  
+                  
+                /* Firefox, Chrome, Opera */ 
+                text-align: right; 
+            } 
+            input[type="Password"]::placeholder {  
+                  
+                /* Firefox, Chrome, Opera */ 
+                text-align: right; 
+            }
+        </style> 
 
 <div style="background-color: #F8F2F3;" class="container-fluid shadow p-3 mb-5 rounded">
   <br><br><br><br><br>
@@ -52,21 +64,21 @@
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                        <!-- value="01777777777" -->
-                      <input style="height: 45px;" name="mobile" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas" required=""> 
+                      <input style="height: 45px;" name="mobile" type="text" placeholder="Mobile&nbsp;&#xf3cd;" class="form-control border-info placeicon fas" required=""> 
                     </div>
                 </div> 
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <!-- value="123456" -->
-                      <input style="height: 45px;" name="password" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas" required=""> 
+                      <input style="height: 45px;" name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> 
                     </div>
                 </div> 
                           <!-- CheckBox Forgot Password-->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9">
                         <div class="row">
-                            <div class="col-12 px-0 text-right"> <span><a href="#" class="text-white">Forgot Password?</a></span> 
+                            <div class="col-12 px-0 text-right"> <span><a href="{{route('forgotpassword')}}" class="text-white">Forgot Password?</a></span> 
                             </div>
                         </div>
                     </div>
