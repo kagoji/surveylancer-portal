@@ -161,7 +161,7 @@
 
   /*  ==========================       rewardsContent       =====================  */
   .rewardsContent {
-    padding: 50px 15px;
+    padding: 120px 15px 50px;
   }
 
   .rewardsContent .rewardsInfo {
@@ -176,7 +176,7 @@
   .rewardsContent .rewardsInfo .rewardsImg {
     background: #ce367f;
     text-align: center;
-    padding: 50px 0 30px;
+    padding: 40px 0 20px;
   }
 
   .rewardsContent .rewardsInfo .rewardsImg img {
@@ -186,8 +186,8 @@
 
   .rewardsContent .rewardsInfo .rewardPoints {
     background: #ffb925;
-    padding: 20px 0;
-    font-size: 20px;
+    padding: 10px 0;
+    font-size: 16px;
     font-weight: 600;
     color: #fff;
     max-width: 85%;
@@ -199,8 +199,8 @@
   }
 
   .rewardsContent .rewardsInfo .surveyAttended {
-    padding: 18px 0;
-    font-size: 20px;
+    padding: 8px 0;
+    font-size: 16px;
     font-weight: 600;
     color: #616161;
     max-width: 85%;
@@ -279,7 +279,7 @@
     padding: 10px 0;
     display: block;
     font-weight: 500;
-    font-size: 20px;
+    font-size: 16px;
     color: #fff;
     text-align: center;
     text-decoration: none;
