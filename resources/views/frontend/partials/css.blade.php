@@ -53,6 +53,7 @@
     margin-bottom: 0;
     font-size: 14px;
     font-weight: 600;
+    color: #CE367F;
   }
 
 
@@ -160,7 +161,7 @@
 
   /*  ==========================       rewardsContent       =====================  */
   .rewardsContent {
-    padding: 120px 50px 50px;
+    padding: 50px 15px;
   }
 
   .rewardsContent .rewardsInfo {
@@ -168,14 +169,14 @@
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
-    padding-bottom: 100px;
+    padding-bottom: 40px;
     margin-bottom: 70px;
   }
 
   .rewardsContent .rewardsInfo .rewardsImg {
     background: #ce367f;
     text-align: center;
-    padding: 50px 0 40px;
+    padding: 50px 0 30px;
   }
 
   .rewardsContent .rewardsInfo .rewardsImg img {
@@ -185,8 +186,8 @@
 
   .rewardsContent .rewardsInfo .rewardPoints {
     background: #ffb925;
-    padding: 25px 0;
-    font-size: 24px;
+    padding: 20px 0;
+    font-size: 20px;
     font-weight: 600;
     color: #fff;
     max-width: 85%;
@@ -198,8 +199,8 @@
   }
 
   .rewardsContent .rewardsInfo .surveyAttended {
-    padding: 25px 0;
-    font-size: 24px;
+    padding: 18px 0;
+    font-size: 20px;
     font-weight: 600;
     color: #616161;
     max-width: 85%;
@@ -213,20 +214,21 @@
     box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
     background-color: #fff;
     border-radius: 15px;
-    padding: 70px 70px 20px;
+    padding: 30px 30px 0;
   }
 
   .rewardsBodyContent .reBodyTop {}
 
   .rewardsBodyContent .reBodyTop .collectReward {
     color: #363062;
-    font-size: 30px;
+    font-size: 24px;
     margin-bottom: 50px;
   }
 
   .rewardsBodyContent .reBodyTop .collectReward img {
     max-width: 40px;
     width: 100%;
+    margin-right: 15px;
   }
 
   .rewardsBodyContent .reBodyTop .collectReward span {
@@ -239,7 +241,7 @@
     background: #f7f0f2;
     border-radius: 15px;
     padding: 20px 0 0;
-    margin-bottom: 50px;
+    margin-bottom: 30px;
     overflow: hidden;
     transition: all 0.5s;
   }
@@ -251,10 +253,11 @@
 
   .rewardItemWrap .rewardItem .reIcon {
     text-align: center;
+    margin-bottom: 20px;
   }
 
   .rewardItemWrap .rewardItem .reIcon img {
-    max-width: 80px;
+    max-width: 60px;
     width: 100%;
   }
 
@@ -276,7 +279,7 @@
     padding: 10px 0;
     display: block;
     font-weight: 500;
-    font-size: 24px;
+    font-size: 20px;
     color: #fff;
     text-align: center;
     text-decoration: none;
