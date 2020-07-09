@@ -278,7 +278,7 @@
     background: #ce367f;
     padding: 10px 0;
     display: block;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 16px;
     color: #fff;
     text-align: center;
