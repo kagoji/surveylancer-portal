@@ -833,7 +833,7 @@
   }
 
   .SurveyResultSliderWrap .sliderItem .sliderText {
-    padding: 0 30px;
+    padding: 0 3px;
   }
 
   .sliderText p {

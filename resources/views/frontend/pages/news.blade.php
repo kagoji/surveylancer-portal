@@ -2,166 +2,205 @@
 @section('title', 'News')
 @section('content')
 <!-- Page Content -->
-
-
-
-
-<br><br>
 <div class="container text-center ourFeatures secMarginBottom">
-  <h1 style="color: #CE367F;">Recent Survey News</h1>
-  <br>
-  <h5 style="color: #666666;">We are specialist in both economics and information technology and we apply our full range of talent to creating the perfect solution for each client's needs.</h5>
-  <br><br><br>
-  <div class="row">
-    <div class="col-sm-2">
-      <button style="" type="button" class="btn btn-survey-page">Entertainment</button>
+    <div class="historyTabContent">
+        <div class="userTabInfo">
+            <br>
+            <h1 style="color: #CE367F;">Recent Survey News</h1>
+            <br>
+            <h5 style="color: #666666;">We are specialist in both economics and information technology and we apply our full range of talent to creating the perfect solution for each client's needs.</h5>
+            <br><br><br>
+            <div class="infoTab">
+                <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pillshome" role="tab" aria-controls="pills-home" aria-selected="true">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Games</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pillsrofile" role="tab" aria-controls="pills-profile" aria-selected="false">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Food</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pillsontact" role="tab" aria-controls="pills-contact" aria-selected="false">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Sports</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="pills-work-tab" data-toggle="pill" href="#pillswork" role="tab" aria-controls="pills-contact" aria-selected="false">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Lifestyle</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="pills-family-tab" data-toggle="pill" href="#pillsfun" role="tab" aria-controls="pills-contact" aria-selected="false">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Fun</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="pills-family-tab" data-toggle="pill" href="#pillsEntertainment" role="tab" aria-controls="pills-contact" aria-selected="false">
+                            <div class="item">
+                                <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
+                                    <p class="">Entertainment</p>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="historyInfoContent">
+                <div class="tab-content" id="pills-tabContent">
+                    <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+                        <!-- <div class="row"> -->
+                                                                              
+                      <div class="container text-left surveyCatagory secMarginBottom">
+                        <div class="row">
+@php
+for($i=0;$i<7;$i++){
+@endphp
+                          <div class="col-sm-4" style="margin-bottom: 30px;">
+                            <a style="text-decoration: none;" href="{{route('surveynewsdetails')}}">
+                            
+                              <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
+                                <img style="" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+                                <div class="sliderText" style="padding: 0 0px;">
+                                  <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: 0px;">JUNE 16, 2020</h6>
+                                  <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;color: #000000;"><b>Gender in Recruitment Messaging</b></h4>
+                                  <p style="color: #000000;">Amidst declining response rates, low-cost methods to decrease reduce …</p>
+                                </div>
+                              </div>
+                            </a>
+                          </div>
+@php
+}
+@endphp
+                        </div>
+                      </div>
+
+                    </div>
+                    <!-- </div> -->
+                    <div class="tab-pane fade" id="pillsrofile" role="tabpanel" aria-labelledby="pills-profile-tab">
+                                                                                                      
+                      <div class="container text-left surveyCatagory secMarginBottom">
+                        
+                        <div class="row">
+
+@php
+for($i=0;$i<5;$i++){
+@endphp
+                          <div class="col-sm-4" style="margin-bottom: 30px;">
+                            <a style="text-decoration: none;" href="{{route('surveynewsdetails')}}">
+                            
+                              <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
+                                <img style="" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+                                <div class="sliderText" style="padding: 0 0px;">
+                                  <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: 0px;">JUNE 16, 2020</h6>
+                                  <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;color: #000000;"><b>Gender in Recruitment Messaging</b></h4>
+                                  <p style="color: #000000;">Amidst declining response rates, low-cost methods to decrease reduce …</p>
+                                </div>
+                              </div>
+                            </a>
+                          </div>
+@php
+}
+@endphp
+
+                        </div>
+                      </div>
+
+
+                    </div>
+                    <div class="tab-pane fade" id="pillsontact" role="tabpanel" aria-labelledby="pills-contact-tab">
+                        <div class="container text-left surveyCatagory secMarginBottom">
+                        
+                        <div class="row">
+
+@php
+for($i=0;$i<2;$i++){
+@endphp
+                          <div class="col-sm-4" style="margin-bottom: 30px;">
+                            <a style="text-decoration: none;" href="{{route('surveynewsdetails')}}">
+                            
+                              <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
+                                <img style="" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+                                <div class="sliderText" style="padding: 0 0px;">
+                                  <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: 0px;">JUNE 16, 2020</h6>
+                                  <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;color: #000000;"><b>Gender in Recruitment Messaging</b></h4>
+                                  <p style="color: #000000;">Amidst declining response rates, low-cost methods to decrease reduce …</p>
+                                </div>
+                              </div>
+                            </a>
+                          </div>
+@php
+}
+@endphp
+
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="pillswork" role="tabpanel" aria-labelledby="pills-work-tab">
+                        <div class="container text-left surveyCatagory secMarginBottom">
+                        
+                        <div class="row">
+
+@php
+for($i=0;$i<4;$i++){
+@endphp
+                          <div class="col-sm-4" style="margin-bottom: 30px;">
+                            <a style="text-decoration: none;" href="{{route('surveynewsdetails')}}">
+                            
+                              <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
+                                <img style="" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+
+                                <div class="sliderText" style="padding: 0 0px;">
+                                  <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: 0px;">JUNE 16, 2020</h6>
+                                  <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;color: #000000;"><b>Gender in Recruitment Messaging</b></h4>
+                                  <p style="color: #000000;">Amidst declining response rates, low-cost methods to decrease reduce …</p>
+                                </div>
+                              </div>
+                            </a>
+                          </div>
+@php
+}
+@endphp
+
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="pillsfun" role="tabpanel" aria-labelledby="pills-family-tab">
+                        <h1>Fun</h1> No Data available!
+                    </div>
+                    <div class="tab-pane fade" id="pillsEntertainment" role="tabpanel" aria-labelledby="pills-family-tab">
+                        <h1>Entertainment</h1> No Data available!
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="col-sm-2">
-      <button style="" type="button" class="btn btn-survey-page">Sports</button>
-    </div>
-    <div class="col-sm-2">
-      <button type="button" class="btn btn-survey-page">Games</button>
-    </div>
-    <div class="col-sm-2">
-      <button  style="background-color: #CE367F;" type="button" class="btn btn-survey-page">Food</button>
-    </div>
-    <div class="col-sm-2">
-      <button style="" type="button" class="btn btn-survey-page">Lifestyle</button>
-    </div>
-    <div class="col-sm-2">
-      <button style="" type="button" class="btn btn-survey-page">Healthcare</button>
-    </div>
-  </div>
 </div>
-
-<div class="container text-left surveyCatagory secMarginBottom">
-  <div class="row">
-    <div class="col-sm-4">
-      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="col-sm-4">
-      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="col-sm-4">
-      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </a>
-    </div>
-  </div>
-  <br><br>
-  <div class="row">
-    <div class="col-sm-4">
-      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="col-sm-4">
-      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="col-sm-4">
-      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </a>
-    </div>
-  </div>
-  <br><br>
-  <div class="row">
-    <div class="col-sm-4">
-      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="col-sm-4">
-      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/burger.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="col-sm-4">
-      <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-      <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </a>
-    </div>
-  </div>
-</div>
-
 
 
 <div class="container-fluid teamWrap">
@@ -217,10 +256,10 @@
 </div>
 
 
-<br><br><br><br>
-<div class="container-fluid seeTrending">
-  <h6 class=" text-center">NEWS</h6>
-  <h3 class=" text-center" style="color: #CE367F;"><strong>See Trending Survey Result!</strong></h3>
+
+<div class="container-fluid mostTrending">
+  <h6 class=" text-center">Survey List</h6>
+  <h3 class=" text-center" style="color: #CE367F;"><strong>Most Trending Survey</strong></h3>
   <br>
   <div class="SurveyResultSliderWrap">
     <div class="SurveyResultSlider row">
@@ -228,78 +267,77 @@
       <div class="col-12">
         <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
           <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 400 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h4>Messi vs Rondado?</h4>
+              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
           </div>
         </a>
       </div>
       <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveydetails')}}">
           <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h4>Messi vs Rondado?</h4>
+              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
           </div>
         </a>
       </div>
       <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveydetails')}}">
           <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h4>Messi vs Rondado?</h4>
+              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
           </div>
         </a>
       </div>
       <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveydetails')}}">
           <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h4>Messi vs Rondado?</h4>
+              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
           </div>
         </a>
       </div>
       <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveydetails')}}">
           <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h4>Messi vs Rondado?</h4>
+              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
           </div>
         </a>
       </div>
-
       <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+        <a style="text-decoration: none;color: #000000;" href="{{route('surveydetails')}}">
           <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span>  </h5>
+              <h4>Messi vs Rondado?</h4>
+              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
             </div>
           </div>
         </a>

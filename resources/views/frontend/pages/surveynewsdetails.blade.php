@@ -23,7 +23,7 @@
 
 
 
-<div style="margin-top: -50px;" class="container text-right">
+<div style="margin-top: -60px;" class="container text-right">
   <div class="row">
       <div class="col-sm-12">
       <i style="color: #666666" class="fa fa-calendar" aria-hidden="true"></i>&nbsp;Start Date: Sat, 12 May 2020&nbsp;&nbsp;&nbsp;<i style="color: #666666" class="fa fa-calendar" aria-hidden="true"></i>&nbsp;End Date: Mon, 22 May 2020
@@ -31,7 +31,7 @@
   </div>
 </div>
 
-<br>
+<!-- <br>
 <div style="" class="container text-left ourFeatures secMarginBottom">
   <div class="row">
       <div class="col-sm-12">
@@ -66,7 +66,9 @@
         </div>
       </div>
   </div>
-</div>
+</div> -->
+
+<br>
 <div style="" class="container text-left ourFeatures secMarginBottom">
   <div class="row">
       <div class="col-sm-12">
@@ -90,83 +92,28 @@
 
 <br>
 <div class="container-fluid seeTrending">
-  <h6 class=" text-center">SURVEY LIST</h6>
-  <h3 class=" text-center" style="color: #CE367F;"><strong>Most Tendering Surveys</strong></h3>
+  <h6 class=" text-center">SURVEY NEWS</h6>
+  <h3 class=" text-center" style="color: #CE367F;"><strong>Most Tendering Survey News</strong></h3>
   <br>
   <div class="SurveyResultSliderWrap">
     <div class="SurveyResultSlider row">
-
+@php
+for($i=0;$i<4;$i++){
+@endphp
       <div class="col-12">
-        <div class="sliderItem">
+        <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
           <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
+          <div class="sliderText" style="padding: 0 0px;">
+            <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: 0px;">JUNE 16, 2020</h6>
+            <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;color: #000000;">Gender in Recruitment Messaging</h4>
+            <p style="color: #000000;">Amidst declining response rates, low-cost methods to decrease reduce …</p>
           </div>
         </div>
       </div>
-
-      <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12">
-        <div class="sliderItem">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-          <div class="sliderText">
-            <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> <span class="float-right rightText"> 500 </span> </h5>
-            <h4>Messi vs Rondado?</h4>
-            <p>Messi - <sapn style="color: #FFB925;">45%</sapn> and ronaldo - <span style="color: #FFB925;">55%</span></p>
-          </div>
-        </div>
-      </div>
+@php
+}
+@endphp
 
     </div>
   </div>

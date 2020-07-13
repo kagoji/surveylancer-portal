@@ -719,10 +719,45 @@ if ($user_role=='participate') {
             $datas = json_decode($response);
 
             $datas2=$datas->categoryinfo;
+            //dd($datas2);
 
+/////////////SLIDER START
+        
+        $data_slider = json_encode(array(
+              "userinfo"  =>  array(   
+              "participate_mobile" => $request->participate_mobile,
+           )));
+
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCampaignDetails",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_slider,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+            $response_slider = curl_exec($curl);
+
+            curl_close($curl);
+            
+            $datas_slider = json_decode($response_slider);
+
+            $result_slider=$datas_slider->campaign_info;
+            //dd($result_slider);
+
+/////////////SLIDER END
 
         $data['page_title'] = $this->page_title;
-        return view('home', compact('datas2','data'));
+        return view('home', compact('datas2','data','result_slider'));
     }
     /**
      * Survey Page
@@ -804,8 +839,77 @@ if ($user_role=='participate') {
 
 
 
+
+        // SPORTS Category START
+
+            $data_Sports = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 3,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Sports,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Sports_ = json_decode($response);
+            $data_Sports=$data_Sports_->campaign_info;
+        
+           // SPORTS Category END
+
+        // LifeStyle Category START
+
+            $data_Lifestyle = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 4,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Lifestyle,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Lifestyle_ = json_decode($response);
+            $data_LifeStyle=$data_Lifestyle_->campaign_info;
+        //dd($data_LifeStyle);
+           // LifeStyle Category END
+
+
+
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food'));
+        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle'));
     }
     /**
      * News Page

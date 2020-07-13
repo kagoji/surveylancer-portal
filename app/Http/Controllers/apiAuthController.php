@@ -88,6 +88,7 @@ class apiAuthController extends Controller
         $mobile = $request->mobile;
         $password = $request->password;
 
+
        $loginValRaw = $this->checkLogin($mobile,$password);
        $loginVal = json_decode($loginValRaw);
        
@@ -112,6 +113,13 @@ class apiAuthController extends Controller
             Session::put('user_role',$loginData->user_role);
             Session::put('surveyer_id',$loginData->surveyer_id);
             Session::put('requester_id',$loginData->requester_id);
+
+
+
+//         if(isset(session::get('question_array'))){
+// dd(12);
+//         }
+
 
         return redirect("surveyprofile_form/$mobile/$user_role");
             // return \Redirect::route('surveyprofile_form/', ['surveyer_mobile'=>$mobile]);
@@ -667,7 +675,26 @@ class apiAuthController extends Controller
 
     public function VisitorQuestionAnswerStore(Request $request){
       
+       $questionArray = (session::get('question_array'))? session::get('question_array') : [];
+       $newData = [
+          "question_position"=>$request->question_position,
+                "question_answer_title"=>$request->question_answer_title,
+                "question_option_1"=>$request->question_option_1,
+                "question_option_2"=>$request->question_option_2,
+                "question_option_3"=>$request->question_option_3,
+                "question_option_4"=>$request->question_option_4,
+                "question_option_new"=>null
+       ];
+
+
+       array_push( $questionArray, $newData );
+       session::put( $questionArray, $newData );
+
+
        
+
+//****************************************************
+
          $tokenValues = $this->getToken();
 
          $token_data = json_decode($tokenValues);
@@ -688,16 +715,7 @@ class apiAuthController extends Controller
               "campaigninfo"=>[
                 "campaign_id"=>$request->campaign_id
               ],
-              "questionanswerinfo"=>[
-                "question_position"=>$request->question_position,
-                "question_answer_title"=>$request->question_answer_title,
-                "question_option_1"=>$request->question_option_1,
-                "question_option_2"=>$request->question_option_2,
-                "question_option_3"=>$request->question_option_3,
-                "question_option_4"=>$request->question_option_4,
-
-                "question_option_new"=>null
-              ]
+              "questionanswerinfo"=>json_encode($questionArray)
              ]
             );
 

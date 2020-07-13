@@ -155,10 +155,82 @@
 
                     </div>
                     <div class="tab-pane fade" id="pillsontact" role="tabpanel" aria-labelledby="pills-contact-tab">
-                        <h1>Sports</h1> No Data available!
+                        <div class="container text-left surveyCatagory secMarginBottom">
+                        <div class="row">
+                        
+                        @if($data_Sports)
+                        @foreach($data_Sports as $data)
+
+                          <div class="col-sm-4">
+                            
+                            @if(Session::get('hasLogin')== 'Yes')
+                            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_id}}">
+                            
+
+                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            
+                            @php
+                            $campaign_id=$data->campaign_id;
+
+                            @endphp
+                            <a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+                            @endif
+                              <div class="sliderItem">
+                                <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
+
+                                <div class="sliderText">
+                                  <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->campaign_target_user }} </span> </h5>
+                                  <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
+                                  <p style="color: #666666;">Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</p>
+                                </div>
+                              </div>
+                            </a>
+                          </div>
+
+                        @endforeach
+                        @endif
+
+                        </div>
+                      </div>
                     </div>
                     <div class="tab-pane fade" id="pillswork" role="tabpanel" aria-labelledby="pills-work-tab">
-                        <h1>Lifestyle</h1> No Data available!
+                        <div class="container text-left surveyCatagory secMarginBottom">
+                        <div class="row">
+                        
+                        @if($data_LifeStyle)
+                        @foreach($data_LifeStyle as $data)
+
+                          <div class="col-sm-4">
+                            
+                            @if(Session::get('hasLogin')== 'Yes')
+                            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_id}}">
+                            
+
+                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            
+                            @php
+                            $campaign_id=$data->campaign_id;
+
+                            @endphp
+                            <a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+                            @endif
+                              <div class="sliderItem">
+                                <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
+
+                                <div class="sliderText">
+                                  <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->campaign_target_user }} </span> </h5>
+                                  <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
+                                  <p style="color: #666666;">Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</p>
+                                </div>
+                              </div>
+                            </a>
+                          </div>
+
+                        @endforeach
+                        @endif
+
+                        </div>
+                      </div>
                     </div>
                     <div class="tab-pane fade" id="pillsfun" role="tabpanel" aria-labelledby="pills-family-tab">
                         <h1>Fun</h1> No Data available!

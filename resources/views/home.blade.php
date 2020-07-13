@@ -203,12 +203,25 @@
         <a href="{{route('survey')}}" class="itemInner">
           <div class="surveyCatIcon">
             <div class="icon">
+              <img src="{{asset('frontend/image/16.Social-01.png')}}" alt="img" class="img-fluid">
+            </div>
+            <h3 class="surveyCatTitle">TELECOM</h3>
+          </div>
+          <div class="surveyCatCount">
+            <h4>{{$datas2[0]->total_active_campaign}}</h4>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
+        <a href="{{route('survey')}}" class="itemInner">
+          <div class="surveyCatIcon">
+            <div class="icon">
               <img src="{{asset('frontend/image/11.Food-01.png')}}" alt="img" class="img-fluid">
             </div>
             <h3 class="surveyCatTitle">FOOD</h3>
           </div>
           <div class="surveyCatCount">
-            <h4>2</h4>
+            <h4>{{$datas2[1]->total_active_campaign}}</h4>
           </div>
         </a>
       </div>
@@ -221,7 +234,7 @@
             <h3 class="surveyCatTitle">SPORTS</h3>
           </div>
           <div class="surveyCatCount">
-            <h4>0</h4>
+            <h4>{{$datas2[2]->total_active_campaign}}</h4>
           </div>
         </a>
       </div>
@@ -234,7 +247,7 @@
             <h3 class="surveyCatTitle">LIFESTYLE</h3>
           </div>
           <div class="surveyCatCount">
-            <h4>0</h4>
+            <h4>{{$datas2[3]->total_active_campaign}}</h4>
           </div>
         </a>
       </div>
@@ -248,19 +261,6 @@
           </div>
           <div class="surveyCatCount">
             <h4>0</h4>
-          </div>
-        </a>
-      </div>
-      <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
-        <a href="{{route('survey')}}" class="itemInner">
-          <div class="surveyCatIcon">
-            <div class="icon">
-              <img src="{{asset('frontend/image/16.Social-01.png')}}" alt="img" class="img-fluid">
-            </div>
-            <h3 class="surveyCatTitle">TELECOM</h3>
-          </div>
-          <div class="surveyCatCount">
-            <h4>1</h4>
           </div>
         </a>
       </div>
@@ -294,84 +294,33 @@
   <div class="SurveyResultSliderWrap">
     <div class="SurveyResultSlider row">
 
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
-              <h4>Messi vs Rondado?</h4>
-              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
+                        @foreach($result_slider as $data)
+      <div class="col-12">
+            @if(Session::get('hasLogin')== 'Yes')
+            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_id}}">
+
+            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+            @php
+            $campaign_id=$data->campaign_id;
+
+            @endphp
+            <a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+            @endif
+
+          <div class="sliderItem">
+            <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
+
+            <div style="color: #000000;" class="sliderText">
+              <!-- <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5> -->
+              <h4>{{$data->campaign_title}}</h4>
+              <p>Start: {{$data->campaign_start_date}}<br>End: {{$data->campaign_end_date}}<span class="float-right rightText"> {{$data->campaign_target_user}} </span></p>
             </div>
           </div>
         </a>
       </div>
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveydetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+      @endforeach
 
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
-              <h4>Messi vs Rondado?</h4>
-              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
-            </div>
-          </div>
-        </a>
-      </div>
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveydetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
-              <h4>Messi vs Rondado?</h4>
-              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
-            </div>
-          </div>
-        </a>
-      </div>
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveydetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
-              <h4>Messi vs Rondado?</h4>
-              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
-            </div>
-          </div>
-        </a>
-      </div>
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveydetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
-              <h4>Messi vs Rondado?</h4>
-              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
-            </div>
-          </div>
-        </a>
-      </div>
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveydetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5>
-              <h4>Messi vs Rondado?</h4>
-              <p>Duration: 24 - 30 February<span class="float-right rightText"> 500 </span></p>
-            </div>
-          </div>
-        </a>
-      </div>
 
     </div>
   </div>
@@ -517,90 +466,28 @@
 <br><br><br><br>
 <div class="container-fluid seeTrending">
   <h6 class=" text-center">NEWS</h6>
-  <h3 class=" text-center" style="color: #CE367F;"><strong>See Trending Survey Result!</strong></h3>
+  <h3 class=" text-center" style="color: #CE367F;"><strong>See Trending Survey News!</strong></h3>
   <br>
   <div class="SurveyResultSliderWrap">
     <div class="SurveyResultSlider row">
 
+    @foreach($result_slider as $data)
       <div class="col-12">
         <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+          <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
+            <h5 style="color: #CE367F;">{{$data->campaign_name}}</h5>
+            <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 400 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
+            <div class="sliderText" style="padding: 0 0px;">
+              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">JUNE 16, 2020</h6>
+              <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;"><b>Gender in Recruitment Messaging</b></h4>
+              <p>Amidst declining response rates, low-cost methods to decrease reduce …</p>
             </div>
           </div>
         </a>
       </div>
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
-            </div>
-          </div>
-        </a>
-      </div>
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
-            </div>
-          </div>
-        </a>
-      </div>
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
-            </div>
-          </div>
-        </a>
-      </div>
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-          <div class="sliderItem">
-            <img src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText">
-              <h5><span style="color: #CE367F;text-transform: capitalize; ">FOOD</span> <span class="float-right rightText"> 500 </span> </h5>
-              <h4>Best in Tea or Coffee?</h4>
-              <p>Tea - <sapn style="color: #FFB925;">45%</sapn> and Coffee - <span style="color: #FFB925;">55%</span></p>
-            </div>
-          </div>
-        </a>
-      </div>
+    @endforeach
+                              
 
     </div>
   </div>
