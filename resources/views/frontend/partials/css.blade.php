@@ -7,6 +7,55 @@
 
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
+
+
+
+  .loginForm .form-control {
+    border: 1px solid white !important;
+    background: transparent;
+    height: 60px;
+    outline: none;
+    box-shadow: none;
+    color: #fff;
+  }
+
+  .loginForm .text-white {
+    height: 60px;
+  }
+
+  .loginForm .form-control::-moz-placeholder {
+    color: #fdfdfd;
+  }
+
+  .loginForm .form-control::-webkit-input-placeholder {
+    color: #fdfdfd;
+  }
+
+  .loginForm .form-control::placeholder {
+    color: #fdfdfd;
+  }
+
+  .loginForm .form-control:-ms-input-placeholder {
+    color: #fdfdfd;
+  }
+
+  .inputField {
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  label.inputTitle {
+    position: absolute;
+    top: 0;
+    left: 20px;
+    padding: 0 10px;
+    background: #ce367f;
+    margin: 0;
+    transform: translateY(-50%);
+    color: #ff97c9;
+  }
+
+
   .ourFeatures {}
 
   .ourFeatureItem {
