@@ -2,28 +2,14 @@
 @section('title', 'Login')
 @section('content')
 <!-- Page Content -->
-<<<<<<< HEAD
-<style>
-  input[type="text"]::placeholder {
 
-    /* Firefox, Chrome, Opera */
-    text-align: right;
-  }
-
-  input[type="Password"]::placeholder {
-
-    /* Firefox, Chrome, Opera */
-    text-align: right;
-  }
-</style>
-=======
         <style> 
            
-            /*input[type="text"]::placeholder {  
+            input[type="text"]::placeholder {  
                   
                 text-align: right; 
             } 
-            input[type="Password"]::placeholder {  
+            /*input[type="Password"]::placeholder {  
                   
                 text-align: right; 
             }*/
@@ -31,11 +17,10 @@
             .field-icon {
   float: right;
   margin-left: -25px;
-  margin-top: -25px;
+  margin-top: -35px;
   position: relative;
   z-index: 2;
 }
->>>>>>> 27d8be8b0e84ad52af05cb25c7877ca26aba1c03
 
 .container{
   padding-top:50px;
@@ -93,7 +78,7 @@
               <!-- value="01777777777" -->
               <div class="inputField">
                 <label class="inputTitle">Mobile</label>
-                <input name="mobile" type="text" placeholder="Mobile&nbsp;&#xf3cd;" class=" form-control border-info placeicon fas" required="">
+                <input name="mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
               </div>
             </div>
           </div>
@@ -103,7 +88,10 @@
               <!-- value="123456" -->
               <div class="inputField">
                 <label class="inputTitle">Password</label>
-                <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required="">
+                <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> -->
+
+                <input id="myInput" type="password" class="form-control" name="password" >
+                      <span style="color: #ffffff;margin-right: 5px;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
               </div>
             </div>
           </div>

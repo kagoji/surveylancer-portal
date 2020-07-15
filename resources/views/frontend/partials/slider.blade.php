@@ -11,15 +11,15 @@
             <div class="carousel-item active" style="background-image: url('{{asset('frontend/image/pasta_vs_fuska_final.png')}}')">
                 <div style="margin-left: -10px;" class="carousel-cap">
                     <small style="color: #FFB925;" class="display-6">Food</small>
-                    <h1 class=""><strong>Which One is Best<br>Fuchka Or Pasta</strong></h1>
-                    <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
+                    <h1 class=""><strong>We pay you <br>for your opinion</strong></h1>
+                    <h6 style="color: #cccccc;" class="">Which one would you prefer? Fuchka or Pasta?<br> Restaurant or Street Food?  Share your thaughts...</h6>
                     <br>
 
                     @if(Session::get('hasLogin')== 'Yes')
                     <a href="{{url('/ParticipateAdd_Assign/3')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
 
                     @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                    <a href="{{url('visitor/2')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    <a href="{{url('visitor/3')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
                     @endif
 
                             
@@ -37,7 +37,7 @@
                     <br>
 
                     @if(Session::get('hasLogin')== 'Yes')
-                    <a href="{{url('/ParticipateAdd_Assign/3')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    <a href="{{url('/ParticipateAdd_Assign/2')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
 
                     @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
                     <a href="{{url('visitor/2')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
@@ -49,18 +49,18 @@
                      @endif
                 </div>
             </div> <!-- Slide Three - Set the background image for this slide in the line below -->
-            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/filipe-de-rodrigues-JHUkH7nZvTQ-unsplash.jpg')}}')">
+            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/pasta_vs_fuska_final.png')}}')">
                 <div style="" class="carousel-cap">
                     <small style="color: #FFB925;" class="display-6">Food</small>
-                    <h1 class=""><strong>Which Burger is<br>the best Burger in Dhaka</strong></h1>
-                    <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
+                    <h1 class=""><strong>We pay you <br>for your opinion</strong></h1>
+                    <h6 style="color: #cccccc;" class="">Which one would you prefer? Fuchka or Pasta?<br> Restaurant or Street Food?  Share your thaughts...</h6>
                     <br>
 
                     @if(Session::get('hasLogin')== 'Yes')
                     <a href="{{url('/ParticipateAdd_Assign/3')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
 
                     @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                    <a href="{{url('visitor/2')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    <a href="{{url('visitor/3')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
                     @endif
                             
                     @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)

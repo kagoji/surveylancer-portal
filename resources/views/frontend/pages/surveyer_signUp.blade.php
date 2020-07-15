@@ -2,6 +2,32 @@
 @section('title', 'Sign Up')
 @section('content')
 <!-- Page Content -->
+        <style> 
+           
+            input[type="text"]::placeholder {  
+                  
+                text-align: right; 
+            } 
+            input[type="Password"]::placeholder {  
+                  
+                text-align: right; 
+            }
+
+                        .field-icon {
+  float: right;
+  margin-left: -25px;
+  margin-top: 15px;
+  margin-right: 5px;
+  position: relative;
+  z-index: 2;
+}
+
+.container{
+  padding-top:50px;
+  margin: auto;
+}
+            </style>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
 
 
@@ -44,34 +70,59 @@
                             {{ csrf_field() }}
 
 
-                <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Type</label>
 
-                      <select name="surveyer_type" id="cars" class="form-control border-info fas" required="">
-                          <option value="">Type</option>
-                          <option value="surveyer">Surveyer</option>
-                          <option value="participate">Participate</option>
-                      </select>
-                    </div>
-                </div> 
+                <select style="color: #333333;" name="surveyer_type" id="cars" class="form-control border-info fas" required="">
+                    <option value=""></option>
+                    <option value="surveyer">Surveyer</option>
+                    <option value="participate">Participate</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+
                 
-                 <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_name" type="text" placeholder="&#xf2bd; &nbsp; Name" class="form-control border-info placeicon fas" required=""> 
-                    </div>
-                </div> 
-                            <!-- User Name Input -->
-                <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas" required=""> 
-                    </div>
-                </div> 
-                            <!-- Password Input -->
-                <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_email" type="text" placeholder="&#xf674; &nbsp; Email" class="form-control border-info fas" required=""> 
-                    </div>
-                </div>
+          <!-- Password Input -->
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Name</label>
+
+                <input style="height: 45px;" name="surveyer_name" type="text" placeholder="&#xf2bd;" class="form-control border-info placeicon fas" required="">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Mobile</label>
+
+                <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" required="">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Email</label>
+
+                <input style="height: 45px;" name="surveyer_email" type="text" placeholder="&#xf674;" class="form-control border-info fas" required=""> 
+              </div>
+            </div>
+          </div>
+
+
+
                             <!-- Select Items -->
                  <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
@@ -226,20 +277,34 @@
                     </div>
                 </div>  -->
                             <!-- Password Input -->
-                <div class="form-group row justify-content-center px-3">
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Password</label>
+
+                <input id="myInput" style="height: 45px;" name="password" type="password" class="form-control border-info fas" required="">
+                      <span style="color: #ffffff;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>  
+              </div>
+            </div>
+          </div>
+
+
+                <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="password" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas" required=""> 
                     </div>
-                </div> 
+                </div>  -->
                           <!-- CheckBox Forgot Password-->
-                <div class="form-group row justify-content-center px-3">
+                <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9">
                         <div class="row">
                             <div class="col-12 px-0 text-right"> <span><a href="#" class="text-white">Forgot Password?</a></span> 
                             </div>
                         </div>
                     </div>
-                </div> 
+                </div>  -->
                          <!-- Log in Button -->
                 <br>
                 <div class="form-group row justify-content-center px-3">
@@ -274,4 +339,15 @@
 <br>
 
 
+
+<script>
+function myFunction() {
+  var x = document.getElementById("myInput");
+  if (x.type === "password") {
+    x.type = "text";
+  } else {
+    x.type = "password";
+  }
+}
+</script>
 @endsection
