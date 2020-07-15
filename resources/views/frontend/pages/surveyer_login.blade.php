@@ -2,6 +2,7 @@
 @section('title', 'Login')
 @section('content')
 <!-- Page Content -->
+<<<<<<< HEAD
 <style>
   input[type="text"]::placeholder {
 
@@ -15,7 +16,33 @@
     text-align: right;
   }
 </style>
+=======
+        <style> 
+           
+            /*input[type="text"]::placeholder {  
+                  
+                text-align: right; 
+            } 
+            input[type="Password"]::placeholder {  
+                  
+                text-align: right; 
+            }*/
 
+            .field-icon {
+  float: right;
+  margin-left: -25px;
+  margin-top: -25px;
+  position: relative;
+  z-index: 2;
+}
+>>>>>>> 27d8be8b0e84ad52af05cb25c7877ca26aba1c03
+
+.container{
+  padding-top:50px;
+  margin: auto;
+}
+        </style> 
+        
 <div style="background-color: #F8F2F3;" class="container-fluid shadow p-3 mb-5 rounded">
   <br><br><br><br><br>
   <div class="row">
@@ -120,4 +147,15 @@
 
 
 
+<script>
+function myFunction() {
+  var x = document.getElementById("myInput");
+  if (x.type === "password") {
+    x.type = "text";
+  } else {
+    x.type = "password";
+  }
+}
+</script>
 @endsection
+

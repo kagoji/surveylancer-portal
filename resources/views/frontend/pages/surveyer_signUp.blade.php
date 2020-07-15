@@ -73,7 +73,7 @@
                     </div>
                 </div>
                             <!-- Select Items -->
-                 <div class="form-group row justify-content-center px-3">
+                 <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
 
                       <select name="surveyer_age" id="cars" class="form-control border-info fas" >
@@ -83,17 +83,16 @@
                           <option value="40+">40+</option>
                       </select>
 
-                      <!-- <input style="height: 45px;" name="surveyer_age" type="text" placeholder="&#xf1ab; &nbsp; Age" class="form-control border-info placeicon fas">  -->
                     </div>
-                </div> 
+                </div> --> 
                             <!-- User Name Input -->
-                <div class="form-group row justify-content-center px-3">
+                <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" > 
                     </div>
-                </div> 
+                </div> --> 
                             <!-- Password Input -->
-                 <div class="form-group row justify-content-center px-3">
+                 <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                        
                       <select name="surveyer_district" id="cars" class="form-control border-info fas" >
@@ -165,27 +164,27 @@
 
                       </select>
                     </div>
-                </div>
+                </div> -->
 
-                 <div class="form-group row justify-content-center px-3">
+                 <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="surveyer_post_code" type="text" placeholder="Postalcode" class="form-control border-info placeicon fas" > 
                     </div>
-                </div>  
+                </div> -->  
                             <!-- User Name Input -->
-                <div class="form-group row justify-content-center px-3">
+                <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="surveyer_address" type="text" placeholder="Address" class="form-control border-info placeicon fas" > 
                     </div>
-                </div> 
+                </div> --> 
                             <!-- Password Input -->
-                 <div class="form-group row justify-content-center px-3">
+                 <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="surveyer_nid" type="text" placeholder="NID" class="form-control border-info fas" > 
                     </div>
-                </div> 
+                </div> --> 
                             <!-- Select Items -->
-                 <div class="form-group row justify-content-center px-3">
+                 <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
 
                       <select name="surveyer_gender" id="cars" class="form-control border-info fas" >
@@ -195,11 +194,10 @@
                           <option value="Others">Others</option>
                       </select>
 
-                      <!-- <input style="height: 45px;" name="surveyer_gender" type="text" placeholder="Gender" class="form-control border-info placeicon fas">  -->
                     </div>
-                </div> 
+                </div> --> 
                             <!-- User Name Input -->
-                <div class="form-group row justify-content-center px-3">
+                <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
 
                       <select name="surveyer_religion" id="cars" class="form-control border-info fas" >
@@ -208,14 +206,11 @@
                           <option value="Hindu">Hindu</option>
                           <option value="Others">Others</option>
                       </select>
-
-                      <!-- <input style="height: 45px;" name="surveyer_religion" type="text" placeholder="Religion" class="form-control border-info placeicon fas">  -->
                     </div>
-                </div> 
+                </div> --> 
                             <!-- Password Input -->
-                <div class="form-group row justify-content-center px-3">
+                <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <!-- <input style="height: 45px;" name="surveyer_occupation" type="text" placeholder="Occupation" class="form-control border-info fas">  -->
                       <select name="surveyer_occupation" id="cars" class="form-control border-info fas" >
                           <option value="">Occupation</option>
                           <option value="Student">Student</option>
@@ -223,13 +218,13 @@
                           <option value="Business">Business</option>
                       </select>
                     </div>
-                </div>
+                </div> -->
                             <!-- Select Items -->
-                  <div class="form-group row justify-content-center px-3">
+                <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="surveyer_zone" type="text" placeholder="Zone" class="form-control border-info placeicon fas" > 
                     </div>
-                </div> 
+                </div>  -->
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">

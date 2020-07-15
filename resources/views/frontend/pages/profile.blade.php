@@ -87,15 +87,51 @@
             <div class="col-md-4 col-sm-12 col-12">
                 <div class="progileInfo">
                     <div class="profileImg">
+
+                    <form class="form-horizontal" role="form" method="POST" action="{{ url('profileImageUpdate') }}">
+                                            {{ csrf_field() }}
                         <div class="imgBox">
                             @if($profile_image)
                             <img src="{{ $profile_image }}" alt="img">
                             @endif
                             <label for="uploadImg" class="uploadImg">
-                                <i class="fa fa-camera"></i>
-                                <input type="file" id="uploadImg">
+                                <i id="file" class="fa fa-camera"></i>
+                                <!-- <input type="file" id="uploadImg" name="surveyer_image"> -->
+
+
+
+
+                        <div id="hide"></div>
+                        <input type="file" name="surveyer_image"></input>
+                        <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
+                        <script type="text/javascript">
+                        var wrapper = $('<div/>').css({height:0,width:0,'overflow':'hidden'});
+                        var fileInput = $(':file').wrap(wrapper);
+
+                        fileInput.change(function(){
+                            $this = $(this);
+                            $('#hide').text($this.val());
+                        })
+
+                        $('#file').click(function(){
+                            fileInput.click();
+                        }).show();
+                        </script>
+
+
+
                             </label>
+
+
+              <input type="hidden" name="surveyer_mobile" value="{{Session::get('user_mobile')}}">
+              <input type="hidden" name="surveyer_type" value="{{Session::get('user_role')}}">
+
+                            <!-- <br>  </p> -->
+<button type="submit" name="" style="background-color: #CE367F;color: #ffffff;height: 35px;border:1px solid #ce" class="btn  form-control border-info placeicon">Edit Photo</button>
+
+
                         </div>
+                    </form>
                     </div>
                     <h3 class="userName">{{ $profile_name }}</h3>
                     <p class="phone">{{ $profile_mobile }}

@@ -28,15 +28,15 @@
       <div class="modal-body">
 
           <h5 style="text-align: center;"><b>Dear User</b></h3>
-          <p style="text-align: center;">You have to sign up for exciting gift offer.</p>
+          <p style="text-align: center;">You have to sign up for exciting gifts & offers.</p>
           
           <h5 style="text-align: center;">
             <a href="{{route('surveyer_signUp')}}" type="button" style="background-color: #CE367F;color: #ffffff;height: 45px;width: 200px;" class="btn ">Sign Up</a>
           </h5>
           
-          
+          <br>
           <p style="text-align: center;">
-            Already have a account<br><a href="{{route('surveyer_login')}}" type="button" style="color: #CE367F;height: 45px;width: 200px;" class="btn "><b>Sign In</b></a>
+            Already have an account?<br><a href="{{route('surveyer_login')}}" type="button" style="color: #CE367F;height: 45px;width: 200px;" class="btn "><b>Sign In</b></a>
           </p>
 
       </div>

@@ -8,10 +8,10 @@
 
         <div class="carousel-inner" role="listbox">
             <!-- Slide One - Set the background image for this slide in the line below -->
-            <div class="carousel-item active" style="background-image: url('{{asset('frontend/image/filipe-de-rodrigues-JHUkH7nZvTQ-unsplash.jpg')}}')">
-                <div style="" class="carousel-cap">
+            <div class="carousel-item active" style="background-image: url('{{asset('frontend/image/pasta_vs_fuska_final.png')}}')">
+                <div style="margin-left: -10px;" class="carousel-cap">
                     <small style="color: #FFB925;" class="display-6">Food</small>
-                    <h1 class=""><strong>Which Burger is<br>the best Burger in Dhaka</strong></h1>
+                    <h1 class=""><strong>Which One is Best<br>Fuchka Or Pasta</strong></h1>
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
 

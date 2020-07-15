@@ -308,7 +308,7 @@
             <a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
             @endif
 
-          <div class="sliderItem">
+          <div class="sliderItem" style="width: 325px;">
             <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div style="color: #000000;" class="sliderText">
