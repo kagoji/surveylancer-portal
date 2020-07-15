@@ -336,7 +336,6 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    font-size: 35px;
     cursor: pointer;
     margin: 0;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
@@ -344,6 +343,7 @@
 
   .progileInfo .profileImg .uploadImg i {
     transition: all 0.5s;
+    font-size: 35px;
   }
 
   .progileInfo .profileImg .uploadImg:hover i {
@@ -351,7 +351,7 @@
   }
 
   .progileInfo .profileImg .uploadImg input[type='file'] {
-    display: none;
+    /*display: none;*/
   }
 
   .progileInfo .userName {
@@ -833,7 +833,7 @@
   }
 
   .SurveyResultSliderWrap .sliderItem .sliderText {
-    padding: 0 3px;
+    padding: 0 20px;
   }
 
   .sliderText p {

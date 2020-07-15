@@ -57,6 +57,7 @@ Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQues
 
 Route::POST('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerStore');
 Route::POST('profileUpdate','apiAuthController@profileUpdate');
+Route::POST('profileImageUpdate','apiAuthController@profileImageUpdate');
 
 Route::get('/giftClaim/{mbl}/{gift_id}/{typ}','HomeController@giftClaim');
 

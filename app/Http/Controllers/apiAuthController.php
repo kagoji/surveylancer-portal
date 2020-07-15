@@ -465,6 +465,57 @@ class apiAuthController extends Controller
       }
 
 
+    public function profileImageUpdate(Request $request){
+      
+//dd(k);
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+         $mobile=$request->surveyer_mobile;
+         $user_role=$request->surveyer_type;
+         $user_image=$request->surveyer_image;
+
+          //dd($user_role,$mobile,$user_image);
+              $data_surv = json_encode(array(
+                  "user_image" => $request->surveyer_image, 
+                  "mobile" => $request->surveyer_mobile,
+               ));
+
+//dd($data);
+                $curl = curl_init();
+
+                  curl_setopt_array($curl, array(
+                  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/userImageUpload",
+                  CURLOPT_RETURNTRANSFER => true,
+                  CURLOPT_ENCODING => "",
+                  CURLOPT_MAXREDIRS => 10,
+                  CURLOPT_TIMEOUT => 0,
+                  CURLOPT_FOLLOWLOCATION => true,
+                  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                  CURLOPT_CUSTOMREQUEST => "POST",
+                    CURLOPT_POSTFIELDS =>$data_surv,
+                    CURLOPT_HTTPHEADER => array(
+                      "Content-Type: application/json",
+                      "Authorization: Bearer ".$token_datas
+                      ),
+                    ));
+
+                $response_surv_profile = curl_exec($curl);
+
+                curl_close($curl);
+
+              $result_response_surv_profile = json_decode($response_surv_profile);
+              //dd($data_surv);
+
+               //dd($result_response_surv_profile);
+
+        return redirect("surveyprofile_form/$mobile/$user_role");
+      }
+
+
+
     public function category_count(Request $request){
       
           //dd($user_type,$mobile,$password);

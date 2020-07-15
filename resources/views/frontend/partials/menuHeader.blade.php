@@ -11,7 +11,7 @@
                   <li class="nav-item"> <a href="" class="nav-link">CONTACTS</a> </li>
               </ul> -->
 
-            <ul style="font-size: 13px;margin-top: 15px;font-family: Helvetica Neue,Helvetica,Arial,sans-serif;" class="navbar-nav ml-auto menus_itm">
+            <ul style="font-size: 13px;margin-top: 15px;font-family: 'ABeeZee';" class="navbar-nav ml-auto menus_itm">
               <li class="nav-item"> <a href="{{route('home')}}" class="nav-lin"><span class="{{ Request::is('home') ? 'menus_itm_highlight' : '' }}">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
 
@@ -48,22 +48,18 @@
               <li class="nav-item"> <a href='{{url("reward_page/$mbl/$user_role")}}' class="nav-lin"><span class="{{ Request::is("reward_page/$mbl/$user_role") ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
               @endif
 
-
+              <li>&nbsp;</li>
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-              <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_login')}}" class="nav-lin"><button type="button" class="btn btn-warning"><span style="font-size: 13px;font-family: Helvetica Neue,Helvetica,Arial,sans-serif;" class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+              <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_login')}}" class="nav-lin"><button type="button" class="btn btn-warning">
+                <span style="font-size: 13px;font-family: 'ABeeZee';" class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
               @endif
 
               @if(Session::get('hasLogin')== 'Yes')
-              <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_logout')}}" class="nav-lin"><button type="button" class="btn btn-warning"><span style="font-size: 13px;font-family: Helvetica Neue,Helvetica,Arial,sans-serif;" class="{{ Request::is('surveyer_logout') ? 'menus_itm_highlight' : '' }}">LOG OUT</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+              <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_logout')}}" class="nav-lin"><button type="button" class="btn btn-warning"><span style="font-size: 13px;font-family: 'ABeeZee';" class="{{ Request::is('surveyer_logout') ? 'menus_itm_highlight' : '' }}">LOG OUT</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
               @endif
 
 
-
-              <li class="nav-item menus_itm"> <a href="" class="nav-lin"><i class="fas fa-search"></i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-
-
-              <li class="nav-item  menus_itm"> <a href="" class="nav-lin"><i class="fas fa-bars">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i></a> </li>
             </ul>
           </div>
         </nav>

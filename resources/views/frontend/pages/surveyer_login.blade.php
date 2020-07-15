@@ -4,18 +4,29 @@
 <!-- Page Content -->
         <style> 
            
-            input[type="text"]::placeholder {  
+            /*input[type="text"]::placeholder {  
                   
-                /* Firefox, Chrome, Opera */ 
                 text-align: right; 
             } 
             input[type="Password"]::placeholder {  
                   
-                /* Firefox, Chrome, Opera */ 
                 text-align: right; 
-            }
-        </style> 
+            }*/
 
+            .field-icon {
+  float: right;
+  margin-left: -25px;
+  margin-top: -25px;
+  position: relative;
+  z-index: 2;
+}
+
+.container{
+  padding-top:50px;
+  margin: auto;
+}
+        </style> 
+        
 <div style="background-color: #F8F2F3;" class="container-fluid shadow p-3 mb-5 rounded">
   <br><br><br><br><br>
   <div class="row">
@@ -63,15 +74,19 @@
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                       <!-- value="01777777777" -->
-                      <input style="height: 45px;" name="mobile" type="text" placeholder="Mobile&nbsp;&#xf3cd;" class="form-control border-info placeicon fas" required=""> 
+                       <!-- value="01777777777" &#xf3cd;&nbsp;-->
+                      <input style="height: 45px;" name="mobile" type="text" placeholder="Mobile" class="form-control border-info placeicon fas" required=""> 
                     </div>
                 </div> 
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <!-- value="123456" -->
-                      <input style="height: 45px;" name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> 
+                      <!-- <input style="height: 45px;" name="password" type="password" placeholder="&#xf06e;&nbsp;Password" class="form-control border-info fas" required="">  -->
+
+
+                      <input id="myInput" type="password" class="form-control" name="password" placeholder="Password">
+                      <span style="color: #666666;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
                     </div>
                 </div> 
                           <!-- CheckBox Forgot Password-->
@@ -114,4 +129,15 @@
 
 
 
+<script>
+function myFunction() {
+  var x = document.getElementById("myInput");
+  if (x.type === "password") {
+    x.type = "text";
+  } else {
+    x.type = "password";
+  }
+}
+</script>
 @endsection
+
