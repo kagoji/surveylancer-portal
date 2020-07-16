@@ -31,13 +31,13 @@
         <br><br><br>
 
         <p style="text-align: left;color: #FFB925;">WELCOME TO</p>
-        <h3 style="color: #CE367F;text-align: left;"><strong>Best Survey<br>Site of Bangladesh</strong></h3>
+        <h3 style="color: #CE367F;text-align: left;"><strong>Best Survey<br>Site in Bangladesh</strong></h3>
 
-        <p style="text-align: left;color: #CE367F;">A field of applied statistics of human research surveys, survey methodology studies the sampling of individual units from a population.</p>
+        <p style="text-align: left;color: #CE367F;">Get to know your customers through <b>SurveyLancer</b>, the largest survey platform of Bangladesh. Your ultimate <b>NPS</b> (Net Promoters Score) solution.</p>
 
-        <span>Survey Accuricy</span><span class="float-right">40%</span>
+        <span>Survey Accuricy</span><span class="float-right">92%</span>
         <div class="progress" style="margin-bottom: 12px;">
-          <div class="progress-bar bg-warning" style="width:40%"></div>
+          <div class="progress-bar bg-warning" style="width:92%"></div>
         </div>
 
         <span>Team Work</span><span class="float-right">90%</span>
@@ -45,9 +45,9 @@
           <div class="progress-bar bg-warning" style="width:90%"></div>
         </div>
 
-        <span>Realistic Data</span><span class="float-right">80%</span>
+        <span>Realistic Data</span><span class="float-right">86%</span>
         <div class="progress">
-          <div class="progress-bar bg-warning" style="width:80%"></div>
+          <div class="progress-bar bg-warning" style="width:86%"></div>
         </div>
 
       </div>
@@ -86,38 +86,39 @@
   <div class="row">
     <div class="col-md-3 col-sm-6 col-12">
       <div class="ourFeatureItem">
-        <h5>What is <br> Survey Lancer?</h5>
+        <h5>SIGN UP</h5>
         <div class="icon">
           <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
         </div>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        <p>Sign up with your active email/phone number to get latest paid survey updates & tips to maximize your survey earnings.</p>
       </div>
     </div>
     <div class="col-md-3 col-sm-6 col-12">
       <div class="ourFeatureItem">
-        <h5>How it <br> Works!</h5>
+        <h5>TAKE SURVEYS</h5>
         <div class="icon">
           <img src="{{asset('frontend/image/4.How it works-01.png')}}" class="img-responsive" alt="Image">
         </div>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        <p>Match you to surveys, receive survey invitation and take participate in open survey as soon as you can.</p>
       </div>
     </div>
     <div class="col-md-3 col-sm-6 col-12">
       <div class="ourFeatureItem">
-        <h5>Latest news <br> of Survey</h5>
+        <h5>EARN POINTS</h5>
         <div class="icon">
           <img src="{{asset('frontend/image/5.Latest News-01.png')}}" class="img-responsive" alt="Image">
         </div>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        <p>Complete your paid survey and earn your points.</p>
+        <p>&nbsp;</p><p>&nbsp;</p>
       </div>
     </div>
     <div class="col-md-3 col-sm-6 col-12">
       <div class="ourFeatureItem">
-        <h5>Use Surveylancer <br> to Boost Business</h5>
+        <h5>GET REWARDS</h5>
         <div class="icon">
           <img src="{{asset('frontend/image/6.Use Surveylancer-01.png')}}" class="img-responsive" alt="Image">
         </div>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        <p>Collect your rewards with your points. Rewards like Data Pack up to 8 GB, T-Shirts, Mugs and many more.</p>
       </div>
     </div>
   </div>
@@ -151,7 +152,7 @@
             <td style="text-align: left;color: #ffffff;" colspan="2">
               <br><br>
               <h6>Our Team</h6>
-              <h4>We have a large team of dedicated<br>members for done your survey!</h4>
+              <h4>We have a large number of effective and <br>dedicated members to have your survey done</h4>
             </td>
           </tr>
           <tr style="height: 2px;">
@@ -161,7 +162,7 @@
             <td style="text-align: center;">
               <h2><strong style="color: #CE367F;">500<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">SURVEY</span></h2>
             </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 500 surveyes from different<br>categories. You can participate all</td>
+            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">We have conducted more than 500 Surveys so far <br>about various categories of products and services.</td>
           </tr>
           <tr style="height: 2px;">
             <td></td>
@@ -170,7 +171,7 @@
             <td style="text-align: center;">
               <h2><strong style="color: #CE367F;">900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
             </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 500 surveyes from different<br>categories. You can participate all</td>
+            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 900 active surveyors are participating in<br>various categories of surveys everyday.</td>
           </tr>
           <tr style="height: 2px;">
             <td></td>
@@ -179,7 +180,7 @@
             <td style="text-align: center;">
               <h2><strong style="color: #CE367F;">110<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">CLIENT</span></h2>
             </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 500 surveyes from different<br>categories. You can participate all</td>
+            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;text-align: justify;text-justify: inter-word;">We are serving more than 110 valuable clients in<br>receiving their customer feedback, employee satisfaction <br>and customer loyalty.</td>
           </tr>
         </table>
       </div>
@@ -308,7 +309,7 @@
             <a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
             @endif
 
-          <div class="sliderItem" style="width: 325px;">
+          <div class="sliderItem">
             <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div style="color: #000000;" class="sliderText">
@@ -341,10 +342,9 @@
         <div style="">
           <br><br><br><br><br><br>
           <p style="text-align: left;">OPEN FREELNCER ACCOUNT</p>
-          <h4 style="color: #CE367F;text-align: left;"><strong>Do You Want To Make Free Money<br>Become a Freelancer!</strong></h4>
+          <h4 style="color: #CE367F;text-align: left;"><strong>Want to make money<br>while staying at home?</strong></h4>
 
-          <p style="text-align: left;">A field of applied statistics of human research surveys, survey methodology studies the sampling of individual units from a population and associated techniques of survey data collection, such as questionnaire construction and methods for improving the number and accuracy of responses to surveys.</p>
-          <h6>&nbsp;</h6>
+          <p style="text-align: left;">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at home, at a restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!<br><br>Want to earn today?</p>
 
           <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_signUp')}}">
             <button type="button" class="btn" style="float:left;border:2px solid #CE367F;">FREELANCER REGISTER</button>
@@ -356,6 +356,8 @@
   </div>
 </div>
 
+
+
 <br>
 <div class="container text-center">
   <div class="row">
@@ -366,10 +368,9 @@
         <br><br><br><br><br>
 
         <p style="text-align: left;">OPEN CLIENT ACCOUNT</p>
-        <h4 style="color: #CE367F;text-align: left;"><strong>Are You Want To Boost Your<br>Business By Actual Data!</strong></h4>
+        <h4 style="color: #CE367F;text-align: left;"><strong>Know your customer<br>Boost your business!</strong></h4>
 
-        <p style="text-align: left;">A field of applied statistics of human research surveys, survey methodology studies the sampling of individual units from a population and associated techniques of survey data collection, such as questionnaire construction and methods for improving the number and accuracy of responses to surveys.</p>
-        <h6>&nbsp;</h6>
+        <p style="text-align: left;">Grow your business with a Customer  Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.<br><br>Know where to focus!</p>
 
         <button type="button" class="btn" style="float:left;border:2px solid #CE367F;">CLIENT REGISTER</button>
 
@@ -411,8 +412,8 @@
       <div class="clientTextSlider">
         <div class="sliderItem">
           <div class="sliderText">
-            <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
-            <h5 class="name">Michael Holz</h5>
+            <p class="testimonial">&nbsp;In marketing, things are moving so fast that we need a tool to be up to date with the market. And I found Survey Lancer is the best platform to analyze market data and turn the data into important information so that we can understand the market and satisfy our customers. Thank you Survey Lancer.</p>
+            <h5 class="name">Rifat Hasan</h5>
             <p class="type">Freelancer</p>
           </div>
         </div>

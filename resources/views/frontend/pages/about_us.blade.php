@@ -68,9 +68,7 @@
       <div style="">
         <br><br><br>
         <p style="text-align: left;color: #FFB925;">OUR STRATEGY</p>
-        <h3 style="color: #CE367F;text-align: left;"><strong>Strategy is at the<br>Heart of What We Do</strong></h3>
-
-        <p style="text-align: left;color: #CE367F;">A field of applied statistics of human research surveys, survey methodology studies the sampling of individual units from a population.</p>
+        <h3 style="color: #CE367F;text-align: left;"><strong>Strategy is at the<br>Heart of What We Do</strong></h3>We get you to the actionable insights to grow your business. We collect data directly from your customers and put those data to our different types of data analysis reports. Those reports will help you to shape your decision making strategy.<br><br>Our platform has:</p>
 
         <span>Survey Accuricy</span><span class="float-right">40%</span>
         <div class="progress" style="margin-bottom: 12px;">
@@ -116,7 +114,7 @@
             <td style="text-align: left;color: #ffffff;" colspan="2">
               <br><br>
               <h6>Our Team</h6>
-              <h4>We have a large team of dedicated<br>members for done your survey!</h4>
+              <h4>We have a large number of effective and <br>dedicated members to have your survey done</h4>
             </td>
           </tr>
           <tr style="height: 2px;">
@@ -126,7 +124,7 @@
             <td style="text-align: center;">
               <h2><strong style="color: #CE367F;">500<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">SURVEY</span></h2>
             </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 500 surveyes from different<br>categories. You can participate all</td>
+            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">We have conducted more than 500 Surveys so far <br>about various categories of products and services.</td>
           </tr>
           <tr style="height: 2px;">
             <td></td>
@@ -135,7 +133,7 @@
             <td style="text-align: center;">
               <h2><strong style="color: #CE367F;">900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
             </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 500 surveyes from different<br>categories. You can participate all</td>
+            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 900 active surveyors are participating in<br>various categories of surveys everyday.</td>
           </tr>
           <tr style="height: 2px;">
             <td></td>
@@ -144,7 +142,7 @@
             <td style="text-align: center;">
               <h2><strong style="color: #CE367F;">110<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">CLIENT</span></h2>
             </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 500 surveyes from different<br>categories. You can participate all</td>
+            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;text-align: justify;text-justify: inter-word;">We are serving more than 110 valuable clients in<br>receiving their customer feedback, employee satisfaction <br>and customer loyalty.</td>
           </tr>
         </table>
       </div>

@@ -116,9 +116,64 @@ class apiAuthController extends Controller
 
 
 
-//         if(isset(session::get('question_array'))){
-// dd(12);
-//         }
+      $sessionData = session::get('question_array');
+      if($sessionData != null){
+      
+         //dd($sessionData);
+         //foreach($sessionData as $data)
+ 
+          $tokenValues = $this->getToken();
+          $token_data = json_decode($tokenValues);
+          $token_datas=$token_data->token;
+
+        ////  Start submit
+
+          $data_a = json_encode(
+            [
+              "userinfo"=>[
+                "participate_mobile"=>$mobile
+              ],
+              "campaigninfo"=>[
+                "campaign_id"=>$sessionData[0]['campaign_id'],
+                "campaign_participate_longitude"=>34432432,
+                "campaign_participate_latitude"=>34432432
+              ],
+              "questionanswerinfo"=>[
+                "question_position"=>$sessionData[0]['question_position'],
+                "question_answer_title"=>$sessionData[0]['question_answer_title'],
+                "question_option_1"=>$sessionData[0]['question_option_1'],
+                "question_option_2"=>$sessionData[0]['question_option_2'],
+                "question_option_3"=>$sessionData[0]['question_option_3'],
+                "question_option_4"=>$sessionData[0]['question_option_4'],
+
+                "question_option_new"=>null
+              ]
+            ]);
+          //dd($data_a);
+            $curl = curl_init();
+        
+              curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_a,
+              CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+              ));
+              
+            $response_login = curl_exec($curl);
+//dd($response_login);
+
+            curl_close($curl);
+            session::put('question_array', '');
+        }
 
 
         return redirect("surveyprofile_form/$mobile/$user_role");
@@ -727,19 +782,25 @@ class apiAuthController extends Controller
     public function VisitorQuestionAnswerStore(Request $request){
       
        $questionArray = (session::get('question_array'))? session::get('question_array') : [];
+       //dd($questionArray);
+
        $newData = [
-          "question_position"=>$request->question_position,
+                "question_position"=>$request->question_position,
                 "question_answer_title"=>$request->question_answer_title,
                 "question_option_1"=>$request->question_option_1,
                 "question_option_2"=>$request->question_option_2,
                 "question_option_3"=>$request->question_option_3,
                 "question_option_4"=>$request->question_option_4,
-                "question_option_new"=>null
+                "question_option_new"=>null,
+                "campaign_id"=>$request->campaign_id,
        ];
 
 
        array_push( $questionArray, $newData );
-       session::put( $questionArray, $newData );
+       session::put('question_array', $questionArray );
+
+       //session::put('question_array', '' );
+
 
 
        

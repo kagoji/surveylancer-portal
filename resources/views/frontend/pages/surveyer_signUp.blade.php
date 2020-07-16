@@ -13,11 +13,10 @@
                 text-align: right; 
             }
 
-                        .field-icon {
+            .field-icon {
   float: right;
   margin-left: -25px;
-  margin-top: 15px;
-  margin-right: 5px;
+  margin-top: -35px;
   position: relative;
   z-index: 2;
 }
@@ -26,7 +25,7 @@
   padding-top:50px;
   margin: auto;
 }
-            </style>
+        </style> 
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
 
@@ -283,9 +282,10 @@
               <!-- value="123456" -->
               <div class="inputField">
                 <label class="inputTitle">Password</label>
+                <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> -->
 
-                <input id="myInput" style="height: 45px;" name="password" type="password" class="form-control border-info fas" required="">
-                      <span style="color: #ffffff;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>  
+                <input id="myInput" type="password" class="form-control" name="password" >
+                      <span style="color: #ffffff;margin-right: 5px;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
               </div>
             </div>
           </div>

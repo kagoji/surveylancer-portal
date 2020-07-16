@@ -8,7 +8,7 @@
             <br>
             <h1 style="color: #CE367F;">Choose a Survey Category</h1>
             <br>
-            <h5 style="color: #666666;">We are specialist in both economics and information technology and we apply our full range of talent to creating the perfect solution for each client's needs.</h5>
+            <h5 style="color: #666666;">We value your own area of choice. Explore the various categories of survey and choose the survey that matches with your interest.</h5>
             <br><br><br>
             <div class="infoTab">
                 <ul class="nav nav-pills" id="pills-tab" role="tablist">

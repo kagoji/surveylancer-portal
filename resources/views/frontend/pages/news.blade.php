@@ -8,7 +8,7 @@
             <br>
             <h1 style="color: #CE367F;">Recent Survey News</h1>
             <br>
-            <h5 style="color: #666666;">We are specialist in both economics and information technology and we apply our full range of talent to creating the perfect solution for each client's needs.</h5>
+            <h5 style="color: #666666;">The trends of the market are moving so fast and we are up to date with the market data. We are always ready with our young energetic and highly efficient research team to collect the real current market data so that we can share it with you and keep you up to date with the market.</h5>
             <br><br><br>
             <div class="infoTab">
                 <ul class="nav nav-pills" id="pills-tab" role="tablist">

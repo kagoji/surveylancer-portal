@@ -27,9 +27,9 @@
     <br><br><br>
     <div class="row">
       <div class="col-lg-3 col-xs-12 about-company">
-        <h2>About</h2>
-        <br>
-        <p class="pr-5 text-white-50">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ac ante mollis quam tristique convallis </p>
+        
+        <h4 class="mt-lg-0 mt-sm-3">About</h4><br>
+        <p style="text-align: justify;text-justify: inter-word;" class="pr-5 text-white-50">Survey Lancer is a survey and data science company that helps marketers to connect with their customers.</p>
         <!-- <p><a href="#"><i class="fa fa-facebook-square mr-1"></i></a><a href="#"><i class="fa fa-linkedin-square"></i></a></p> -->
       </div>
       <div class="col-lg-3 col-xs-12 links">
@@ -67,13 +67,13 @@
           <br>
           <span class="text-white-50">© 2020 - Live Technologies Ltd. All Rights Reserved.</span><span class="text-white-50 float-right">
             <!--Facebook-->
-            <a class="fb-ic mr-3" role="button"><i class="fab fa-lg fa-facebook-f"></i></a>
+            <a style="color: #ffffff;" href="https://www.facebook.com/LiveTechOfficial/" class="fb-ic mr-3" role="button"><i class="fab fa-lg fa-facebook-f"></i></a>
             <!--Twitter-->
             <a class="tw-ic mr-3" role="button"><i class="fab fa-lg fa-twitter"></i></a>
             <!--Instagram-->
             <a class="ins-ic mr-3" role="button"><i class="fab fa-lg fa-instagram"></i></a>
             <!--Youtube-->
-            <a class="yt-ic mr-3" role="button"><i class="fab fa-lg fa-youtube"></i></a>
+            <a style="color: #ffffff;" href="https://www.youtube.com/c/LiveTechOfficial/" class="yt-ic mr-3" role="button"><i class="fab fa-lg fa-youtube"></i></a>
           </span></p>
       </div>
     </div>
