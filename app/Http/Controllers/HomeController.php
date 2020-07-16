@@ -943,10 +943,43 @@ if ($user_role=='participate') {
         //dd($data_LifeStyle);
            // LifeStyle Category END
 
+        // Entertainment Category START
+
+            $data_Entertaint = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 6,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Entertaint,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Entertainment_ = json_decode($response);
+            $data_Entertainment=$data_Entertainment_->campaign_info;
+        //dd($data_Entertainment);
+           // Entertainment Category END
+
 
 
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle'));
+        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle','data_Entertainment'));
     }
     /**
      * News Page
@@ -954,8 +987,47 @@ if ($user_role=='participate') {
      */
     public function news_index()
     {
+
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+              $data_news = json_encode([
+              "accessinfo"=>[
+                "imei_no"=>"532334",
+                "token"=>$token_datas
+              ]
+            ]);
+
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getNewsInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_news,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+            $response_news = curl_exec($curl);
+
+            curl_close($curl);
+            
+            $datas_news = json_decode($response_news);
+
+            $result_news=$datas_news->news_info;
+            //dd($result_news);
+
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.news' , $data);
+        return view('frontend.pages.news' , compact('data','result_news'));
     }
     /**
      * About Us Page

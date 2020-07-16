@@ -271,10 +271,10 @@
             <div class="icon">
               <img src="{{asset('frontend/image/18.Game-01.png')}}" alt="img" class="img-fluid">
             </div>
-            <h3 class="surveyCatTitle">GAMES</h3>
+            <h3 class="surveyCatTitle">Entertainment</h3>
           </div>
           <div class="surveyCatCount">
-            <h4>0</h4>
+            <h4>{{$datas2[5]->total_active_campaign}}</h4>
           </div>
         </a>
       </div>

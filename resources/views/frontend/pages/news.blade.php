@@ -16,7 +16,7 @@
                         <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pillshome" role="tab" aria-controls="pills-home" aria-selected="true">
                             <div class="item">
                                 <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
-                                    <p class="">Games</p>
+                                    <p class="">General</p>
                                 </div>
                             </div>
                         </a>
@@ -75,26 +75,22 @@
                                                                               
                       <div class="container text-left surveyCatagory secMarginBottom">
                         <div class="row">
-@php
-for($i=0;$i<7;$i++){
-@endphp
+    @foreach($result_news as $data)
                           <div class="col-sm-4" style="margin-bottom: 30px;">
                             <a style="text-decoration: none;" href="{{route('surveynewsdetails')}}">
                             
                               <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
-                                <img style="" src="{{asset('frontend/image/cha.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
+                                <img style="" src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
                                 <div class="sliderText" style="padding: 0 0px;">
-                                  <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: 0px;">JUNE 16, 2020</h6>
-                                  <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;color: #000000;"><b>Gender in Recruitment Messaging</b></h4>
-                                  <p style="color: #000000;">Amidst declining response rates, low-cost methods to decrease reduce …</p>
+                                  <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: 0px;">{{$data->news_date}}</h6>
+                                  <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;color: #000000;"><b>{{$data->news_title}}</b></h4>
+                                  <p style="color: #000000;">{{str_limit($data->news_details, 80)}}</p>
                                 </div>
                               </div>
                             </a>
                           </div>
-@php
-}
-@endphp
+@endforeach
                         </div>
                       </div>
 
