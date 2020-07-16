@@ -472,17 +472,17 @@
   <div class="SurveyResultSliderWrap">
     <div class="SurveyResultSlider row">
 
-    @foreach($result_slider as $data)
+    @foreach($result_news as $data)
       <div class="col-12">
         <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
           <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
-            <h5 style="color: #CE367F;">{{$data->campaign_name}}</h5>
-            <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
+            <h5 style="color: #CE367F;">{{$data->author}}</h5>
+            <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText" style="padding: 0 0px;">
-              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">JUNE 16, 2020</h6>
-              <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;"><b>Gender in Recruitment Messaging</b></h4>
-              <p>Amidst declining response rates, low-cost methods to decrease reduce …</p>
+              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
+              <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;"><b>{{$data->news_title}}</b></h4>
+              <p>{{str_limit($data->news_details, 80)}}</p>
             </div>
           </div>
         </a>
