@@ -964,6 +964,7 @@
 
   .carousel-item {
     height: 90vh;
+    height: 500px;
     min-height: 350px;
     background: no-repeat center center scroll;
     -webkit-background-size: cover;
@@ -972,9 +973,14 @@
     background-size: cover
   }
 
+  .bannerTitle {
+    font-size: 48px;
+    line-height: 56px;
+  }
+
   #mainNavbar {
     padding-left: 50px;
-    padding-top: 20px
+    background: rgba(0, 0, 0, 0.7);
   }
 
   .navbar-dark .navbar-brand {

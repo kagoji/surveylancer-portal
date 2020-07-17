@@ -11,7 +11,7 @@
             <div class="carousel-item active" style="background-image: url('{{asset('frontend/image/pasta_vs_fuska_final.png')}}')">
                 <div style="margin-left: -10px;" class="carousel-cap">
                     <small style="color: #FFB925;font-size: 20px;" class="display-6">Food</small>
-                    <h1 style="font-size: 65px;">We pay you for<br> your opinion</h1>
+                    <h1 class="bannerTitle">We pay you for<br> your opinion</h1>
                     <h6 style="color: #cccccc;" class="">Which one would you prefer? Fuchka or Pasta?<br> Restaurant or Street Food?  Share your thaughts.</h6>
                     <br>
 
@@ -30,9 +30,9 @@
                 </div>
             </div> <!-- Slide Two - Set the background image for this slide in the line below -->
             <div class="carousel-item" style="background-image: url('{{asset('frontend/image/filipe-de-rodrigues-JHUkH7nZvTQ-unsplash.jpg')}}')">
-                <div style="" class="carousel-cap">
+                <div class="carousel-cap">
                     <small style="color: #FFB925;font-size: 20px;" class="display-6">Food</small>
-                    <h1 style="font-size: 65px;">Which Burger is<br>best in town?</h1>
+                    <h1 class="bannerTitle">Which Burger is<br>best in town?</h1>
                     <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
 
@@ -50,9 +50,9 @@
                 </div>
             </div> <!-- Slide Three - Set the background image for this slide in the line below -->
             <div class="carousel-item" style="background-image: url('{{asset('frontend/image/pasta_vs_fuska_final.png')}}')">
-                <div style="" class="carousel-cap">
+                <div class="carousel-cap">
                     <small style="color: #FFB925;font-size: 20px;" class="display-6">Food</small>
-                    <h1 style="font-size: 65px;">We pay you <br>for your opinion</h1>
+                    <h1 class="bannerTitle">We pay you <br>for your opinion</h1>
                     <h6 style="color: #cccccc;" class="">Which one would you prefer? Fuchka or Pasta?<br> Restaurant or Street Food?  Share your thaughts...</h6>
                     <br>
 
