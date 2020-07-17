@@ -136,7 +136,7 @@
   </div>
 </div> -->
 
-<div class="container-fluid teamWrap">
+<!-- <div class="container-fluid teamWrap">
   <div class="row">
 
     <div class="col-sm-6 float-left" style="">
@@ -186,8 +186,45 @@
       </div>
     </div>
   </div>
-</div>
+</div> -->
 
+
+
+<div class="container ourFeatures secMarginBottom">
+  <h6 class="text-center ">Our Team</h6>
+  <h3 style="color: #CE367F;" class="text-center "><strong>We have a large number of effective and dedicated members to have your survey done</strong></h3>
+  <br>
+  <div class="row">
+    <div class="col-md-4 col-sm-6 col-12">
+      <div class="ourFeatureItem">
+        <h5>SIGN UP</h5>
+        <div class="icon">
+          <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+        </div>
+        <p>Sign up with your active email/phone number to get latest paid survey updates & tips to maximize your survey earnings.</p>
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-6 col-12">
+      <div class="ourFeatureItem">
+        <h5>TAKE SURVEYS</h5>
+        <div class="icon">
+          <img src="{{asset('frontend/image/4.How it works-01.png')}}" class="img-responsive" alt="Image">
+        </div>
+        <p>Match you to surveys, receive survey invitation and take participate in open survey as soon as you can.</p>
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-6 col-12">
+      <div class="ourFeatureItem">
+        <h5>EARN POINTS</h5>
+        <div class="icon">
+          <img src="{{asset('frontend/image/5.Latest News-01.png')}}" class="img-responsive" alt="Image">
+        </div>
+        <p>Complete your paid survey and earn your points.</p>
+        <p>&nbsp;</p><p>&nbsp;</p>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="surveyCatagory secMarginBottom">
   <div class="container">
