@@ -75,7 +75,7 @@
                                                                               
                       <div class="container text-left surveyCatagory secMarginBottom">
                         <div class="row">
-    @foreach($result_news as $data)
+<!--     @foreach($result_news as $data)
                           <div class="col-sm-4" style="margin-bottom: 30px;">
                             <a style="text-decoration: none;" href="{{route('surveynewsdetails')}}">
                             
@@ -90,7 +90,7 @@
                               </div>
                             </a>
                           </div>
-@endforeach
+@endforeach -->
                         </div>
                       </div>
 

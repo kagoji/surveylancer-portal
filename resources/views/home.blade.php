@@ -190,13 +190,13 @@
 
 
 
-<div class="container ourFeatures secMarginBottom">
+<div class="container ourFeatures_2 secMarginBottom">
   <h6 class="text-center ">Our Team</h6>
   <h3 style="color: #CE367F;" class="text-center "><strong>We have a large number of effective and dedicated members to have your survey done</strong></h3>
   <br>
   <div class="row">
     <div class="col-md-4 col-sm-6 col-12">
-      <div class="ourFeatureItem">
+      <div class="ourFeatureItem_2">
         <h5>SIGN UP</h5>
         <div class="icon">
           <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
@@ -205,7 +205,7 @@
       </div>
     </div>
     <div class="col-md-4 col-sm-6 col-12">
-      <div class="ourFeatureItem">
+      <div class="ourFeatureItem_2">
         <h5>TAKE SURVEYS</h5>
         <div class="icon">
           <img src="{{asset('frontend/image/4.How it works-01.png')}}" class="img-responsive" alt="Image">
@@ -214,7 +214,7 @@
       </div>
     </div>
     <div class="col-md-4 col-sm-6 col-12">
-      <div class="ourFeatureItem">
+      <div class="ourFeatureItem_2">
         <h5>EARN POINTS</h5>
         <div class="icon">
           <img src="{{asset('frontend/image/5.Latest News-01.png')}}" class="img-responsive" alt="Image">
@@ -509,22 +509,6 @@
   <div class="SurveyResultSliderWrap">
     <div class="SurveyResultSlider row">
 
-    @foreach($result_news as $data)
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
-          <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
-            <h5 style="color: #CE367F;">{{$data->author}}</h5>
-            <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText" style="padding: 0 0px;">
-              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
-              <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;"><b>{{$data->news_title}}</b></h4>
-              <p>{{str_limit($data->news_details, 80)}}</p>
-            </div>
-          </div>
-        </a>
-      </div>
-    @endforeach
                               
 
     </div>

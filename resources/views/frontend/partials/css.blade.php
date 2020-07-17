@@ -107,6 +107,57 @@
 
 
 
+  .ourFeatures_2 {}
+
+  .ourFeatureItem_2 {
+    /*background: #fff;*/
+    padding: 20px;
+    border-radius: 15px;
+    /*box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);*/
+    transition: all 0.5s;
+    margin-bottom: 30px;
+  }
+
+  .ourFeatureItem_2:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 20px 50px 0px rgba(0, 0, 0, 0.2);
+  }
+
+  .ourFeatureItem_2 h5 {
+    font-size: 20px;
+    color: #5c5974;
+    font-weight: 700;
+  }
+
+  .ourFeatureItem_2 .icon {
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  .ourFeatureItem_2 .icon img {
+    max-width: 70px;
+    width: 100%;
+  }
+
+  .ourFeatureItem_2 .icon:before {
+    position: absolute;
+    content: "";
+    bottom: -15px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: #333;
+  }
+
+  .ourFeatureItem_2 p {
+    margin-bottom: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #CE367F;
+  }
+
+
+
   .surveyCatagory {}
 
   .surveyCatagory .container {
