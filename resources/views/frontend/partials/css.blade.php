@@ -139,7 +139,7 @@
     width: 100%;
   }
 
-  .ourFeatureItem_2 .icon:before {
+/*  .ourFeatureItem_2 .icon:before {
     position: absolute;
     content: "";
     bottom: -15px;
@@ -147,7 +147,7 @@
     width: 40px;
     height: 2px;
     background: #333;
-  }
+  }*/
 
   .ourFeatureItem_2 p {
     margin-bottom: 0;

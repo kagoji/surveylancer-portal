@@ -788,13 +788,13 @@ if ($user_role=='participate') {
             
             $datas_news = json_decode($response_news);
 
-            //$result_news=$datas_news->news_info;
+            $result_news=$datas_news->news_info;
             //dd($result_news);
 
 ///////////// NEWS END
 
         $data['page_title'] = $this->page_title;
-        return view('home', compact('datas2','data','result_slider','datas_news'));
+        return view('home', compact('datas2','data','result_slider','result_news'));
     }
     /**
      * Survey Page
