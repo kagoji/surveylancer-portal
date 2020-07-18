@@ -16,7 +16,7 @@
 <body>
 
 
-        @include('frontend.partials.menuHeader')
+        @include('frontend.partials.header')
         @yield('content')
         @include('frontend.partials.footer')
 

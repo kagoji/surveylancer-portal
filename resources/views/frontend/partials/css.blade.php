@@ -1035,7 +1035,7 @@
   }
 
   .carousel .img-box img {
-    width: 100%;
+    width: 50%;
     height: 100%;
     display: block;
     border-radius: 50%;

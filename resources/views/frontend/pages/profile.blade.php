@@ -94,6 +94,9 @@
                             @if($profile_image)
                             <img src="{{ $profile_image }}" alt="img">
                             @endif
+                            @if(!$profile_image)
+                            <img src="{{asset('frontend/image/plain-white-background.jpg')}}" alt="img">
+                            @endif
                             <label for="uploadImg" class="uploadImg">
                                 <i id="file" class="fa fa-camera"></i>
                                 <!-- <input type="file" id="uploadImg" name="surveyer_image"> -->
@@ -102,7 +105,7 @@
 
 
                         <div id="hide"></div>
-                        <input type="file" name="surveyer_image"></input>
+                        <input type="file" name="surveyer_image" required=""></input>
                         <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
                         <script type="text/javascript">
                         var wrapper = $('<div/>').css({height:0,width:0,'overflow':'hidden'});
@@ -534,7 +537,7 @@
                                                             <h6 style=""> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
                                                             <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
                                                             <h6 style=""> Submission Date: {{ $data[0]->updated_at }}</h6>
-                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->category_id}}" data-role="12" class="btn myModalBtn" >View Details</button>
+                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->campaign_id}}" data-role="12" class="btn myModalBtn" >View Details</button>
                                 
                                 
                                      

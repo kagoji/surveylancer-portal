@@ -127,6 +127,7 @@ class apiAuthController extends Controller
           $token_datas=$token_data->token;
 
         ////  Start submit
+for ($i=0; $i <count($sessionData) ; $i++) { 
 
           $data_a = json_encode(
             [
@@ -134,17 +135,17 @@ class apiAuthController extends Controller
                 "participate_mobile"=>$mobile
               ],
               "campaigninfo"=>[
-                "campaign_id"=>$sessionData[0]['campaign_id'],
+                "campaign_id"=>$sessionData[$i]['campaign_id'],
                 "campaign_participate_longitude"=>34432432,
                 "campaign_participate_latitude"=>34432432
               ],
               "questionanswerinfo"=>[
-                "question_position"=>$sessionData[0]['question_position'],
-                "question_answer_title"=>$sessionData[0]['question_answer_title'],
-                "question_option_1"=>$sessionData[0]['question_option_1'],
-                "question_option_2"=>$sessionData[0]['question_option_2'],
-                "question_option_3"=>$sessionData[0]['question_option_3'],
-                "question_option_4"=>$sessionData[0]['question_option_4'],
+                "question_position"=>$sessionData[$i]['question_position'],
+                "question_answer_title"=>$sessionData[$i]['question_answer_title'],
+                "question_option_1"=>$sessionData[$i]['question_option_1'],
+                "question_option_2"=>$sessionData[$i]['question_option_2'],
+                "question_option_3"=>$sessionData[$i]['question_option_3'],
+                "question_option_4"=>$sessionData[$i]['question_option_4'],
 
                 "question_option_new"=>null
               ]
@@ -169,9 +170,16 @@ class apiAuthController extends Controller
               ));
               
             $response_login = curl_exec($curl);
-//dd($response_login);
+
 
             curl_close($curl);
+//dd($response_login);
+
+      }
+      //dd($response_login);
+
+
+
             session::put('question_array', '');
         }
 

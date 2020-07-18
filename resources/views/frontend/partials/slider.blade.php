@@ -29,18 +29,18 @@
                      @endif
                 </div>
             </div> <!-- Slide Two - Set the background image for this slide in the line below -->
-            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/filipe-de-rodrigues-JHUkH7nZvTQ-unsplash.jpg')}}')">
+            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/slider_img_01.png')}}')">
                 <div class="carousel-cap">
-                    <small style="color: #FFB925;font-size: 20px;" class="display-6">Food</small>
-                    <h1 class="bannerTitle">Which Burger is<br>best in town?</h1>
-                    <h6 style="color: #cccccc;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
+                    <small style="color: #3a97e6;font-size: 20px;" class="display-6">Card</small>
+                    <h1 style="color: #3a97e6;" class="bannerTitle">Which bank has the<br>best interest scheme?</h1>
+                    <h6 style="color: #3a97e6;" class="">What's your opinion?</h6>
                     <br>
 
                     @if(Session::get('hasLogin')== 'Yes')
-                    <a href="{{url('/ParticipateAdd_Assign/2')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    <a href="{{url('/ParticipateAdd_Assign/5')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
 
                     @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                    <a href="{{url('visitor/2')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    <a href="{{url('visitor/5')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
                     @endif
                             
                     @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
@@ -49,18 +49,18 @@
                      @endif
                 </div>
             </div> <!-- Slide Three - Set the background image for this slide in the line below -->
-            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/pasta_vs_fuska_final.png')}}')">
+            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/slider_img_02.png')}}')">
                 <div class="carousel-cap">
-                    <small style="color: #FFB925;font-size: 20px;" class="display-6">Food</small>
-                    <h1 class="bannerTitle">We pay you <br>for your opinion</h1>
-                    <h6 style="color: #cccccc;" class="">Which one would you prefer? Fuchka or Pasta?<br> Restaurant or Street Food?  Share your thaughts...</h6>
+                    <small style="color: #555555;font-size: 20px;" class="display-6">Bank</small>
+                    <h1 style="color: #555555" class="bannerTitle">We pay you <br>for your opinion</h1>
+                    <h6 style="color: #555555;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                     <br>
 
                     @if(Session::get('hasLogin')== 'Yes')
-                    <a href="{{url('/ParticipateAdd_Assign/3')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    <a href="{{url('/ParticipateAdd_Assign/5')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
 
                     @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                    <a href="{{url('visitor/3')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
+                    <a href="{{url('visitor/5')}}" type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Take This Survey</a>
                     @endif
                             
                     @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
