@@ -71,3 +71,9 @@ Auth::routes();
 // Auth::routes();
 
 // Route::get('/home', 'HomeController@index')->name('home'); -->
+
+
+
+#OTP Confirmation
+Route::get('/otp/verification', array('as' => 'OTP Verification', 'desc'=>'view & detail', 'uses' => 'FirebaseController@OTPVerification'));
+Route::get('final/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage'));
