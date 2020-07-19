@@ -75,10 +75,10 @@
               <div class="inputField">
                 <label class="inputTitle">Type</label>
 
-                <select style="color: #333333;" name="surveyer_type" id="cars" class="form-control border-info fas" required="">
+                <select style="color: #333333;" name="surveyer_type"  id="seeAnotherFieldGroup" class="form-control border-info fas" required="">
                     <option value=""></option>
-                    <option value="surveyer">Surveyer</option>
-                    <option value="participate">Participate</option>
+                    <option value="no">Freelancer</option>
+                    <option value="yes">Surveyer</option>
                 </select>
               </div>
             </div>
@@ -120,33 +120,41 @@
             </div>
           </div>
 
-
-
+  <div class="form-group" id="otherFieldGroupDiv">
+            
                             <!-- Select Items -->
-                 <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
+          <div class="form-group row justify-content-center px-3 loginForm">
+              <div class="col-9 px-0">
+              <div class="inputField">
+              <label class="inputTitle">Age</label>
 
-                      <select name="surveyer_age" id="cars" class="form-control border-info fas" >
-                          <option value="">Age</option>
-                          <option value="18-25">18-25</option>
-                          <option value="26-40">26-40</option>
-                          <option value="40+">40+</option>
-                      </select>
+                <select name="surveyer_age" id="cars" class="form-control border-info fas" >
+                    <option value=""></option>
+                    <option value="18-25">18-25</option>
+                    <option value="26-40">26-40</option>
+                    <option value="40+">40+</option>
+                </select>
 
-                    </div>
-                </div> --> 
-                            <!-- User Name Input -->
-                <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" > 
-                    </div>
-                </div> --> 
-                            <!-- Password Input -->
-                 <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                       
-                      <select name="surveyer_district" id="cars" class="form-control border-info fas" >
-                          <option value="">District</option>
+              </div>
+            </div>
+          </div>
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Date</label>
+
+                <input style="height: 45px;" name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" >
+              </div>
+            </div>
+          </div>
+          <div class="form-group row justify-content-center px-3 loginForm">
+              <div class="col-9 px-0">
+              <div class="inputField">
+              <label class="inputTitle">District</label>
+
+                <select name="surveyer_district" id="cars" class="form-control border-info fas" >
+                          <option value=""></option>
                           <option value="Bagerhat">Bagerhat</option>
                           <option value="Barguna">Barguna</option>
                           <option value="Barishal">Barishal</option>
@@ -213,69 +221,107 @@
                           <option value="Thakurgaon">Thakurgaon</option>
 
                       </select>
-                    </div>
-                </div> -->
 
-                 <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_post_code" type="text" placeholder="Postalcode" class="form-control border-info placeicon fas" > 
-                    </div>
-                </div> -->  
-                            <!-- User Name Input -->
-                <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_address" type="text" placeholder="Address" class="form-control border-info placeicon fas" > 
-                    </div>
-                </div> --> 
-                            <!-- Password Input -->
-                 <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_nid" type="text" placeholder="NID" class="form-control border-info fas" > 
-                    </div>
-                </div> --> 
-                            <!-- Select Items -->
-                 <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
+              </div>
+            </div>
+          </div>
 
-                      <select name="surveyer_gender" id="cars" class="form-control border-info fas" >
-                          <option value="">Gender</option>
-                          <option value="Male">Male</option>
-                          <option value="Female">Female</option>
-                          <option value="Others">Others</option>
-                      </select>
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Postalcode</label>
 
-                    </div>
-                </div> --> 
-                            <!-- User Name Input -->
-                <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
+                <input style="height: 45px;" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" >
+              </div>
+            </div>
+          </div>
 
-                      <select name="surveyer_religion" id="cars" class="form-control border-info fas" >
-                          <option value="">Religion</option>
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Address</label>
+
+                <input style="height: 45px;" name="surveyer_address" type="text" class="form-control border-info placeicon fas" >
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">NID</label>
+
+                <input style="height: 45px;" name="surveyer_nid" type="text" class="form-control border-info fas" >
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Gender</label>
+
+                <select name="surveyer_gender" id="cars" class="form-control border-info fas" >
+                  <option value=""></option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Religion</label>
+
+                <select name="surveyer_religion" id="cars" class="form-control border-info fas" >
+                          <option value=""></option>
                           <option value="Islam">Islam</option>
                           <option value="Hindu">Hindu</option>
                           <option value="Others">Others</option>
                       </select>
-                    </div>
-                </div> --> 
-                            <!-- Password Input -->
-                <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <select name="surveyer_occupation" id="cars" class="form-control border-info fas" >
-                          <option value="">Occupation</option>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Occupation</label>
+
+                <select name="surveyer_occupation" id="cars" class="form-control border-info fas" >
+                          <option value=""></option>
                           <option value="Student">Student</option>
                           <option value="Work">Service Holder</option>
                           <option value="Business">Business</option>
                       </select>
-                    </div>
-                </div> -->
-                            <!-- Select Items -->
-                <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <input style="height: 45px;" name="surveyer_zone" type="text" placeholder="Zone" class="form-control border-info placeicon fas" > 
-                    </div>
-                </div>  -->
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Zone</label>
+
+                <input style="height: 45px;" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" >
+              </div>
+            </div>
+          </div>  
+                 
                             <!-- Password Input -->
+</div>
+
+
 
           <div class="form-group row justify-content-center px-3 loginForm">
             <div class="col-9 px-0">
@@ -350,4 +396,28 @@ function myFunction() {
   }
 }
 </script>
+
+
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"></script>
+<!-- <script src="hide-show-fields-form.js"></script> -->
+<script type="text/javascript">
+    
+$("#seeAnotherFieldGroup").change(function() {
+      if ($(this).val() == "yes") {
+        $('#otherFieldGroupDiv').show();
+        $('#otherField1').attr('required','');
+        $('#otherField1').attr('data-error', 'This field is required.');
+        $('#otherField2').attr('required','');
+        $('#otherField2').attr('data-error', 'This field is required.');
+      } else {
+        $('#otherFieldGroupDiv').hide();
+        $('#otherField1').removeAttr('required');
+        $('#otherField1').removeAttr('data-error');
+        $('#otherField2').removeAttr('required');
+        $('#otherField2').removeAttr('data-error'); 
+      }
+    });
+    $("#seeAnotherFieldGroup").trigger("change");
+    </script>
 @endsection

@@ -227,7 +227,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
          $token_datas=$token_data->token;
 
           //dd($user_type,$mobile,$password);
-          if ($request->surveyer_type=='surveyer') {
+          if ($request->surveyer_type=='yes') {
               $data = json_encode(array(
                   "userinfo"  =>  array(   
                   "surveyer_name" => $request->surveyer_name, 
@@ -289,7 +289,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
               }
           }
         
-          if ($request->surveyer_type=='participate') {
+          if ($request->surveyer_type=='no') {
             //dd(456);
                 $data_participate_registration = json_encode(array(
                   "userinfo"  =>  array(   

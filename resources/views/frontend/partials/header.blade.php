@@ -1,5 +1,5 @@
         <nav id="mainNavbar" class="navbar navbar-dark navbar-expand-md py-0 fixed-top">
-          <a href="{{route('home')}}" class="navbar-brand"><img class="nav navbar-nav" src="{{asset('frontend/image/7.SurveyLancerLogo.png')}}" style="width:180px;margin-top: 15px;"></a>
+          <a href="{{route('home')}}" class="navbar-brand"><img class="nav navbar-nav" src="{{asset('frontend/image/7.SurveyLancerLogo.png')}}" style="width:180px;margin-top: 10px;"></a>
           <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
           </button>
