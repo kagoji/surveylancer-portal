@@ -11,12 +11,14 @@
 
     <div class="col-sm-6" style="background-color: #332D5E;height: 100px;border-top-left-radius: 13px;">
       <br>
-      <h3>Register as a Corporate Client<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
+      <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_signUp')}}">
+        <h3>Register as a Corporate Client<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
+      </a>
     </div>
 
     <div class="col-sm-6" style="background-color: #CE367F;border-top-right-radius: 13px;">
       <br>
-      <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_login')}}">
+      <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_signUp')}}">
         <h3>Register as a Freelancer<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
       </a>
     </div>
@@ -242,7 +244,7 @@
 
     @foreach($datas2 as $data)
       <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
-        <a href="{{route('survey')}}" class="itemInner">
+        <a href="{{url('/survey?id='.$data->id)}}" class="itemInner">
           <div class="surveyCatIcon">
             <div style="" class="icon">
               <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
@@ -458,7 +460,7 @@
             <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText" style="padding: 0 0px;">
-              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
+              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{isset($data->news_date)? date('d M Y',strtotime($data->news_date)) : ''}}</h6>
               <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{$data->news_title}}</b></h2>
               <p style="margin-top: -3px;">{{str_limit($data->news_details, 80)}}</p>
             </div>
