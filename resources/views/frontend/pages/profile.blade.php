@@ -88,7 +88,7 @@
                 <div class="progileInfo">
                     <div class="profileImg">
 
-                    <form class="form-horizontal" role="form" method="POST" action="{{ url('profileImageUpdate') }}">
+                    <form class="form-horizontal" role="form" method="POST" action="{{ url('profileImageUpdate') }}" enctype="multipart/form-data">
                                             {{ csrf_field() }}
                         <div class="imgBox">
                             @if($profile_image)

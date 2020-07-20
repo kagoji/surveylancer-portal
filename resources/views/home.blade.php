@@ -22,6 +22,7 @@
     </div>
   </div>
 </div>
+
 <div style="box-shadow: 5px 5px 5px #cccccc;" class="container shadow p-3 mb-5 bg-white rounded">
   <div class="row">
 
@@ -452,7 +453,7 @@
 
     @foreach($result_news as $data)
       <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+        <a style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
           <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
             <h5 style="color: #CE367F;"><b>{{$data->author}}</b></h5>
             <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">

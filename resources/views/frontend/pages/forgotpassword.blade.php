@@ -2,19 +2,7 @@
 @section('title', 'Change Password')
 @section('content')
 <!-- Page Content -->
-        <style> 
-           
-            input[type="text"]::placeholder {  
-                  
-                /* Firefox, Chrome, Opera */ 
-                text-align: right; 
-            } 
-            input[type="Password"]::placeholder {  
-                  
-                /* Firefox, Chrome, Opera */ 
-                text-align: right; 
-            }
-        </style> 
+
 
 <div style="background-color: #F8F2F3;" class="container-fluid shadow p-3 mb-5 rounded">
   <br><br><br><br><br>
@@ -65,29 +53,49 @@
                         <option data-tokens="ketchup mustard" value="surveyer">Participate</option>
                       </select>
                     </div>
-                </div> -->  
+                </div> --> 
                             <!-- User Name Input -->
-                <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                       <!-- value="01777777777" -->
-                       <!-- <label>Mobile</label> -->
-                      <input style="height: 45px;" name="user_mobile" type="text" placeholder="Mobile&nbsp;&#xf3cd;" class="form-control border-info placeicon fas" required=""> 
-                    </div>
-                </div> 
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Mobile</label>
+@if(!isset($mobile))
+                <input style="height: 45px;" name="user_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas mobile_verify" required="">
+@endif
+@if(isset($mobile))
+@php
+$mbl=str_replace("+88","","$mobile");
+@endphp
+                <input style="height: 45px;" name="user_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mbl}}" readonly="">
+@endif
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Password</label>
+
+                <input style="height: 45px;" name="password" type="text" placeholder="***" class="form-control border-info placeicon fas" required="">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Confirm Password</label>
+
+                <input style="height: 45px;" name="confirm_password" type="text" placeholder="***" class="form-control border-info placeicon fas" required="">
+              </div>
+            </div>
+          </div>
                             <!-- Password Input -->
-                <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <!-- value="123456" -->
-                      <input style="height: 45px;" name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> 
-                    </div>
-                </div>  
-                            <!-- Password Input -->
-                <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <!-- value="123456" -->
-                      <input style="height: 45px;" name="confirm_password" type="password" placeholder="Confirm Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> 
-                    </div>
-                </div> 
+
                           <!-- CheckBox Forgot Password-->
                 <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-9">
@@ -128,5 +136,14 @@
 </div>
 
 
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+       $('.mobile_verify').on('click',function(){
+          window.location.href = '<?php echo e( url( "/otp/verifications" ) ); ?>'; //  j route e pathaba
+       });
+    });
+</script>
 
 @endsection

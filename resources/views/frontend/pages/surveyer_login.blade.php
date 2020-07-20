@@ -3,7 +3,7 @@
 @section('content')
 <!-- Page Content -->
 
-        <style> 
+  <style> 
            
             input[type="text"]::placeholder {  
                   
@@ -15,18 +15,18 @@
             }*/
 
             .field-icon {
-  float: right;
-  margin-left: -25px;
-  margin-top: -35px;
-  position: relative;
-  z-index: 2;
-}
+              float: right;
+              margin-left: -25px;
+              margin-top: -35px;
+              position: relative;
+              z-index: 2;
+            }
 
-.container{
-  padding-top:50px;
-  margin: auto;
-}
-        </style> 
+            .container{
+              padding-top:50px;
+              margin: auto;
+            }
+  </style> 
         
 <div style="background-color: #F8F2F3;" class="container-fluid shadow p-3 mb-5 rounded">
   <br><br><br><br><br>

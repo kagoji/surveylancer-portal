@@ -3,19 +3,23 @@
 @section('content')
 <!-- Page Content -->
 
+@php
+$id=$id;
+$arrayIndex=$id-1;
+@endphp
 
 <div style="margin-top: -50px;position: relative;border-radius: 8px;" class="container text-left ourFeatures secMarginBottom bg-white">
   <div class="row">
       <div class="col-sm-8">
         <br>
-        <h5 style="margin-left: 20px;">FOOD</h5>
-        <h1 style="color: #CE367F;margin-left: 20px;">Which drink is best?</h1>
+        <h5 style="margin-left: 20px;">{{$result_news[$arrayIndex]->news_type}}</h5>
+        <h1 style="color: #CE367F;margin-left: 20px;">{{$result_news[$arrayIndex]->news_title}}</h1>
         <br><br>
       </div>
       <div class="col-sm-4">
         <div class="text-right">
           <br><br>
-          <h4><span>Survey Points&nbsp;&nbsp;</span> <span style="color: #CE367F;" class="float-right surveydetails_coin"> 400&nbsp;&nbsp;</span> </h4>
+          <!-- <h4><span>Survey Points&nbsp;&nbsp;</span> <span style="color: #CE367F;" class="float-right surveydetails_coin"> 400&nbsp;&nbsp;</span> </h4> -->
         </div>
       </div>
   </div>
@@ -26,7 +30,7 @@
 <div style="margin-top: -60px;" class="container text-right">
   <div class="row">
       <div class="col-sm-12">
-      <i style="color: #666666" class="fa fa-calendar" aria-hidden="true"></i>&nbsp;Start Date: Sat, 12 May 2020&nbsp;&nbsp;&nbsp;<i style="color: #666666" class="fa fa-calendar" aria-hidden="true"></i>&nbsp;End Date: Mon, 22 May 2020
+      <i style="color: #666666" class="fa fa-calendar" aria-hidden="true"></i>&nbsp;News Date: {{$result_news[$arrayIndex]->news_date}}</i>
       </div>
   </div>
 </div>
@@ -74,24 +78,21 @@
       <div class="col-sm-12">
         <br>
         <h4 style="">About The Survey</h4>
-        <p style="color: #666666;">Surveying your customers provides you with a wealth of information about how your diners feel about your menu, food, customer service and overall restaurant vibe. You can use survey information to fine tune and to market your restaurant to new customers.Surveying your customers provides you with a wealth of information about how your diners feel about your menu, food, customer service and overall restaurant vibe. You can use survey information to fine tune and to market your restaurant to new customers.</p>
+        <p style="color: #666666;">{{$result_news[$arrayIndex]->news_details}}</p>
         <br>
-        <p style="color: #666666;">
-          Health Survey. Public health surveillance is defined as the ongoing systematic collection, analysis, and interpretation of health data, necessary for the design, implementation, and evaluation of public health prevention programs (German et al., 2001)
-        </p>
+        
       </div>
       <div class="col-sm-12 text-center">
         <br>
         <a href="{{route('survey')}}" style="border:2px solid #FFB925;color: #000000;padding: 20px;width: 300px;" type="button" class="btn btn-lg">Want&nbsp;To&nbsp;Share&nbsp;Your&nbsp;Opinion!</a>
-        <br><br><br>
-        <a href="{{route('survey')}}" style="background-color: #CE367F;color: #ffffff;padding: 20px;width: 300px;" type="button" class="btn btn-lg">Take&nbsp;The&nbsp;Survey</a>
+        <br>
       </div>
       
   </div>
 </div>
 
 <br>
-<div class="container-fluid seeTrending">
+<!-- <div class="container-fluid seeTrending">
   <h6 class=" text-center">SURVEY NEWS</h6>
   <h3 class=" text-center" style="color: #CE367F;"><strong>Most Tendering Survey News</strong></h3>
   <br>
@@ -116,10 +117,37 @@ for($i=0;$i<4;$i++){
 @endphp
 
     </div>
+  </div> -->
+
+
+<div class="container-fluid seeTrending">
+  <h6 class=" text-center">NEWS</h6>
+  <h3 class=" text-center" style="color: #CE367F;"><strong>See Trending Survey News!</strong></h3>
+  <br>
+  <div class="SurveyResultSliderWrap">
+    <div class="SurveyResultSlider row">
+
+    @foreach($result_news as $data)
+      <div class="col-12">
+        <a style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
+          <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
+            <h5 style="color: #CE367F;"><b>{{$data->author}}</b></h5>
+            <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+
+            <div class="sliderText" style="padding: 0 0px;">
+              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
+              <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{$data->news_title}}</b></h2>
+              <p style="margin-top: -3px;">{{str_limit($data->news_details, 80)}}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    @endforeach
+                              
+
+    </div>
   </div>
 </div>
-
-
 
 
 @endsection

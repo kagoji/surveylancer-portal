@@ -977,9 +977,44 @@ if ($user_role=='participate') {
            // Entertainment Category END
 
 
+/////////////NEWS START
+        
+        $data_news = json_encode([
+              "accessinfo"=>[
+                "imei_no"=>"532334",
+                "token"=>$token_datas
+              ]
+            ]);
 
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getNewsInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_news,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+            $response_news = curl_exec($curl);
+
+            curl_close($curl);
+            
+            $datas_news = json_decode($response_news);
+
+            $result_news=$datas_news->news_info;
+            //dd($result_news);
+
+///////////// NEWS END
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle','data_Entertainment'));
+        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle','data_Entertainment','result_news'));
     }
     /**
      * News Page
@@ -1254,10 +1289,47 @@ if ($user_role=='participate') {
      * surveynewsdetails Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function surveynewsdetails_index()
+    public function surveynewsdetails_index($id)
     {
+        $tokenValues = $this->getToken();
+        $token_data = json_decode($tokenValues);
+        $token_datas=$token_data->token;
+
+            $data_news = json_encode([
+              "accessinfo"=>[
+                "imei_no"=>"532334",
+                "token"=>$token_datas
+              ]
+            ]);
+
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getNewsInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_news,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+            $response_news = curl_exec($curl);
+
+            curl_close($curl);
+            
+            $datas_news = json_decode($response_news);
+
+            $result_news=$datas_news->news_info;
+            //dd($result_news);
+
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.surveynewsdetails' , $data);
+        return view('frontend.pages.surveynewsdetails' , compact('data','result_news','id'));
     }
     /**
      * surveyer_login Page
@@ -1272,19 +1344,23 @@ if ($user_role=='participate') {
      * surveyer_signUp_index Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function surveyer_signUp_index()
+    public function surveyer_signUp_index($mobile=null)
     {
+
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.surveyer_signUp' , $data);
+        // return view('frontend.pages.surveyer_signUp' , $data);
+        
+        return view('frontend.pages.surveyer_signUp' , compact('mobile','data'));
     }
     /**
      * surveyer_login Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function forgotpassword()
+    public function forgotpassword($mobile=null)
     {
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.forgotpassword' , $data);
+        // return view('frontend.pages.forgotpassword' , $data);
+        return view('frontend.pages.forgotpassword' , compact('mobile','data'));
     }
 
 

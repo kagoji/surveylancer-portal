@@ -546,7 +546,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                   "mobile" => $request->surveyer_mobile,
                ));
 
-//dd($data);
+//dd($data_surv);
                 $curl = curl_init();
 
                   curl_setopt_array($curl, array(
@@ -558,19 +558,18 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                   CURLOPT_FOLLOWLOCATION => true,
                   CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                   CURLOPT_CUSTOMREQUEST => "POST",
-                    CURLOPT_POSTFIELDS =>$data_surv,
-                    CURLOPT_HTTPHEADER => array(
-                      "Content-Type: application/json",
-                      "Authorization: Bearer ".$token_datas
-                      ),
-                    ));
+  CURLOPT_POSTFIELDS => array('user_image'=> new CURLFILE('ayatul_kursi.jpg'),'mobile' => '01681430547'),
+  CURLOPT_HTTPHEADER => array(
+    "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTQ4MDk3MjgsImV4cCI6MTU5NjAxOTMyOCwibmJmIjoxNTk0ODA5NzI4LCJqdGkiOiJXRUpPb1JaRWY0dTAxbjZuIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.Dv_btLqsHqDgVTVCriBfaTiQ5ZcdqhCHVbsebrvQWt8"
+  ),
+));
 
                 $response_surv_profile = curl_exec($curl);
 
                 curl_close($curl);
 
               $result_response_surv_profile = json_decode($response_surv_profile);
-              //dd($data_surv);
+              dd($result_response_surv_profile);
 
                //dd($result_response_surv_profile);
 

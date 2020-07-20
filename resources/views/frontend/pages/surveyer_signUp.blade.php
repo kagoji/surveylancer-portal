@@ -85,6 +85,24 @@
           </div>
 
 
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Mobile</label>
+@if(!isset($mobile))
+                <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas mobile_verify" required="">
+@endif
+@php
+$mbl=str_replace("+88","","$mobile");
+@endphp
+@if(isset($mobile))
+                <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mbl}}" readonly="">
+@endif
+              </div>
+            </div>
+          </div>
                 
           <!-- Password Input -->
           <div class="form-group row justify-content-center px-3 loginForm">
@@ -94,17 +112,6 @@
                 <label class="inputTitle">Name</label>
 
                 <input style="height: 45px;" name="surveyer_name" type="text" placeholder="&#xf2bd;" class="form-control border-info placeicon fas" required="">
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group row justify-content-center px-3 loginForm">
-            <div class="col-9 px-0">
-              <!-- value="123456" -->
-              <div class="inputField">
-                <label class="inputTitle">Mobile</label>
-
-                <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" required="">
               </div>
             </div>
           </div>
@@ -420,4 +427,13 @@ $("#seeAnotherFieldGroup").change(function() {
     });
     $("#seeAnotherFieldGroup").trigger("change");
     </script>
+
+<script>
+  $(document).ready(function () {
+       $('.mobile_verify').on('click',function(){
+          window.location.href = '<?php echo e( url( "/otp/verification" ) ); ?>'; //  j route e pathaba
+       });
+    });
+</script>
+
 @endsection

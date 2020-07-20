@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
- <title>Bootstrap Example</title>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://code.getmdl.io/1.1.3/material.orange-indigo.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-<script src="https://code.getmdl.io/1.1.3/material.min.js"></script>
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-</head>
-<body>
+@extends('frontend.layouts.login_signupApp')
+@section('title', 'Verify')
+@section('content')
+<!-- Page Content -->
+
     <!--*******************error message************************-->
+      <br><br><br><br><br>
+<div style="background-color: #F8F2F3;" class="container shadow p-3 mb-5 rounded">
+
+
 
     <div class="row">
         <div class="col-12 message-box">
@@ -47,13 +44,13 @@
     <div class="row">
         <div class="col-md-3"></div>
         <div class="col-md-6">
-            <h3 align="center"><strong> OTP Verification</strong></h3>
+            <h3 align="center"><strong>OTP Verification</strong></h3>
                 <div class="col-md-12">
                     <form>
                         <label><strong>Mobile Number<span class="symbol required-sign">*</span></strong></label>
                         <input type="text" id="number" class="form-control" placeholder="+880********" value="+880">
                         <div id="recaptcha-container"></div><br>
-                        <button type="button" onclick="phoneAuth();" class="btn btn-block common_background btn-lg">SendCode</button>
+                        <button style="background-color: #5cb85c;color: #ffffff;" type="button" onclick="phoneAuth();" class="btn btn-block common_background btn-lg">SendCode</button>
                     </form>
 
                 </div><br>
@@ -63,7 +60,7 @@
                     <form>
                         <label><strong>Please Give The Correct OTP<span class="symbol required-sign">*</span></strong></label>
                         <input type="text" id="verificationCode" class="form-control" placeholder="Enter verification code"><br>
-                        <button type="button" onclick="codeverify();"  class="btn btn-block common_background btn-lg">Verify code</button>
+                        <button style="background-color: #5cb85c;color: #ffffff;" type="button" onclick="codeverify();"  class="btn btn-block common_background btn-lg">Verify code</button>
                     </form>
 
                 </div><br>
@@ -71,7 +68,7 @@
         </div>
         <div class="col-md-3"></div>
     </div>
-
+</div>
 
 
 <!-- The core Firebase JS SDK is always required and must be listed first -->
@@ -171,5 +168,5 @@
 </script>
 
 
-</body>
-</html>
+
+@endsection

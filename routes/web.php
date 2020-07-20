@@ -36,10 +36,12 @@ Route::get('rewardPage','HomeController@reward_index')->name('rewardPage');
 
 Route::get('surveydetails','HomeController@surveydetails_index')->name('surveydetails');
 Route::get('surveyquestion','HomeController@surveyquestion_index')->name('surveyquestion');
-Route::get('surveynewsdetails','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
+Route::get('surveynewsdetails/{id}','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
 Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
-Route::get('surveyer_signUp','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
-Route::get('forgotpassword','HomeController@forgotpassword')->name('forgotpassword');
+
+Route::get('surveyer_signUp/{mobile?}','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
+
+Route::get('forgotpassword/{mobile?}','HomeController@forgotpassword')->name('forgotpassword');
 
 
 Route::POST('apilogin','apiAuthController@index');
@@ -74,6 +76,13 @@ Auth::routes();
 
 
 
-#OTP Confirmation
+#Sign-Up OTP Confirmation
 Route::get('/otp/verification', array('as' => 'OTP Verification', 'desc'=>'view & detail', 'uses' => 'FirebaseController@OTPVerification'));
+
 Route::get('final/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage'));
+
+#Forgot password OTP Confirmation
+Route::get('/otp/verifications', array('as' => 'OTP Verification', 'desc'=>'view & detail', 'uses' => 'FirebaseController@OTPVerification_pass'));
+
+Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage_pass'));
+
