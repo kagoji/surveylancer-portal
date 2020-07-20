@@ -244,7 +244,7 @@
 
     @foreach($datas2 as $data)
       <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
-        <a href="{{url('/survey?id='.$data->id)}}" class="itemInner">
+        <a href="{{url('/survey')}}" class="itemInner">
           <div class="surveyCatIcon">
             <div style="" class="icon">
               <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">

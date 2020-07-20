@@ -1337,4 +1337,114 @@ if ($user_role=='participate') {
       }
 
 
+
+    /**
+     * Survey Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function survey_category()
+    {
+
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+        # Category START
+          $data_var = json_encode(array(
+                "userinfo"  =>  array(   
+                "category" => 'all',
+             )));
+
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_var,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+            
+            $data_category = json_decode($response);
+
+            $data_category=$data_category->categoryinfo;
+
+            #Category End
+
+
+            if(isset($_GET['id']) && !empty($_GET['id'])){
+              $id = $_GET['id'];
+            }else{
+              $id = '';
+              if(!empty($data_category)){
+                foreach($data_category as $key => $value){
+
+                  $id = isset($value->id)? $value->id : '';
+                  break;
+
+                }
+              }
+            }
+
+          # Campaign Category START
+
+            $camp_data = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => $id,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$camp_data,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_campaign = json_decode($response);
+            $data_campaign=$data_campaign->campaign_info;
+        
+           # Campaign Category END
+
+
+        $data['data_category'] = $data_category;
+        $data['data_campaign'] = $data_campaign;
+        $data['id'] = $id;
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.survey-category' , $data);
+    }
+
+
+
+
+
+
+
+
+
 }
