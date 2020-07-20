@@ -977,18 +977,13 @@ if ($user_role=='participate') {
            // Entertainment Category END
 
 
-/////////////NEWS START
+/////////////Category Count START
+
         
-        $data_news = json_encode([
-              "accessinfo"=>[
-                "imei_no"=>"532334",
-                "token"=>$token_datas
-              ]
-            ]);
 
             $curl = curl_init();
             curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getNewsInfo",
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryInfo",
               CURLOPT_RETURNTRANSFER => true,
               CURLOPT_ENCODING => "",
               CURLOPT_MAXREDIRS => 10,
@@ -996,25 +991,24 @@ if ($user_role=='participate') {
               CURLOPT_FOLLOWLOCATION => true,
               CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
               CURLOPT_CUSTOMREQUEST => "POST",
-              CURLOPT_POSTFIELDS =>$data_news,
               CURLOPT_HTTPHEADER => array(
                 "Content-Type: application/json",
                 "Authorization: Bearer ".$token_datas
                 ),
               ));
 
-            $response_news = curl_exec($curl);
+            $response = curl_exec($curl);
 
             curl_close($curl);
             
-            $datas_news = json_decode($response_news);
+            $datas = json_decode($response);
 
-            $result_news=$datas_news->news_info;
-            //dd($result_news);
+            $get_category=$datas->categoryinfo;
+            //dd($datas2);
 
-///////////// NEWS END
+///////////// Category Count END
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle','data_Entertainment','result_news'));
+        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle','data_Entertainment','get_category'));
     }
     /**
      * News Page

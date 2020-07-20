@@ -279,6 +279,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                     // Session::put('name',$signUpData->surveyer_name);
                     // Session::put('user_mobile',$signUpData->surveyer_mobile);
                     // Session::put('email',$signUpData->surveyer_email);
+                  Session::flash('success_msg','Invalid Sign Up');
                   return redirect('surveyer_login');
               }
 

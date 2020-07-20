@@ -16,7 +16,7 @@
                         <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pillshome" role="tab" aria-controls="pills-home" aria-selected="true">
                             <div class="item">
                                 <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
-                                    <p class="">Telecom</p>
+                                    <p class="">Telecom<br>({{$get_category[0]->total_active_campaign}})</p>
                                 </div>
                             </div>
                         </a>
@@ -25,7 +25,7 @@
                         <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pillsrofile" role="tab" aria-controls="pills-profile" aria-selected="false">
                             <div class="item">
                                 <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
-                                    <p class="">Food</p>
+                                    <p class="">Food<br>({{$get_category[1]->total_active_campaign}})</p>
                                 </div>
                             </div>
                         </a>
@@ -34,7 +34,7 @@
                         <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pillsontact" role="tab" aria-controls="pills-contact" aria-selected="false">
                             <div class="item">
                                 <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
-                                    <p class="">Sports</p>
+                                    <p class="">Sports<br>({{$get_category[2]->total_active_campaign}})</p>
                                 </div>
                             </div>
                         </a>
@@ -43,7 +43,7 @@
                         <a class="nav-link" id="pills-work-tab" data-toggle="pill" href="#pillswork" role="tab" aria-controls="pills-contact" aria-selected="false">
                             <div class="item">
                                 <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
-                                    <p class="">Lifestyle</p>
+                                    <p class="">Lifestyle<br>({{$get_category[3]->total_active_campaign}})</p>
                                 </div>
                             </div>
                         </a>
@@ -52,7 +52,7 @@
                         <a class="nav-link" id="pills-family-tab" data-toggle="pill" href="#pillsfun" role="tab" aria-controls="pills-contact" aria-selected="false">
                             <div class="item">
                                 <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
-                                    <p class="">Fun</p>
+                                    <p class="">Fun<br>({{$get_category[4]->total_active_campaign}})</p>
                                 </div>
                             </div>
                         </a>
@@ -61,7 +61,7 @@
                         <a class="nav-link" id="pills-family-tab" data-toggle="pill" href="#pillsEntertainment" role="tab" aria-controls="pills-contact" aria-selected="false">
                             <div class="item">
                                 <div style="margin: 10px; border:1px solid #ffffff;background-color: #ffffff;" class="icon">
-                                    <p class="">Entertainment</p>
+                                    <p class="">Entertainment<br>({{$get_category[5]->total_active_campaign}})</p>
                                 </div>
                             </div>
                         </a>
@@ -95,7 +95,7 @@
                                 <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
 
                                 <div class="sliderText">
-                                  <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->campaign_target_user }} </span> </h5>
+                                  <h5 style="margin-top: 8px;"><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->campaign_target_user }} </span> </h5>
                                   <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
                                   <p style="color: #666666;">Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</p>
                                 </div>

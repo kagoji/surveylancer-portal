@@ -262,7 +262,7 @@
 </div>
 
 <div class="container-fluid text-center surveyCatagory secMarginBottom">
-  <button style="background-color: #CE367F;color: #ffffff;margin-top: -100px;" type="button" class="btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>More</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
+  <button style="background-color: #CE367F;color: #ffffff;margin-top: -120px;" type="button" class="btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>More</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
 </div>
 
 
@@ -306,7 +306,7 @@
   </div>
 </div>
 
-<br><br>
+<br>
 <div class="container text-center">
   <div class="row">
 
@@ -337,14 +337,13 @@
 
 
 
-<br>
 <div class="container text-center">
   <div class="row">
 
     <div class="col-sm-6">
 
       <div style="">
-        <br><br><br><br>
+        <br><br><br>
 
         <p style="text-align: left;">OPEN CLIENT ACCOUNT</p>
         <h4 style="color: #CE367F;text-align: left;margin-top: -5px;"><strong>Know your customer<br>Boost your business!</strong></h4>

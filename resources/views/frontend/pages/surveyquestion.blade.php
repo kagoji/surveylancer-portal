@@ -28,24 +28,26 @@
                 <h1>{{$message}}</h1>
          @endif
           @if($questionData)
-              <h1 style="color: #CE367F;margin-left: 20px;">{{ $questionData[$counter]->question_title }}</h1>
+              <h3 style="color: #CE367F;margin-left: 20px;">{{ $questionData[$counter]->question_title }}</h3>
 
                 <label class="radio-inline surveyquestion_option">
                   <input type="radio" name="question_option_1"  value="{{ $questionData[$counter]->question_option_1 }}">
-                  <label>A.&nbsp;{{ $questionData[$counter]->question_option_1 }}</label>
+                  <label>&nbsp;{{ $questionData[$counter]->question_option_1 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
                   <input type="radio" name="question_option_2" value="{{ $questionData[$counter]->question_option_2 }}">
-                  <label>B.&nbsp;{{ $questionData[$counter]->question_option_2 }}</label>
+                  <label>&nbsp;{{ $questionData[$counter]->question_option_2 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
                   <input type="radio" name="question_option_3"  value="{{ $questionData[$counter]->question_option_3 }}">
-                  <label>C.&nbsp;{{ $questionData[$counter]->question_option_3 }}</label>
+                  <label>&nbsp;{{ $questionData[$counter]->question_option_3 }}</label>
                 </label>
+                @if(isset($questionData[$counter]->question_option_4))
                 <label class="radio-inline surveyquestion_option">
                   <input type="radio" name="question_option_4" value="{{ $questionData[$counter]->question_option_4 }}">
-                  <label>D.&nbsp;{{ $questionData[$counter]->question_option_4 }}</label>
+                  <label>&nbsp;{{ $questionData[$counter]->question_option_4 }}</label>
                 </label>
+              @endif
               <input type="hidden"  name="question_position" value="{{ $questionData[$counter]->question_position }}">
               <input type="hidden"  name="question_answer_title" value="{{ $questionData[$counter]->question_title }}">
               <input type="hidden"  name="campaign_id" value="{{ $questionData[$counter]->question_campaign_id }}">
@@ -80,7 +82,7 @@
         <div class="text-right">
           <br>
           @if($counter <= $countArray)
-          <h5 style="color: #666666;"><span>{{$counter}} Question of {{$countArray}}&nbsp;&nbsp;</span></h5>
+          <h5 style="color: #666666;"><span>Question {{$counter}} of {{$countArray}}&nbsp;&nbsp;</span></h5>
           @endif
         </div>
       </div>

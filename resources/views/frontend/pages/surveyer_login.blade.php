@@ -60,6 +60,11 @@
           <strong>Invalid Login</strong>
         </div>
         @endif
+        @if(Session::has('success_msg'))
+        <div class="alert alert-danger">
+          <strong>Sign up successful</strong>
+        </div>
+        @endif
 
         <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
           <!-- Select Items -->
