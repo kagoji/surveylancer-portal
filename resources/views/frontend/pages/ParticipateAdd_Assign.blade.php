@@ -22,6 +22,20 @@
                             {{ csrf_field() }}
 
 
+                            <!-- Password Input -->
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <select name="participate_gender" id="cars" class="form-control border-info fas">
+                          <option value="">পরিচয় গোপন রাখতে চান?</option>
+                          <!-- <option value="Male"></option> -->
+                          <option value="Female">হা</option>
+                          <option value="Others">না</option>
+                      </select> 
+                    </div>
+                </div>
+                @php
+                        if(Session::get('user_role')=='surveyer'){
+                      @endphp 
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
                       <input style="height: 45px;" name="participate_name" type="text" placeholder="&#xf2bd; &nbsp; Name" class="form-control border-info placeicon fas"> 
@@ -44,7 +58,9 @@
                       </select> 
                     </div>
                 </div> 
-
+@php
+}
+@endphp
                             <!-- Select Items -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
