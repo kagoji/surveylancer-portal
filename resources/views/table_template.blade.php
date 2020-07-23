@@ -13,7 +13,16 @@
           <div style="background-color: #F8F2F3;border-radius: 10px;">
             <br>
             <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $data[0]->question_answer_title }}</h6>
-            <h6 style="color: #00b386;">&nbsp;Your Answer:&nbsp;{{ $data[0]->question_answer_option_1 }} {{ $data[0]->question_answer_option_2 }} {{ $data[0]->question_answer_option_3 }} {{ $data[0]->question_answer_option_4 }}</h6>
+            <h6 style="color: #00b386;">&nbsp;Your Answer:&nbsp;
+              @php
+              if(!$data[0]->question_answer_option_1 && !$data[0]->question_answer_option_2 && !$data[0]->question_answer_option_3 && !$data[0]->question_answer_option_4)
+              echo "Resubmit";
+              @endphp
+              {{ $data[0]->question_answer_option_1 }} 
+              {{ $data[0]->question_answer_option_2 }} 
+              {{ $data[0]->question_answer_option_3 }} 
+              {{ $data[0]->question_answer_option_4 }}
+            </h6>
             <br>
           </div>
           <br>

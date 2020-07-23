@@ -17,7 +17,12 @@ Route::get('/home','HomeController@home')->name('home');
 
 Route::get('visitor/{id}','HomeController@Visitor_question_show');
 
+Route::get('/question/{camp_id}/{is_disclose}/{mobile}','HomeController@participate_question_show');
+Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@anonymous_question_show');
+
 Route::get('survey','HomeController@survey_index')->name('survey');
+Route::get('survey/{surveyer_mobile}/{user_role}','HomeController@survey_index_login');
+
 Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_Assign');
 
 Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign');
@@ -58,6 +63,8 @@ Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo'
 Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQuestionAnswerStore');
 
 Route::POST('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerStore');
+Route::POST('/AnonymousQuestionAnswerStore','apiAuthController@AnonymousQuestionAnswerStore');
+
 Route::POST('profileUpdate','apiAuthController@profileUpdate');
 Route::POST('profileImageUpdate','apiAuthController@profileImageUpdate');
 
