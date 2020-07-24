@@ -15,9 +15,17 @@
             <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $data[0]->question_answer_title }}</h6>
             <h6 style="color: #00b386;">&nbsp;Your Answer:&nbsp;
               @php
-              if(!$data[0]->question_answer_option_1 && !$data[0]->question_answer_option_2 && !$data[0]->question_answer_option_3 && !$data[0]->question_answer_option_4)
-              echo "Resubmit";
+              $camp_id=$data[0]->answer_campaign_id;
+              $question_position=$data[0]->answer_question_id;
+              $mbl=$data[0]->answer_participate_mobile;
+
+                  if((!$data[0]->question_answer_option_1) && (!$data[0]->question_answer_option_2) && (!$data[0]->question_answer_option_3) && (!$data[0]->question_answer_option_4)){
               @endphp
+                <a style="text-decoration: none;" href='{{url("resubmit/$camp_id/$question_position/$mbl")}}'>Resubmit</a> 
+              @php
+                  }
+              @endphp
+
               {{ $data[0]->question_answer_option_1 }} 
               {{ $data[0]->question_answer_option_2 }} 
               {{ $data[0]->question_answer_option_3 }} 

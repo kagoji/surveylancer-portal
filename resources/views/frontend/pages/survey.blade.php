@@ -181,8 +181,8 @@ $camp_id_ano=0;
 
 
 @php
-if (!in_array($data->campaign_id, $is_visited))
-  {
+//if (!in_array($data->campaign_id, $is_visited))
+//  {
 @endphp
 
                           <div class="col-sm-4">
@@ -222,7 +222,7 @@ if (!in_array($data->campaign_id, $is_visited))
                           </div>
                             
 @php
-}
+//}
 @endphp
 
                         @endforeach
@@ -249,8 +249,8 @@ if (!in_array($data->campaign_id, $is_visited))
 
 
 @php
-if (!in_array($data->campaign_id, $is_visited))
-  {
+//if (!in_array($data->campaign_id, $is_visited))
+//  {
 @endphp
                  <div class="col-sm-4">
                             <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
@@ -291,7 +291,7 @@ if (!in_array($data->campaign_id, $is_visited))
                           </div>
 
                        @php
-                       }
+                      // }
                        @endphp 
 
                         @endforeach
@@ -315,8 +315,8 @@ if (!in_array($data->campaign_id, $is_visited))
                             @endphp
 
 @php
-if (!in_array($data->campaign_id, $is_visited))
-  {
+//if (!in_array($data->campaign_id, $is_visited))
+ // {
 @endphp
 
                           <div class="col-sm-4">
@@ -358,7 +358,7 @@ if (!in_array($data->campaign_id, $is_visited))
                           </div>
 
                        @php
-                       }
+                      // }
                        @endphp
 
                         @endforeach
@@ -381,8 +381,8 @@ if (!in_array($data->campaign_id, $is_visited))
 
 
 @php
-if (!in_array($data->campaign_id, $is_visited))
-  {
+//if (!in_array($data->campaign_id, $is_visited))
+ // {
 @endphp
 
                           <div class="col-sm-4">
@@ -423,7 +423,7 @@ if (!in_array($data->campaign_id, $is_visited))
                           </div>
 
                        @php
-                       }
+                      // }
                        @endphp
 
                         @endforeach
@@ -446,8 +446,8 @@ if (!in_array($data->campaign_id, $is_visited))
 
 
 @php
-if (!in_array($data->campaign_id, $is_visited))
-  {
+//if (!in_array($data->campaign_id, $is_visited))
+//  {
 @endphp
 
                           <div class="col-sm-4">
@@ -496,7 +496,7 @@ if (!in_array($data->campaign_id, $is_visited))
                           </div>
 
                        @php
-                       }
+                      // }
                        @endphp
 
                         @endforeach
@@ -518,8 +518,8 @@ if (!in_array($data->campaign_id, $is_visited))
                             @endphp
                             
 @php
-if (!in_array($data->campaign_id, $is_visited))
-  {
+//if (!in_array($data->campaign_id, $is_visited))
+//  {
 @endphp
                           <div class="col-sm-4">
 
@@ -559,7 +559,7 @@ if (!in_array($data->campaign_id, $is_visited))
                           </div>
 
                        @php
-                       }
+                      // }
                        @endphp
 
                         @endforeach

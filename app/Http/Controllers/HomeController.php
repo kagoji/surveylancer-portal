@@ -281,9 +281,56 @@ private function getToken(){
         $data['page_title'] = $this->page_title;
                 return view('frontend.pages.visitorSurvey',compact('response_addParticipate','questionData','countArray','counter','questionDataJson','participate_mbl','data'));
 
+      }
 
-          
+    public function resubmit_question_show($camp_id,$question_position,$mbl){
+      
 
+         $tokenValues = $this->getToken();
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+$participate_mbl=$mbl;
+
+                $data_campaign_id = json_encode(array(
+                      "campaigninfo"  =>  array(   
+                      "campaign_id" => $camp_id,
+                   )));
+
+                  $curl = curl_init();
+
+                  curl_setopt_array($curl, array(
+                  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCampaignQuestionInfo",
+                  CURLOPT_RETURNTRANSFER => true,
+                  CURLOPT_ENCODING => "",
+                  CURLOPT_MAXREDIRS => 10,
+                  CURLOPT_TIMEOUT => 0,
+                  CURLOPT_FOLLOWLOCATION => true,
+                  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                  CURLOPT_CUSTOMREQUEST => "POST",
+                  CURLOPT_POSTFIELDS =>$data_campaign_id,
+                  CURLOPT_HTTPHEADER => array(
+                    "Content-Type: application/json",
+                    "Authorization: Bearer ".$token_datas
+                    ),
+                  ));
+
+                $response_ques = curl_exec($curl);
+
+                curl_close($curl);
+                $questionDatas = json_decode($response_ques);
+
+                $questionData=$questionDatas->all_question;
+                //dd($questionData);
+                $countArray = count($questionData);
+                
+                $questionDataJson = json_encode($questionData);
+                // $response_addParticipate=123;
+                $counter = 0;
+                // $participate_mbl=121;
+//dd($questionDataJson);
+        $data['page_title'] = $this->page_title;
+                return view('frontend.pages.resubmit',compact('questionData','countArray','counter','questionDataJson','participate_mbl','data','question_position'));
 
       }
 
@@ -1651,7 +1698,16 @@ $is_visited=[];
               curl_close($curl);
             
             $data_Tele = json_decode($response);
+
+            if(property_exists($data_Tele,'errors')){
+              $data_Level=null;
+            }else{
+              
             $data_Level=$data_Tele->participate_info;
+
+            }
+
+
 
             //dd($data_Level->participate_total_earn_points);
             //dd($data_Tele->total_participate_campaign);
@@ -1728,7 +1784,15 @@ $is_visited=[];
 
             
             $data_response_gift_histry = json_decode($response_gift_histry);
-            $data_gift_history=$data_response_gift_histry->gift_history_info->data;
+
+            if(property_exists($data_response_gift_histry,'errors')){
+              $data_gift_history=null;
+            }else{
+              $data_gift_history=$data_response_gift_histry->gift_history_info->data;
+
+            }
+
+            
             //dd($data_gift_history);
         
 

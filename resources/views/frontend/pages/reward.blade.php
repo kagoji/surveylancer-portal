@@ -17,12 +17,22 @@
                     <div class="rewardsImg">
                         <img src="{{asset('frontend/image/52.Reward-01.png')}}" alt="img" class="img-fluid">
                     </div>
+@if($data_Level)
                     <!-- {{Session::get('user_mobile')}} -->
-                    <p class="rewardPoints text-center">Reward Points: {{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
+                    <p class="rewardPoints text-center">Reward Points:{{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
 
                     <p class="surveyAttended text-center">Survey Attended: {{ $data_Tele->total_participate_campaign }}
                         <br>Total Earn: {{ $data_Level->participate_total_earn_points }}
                         <br>Purchase Gift: {{ $data_Level->participate_total_paid_points }}</p>
+@elseif(!$data_Level)
+
+                    <!-- {{Session::get('user_mobile')}} -->
+                    <p class="rewardPoints text-center">Reward Points: 0</p>
+
+                    <p class="surveyAttended text-center">Survey Attended: 0
+                        <br>Total Earn: 0
+                        <br>Purchase Gift: 0</p>
+@endif
                     <ul class="my nav nav-pills" id="pills-tab" role="tablist">
                         <li class="nav-item" role="">
                             <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true">Reward</a>
@@ -130,6 +140,8 @@
                                             </div>
 
                                         @endforeach
+                                        @elseif(!$data_gift_history)
+                                        You have no gift history.
                                         @endif
                                         </div>
                                     </div>

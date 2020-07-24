@@ -15,6 +15,7 @@ Route::get('/','HomeController@home')->name('home');
 Route::get('/home','HomeController@home')->name('home');
 
 
+Route::get('resubmit/{camp_id}/{question_position}/{mbl}','HomeController@resubmit_question_show');
 Route::get('visitor/{id}','HomeController@Visitor_question_show');
 
 Route::get('/question/{camp_id}/{is_disclose}/{mobile}','HomeController@participate_question_show');
@@ -61,6 +62,8 @@ Route::get('category_count','apiAuthController@category_count');
 Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo');
 // Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo');
 Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQuestionAnswerStore');
+
+Route::POST('/resubmitQuestionAnswerStore','apiAuthController@resubmitQuestionAnswerStore');
 
 Route::POST('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerStore');
 Route::POST('/AnonymousQuestionAnswerStore','apiAuthController@AnonymousQuestionAnswerStore');
