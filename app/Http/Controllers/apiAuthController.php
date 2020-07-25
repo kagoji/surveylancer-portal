@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 use Auth;
 use Illuminate\Http\Request;
 use Session;
+use Exception;
+use Cookie;
+
 
 class apiAuthController extends Controller
 {
@@ -100,8 +103,13 @@ class apiAuthController extends Controller
            "mobile"  =>  $mobile 
            ));
        // dd($user);
+
+
+
        $user_role=$loginVal->logininfo->user_role;
+
         // Auth::login($user);
+          
         $loginData = $loginVal->logininfo; 
             Session::put('hasLogin','Yes');
             Session::put('id',$loginData->id);
@@ -211,6 +219,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
             Session::put('user_role','');
             Session::put('surveyer_id','');
             Session::put('requester_id','');
+
 
          return redirect('surveyer_login');
     }

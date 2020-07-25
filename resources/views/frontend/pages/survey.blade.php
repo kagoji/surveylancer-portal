@@ -47,7 +47,7 @@ $camp_id_ano=0;
                             <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_category}}">
                             
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
                             
                             @php
                             $campaign_category=$data->campaign_category;
@@ -191,7 +191,7 @@ $camp_id_ano=0;
                             
                             <a style="text-decoration: none;" href='{{url("question/$camp_id/0/$mbl")}}'>
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
                                 @php
                                 $campaign_id=$data->campaign_id;
 
@@ -259,7 +259,7 @@ $camp_id_ano=0;
                             
                             <a style="text-decoration: none;" href='{{url("question/$camp_id/0/$mbl")}}'>
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
                             
                             @php
                             $campaign_id=$data->campaign_id;
@@ -326,7 +326,7 @@ $camp_id_ano=0;
                             <a style="text-decoration: none;" href='{{url("question/$camp_id/0/$mbl")}}'>
                             
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
                             
                             @php
                             $campaign_id=$data->campaign_id;
@@ -391,7 +391,7 @@ $camp_id_ano=0;
                             
                             <a style="text-decoration: none;" href='{{url("question/$camp_id/0/$mbl")}}'>
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
                             
                             @php
                             $campaign_id=$data->campaign_id;
@@ -456,7 +456,7 @@ $camp_id_ano=0;
                             
                             <a style="text-decoration: none;" href='{{url("question/$camp_id/0/$mbl")}}'>
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
                             
                             @php
                             $campaign_id=$data->campaign_id;
@@ -473,7 +473,7 @@ $camp_id_ano=0;
                                   <p style="color: #666666;">Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</p>
                                   
                             </a>
-                              @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                              @if((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
                                 <a style="text-decoration: none;color: #555555;" href='{{url("visitor/$campaign_id")}}'>
                                   <input type="checkbox">
                                 <label>Survey As Anonymous</label>
@@ -527,7 +527,7 @@ $camp_id_ano=0;
                             
                             <a style="text-decoration: none;" href='{{url("question/$camp_id/0/$mbl")}}'>
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
                             
                             @php
                             $campaign_id=$data->campaign_id;
