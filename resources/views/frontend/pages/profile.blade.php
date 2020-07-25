@@ -88,7 +88,7 @@
                 <div class="progileInfo">
                     <div class="profileImg">
 
-                    <form class="form-horizontal" role="form" method="POST" action="{{ url('profileImageUpdate') }}">
+                    <form class="form-horizontal" role="form" method="POST" action="{{ url('profileImageUpdate') }}" enctype="multipart/form-data">
                                             {{ csrf_field() }}
                         <div class="imgBox">
                             @if($profile_image)
@@ -130,7 +130,7 @@
               <input type="hidden" name="surveyer_type" value="{{Session::get('user_role')}}">
 
                             <!-- <br>  </p> -->
-<button type="submit" name="" style="background-color: #CE367F;color: #ffffff;height: 35px;border:1px solid #ce" class="btn  form-control border-info placeicon">Edit Photo</button>
+<button type="submit" name="" style="background-color: #CE367F;color: #ffffff;height: 35px;" class="btn  form-control">Edit Photo</button>
 
 
                         </div>
@@ -476,7 +476,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <button type="submit" name="" style="background-color: #CE367F;color: #ffffff;height: 45px;" class="btn  form-control border-info placeicon">Update Profile</button>
+                                <button type="submit" name="" style="background-color: #CE367F;color: #ffffff;height: 45px;" class="btn  form-control">Update Profile</button>
                                             </form>
                             </div>
                             <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab">

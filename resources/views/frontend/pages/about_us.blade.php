@@ -97,54 +97,35 @@
   </div>
 </div>
 
-<br>
-<div class="container-fluid teamWrap">
-  <div class="row">
-
-    <div class="col-sm-6 float-left" style="">
-      <img class="" src="{{asset('frontend/image/Group-936.png')}}" class="img-responsive" style="width: 129%;height: auto;margin-left: -27%;" alt="Image">
+<br><br><br><br>
+<div class="container ourFeatures_2 secMarginBottom">
+  <h6 class="text-center ">Our Team</h6>
+  <h4 style="color: #666666;" class="text-center "><strong>We have a large number of dedicated members to have your survey done</strong></h4>
+  <br>  <br>
+  <div class="row" style=" text-align: justify;text-justify: inter-word;text-align: center;">
+    <div class="col-md-4 col-sm-6 col-12">
+      <div class="ourFeatureItem_2">
+        <div class="icon">
+          <h2><strong style="color: #CE367F;">&nbsp;500<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">SURVEY</span></h2>
+        </div>
+        <p>We have conducted more than 500 Surveys so far about various categories of products and services.</p>
+      </div>
     </div>
-
-    <div class="col-sm-6" style="margin-left: -16px;">
-      <br>
-      <div style="height: 750px;background-color: #332D5E;border-bottom-left-radius: 20px;margin-right: -28px;">
-
-        <table style="height: 450px;" class="table borderless float-right" align="center">
-          <tr>
-            <td style="text-align: left;color: #ffffff;" colspan="2">
-              <br><br>
-              <h6>Our Team</h6>
-              <h4>We have a large number of effective and <br>dedicated members to have your survey done</h4>
-            </td>
-          </tr>
-          <tr style="height: 2px;">
-            <td></td>
-          </tr>
-          <tr>
-            <td style="text-align: center;">
-              <h2><strong style="color: #CE367F;">500<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">SURVEY</span></h2>
-            </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">We have conducted more than 500 Surveys so far <br>about various categories of products and services.</td>
-          </tr>
-          <tr style="height: 2px;">
-            <td></td>
-          </tr>
-          <tr>
-            <td style="text-align: center;">
-              <h2><strong style="color: #CE367F;">900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
-            </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 900 active surveyors are participating in<br>various categories of surveys everyday.</td>
-          </tr>
-          <tr style="height: 2px;">
-            <td></td>
-          </tr>
-          <tr>
-            <td style="text-align: center;">
-              <h2><strong style="color: #CE367F;">110<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">CLIENT</span></h2>
-            </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;text-align: justify;text-justify: inter-word;">We are serving more than 110 valuable clients in<br>receiving their customer feedback, employee satisfaction <br>and customer loyalty.</td>
-          </tr>
-        </table>
+    <div class="col-md-4 col-sm-6 col-12">
+      <div class="ourFeatureItem_2">
+        <div class="icon">
+          <h2><strong style="color: #CE367F;">&nbsp;&nbsp;900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
+        </div>
+        <p>More than 900 active surveyors are participating in various categories of surveys everyday.</p>
+        <p>&nbsp;</p>
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-6 col-12">
+      <div class="ourFeatureItem_2">
+        <div class="icon">
+          <h2><strong style="color: #CE367F;">&nbsp;110<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">CLIENT</span></h2>
+        </div>
+        <p>We are serving more than 110 valuable clients in receiving their customer feedback, employee satisfaction and customer loyalty.</p>
       </div>
     </div>
   </div>

@@ -15,9 +15,15 @@ Route::get('/','HomeController@home')->name('home');
 Route::get('/home','HomeController@home')->name('home');
 
 
+Route::get('resubmit/{camp_id}/{question_position}/{mbl}','HomeController@resubmit_question_show');
 Route::get('visitor/{id}','HomeController@Visitor_question_show');
 
+Route::get('/question/{camp_id}/{is_disclose}/{mobile}','HomeController@participate_question_show');
+Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@anonymous_question_show');
+
 Route::get('survey','HomeController@survey_index')->name('survey');
+Route::get('survey/{surveyer_mobile}/{user_role}','HomeController@survey_index_login');
+
 Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_Assign');
 
 Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign');
@@ -36,10 +42,12 @@ Route::get('rewardPage','HomeController@reward_index')->name('rewardPage');
 
 Route::get('surveydetails','HomeController@surveydetails_index')->name('surveydetails');
 Route::get('surveyquestion','HomeController@surveyquestion_index')->name('surveyquestion');
-Route::get('surveynewsdetails','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
+Route::get('surveynewsdetails/{id}','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
 Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
-Route::get('surveyer_signUp','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
-Route::get('forgotpassword','HomeController@forgotpassword')->name('forgotpassword');
+
+Route::get('surveyer_signUp/{mobile?}','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
+
+Route::get('forgotpassword/{mobile?}','HomeController@forgotpassword')->name('forgotpassword');
 
 
 Route::POST('apilogin','apiAuthController@index');
@@ -55,7 +63,11 @@ Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo'
 // Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo');
 Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQuestionAnswerStore');
 
+Route::POST('/resubmitQuestionAnswerStore','apiAuthController@resubmitQuestionAnswerStore');
+
 Route::POST('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerStore');
+Route::POST('/AnonymousQuestionAnswerStore','apiAuthController@AnonymousQuestionAnswerStore');
+
 Route::POST('profileUpdate','apiAuthController@profileUpdate');
 Route::POST('profileImageUpdate','apiAuthController@profileImageUpdate');
 
@@ -74,9 +86,14 @@ Auth::routes();
 
 
 
-#OTP Confirmation
+#Sign-Up OTP Confirmation
 Route::get('/otp/verification', array('as' => 'OTP Verification', 'desc'=>'view & detail', 'uses' => 'FirebaseController@OTPVerification'));
+
 Route::get('final/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage'));
 
 Route::get('all/category', array('as' => 'All Category', 'uses' => 'HomeController@survey_category'));
+#Forgot password OTP Confirmation
+Route::get('/otp/verifications', array('as' => 'OTP Verification', 'desc'=>'view & detail', 'uses' => 'FirebaseController@OTPVerification_pass'));
+
+Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage_pass'));
 

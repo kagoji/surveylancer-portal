@@ -11,19 +11,18 @@
 
     <div class="col-sm-6" style="background-color: #332D5E;height: 100px;border-top-left-radius: 13px;">
       <br>
-      <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_signUp')}}">
-        <h3>Register as a Corporate Client<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
-      </a>
+      <h3>Register as a Corporate Client<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
     </div>
 
     <div class="col-sm-6" style="background-color: #CE367F;border-top-right-radius: 13px;">
       <br>
-      <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_signUp')}}">
+      <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_login')}}">
         <h3>Register as a Freelancer<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
       </a>
     </div>
   </div>
 </div>
+
 <div style="box-shadow: 5px 5px 5px #cccccc;" class="container shadow p-3 mb-5 bg-white rounded">
   <div class="row">
 
@@ -241,10 +240,18 @@
       </div>
     </div>
     <div class="row">
-
+                  <!-- {{$mbl=Session::get('user_mobile')}} -->
+                  <!-- {{$typ=$user_role=Session::get('user_role')}} -->
     @foreach($datas2 as $data)
       <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
-        <a href="{{url('/survey')}}" class="itemInner">
+
+        @if(Session::get('hasLogin')== 'Yes')
+        <a href='{{url("survey/$mbl/$typ")}}' class="itemInner">
+        @endif
+        @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+        <a href="{{route('survey')}}" class="itemInner">
+        @endif
+
           <div class="surveyCatIcon">
             <div style="" class="icon">
               <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
@@ -263,7 +270,7 @@
 </div>
 
 <div class="container-fluid text-center surveyCatagory secMarginBottom">
-  <button style="background-color: #CE367F;color: #ffffff;margin-top: -100px;" type="button" class="btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>More</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
+  <button style="background-color: #CE367F;color: #ffffff;margin-top: -120px;" type="button" class="btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>More</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
 </div>
 
 
@@ -307,7 +314,7 @@
   </div>
 </div>
 
-<br><br>
+<br>
 <div class="container text-center">
   <div class="row">
 
@@ -338,14 +345,13 @@
 
 
 
-<br>
 <div class="container text-center">
   <div class="row">
 
     <div class="col-sm-6">
 
       <div style="">
-        <br><br><br><br>
+        <br><br><br>
 
         <p style="text-align: left;">OPEN CLIENT ACCOUNT</p>
         <h4 style="color: #CE367F;text-align: left;margin-top: -5px;"><strong>Know your customer<br>Boost your business!</strong></h4>
@@ -454,13 +460,13 @@
 
     @foreach($result_news as $data)
       <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href="{{route('surveynewsdetails')}}">
+        <a style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
           <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
             <h5 style="color: #CE367F;"><b>{{$data->author}}</b></h5>
             <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
             <div class="sliderText" style="padding: 0 0px;">
-              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{isset($data->news_date)? date('d M Y',strtotime($data->news_date)) : ''}}</h6>
+              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
               <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{$data->news_title}}</b></h2>
               <p style="margin-top: -3px;">{{str_limit($data->news_details, 80)}}</p>
             </div>

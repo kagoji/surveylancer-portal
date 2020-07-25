@@ -135,6 +135,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                 "participate_mobile"=>$mobile
               ],
               "campaigninfo"=>[
+                "disclose_name"=>0,
                 "campaign_id"=>$sessionData[$i]['campaign_id'],
                 "campaign_participate_longitude"=>34432432,
                 "campaign_participate_latitude"=>34432432
@@ -279,6 +280,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                     // Session::put('name',$signUpData->surveyer_name);
                     // Session::put('user_mobile',$signUpData->surveyer_mobile);
                     // Session::put('email',$signUpData->surveyer_email);
+                  Session::flash('success_msg','Invalid Sign Up');
                   return redirect('surveyer_login');
               }
 
@@ -342,6 +344,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                 //     Session::put('name',$signUpData->participate_name);
                 //     Session::put('user_mobile',$signUpData->participate_mobile);
                 //     Session::put('email',$signUpData->participate_email);
+                Session::flash('success_msg','Sign up successful');
                   return redirect("surveyer_login");
               }
 
@@ -352,7 +355,6 @@ for ($i=0; $i <count($sessionData) ; $i++) {
               }
 
           }
-
 
       }
 
@@ -546,7 +548,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                   "mobile" => $request->surveyer_mobile,
                ));
 
-//dd($data);
+//dd($data_surv);
                 $curl = curl_init();
 
                   curl_setopt_array($curl, array(
@@ -558,19 +560,18 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                   CURLOPT_FOLLOWLOCATION => true,
                   CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                   CURLOPT_CUSTOMREQUEST => "POST",
-                    CURLOPT_POSTFIELDS =>$data_surv,
-                    CURLOPT_HTTPHEADER => array(
-                      "Content-Type: application/json",
-                      "Authorization: Bearer ".$token_datas
-                      ),
-                    ));
+  CURLOPT_POSTFIELDS => array('user_image'=> new CURLFILE('ayatul_kursi.jpg'),'mobile' => '01681430547'),
+  CURLOPT_HTTPHEADER => array(
+    "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTQ4MDk3MjgsImV4cCI6MTU5NjAxOTMyOCwibmJmIjoxNTk0ODA5NzI4LCJqdGkiOiJXRUpPb1JaRWY0dTAxbjZuIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.Dv_btLqsHqDgVTVCriBfaTiQ5ZcdqhCHVbsebrvQWt8"
+  ),
+));
 
                 $response_surv_profile = curl_exec($curl);
 
                 curl_close($curl);
 
               $result_response_surv_profile = json_decode($response_surv_profile);
-              //dd($data_surv);
+              dd($result_response_surv_profile);
 
                //dd($result_response_surv_profile);
 
@@ -709,13 +710,32 @@ for ($i=0; $i <count($sessionData) ; $i++) {
       
        
          $tokenValues = $this->getToken();
-
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
-        
-        ////  Start submit
+if ($request->question_optn) {
 
+
+      if ($request->question_optn==$request->question_option_1) {
+          $option_1=$request->question_option_1;
+          $option_2=null; $option_3=null; $option_4=null;
+      }
+      elseif ($request->question_optn==$request->question_option_2) {
+          $option_2=$request->question_option_2;
+          $option_1=null; $option_3=null; $option_4=null;
+      }
+      elseif ($request->question_optn==$request->question_option_3) {
+          $option_3=$request->question_option_3;
+          $option_1=null; $option_2=null; $option_4=null;
+      }
+      elseif ($request->question_optn==$request->question_option_4) {
+          $option_4=$request->question_option_4;
+          $option_1=null; $option_2=null; $option_3=null;
+      }
+      
+
+//dd($request->question_option_2);
+        ////  Start submit
 
           $data = json_encode(
             [
@@ -724,6 +744,56 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                 "participate_mobile"=>$request->participate_mobile
               ],
               "campaigninfo"=>[
+                "disclose_name"=>$request->is_disclose,
+                "campaign_id"=>$request->campaign_id,
+                "campaign_participate_longitude"=>34432432,
+                "campaign_participate_latitude"=>34432432
+              ],
+              "questionanswerinfo"=>[
+                "question_position"=>$request->question_position,
+                "question_answer_title"=>$request->question_answer_title,
+                "question_option_1"=>$option_1,
+                "question_option_2"=>$option_2,
+                "question_option_3"=>$option_3,
+                "question_option_4"=>$option_4,
+
+                "question_option_new"=>null
+              ]
+             ]
+            );
+
+            $curl = curl_init();
+//dd($data);
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data,
+              CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+              ));
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+          $response_sendAns = json_decode($response);
+}else{
+        ////  Start submit
+
+          $data = json_encode(
+            [
+ 
+              "userinfo"=>[
+                "participate_mobile"=>$request->participate_mobile
+              ],
+              "campaigninfo"=>[
+                "disclose_name"=>$request->is_disclose,
                 "campaign_id"=>$request->campaign_id,
                 "campaign_participate_longitude"=>34432432,
                 "campaign_participate_latitude"=>34432432
@@ -762,7 +832,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
 
             curl_close($curl);
           $response_sendAns = json_decode($response);
-
+}
           // dd($response_sendAns);
 
           $participate_mbl=$request->participate_mobile;
@@ -786,6 +856,164 @@ for ($i=0; $i <count($sessionData) ; $i++) {
          return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','response_sendAns','participate_mbl'));
 
       }
+
+
+    public function resubmitQuestionAnswerStore(Request $request){
+      
+       
+         $tokenValues = $this->getToken();
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+if ($request->question_optn) {
+
+
+      if ($request->question_optn==$request->question_option_1) {
+          $option_1=$request->question_option_1;
+          $option_2=null; $option_3=null; $option_4=null;
+      }
+      elseif ($request->question_optn==$request->question_option_2) {
+          $option_2=$request->question_option_2;
+          $option_1=null; $option_3=null; $option_4=null;
+      }
+      elseif ($request->question_optn==$request->question_option_3) {
+          $option_3=$request->question_option_3;
+          $option_1=null; $option_2=null; $option_4=null;
+      }
+      elseif ($request->question_optn==$request->question_option_4) {
+          $option_4=$request->question_option_4;
+          $option_1=null; $option_2=null; $option_3=null;
+      }
+      
+
+//dd($request->question_option_2);
+        ////  Start submit
+
+          $data = json_encode(
+            [
+ 
+              "userinfo"=>[
+                "participate_mobile"=>$request->participate_mobile
+              ],
+              "campaigninfo"=>[
+                "disclose_name"=>$request->is_disclose,
+                "campaign_id"=>$request->campaign_id,
+                "campaign_participate_longitude"=>34432432,
+                "campaign_participate_latitude"=>34432432
+              ],
+              "questionanswerinfo"=>[
+                "question_position"=>$request->question_position,
+                "question_answer_title"=>$request->question_answer_title,
+                "question_option_1"=>$option_1,
+                "question_option_2"=>$option_2,
+                "question_option_3"=>$option_3,
+                "question_option_4"=>$option_4,
+
+                "question_option_new"=>null
+              ]
+             ]
+            );
+
+            $curl = curl_init();
+//dd($data);
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data,
+              CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+              ));
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+          $response_sendAns = json_decode($response);
+}else{
+        ////  Start submit
+
+          $data = json_encode(
+            [
+ 
+              "userinfo"=>[
+                "participate_mobile"=>$request->participate_mobile
+              ],
+              "campaigninfo"=>[
+                "disclose_name"=>$request->is_disclose,
+                "campaign_id"=>$request->campaign_id,
+                "campaign_participate_longitude"=>34432432,
+                "campaign_participate_latitude"=>34432432
+              ],
+              "questionanswerinfo"=>[
+                "question_position"=>$request->question_position,
+                "question_answer_title"=>$request->question_answer_title,
+                "question_option_1"=>$request->question_option_1,
+                "question_option_2"=>$request->question_option_2,
+                "question_option_3"=>$request->question_option_3,
+                "question_option_4"=>$request->question_option_4,
+
+                "question_option_new"=>null
+              ]
+             ]
+            );
+
+            $curl = curl_init();
+//dd($data);
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data,
+              CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+              ));
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+          $response_sendAns = json_decode($response);
+}
+          // dd($response_sendAns);
+
+          $participate_mbl=$request->participate_mobile;
+
+
+
+        ///// end submit/////////////////////////////////////////////////////////
+
+
+         $questionDataJson = $request->questionDataJson;
+        
+         $questionData = json_decode($request->questionDataJson);
+         $countArray = $request->countArray;
+          $counter = $request->counter;
+          if($counter>= $countArray){
+            $questionData = '';
+            $message = "Completed";
+            return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl'));
+          }
+
+         // return view('frontend.pages.profile',compact('questionData','questionDataJson','countArray','counter','response_sendAns','participate_mbl'));
+
+        $mobile=$request->participate_mobile;
+        $user_role=$request->surveyer_type;
+        //dd($user_role);
+        return redirect("surveyprofile_form/$mobile/$user_role");
+
+      }
+
 
     public function VisitorQuestionAnswerStore(Request $request){
       
@@ -882,6 +1110,87 @@ for ($i=0; $i <count($sessionData) ; $i++) {
           }
 
          return view('frontend.pages.visitorSurvey',compact('questionData','questionDataJson','countArray','counter','response_sendAns'));
+
+      }
+
+    public function AnonymousQuestionAnswerStore(Request $request){
+
+//****************************************************
+
+                  $tokenValues = $this->getToken();
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+        ////  Start submit
+
+          $data = json_encode(
+            [
+ 
+              "userinfo"=>[
+                "participate_mobile"=>$request->participate_mobile
+              ],
+              "campaigninfo"=>[
+                "disclose_name"=>$request->campaign_id,
+                "campaign_id"=>$request->campaign_id,
+                "campaign_participate_longitude"=>34432432,
+                "campaign_participate_latitude"=>34432432
+              ],
+              "questionanswerinfo"=>[
+                "question_position"=>$request->question_position,
+                "question_answer_title"=>$request->question_answer_title,
+                "question_option_1"=>$request->question_option_1,
+                "question_option_2"=>$request->question_option_2,
+                "question_option_3"=>$request->question_option_3,
+                "question_option_4"=>$request->question_option_4,
+
+                "question_option_new"=>null
+              ]
+             ]
+            );
+
+            $curl = curl_init();
+//dd($data);
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data,
+              CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+              ));
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+          $response_sendAns = json_decode($response);
+
+          // dd($response_sendAns);
+
+          $participate_mbl=$request->participate_mobile;
+
+
+
+        ///// end submit/////////////////////////////////////////////////////////
+
+
+         $questionDataJson = $request->questionDataJson;
+        
+         $questionData = json_decode($request->questionDataJson);
+         $countArray = $request->countArray;
+          $counter = $request->counter;
+          if($counter>= $countArray){
+            $questionData = '';
+            $message = "Completed";
+            return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl'));
+          }
+
+         return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','response_sendAns','participate_mbl'));
 
       }
 

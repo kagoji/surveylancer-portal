@@ -80,6 +80,7 @@ private function getToken(){
                       "participate_mobile"=>$request->participate_mobile
                     ],
                     "answerinfo"=>[
+                      "disclose_name"=>0,
                       "participate_mobile"=>$request->participate_mobile,
                       "participate_name"=>$request->participate_name,
                       "participate_gender"=>$request->participate_gender,
@@ -103,8 +104,8 @@ private function getToken(){
 
                   $curl = curl_init();
 
-                  curl_setopt_array($curl, array(
-                    CURLOPT_URL => "http://cms.surveylancer.com/api/v2/surveyerParticipateAddAndAssign",
+            curl_setopt_array($curl, array(
+            CURLOPT_URL => "http://cms.surveylancer.com/api/v2/surveyerParticipateAddAndAssign",
                     CURLOPT_RETURNTRANSFER => true,
                     CURLOPT_ENCODING => "",
                     CURLOPT_MAXREDIRS => 10,
@@ -279,6 +280,165 @@ private function getToken(){
 
         $data['page_title'] = $this->page_title;
                 return view('frontend.pages.visitorSurvey',compact('response_addParticipate','questionData','countArray','counter','questionDataJson','participate_mbl','data'));
+
+      }
+
+    public function resubmit_question_show($camp_id,$question_position,$mbl){
+      
+
+         $tokenValues = $this->getToken();
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+$participate_mbl=$mbl;
+
+                $data_campaign_id = json_encode(array(
+                      "campaigninfo"  =>  array(   
+                      "campaign_id" => $camp_id,
+                   )));
+
+                  $curl = curl_init();
+
+                  curl_setopt_array($curl, array(
+                  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCampaignQuestionInfo",
+                  CURLOPT_RETURNTRANSFER => true,
+                  CURLOPT_ENCODING => "",
+                  CURLOPT_MAXREDIRS => 10,
+                  CURLOPT_TIMEOUT => 0,
+                  CURLOPT_FOLLOWLOCATION => true,
+                  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                  CURLOPT_CUSTOMREQUEST => "POST",
+                  CURLOPT_POSTFIELDS =>$data_campaign_id,
+                  CURLOPT_HTTPHEADER => array(
+                    "Content-Type: application/json",
+                    "Authorization: Bearer ".$token_datas
+                    ),
+                  ));
+
+                $response_ques = curl_exec($curl);
+
+                curl_close($curl);
+                $questionDatas = json_decode($response_ques);
+
+                $questionData=$questionDatas->all_question;
+                //dd($questionData);
+                $countArray = count($questionData);
+                
+                $questionDataJson = json_encode($questionData);
+                // $response_addParticipate=123;
+                $counter = 0;
+                // $participate_mbl=121;
+//dd($questionDataJson);
+        $data['page_title'] = $this->page_title;
+                return view('frontend.pages.resubmit',compact('questionData','countArray','counter','questionDataJson','participate_mbl','data','question_position'));
+
+      }
+
+
+    public function participate_question_show($camp_id,$is_disclose,$mobile){
+      
+//dd($camp_id,$is_disclose);
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+
+                $data_campaign_id = json_encode(array(
+                      "campaigninfo"  =>  array(   
+                      "campaign_id" => $camp_id,
+                   )));
+
+                  $curl = curl_init();
+
+                  curl_setopt_array($curl, array(
+                  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCampaignQuestionInfo",
+                  CURLOPT_RETURNTRANSFER => true,
+                  CURLOPT_ENCODING => "",
+                  CURLOPT_MAXREDIRS => 10,
+                  CURLOPT_TIMEOUT => 0,
+                  CURLOPT_FOLLOWLOCATION => true,
+                  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                  CURLOPT_CUSTOMREQUEST => "POST",
+                  CURLOPT_POSTFIELDS =>$data_campaign_id,
+                  CURLOPT_HTTPHEADER => array(
+                    "Content-Type: application/json",
+                    "Authorization: Bearer ".$token_datas
+                    ),
+                  ));
+
+                $response_ques = curl_exec($curl);
+
+                curl_close($curl);
+                $questionDatas = json_decode($response_ques);
+
+                $questionData=$questionDatas->all_question;
+                //dd($questionData);
+                $countArray = count($questionData);
+                
+                $questionDataJson = json_encode($questionData);
+                //dd($questionDataJson);
+                // $response_addParticipate=123;
+                $counter = 0;
+                $participate_mbl=$mobile;
+
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.surveyquestion',compact('questionData','countArray','counter','questionDataJson','participate_mbl','data'));
+
+
+          
+
+
+      }
+
+    public function anonymous_question_show($camp_id_ano,$is_disclose,$mobile){
+      
+//dd($camp_id_ano,$is_disclose);
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+
+                $data_campaign_id = json_encode(array(
+                      "campaigninfo"  =>  array(   
+                      "campaign_id" => $camp_id_ano,
+                   )));
+
+                  $curl = curl_init();
+
+                  curl_setopt_array($curl, array(
+                  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCampaignQuestionInfo",
+                  CURLOPT_RETURNTRANSFER => true,
+                  CURLOPT_ENCODING => "",
+                  CURLOPT_MAXREDIRS => 10,
+                  CURLOPT_TIMEOUT => 0,
+                  CURLOPT_FOLLOWLOCATION => true,
+                  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                  CURLOPT_CUSTOMREQUEST => "POST",
+                  CURLOPT_POSTFIELDS =>$data_campaign_id,
+                  CURLOPT_HTTPHEADER => array(
+                    "Content-Type: application/json",
+                    "Authorization: Bearer ".$token_datas
+                    ),
+                  ));
+
+                $response_ques = curl_exec($curl);
+
+                curl_close($curl);
+                $questionDatas = json_decode($response_ques);
+
+                $questionData=$questionDatas->all_question;
+                //dd($questionData);
+                $countArray = count($questionData);
+                
+                $questionDataJson = json_encode($questionData);
+                // $response_addParticipate=123;
+                $counter = 0;
+                $participate_mbl=$mobile;
+
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.surveyquestion',compact('questionData','countArray','counter','questionDataJson','participate_mbl','data','is_disclose'));
 
 
           
@@ -976,10 +1136,404 @@ if ($user_role=='participate') {
         //dd($data_Entertainment);
            // Entertainment Category END
 
+        // Fun Category START
+
+            $data_Fun = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 5,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Fun,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Fun_ = json_decode($response);
+            $data_Fun=$data_Fun_->campaign_info;
+        //dd($data_Fun);
+           // Fun Category END
 
 
+/////////////Category Count START
+
+        
+
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+            
+            $datas = json_decode($response);
+
+            $get_category=$datas->categoryinfo;
+            //dd($datas2);
+$is_visited=[]; 
+///////////// Category Count END
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle','data_Entertainment'));
+        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle','data_Entertainment','get_category','data_Fun','is_visited'));
+    }
+
+
+        public function survey_index_login($id,$user_role)
+    {
+//dd($id);
+         $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+        // Telecom Category START
+
+            $data_Telec = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 1,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Telec,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Telecom_ = json_decode($response);
+            $data_Telecom=$data_Telecom_->campaign_info;
+            //dd($data_Telecom);
+        
+           // Telecom Category END
+
+        // FOOD Category START
+
+            $data_Food = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 2,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Food,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Food_ = json_decode($response);
+            $data_Food=$data_Food_->campaign_info;
+        
+           // FOOD Category END
+
+
+
+
+        // SPORTS Category START
+
+            $data_Sports = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 3,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Sports,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Sports_ = json_decode($response);
+            $data_Sports=$data_Sports_->campaign_info;
+        
+           // SPORTS Category END
+
+        // LifeStyle Category START
+
+            $data_Lifestyle = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 4,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Lifestyle,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Lifestyle_ = json_decode($response);
+            $data_LifeStyle=$data_Lifestyle_->campaign_info;
+        //dd($data_LifeStyle);
+           // LifeStyle Category END
+
+        // Entertainment Category START
+
+            $data_Entertaint = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 6,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Entertaint,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Entertainment_ = json_decode($response);
+            $data_Entertainment=$data_Entertainment_->campaign_info;
+        //dd($data_Entertainment);
+           // Entertainment Category END// Fun Category START
+
+            $data_Fun = json_encode(array(
+              "categoryinfo"  =>  array(   
+              "category_id" => 5,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_Fun,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_Fun_ = json_decode($response);
+            $data_Fun=$data_Fun_->campaign_info;
+        //dd($data_Fun);
+           // Fun Category END
+
+
+/////////////Category Count START
+
+        
+
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCategoryInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+            $response = curl_exec($curl);
+
+            curl_close($curl);
+            
+            $datas = json_decode($response);
+
+            $get_category=$datas->categoryinfo;
+            //dd($get_category);
+
+///////////// Category Count END
+
+
+if ($user_role=='surveyer') {
+
+        // TO-DO Category START
+$surveyer_mobile=$id;
+//dd($surveyer_mobile);
+            $data_toDo = json_encode(array(
+              "userinfo"  =>  array(   
+              "surveyer_mobile" => $surveyer_mobile,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getSurveyerCampaignInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_toDo,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_toDo_ = json_decode($response);
+            $result_toDo=$data_toDo_->all_content;
+            $result_campaign_participate=$data_toDo_->campaign_participate;
+            //dd($result_campaign_participate);
+      // TO-DO Category END
+
+}
+
+
+/////Campain List Start
+        // TO-DO Category START
+          $surveyer_mobile=$id;
+//dd($surveyer_mobile);
+            $data_getCamp = json_encode(array(
+              "userinfo"  =>  array(   
+              "participate_mobile" => $surveyer_mobile,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getCampaignParticipateInfo",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_getCamp,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+            
+            $data_getCamp_ = json_decode($response);
+            $result_ParticipateInfo=$data_getCamp_->campaign_participate_info;
+
+
+$is_visited=[]; 
+   foreach ($result_ParticipateInfo as $key) {
+      array_push( $is_visited, $key->campaign_id);
+    }
+    //dd($is_visited);
+    
+
+
+
+            //dd($result_ParticipateInfo);
+      // TO-DO Category END
+//////Campain List End
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle','data_Entertainment','get_category','result_toDo','result_campaign_participate','data_Fun','result_ParticipateInfo','is_visited'));
     }
     /**
      * News Page
@@ -1144,7 +1698,17 @@ if ($user_role=='participate') {
               curl_close($curl);
             
             $data_Tele = json_decode($response);
+
+            if(property_exists($data_Tele,'errors')){
+              $data_Level=null;
+            }else{
+              
             $data_Level=$data_Tele->participate_info;
+
+            }
+
+
+
             //dd($data_Level->participate_total_earn_points);
             //dd($data_Tele->total_participate_campaign);
 
@@ -1184,13 +1748,59 @@ if ($user_role=='participate') {
             
             $data_res = json_decode($response);
             $data_result_gift=$data_res->gift_info;
+
+
+            /////////////Gift History////////////////////
+
+            $data_gift_histry = json_encode([
+              "userinfo"=>[
+                "participate_mobile"=>$surveyer_mobile,
+              ]
+            ]);
+
+
+            $curl = curl_init();
+
+              curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateGiftHistory",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data_gift_histry,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                  "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+                
+
+            $response_gift_histry = curl_exec($curl);
+
+            curl_close($curl);
+
+            
+            $data_response_gift_histry = json_decode($response_gift_histry);
+
+            if(property_exists($data_response_gift_histry,'errors')){
+              $data_gift_history=null;
+            }else{
+              $data_gift_history=$data_response_gift_histry->gift_history_info->data;
+
+            }
+
+            
+            //dd($data_gift_history);
         
 
 
 
         //$data['page_title'] = $this->page_title;
 
-        return view('frontend.pages.reward' , compact('data_result_gift','data_Level','data_Tele'));
+        return view('frontend.pages.reward' , compact('data_result_gift','data_Level','data_Tele','data_gift_history'));
     }
     /**
      * SurveyDetails_ Page
@@ -1254,10 +1864,47 @@ if ($user_role=='participate') {
      * surveynewsdetails Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function surveynewsdetails_index()
+    public function surveynewsdetails_index($id)
     {
+        $tokenValues = $this->getToken();
+        $token_data = json_decode($tokenValues);
+        $token_datas=$token_data->token;
+
+            $data_news = json_encode([
+              "accessinfo"=>[
+                "imei_no"=>"532334",
+                "token"=>$token_datas
+              ]
+            ]);
+
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getNewsInfo",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_news,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+            $response_news = curl_exec($curl);
+
+            curl_close($curl);
+            
+            $datas_news = json_decode($response_news);
+
+            $result_news=$datas_news->news_info;
+            //dd($result_news);
+
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.surveynewsdetails' , $data);
+        return view('frontend.pages.surveynewsdetails' , compact('data','result_news','id'));
     }
     /**
      * surveyer_login Page
@@ -1272,19 +1919,23 @@ if ($user_role=='participate') {
      * surveyer_signUp_index Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function surveyer_signUp_index()
+    public function surveyer_signUp_index($mobile=null)
     {
+
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.surveyer_signUp' , $data);
+        // return view('frontend.pages.surveyer_signUp' , $data);
+        
+        return view('frontend.pages.surveyer_signUp' , compact('mobile','data'));
     }
     /**
      * surveyer_login Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function forgotpassword()
+    public function forgotpassword($mobile=null)
     {
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.forgotpassword' , $data);
+        // return view('frontend.pages.forgotpassword' , $data);
+        return view('frontend.pages.forgotpassword' , compact('mobile','data'));
     }
 
 

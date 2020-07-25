@@ -64,6 +64,12 @@
                   </div>
               @endif
 
+              @if(Session::has('success_msg'))
+                  <div class="alert alert-danger">
+                        <strong>Sign up successful</strong>
+                  </div>
+              @endif
+
             <form class="form-horizontal" role="form" method="POST" action="{{ url('apisignup') }}">
                             <!-- Select Items -->
                             {{ csrf_field() }}
@@ -85,6 +91,24 @@
           </div>
 
 
+
+          <div class="form-group row justify-content-center px-3 loginForm">
+            <div class="col-9 px-0">
+              <!-- value="123456" -->
+              <div class="inputField">
+                <label class="inputTitle">Mobile</label>
+@if(!isset($mobile))
+                <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas mobile_verify" required="">
+@endif
+@php
+$mbl=str_replace("+88","","$mobile");
+@endphp
+@if(isset($mobile))
+                <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mbl}}" readonly="">
+@endif
+              </div>
+            </div>
+          </div>
                 
           <!-- Password Input -->
           <div class="form-group row justify-content-center px-3 loginForm">
@@ -94,17 +118,6 @@
                 <label class="inputTitle">Name</label>
 
                 <input style="height: 45px;" name="surveyer_name" type="text" placeholder="&#xf2bd;" class="form-control border-info placeicon fas" required="">
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group row justify-content-center px-3 loginForm">
-            <div class="col-9 px-0">
-              <!-- value="123456" -->
-              <div class="inputField">
-                <label class="inputTitle">Mobile</label>
-
-                <input style="height: 45px;" name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" required="">
               </div>
             </div>
           </div>
@@ -128,7 +141,7 @@
               <div class="inputField">
               <label class="inputTitle">Age</label>
 
-                <select name="surveyer_age" id="cars" class="form-control border-info fas" >
+                <select name="surveyer_age" id="cars" class="form-control border-info fas" required="">
                     <option value=""></option>
                     <option value="18-25">18-25</option>
                     <option value="26-40">26-40</option>
@@ -144,7 +157,7 @@
               <div class="inputField">
                 <label class="inputTitle">Date</label>
 
-                <input style="height: 45px;" name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" >
+                <input style="height: 45px;" name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" required="">
               </div>
             </div>
           </div>
@@ -153,7 +166,7 @@
               <div class="inputField">
               <label class="inputTitle">District</label>
 
-                <select name="surveyer_district" id="cars" class="form-control border-info fas" >
+                <select name="surveyer_district" id="cars" class="form-control border-info fas" required="">
                           <option value=""></option>
                           <option value="Bagerhat">Bagerhat</option>
                           <option value="Barguna">Barguna</option>
@@ -232,7 +245,7 @@
               <div class="inputField">
                 <label class="inputTitle">Postalcode</label>
 
-                <input style="height: 45px;" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" >
+                <input style="height: 45px;" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" required="">
               </div>
             </div>
           </div>
@@ -243,7 +256,7 @@
               <div class="inputField">
                 <label class="inputTitle">Address</label>
 
-                <input style="height: 45px;" name="surveyer_address" type="text" class="form-control border-info placeicon fas" >
+                <input style="height: 45px;" name="surveyer_address" type="text" class="form-control border-info placeicon fas" required="">
               </div>
             </div>
           </div>
@@ -254,7 +267,7 @@
               <div class="inputField">
                 <label class="inputTitle">NID</label>
 
-                <input style="height: 45px;" name="surveyer_nid" type="text" class="form-control border-info fas" >
+                <input style="height: 45px;" name="surveyer_nid" type="text" class="form-control border-info fas" required="">
               </div>
             </div>
           </div>
@@ -265,7 +278,7 @@
               <div class="inputField">
                 <label class="inputTitle">Gender</label>
 
-                <select name="surveyer_gender" id="cars" class="form-control border-info fas" >
+                <select name="surveyer_gender" id="cars" class="form-control border-info fas" required="">
                   <option value=""></option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
@@ -281,12 +294,12 @@
               <div class="inputField">
                 <label class="inputTitle">Religion</label>
 
-                <select name="surveyer_religion" id="cars" class="form-control border-info fas" >
+                <select name="surveyer_religion" id="cars" class="form-control border-info fas" required="">
                           <option value=""></option>
                           <option value="Islam">Islam</option>
                           <option value="Hindu">Hindu</option>
                           <option value="Others">Others</option>
-                      </select>
+                </select>
               </div>
             </div>
           </div>
@@ -297,7 +310,7 @@
               <div class="inputField">
                 <label class="inputTitle">Occupation</label>
 
-                <select name="surveyer_occupation" id="cars" class="form-control border-info fas" >
+                <select name="surveyer_occupation" id="cars" class="form-control border-info fas" required="">
                           <option value=""></option>
                           <option value="Student">Student</option>
                           <option value="Work">Service Holder</option>
@@ -313,7 +326,7 @@
               <div class="inputField">
                 <label class="inputTitle">Zone</label>
 
-                <input style="height: 45px;" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" >
+                <input style="height: 45px;" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" required="">
               </div>
             </div>
           </div>  
@@ -330,7 +343,7 @@
                 <label class="inputTitle">Password</label>
                 <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> -->
 
-                <input id="myInput" type="password" class="form-control" name="password" >
+                <input id="myInput" type="password" class="form-control" name="password" required="">
                       <span style="color: #ffffff;margin-right: 5px;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
               </div>
             </div>
@@ -420,4 +433,13 @@ $("#seeAnotherFieldGroup").change(function() {
     });
     $("#seeAnotherFieldGroup").trigger("change");
     </script>
+
+<script>
+  $(document).ready(function () {
+       $('.mobile_verify').on('click',function(){
+          window.location.href = '<?php echo e( url( "/otp/verification" ) ); ?>'; //  j route e pathaba
+       });
+    });
+</script>
+
 @endsection
