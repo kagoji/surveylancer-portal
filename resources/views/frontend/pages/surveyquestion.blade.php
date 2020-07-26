@@ -11,12 +11,68 @@
 
 }
 </style>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<div id="myModal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <!-- Modal content-->
+    <div class="modal-content" style="text-align: center;margin-left: -20%;">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <!-- <h4 class="modal-title">Modal Header</h4> -->
+      </div>
+      <div class="modal-body">
+
+
+@if(isset($LancerHistory_details))           
+        <h5 style="text-align: center;">Review question you have answered.</h5>
+        <br>
+        @foreach($LancerHistory_details as $data[0])
+          <div style="background-color: #F8F2F3;border-radius: 10px;">
+            <br>
+            <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $data[0]->question_answer_title }}</h6>
+            <h6 style="color: #00b386;">&nbsp;Your Answer:&nbsp;
+              @php
+              $camp_id=$data[0]->answer_campaign_id;
+              $question_position=$data[0]->answer_question_id;
+              $mbl=$data[0]->answer_participate_mobile;
+
+                  if(($data[0]->question_answer_option_1) && ($data[0]->question_answer_option_2) && ($data[0]->question_answer_option_3) && ($data[0]->question_answer_option_4)){
+              @endphp
+                No Answer
+              @php
+                  }else{
+              @endphp
+
+              {{ $data[0]->question_answer_option_1 }} 
+              {{ $data[0]->question_answer_option_2 }} 
+              {{ $data[0]->question_answer_option_3 }} 
+              {{ $data[0]->question_answer_option_4 }}
+              @php
+                }
+              @endphp
+            </h6>
+            <br>
+          </div>
+          <br>
+        @endforeach
+      @endif
+          
+          <h5 style="text-align: center;">
+             <button style="background-color: #CE367F;color: #ffffff;height: 45px;width: 200px;tex"  type="button" class="btn btn-default" data-dismiss="modal">Submit</button>
+          </h5>
+
+      </div>
+      <!-- <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div> -->
+    </div>
+
+  </div>
+</div>
 
 <div style="margin-top: -70px;position: relative;border-radius: 8px;" class="container text-left ourFeatures secMarginBottom bg-white">
   <div class="row">
-
-
-
 
 
       <div class="col-sm-9">
@@ -25,7 +81,14 @@
           {{ csrf_field() }}
           
           @if(isset($message))
-                <h1>{{$message}}</h1>
+                                <script type="text/javascript">
+                    $(window).load(function(){        
+                      $('#myModal').modal('show');
+                    }); 
+                </script>
+
+
+          <h3 class="align-right" style="color: #CE367F;text-align: center;">Successfully submitted.</h3>
          @endif
           @if($questionData)
 

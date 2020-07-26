@@ -859,7 +859,54 @@ if ($request->question_optn) {
           if($counter>= $countArray){
             $questionData = '';
             $message = "Completed";
-            return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl'));
+
+/////After all answered REVIEW START
+             $data = json_encode([
+                "accessinfo"=>[
+                  "imei_no"=>"532334",
+                  "token"=>$token_datas
+                ],
+                "userinfo"=>[
+                "participate_mobile"=>$request->participate_mobile
+                ],
+                "campaigninfo"=>[
+                "campaign_id"=>$request->campaign_id,
+                ]
+              ]);
+                  $curl = curl_init();
+
+                    curl_setopt_array($curl, array(
+                    CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateQuestionAnswerInfo",
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_ENCODING => "",
+                    CURLOPT_MAXREDIRS => 10,
+                    CURLOPT_TIMEOUT => 0,
+                    CURLOPT_FOLLOWLOCATION => true,
+                    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                    CURLOPT_CUSTOMREQUEST => "POST",
+                    CURLOPT_POSTFIELDS =>$data,
+                    CURLOPT_HTTPHEADER => array(
+                      "Content-Type: application/json",
+                      "Authorization: Bearer ".$token_datas
+                      ),
+                    ));
+
+                $response = curl_exec($curl);
+
+                curl_close($curl);
+
+                $LancerHistory_detail = json_decode($response);
+
+                $LancerHistory_details=$LancerHistory_detail->question_answer_info;
+                $LancerHistory_det=$LancerHistory_detail->campaign_info;
+                //dd($LancerHistory_details);
+                //$role=12;
+
+              // $temp =  strval(  view( 'table_template', compact( 'LancerHistory_details','LancerHistory_det','role' ) ));
+
+/////After all answered REVIEW START
+
+            return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl','LancerHistory_details'));
           }
 
          return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','response_sendAns','participate_mbl'));
