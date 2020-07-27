@@ -14,7 +14,7 @@
                   <!-- {{$mbl=Session::get('user_mobile')}} -->
                   <!-- {{$typ=$user_role=Session::get('user_role')}} -->
 
-            <ul style="font-size: 13px;margin-top: 15px;font-family:Arial;" class="navbar-nav ml-auto menus_itm">
+            <ul style="font-size: 12px;margin-top: 15px;font-family:Arial;" class="navbar-nav ml-auto menus_itm">
               <li class="nav-item"> <a href="{{route('home')}}" class="nav-lin"><span class="{{ Request::is('home') ? 'menus_itm_highlight' : '' }}">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
 <!-- Survey Page Start -->
@@ -61,11 +61,11 @@
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
               <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_login')}}" class="nav-lin"><button type="button" class="btn btn-warning">
-                <span style="font-size: 13px;" class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+                <span style="font-size: 12px;" class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
               @endif
 
               @if(Session::get('hasLogin')== 'Yes')
-              <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_logout')}}" class="nav-lin"><button type="button" class="btn btn-warning"><span style="font-size: 13px;" class="{{ Request::is('surveyer_logout') ? 'menus_itm_highlight' : '' }}">LOG OUT</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+              <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_logout')}}" class="nav-lin"><button type="button" class="btn btn-warning"><span style="font-size: 12px;" class="{{ Request::is('surveyer_logout') ? 'menus_itm_highlight' : '' }}">LOG OUT</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
               @endif
 
 
