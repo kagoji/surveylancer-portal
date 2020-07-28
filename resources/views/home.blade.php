@@ -240,10 +240,17 @@
       </div>
     </div>
     <div class="row">
-
+                  <!-- {{$mbl=Session::get('user_mobile')}} -->
+                  <!-- {{$typ=$user_role=Session::get('user_role')}} -->
     @foreach($datas2 as $data)
       <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
-        <a href="{{url('/survey?id='.$data->id)}}" class="itemInner">
+        @if(Session::get('hasLogin')== 'Yes')
+        <a href='{{url("survey/$mbl/$typ")}}' class="itemInner">
+        @endif
+        @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+        <a href="{{route('survey')}}" class="itemInner">
+        @endif
+
           <div class="surveyCatIcon">
             <div style="" class="icon">
               <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
