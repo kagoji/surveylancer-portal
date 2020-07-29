@@ -23,10 +23,18 @@
     padding: 0 50px;
   }
 
+  .SurveyCategoryItemSlider .slick-arrow {
+    transition: all 0.5s;
+  }
+
   .SurveyCategoryItemSlider .slick-arrow:before {
     font-family: "Font Awesome 5 Free";
     font-weight: 900;
     color: #212121;
+  }
+
+  .SurveyCategoryItemSlider .slick-arrow.slick-disabled {
+    opacity: 0;
   }
 
   .SurveyCategoryItemSlider .slick-prev {
