@@ -91,6 +91,20 @@ $camp_id_ano=0;
 
 <!-- Survey Category  -->
 <div class="SurveyCategoryWrap">
+
+  <!-- Page Content -->
+  <div class="container text-center ourFeatures secMarginBottom">
+    <div class="historyTabContent">
+      <div class="userTabInfo">
+        @if(Session::get('user_role')!='surveyer')
+        <br>
+        <h1 class="SurVsecTitle" style="color: #CE367F;">Choose a Survey Category</h1>
+        <br>
+        <h5 class="SurOPRA" style="color: #666666;">We value your own area of choice. Explore the various categories of survey and choose the survey that matches with your interest.</h5>
+        @endif
+      </div>
+    </div>
+  </div>
   <div class="SurveyCategoryItems">
     <div class="container">
       <div class="row">

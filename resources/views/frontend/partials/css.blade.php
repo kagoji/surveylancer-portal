@@ -10,6 +10,19 @@
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
 
+  .SurVsecTitle {
+    font-size: 60px;
+    line-height: 72px;
+    color: #CE367F;
+    font-family: 'Rubik', sans-serif;
+  }
+
+  .SurOPRA {
+    font-size: 20px;
+    line-height: 36px;
+    color: #616161;
+    font-family: 'Rubik', sans-serif;
+  }
 
   .SurveyCategoryWrap {
     padding: 80px 0;
@@ -55,7 +68,9 @@
 
   .SurveyCategoryItemSlider .slick-next {}
 
-  .SurveyCategoryItemSliderItem {}
+  .SurveyCategoryItemSliderItem {
+    padding: 0 5px;
+  }
 
   .SurveyCategoryItemSliderItem .slick-current {}
 
