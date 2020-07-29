@@ -4,10 +4,119 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/tiny-slider.css">
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
 
+
+  .SurveyCategoryWrap {
+    padding: 80px 0;
+  }
+
+  .SurveyCategoryItems {
+    margin-bottom: 50px;
+  }
+
+  .SurveyCategoryItemSlider {
+    padding: 0 50px;
+  }
+
+  .SurveyCategoryItemSlider .slick-arrow:before {
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    color: #212121;
+  }
+
+  .SurveyCategoryItemSlider .slick-prev {
+    left: 0;
+  }
+
+  .SurveyCategoryItemSlider .slick-prev:before {
+    content: "\f053";
+  }
+
+  .SurveyCategoryItemSlider .slick-next {
+    right: 0;
+  }
+
+  .SurveyCategoryItemSlider .slick-next:before {
+    content: "\f054";
+  }
+
+  .SurveyCategoryItemSlider .slick-next {}
+
+  .SurveyCategoryItemSliderItem {}
+
+  .SurveyCategoryItemSliderItem .slick-current {}
+
+  .SurveyCategoryItemSliderItem.slick-current p {
+    color: #fff;
+    background: #CE367F;
+  }
+
+  .SurveyCategoryItemSliderItem p {
+    font-family: 'Rubik', sans-serif;
+    margin-bottom: 0;
+    color: #212121;
+    font-size: 20px;
+    text-align: center;
+    padding: 5px 5px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .SurveyCategoryItemContentSliderItem {
+    outline: none;
+  }
+
+  .SurveyCategoryItemContentSliderItem .surCatSingleItem {
+    text-decoration: none;
+    outline: none;
+  }
+
+  .catRow {
+    margin: 0 -35px;
+  }
+
+  .catItem {
+    padding: 0 35px;
+  }
+
+  .surCatSingleItem {
+    margin-bottom: 50px;
+    display: block;
+  }
+
+  .surCatSingleItem .sliderItem {}
+
+  .surCatSingleItem .sliderItem .tendingSliderImg {
+    margin-bottom: 20px;
+  }
+
+  .surCatSingleItem .sliderItem .sliderText {}
+
+  .surCatSingleItem .sliderItem .sliderText h5 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .surCatSingleItem .sliderItem .sliderText h4 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 20px;
+    color: #212121;
+    font-weight: 700;
+  }
+
+  .surCatSingleItem .sliderItem .sliderText p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    color: #7A7A7A;
+    font-weight: 700;
+  }
 
 
   .loginForm .form-control {
@@ -139,7 +248,7 @@
     width: 100%;
   }
 
-/*  .ourFeatureItem_2 .icon:before {
+  /*  .ourFeatureItem_2 .icon:before {
     position: absolute;
     content: "";
     bottom: -15px;

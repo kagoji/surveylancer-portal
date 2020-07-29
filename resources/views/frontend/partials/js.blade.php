@@ -135,30 +135,67 @@
         }
         clientSliderContent();
 
-        function sdfsdfsdfsdf() {
-            $('.sdfsdfsdfxsdf').slick({
-                arrows: true,
-                slidesToShow: 5,
+        //js for SurveyCategoryItemSlider
+        function SurveyCategoryItemSlider() {
+            $('.SurveyCategoryItemSlider').slick({
+                slidesToShow: 6,
                 slidesToScroll: 1,
-                autoplay: true,
-                autoplaySpeed: 2000,
+                autoplay: false,
+                autoplaySpeed: 3000,
+                speed: 1500,
+                arrows: true,
+                fade: false,
                 dots: false,
-                swipeToSlide: true,
+                asNavFor: '.SurveyCategoryItemContentSlider',
+                focusOnSelect: true,
+                infinite: false,
                 responsive: [{
                         breakpoint: 991,
                         settings: {
-
+                            slidesToShow: 4,
                         }
                     },
                     {
-                        breakpoint: 768,
+                        breakpoint: 640,
                         settings: {
                             arrows: false,
+                            slidesToShow: 3,
                         }
                     }
                 ]
             });
         }
-        sdfsdfsdfsdf();
+        SurveyCategoryItemSlider();
+
+        //js for SurveyCategoryItemContentSlider
+        function SurveyCategoryItemContentSlider() {
+            $('.SurveyCategoryItemContentSlider').slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: false,
+                autoplaySpeed: 2500,
+                arrows: false,
+                dots: false,
+                fade: true,
+                asNavFor: '.SurveyCategoryItemSlider',
+                infinite: false,
+                adaptiveHeight: true,
+                responsive: [{
+                        breakpoint: 991,
+                        settings: {
+                            dots: false,
+                        }
+                    },
+                    {
+                        breakpoint: 640,
+                        settings: {
+                            arrows: false,
+                            dots: false,
+                        }
+                    }
+                ]
+            });
+        }
+        SurveyCategoryItemContentSlider();
     });
 </script>
