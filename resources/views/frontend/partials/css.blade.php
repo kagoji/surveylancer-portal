@@ -1870,5 +1870,12 @@
       margin-bottom: 50px;
       font-weight: 400;
     }
+
+    .bannerWrap .bannerInner .bannerContent {
+      padding: 60px 0;
+    }
+    .bannerWrap .bannerInner .bannerContent .bannerTitle {
+      margin-bottom: 0;
+    }
   }
 </style>
