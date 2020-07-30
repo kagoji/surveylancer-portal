@@ -158,8 +158,8 @@
                     {
                         breakpoint: 640,
                         settings: {
-                            arrows: false,
-                            slidesToShow: 3,
+                            arrows: true,
+                            slidesToShow: 2,
                         }
                     }
                 ]

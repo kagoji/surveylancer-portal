@@ -10,6 +10,188 @@
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
 
+  @media (min-width: 1450px) {
+    .container {
+      max-width: 1630px;
+    }
+  }
+
+  .regClientWrap {
+    padding: 50px 0 70px;
+  }
+
+  .regClientWrap .row {
+    margin: 0 -20px;
+  }
+
+  .regClientWrap .row .col-12 {
+    padding: 0 20px;
+  }
+
+  .regClientWrap .regBtnGlob {
+    font-family: 'Rubik', sans-serif;
+    font-size: 26px;
+    line-height: 38px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #332D5E;
+    border-radius: 12px;
+    height: 90px;
+    text-decoration: none;
+    transition: all 0.5s;
+  }
+
+  .regClientWrap .regBtnGlob:hover {
+    background: #140d4a;
+  }
+
+  .regClientWrap .regBtnGlob img {
+    margin-right: 10px;
+  }
+
+  .regClientWrap .regBtnGlob.regclientBtn {}
+
+  .regClientWrap .regBtnGlob.regclientBtn img {
+    max-width: 60px;
+    width: 100%;
+  }
+
+  .regClientWrap .regBtnGlob.regfreeLanBtn {
+    background: #CE367F;
+  }
+
+  .regClientWrap .regBtnGlob.regfreeLanBtn:hover {
+    background: #9a1354;
+  }
+
+  .regClientWrap .regBtnGlob.regfreeLanBtn img {
+    max-width: 45px;
+    width: 100%;
+  }
+
+  .carousel-item .carousel-cap {
+    width: 100%;
+    left: 0;
+  }
+
+  .carousel-item .carousel-cap .btn {
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    padding: 15px 20px;
+    width: 188px;
+    transition: all 0.5s;
+    background-color: #CE367F;
+    color: #ffffff;
+  }
+
+  .carousel-item .carousel-cap .btn:hover {
+    background: #9a1354;
+  }
+
+  .carousel-item .carousel-cap .btn+.btn {
+    background: none;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+  }
+
+  .carousel-item .carousel-cap .btn+.btn:hover {
+    background: #CE367F;
+    border-color: #CE367F;
+  }
+
+  .carousel-item .carousel-cap small {
+    font-family: 'Nunito', sans-serif;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .carousel-item:before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: linear-gradient(-15deg, rgb(0 0 0 / 50%), transparent);
+  }
+
+  .mainHeader {
+    background: #1F1C3A;
+    position: sticky;
+    top: 0;
+    z-index: 1090;
+  }
+
+  .mainHeader #mainNavbar {
+    align-items: center;
+  }
+
+  .mainHeader #mainNavbar .navbar-brand {}
+
+  .mainHeader #mainNavbar .navbar-brand img {
+    max-width: 180px;
+    width: 100%;
+  }
+
+  .mmainNavBar {}
+
+  .mmainNavBar .navbar-nav {
+    align-items: center;
+    font-size: 12px;
+    font-family: Arial;
+  }
+
+  .mmainNavBar .navbar-nav .nav-item {}
+
+  .mmainNavBar .navbar-nav .nav-item .nav-lin {
+    font-family: 'Rubik', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    display: block;
+  }
+
+  .mmainNavBar .navbar-nav .loginBtn {
+    display: block;
+    padding: 0;
+  }
+
+  .mmainNavBar .navbar-nav .loginBtn button {
+    width: 100px;
+  }
+
+  .controlarPoint {}
+
+  .controlarPoint .carousel-control-prev {
+    right: 40px;
+  }
+
+  .controlarPoint .carousel-control-prev,
+  .controlarPoint .carousel-control-next {
+
+    left: auto;
+    bottom: 60px;
+    top: auto;
+    width: 15px;
+    height: 20px;
+  }
+
+  .controlarPoint .carousel-control-prev .carousel-control-prev-icon,
+  .controlarPoint .carousel-control-next .carousel-control-next-icon {
+    height: 30px;
+  }
+
+  .controlarPoint .carousel-control-prev .carousel-control-prev-icon {
+    background-image: url("{{asset('frontend/image/prev.png')}}");
+  }
+
+  .controlarPoint .carousel-control-next {}
+
+  .controlarPoint .carousel-control-next .carousel-control-next-icon {
+    background-image: url("{{asset('frontend/image/next.png')}}");
+  }
+
   .SurVsecTitle {
     font-size: 60px;
     line-height: 72px;
@@ -36,14 +218,38 @@
     padding: 0 50px;
   }
 
+  .BestsecTitle span {
+    color: #CE367F;
+  }
+
+  .BestsecTitle {
+    color: #707070;
+    font-size: 48px;
+    line-height: 65px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    margin-bottom: 30px;
+  }
+
+  .innerDiv {
+    padding: 50px;
+  }
+
+  .innerDiv .progress {
+    margin-bottom: 30px !important;
+  }
+
   .SurveyCategoryItemSlider .slick-arrow {
     transition: all 0.5s;
+    width: 50px;
+    height: 50px;
   }
 
   .SurveyCategoryItemSlider .slick-arrow:before {
     font-family: "Font Awesome 5 Free";
     font-weight: 900;
-    color: #212121;
+    color: #ce367f;
+    font-size: 35px;
   }
 
   .SurveyCategoryItemSlider .slick-arrow.slick-disabled {
@@ -242,12 +448,12 @@
   .ourFeatures_2 {}
 
   .ourFeatureItem_2 {
-    /*background: #fff;*/
     padding: 20px;
     border-radius: 15px;
-    /*box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);*/
     transition: all 0.5s;
-    margin-bottom: 30px;
+    margin: 0 auto 30px;
+    max-width: 320px;
+    width: 100%;
   }
 
   .ourFeatureItem_2:hover {
@@ -909,21 +1115,9 @@
     margin-top: 7px !important;
   }
 
-  header .carousel-control-prev .carousel-control-prev-icon {
-    background: url("{{asset('frontend/image/Group 895.png')}}") no-repeat scroll center center / 60px auto;
-    width: 100%;
-    height: 100%;
-  }
-
   header .carousel-cap {
     bottom: 50% !important;
     transform: translateY(50%);
-  }
-
-  header .carousel-control-next .carousel-control-next-icon {
-    background: url("{{asset('frontend/image/Group 894.png')}}") no-repeat scroll center center / 60px auto;
-    width: 100%;
-    height: 100%;
   }
 
   .ourClientSliderWrap {
@@ -1095,8 +1289,7 @@
   }
 
   .carousel-item {
-    height: 90vh;
-    height: 500px;
+    height: 420px;
     min-height: 350px;
     background: no-repeat center center scroll;
     -webkit-background-size: cover;
@@ -1108,11 +1301,8 @@
   .bannerTitle {
     font-size: 48px;
     line-height: 56px;
-  }
-
-  #mainNavbar {
-    padding-left: 50px;
-    background: rgba(0, 0, 0, 0.7);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
   }
 
   .navbar-dark .navbar-brand {
@@ -1542,7 +1732,9 @@
     .carousel-cap .h1,
     .carousel-cap h1 {
       font-size: 28px;
+      line-height: 40px;
       margin-bottom: 30px;
+      color: #fff !important;
     }
 
     .carousel-cap h6 {
@@ -1599,5 +1791,84 @@
 
   .menus_itm_highlight {
     color: #CE367F;
+  }
+
+  @media (max-width: 767px) {
+    .carousel-item .carousel-cap .btn {
+      width: 170px;
+    }
+
+    .carousel-item .carousel-cap small {
+      color: #FFB925 !important;
+    }
+
+    .carousel-item {
+      min-height: 320px;
+      height: auto;
+    }
+
+    .regClientWrap .regBtnGlob {
+      font-size: 22px;
+    }
+
+    .regClientWrap .regBtnGlob.regclientBtn {
+      margin-bottom: 20px;
+    }
+
+    .regClientWrap .regBtnGlob.regclientBtn img {
+      max-width: 40px;
+    }
+
+    .regClientWrap .regBtnGlob.regfreeLanBtn img {
+      max-width: 35px;
+    }
+
+    .innerDiv {
+      padding: 10px 0 0;
+    }
+
+    .BestsecTitle {
+      font-size: 34px;
+      line-height: 40px;
+    }
+
+    .ourFeatures_2 h4 {
+      margin-bottom: 40px;
+    }
+
+    .SurVsecTitle {
+      font-size: 36px;
+      line-height: 50px;
+      margin-bottom: 30px;
+    }
+
+    .SurveyCategoryWrap {
+      padding: 40px 0 0;
+    }
+
+    .SurOPRA {
+      font-size: 18px;
+      line-height: 30px;
+      font-weight: 400;
+    }
+
+    .SurveyCategoryItemSlider {
+      padding: 0 40px;
+    }
+
+    .ourFeatures {
+      margin-bottom: 50px;
+    }
+
+    .ourFeatures .historyTabContent h1 {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .ourFeatures .historyTabContent h5 {
+      font-size: 18px;
+      margin-bottom: 50px;
+      font-weight: 400;
+    }
   }
 </style>

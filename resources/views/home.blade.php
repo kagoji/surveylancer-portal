@@ -4,37 +4,30 @@
 <!-- Page Content -->
 
 
-
-
-<div class="container text-center" style="margin-top: -40px;color: #ffffff;">
-  <div class="row">
-
-    <div class="col-sm-6" style="background-color: #332D5E;height: 100px;border-top-left-radius: 13px;">
-      <br>
-      <h3>Register as a Corporate Client<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
-    </div>
-
-    <div class="col-sm-6" style="background-color: #CE367F;border-top-right-radius: 13px;">
-      <br>
-      <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_login')}}">
-        <h3>Register as a Freelancer<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
-      </a>
+<div class="regClientWrap">
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-sm-6 col-12">
+        <a href="#" class="regclientBtn regBtnGlob"><img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client</a>
+      </div>
+      <div class="col-sm-6 col-12">
+        <a href="#" class="regfreeLanBtn regBtnGlob"><img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer</a>
+      </div>
     </div>
   </div>
 </div>
 
-<div style="box-shadow: 5px 5px 5px #cccccc;" class="container shadow p-3 mb-5 bg-white rounded">
-  <div class="row">
+<div style="box-shadow: 0px 5px 40px 0px rgb(204 204 204 / 50%)" class="container shadow p-3 mb-5 bg-white rounded">
+  <div class="row align-items-center">
 
-    <div class="col-sm-6">
+    <div class="col-sm-6 col-12">
 
-      <div style="">
-        <br><br><br>
-
+      <div class="innerDiv" >
         <p style="text-align: left;color: #FFB925;">WELCOME TO</p>
-        <h3 style="color: #CE367F;text-align: left;"><strong>Best Survey<br>Site in Bangladesh</strong></h3>
+        <h1 class="BestsecTitle">Best <span>Survey Site</span> of Bangladesh</h1>
+        <!-- <h3 style="color: #CE367F;text-align: left;"><strong>Best Survey<br>Site in Bangladesh</strong></h3> -->
 
-        <p style="text-align: left;color: #CE367F;">Get to know your customers through <b>SurveyLancer</b>, the largest survey platform of Bangladesh. Your ultimate <b>NPS</b> (Net Promoters Score) solution.</p>
+        <!-- <p style="text-align: left;color: #CE367F;">Get to know your customers through <b>SurveyLancer</b>, the largest survey platform of Bangladesh. Your ultimate <b>NPS</b> (Net Promoters Score) solution.</p> -->
 
         <span>Survey Accuricy</span><span class="float-right">92%</span>
         <div class="progress" style="margin-bottom: 12px;">
@@ -55,9 +48,9 @@
 
     </div>
 
-    <div class="col-sm-6">
-      <div class="">
-        <img style="float:right;width: 90%;" src="{{asset('frontend/image/Group 877.png')}}">
+    <div class="col-sm-6 col-12">
+      <div class="bnMapImg">
+        <img class="img-fluid" src="{{asset('frontend/image/map_bangladesh.png')}}">
       </div>
     </div>
   </div>
@@ -86,7 +79,7 @@
 <div class="container ourFeatures_2 secMarginBottom">
   <h6 class="text-center ">Our Team</h6>
   <h4 style="color: #666666;" class="text-center "><strong>We have a large number of dedicated members to have your survey done</strong></h4>
-  <br>  <br>
+  <br> <br>
   <div class="row" style=" text-align: justify;text-justify: inter-word;text-align: center;">
     <div class="col-md-4 col-sm-6 col-12">
       <div class="ourFeatureItem_2">
@@ -240,29 +233,29 @@
       </div>
     </div>
     <div class="row">
-                  <!-- {{$mbl=Session::get('user_mobile')}} -->
-                  <!-- {{$typ=$user_role=Session::get('user_role')}} -->
-    @foreach($datas2 as $data)
+      <!-- {{$mbl=Session::get('user_mobile')}} -->
+      <!-- {{$typ=$user_role=Session::get('user_role')}} -->
+      @foreach($datas2 as $data)
       <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
         @if(Session::get('hasLogin')== 'Yes')
         <a href='{{url("survey/$mbl/$typ")}}' class="itemInner">
-        @endif
-        @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-        <a href="{{route('survey')}}" class="itemInner">
-        @endif
+          @endif
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+          <a href="{{route('survey')}}" class="itemInner">
+            @endif
 
-          <div class="surveyCatIcon">
-            <div style="" class="icon">
-              <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
+            <div class="surveyCatIcon">
+              <div style="" class="icon">
+                <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
+              </div>
+              <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
             </div>
-            <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
-          </div>
-          <div class="surveyCatCount">
-            <h4>{{$data->total_active_campaign}}</h4>
-          </div>
-        </a>
+            <div class="surveyCatCount">
+              <h4>{{$data->total_active_campaign}}</h4>
+            </div>
+          </a>
       </div>
-    @endforeach
+      @endforeach
 
     </div>
   </div>
@@ -282,29 +275,29 @@
     <div class="SurveyResultSlider row">
 
 
-                        @foreach($result_slider as $data)
+      @foreach($result_slider as $data)
       <div class="col-12">
-            @if(Session::get('hasLogin')== 'Yes')
-            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_id}}">
+        @if(Session::get('hasLogin')== 'Yes')
+        <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_id}}">
 
-            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-            @php
-            $campaign_id=$data->campaign_id;
+          @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+          @php
+          $campaign_id=$data->campaign_id;
 
-            @endphp
-            <a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+          @endphp
+          <a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
             @endif
 
-          <div class="sliderItem">
-            <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
+            <div class="sliderItem">
+              <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
-            <div style="color: #000000;" class="sliderText">
-              <!-- <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5> -->
-              <h4>{{$data->campaign_title}}</h4>
-              <p>Start: {{$data->campaign_start_date}}<br>End: {{$data->campaign_end_date}}<span class="float-right rightText"> {{$data->campaign_target_user}} </span></p>
+              <div style="color: #000000;" class="sliderText">
+                <!-- <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5> -->
+                <h4>{{$data->campaign_title}}</h4>
+                <p>Start: {{$data->campaign_start_date}}<br>End: {{$data->campaign_end_date}}<span class="float-right rightText"> {{$data->campaign_target_user}} </span></p>
+              </div>
             </div>
-          </div>
-        </a>
+          </a>
       </div>
       @endforeach
 
@@ -355,7 +348,7 @@
         <p style="text-align: left;">OPEN CLIENT ACCOUNT</p>
         <h4 style="color: #CE367F;text-align: left;margin-top: -5px;"><strong>Know your customer<br>Boost your business!</strong></h4>
 
-        <p style="text-align: left;margin-top: 30px;">Grow your business with a Customer  Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.<br><br>Know where to focus!</p>
+        <p style="text-align: left;margin-top: 30px;">Grow your business with a Customer Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.<br><br>Know where to focus!</p>
 
         <button type="button" class="btn" style="float:left;border:2px solid #CE367F;">CLIENT REGISTER</button>
 
@@ -457,7 +450,7 @@
   <div class="SurveyResultSliderWrap">
     <div class="SurveyResultSlider row">
 
-    @foreach($result_news as $data)
+      @foreach($result_news as $data)
       <div class="col-12">
         <a style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
           <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
@@ -471,8 +464,8 @@
           </div>
         </a>
       </div>
-    @endforeach
-                              
+      @endforeach
+
 
     </div>
   </div>
