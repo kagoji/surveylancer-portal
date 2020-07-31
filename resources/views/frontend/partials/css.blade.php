@@ -1875,7 +1875,7 @@
       padding: 60px 0;
     }
     .bannerWrap .bannerInner .bannerContent .bannerTitle {
-      margin-bottom: 0;
+      m
     }
   }
 </style>
