@@ -6,11 +6,13 @@
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&display=swap" rel="stylesheet">
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
-
-  @media (min-width: 1450px) {
+body {
+  background: #F8F2F3;
+}
+  @media (min-width: 1650px) {
     .container {
       max-width: 1630px;
     }
@@ -30,7 +32,7 @@
 
   .regClientWrap .regBtnGlob {
     font-family: 'Rubik', sans-serif;
-    font-size: 26px;
+    font-size: 22px;
     line-height: 38px;
     color: #fff;
     display: flex;
@@ -38,9 +40,11 @@
     justify-content: center;
     background: #332D5E;
     border-radius: 12px;
-    height: 90px;
+    height: 70px;
     text-decoration: none;
     transition: all 0.5s;
+    position: relative;
+    overflow: hidden;
   }
 
   .regClientWrap .regBtnGlob:hover {
@@ -58,9 +62,127 @@
     width: 100%;
   }
 
+
+.regclientBtn .shapeLt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+}
+.regclientBtn .shapeLt:before {
+  position: absolute;
+  top: -15px;
+  left: 13px;
+  content: "";
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.08;
+}
+.regclientBtn .shapeLt:after {
+  position: absolute;
+  content: "";
+  bottom: 10px;
+  left: 20px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.08;
+}
+
+.regclientBtn .shapeRt {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+}
+.regclientBtn .shapeRt:before {
+  position: absolute;
+bottom: -16px;
+right: -15px;
+content: "";
+width: 52px;
+height: 52px;
+border-radius: 50%;
+background: #fff;
+opacity: 0.08;
+}
+.regclientBtn .shapeRt:after {
+  position: absolute;
+content: "";
+bottom: 40px;
+right: 30px;
+width: 18px;
+height: 18px;
+border-radius: 50%;
+background: #fff;
+opacity: 0.08;
+}
+
   .regClientWrap .regBtnGlob.regfreeLanBtn {
     background: #CE367F;
   }
+
+
+.regfreeLanBtn .shapeLt {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+}
+.regfreeLanBtn .shapeLt:before {
+  position: absolute;
+  top: -15px;
+  right: 13px;
+  content: "";
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.08;
+}
+.regfreeLanBtn .shapeLt:after {
+  position: absolute;
+  content: "";
+  bottom: 10px;
+  right: 20px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.08;
+}
+
+.regfreeLanBtn .shapeRt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+}
+.regfreeLanBtn .shapeRt:before {
+  position: absolute;
+bottom: -16px;
+left: -15px;
+content: "";
+width: 52px;
+height: 52px;
+border-radius: 50%;
+background: #fff;
+opacity: 0.08;
+}
+.regfreeLanBtn .shapeRt:after {
+  position: absolute;
+content: "";
+bottom: 40px;
+left: 30px;
+width: 18px;
+height: 18px;
+border-radius: 50%;
+background: #fff;
+opacity: 0.08;
+}
 
   .regClientWrap .regBtnGlob.regfreeLanBtn:hover {
     background: #9a1354;
@@ -131,7 +253,7 @@
   .mainHeader #mainNavbar .navbar-brand {}
 
   .mainHeader #mainNavbar .navbar-brand img {
-    max-width: 180px;
+    max-width: 220px;
     width: 100%;
   }
 
@@ -146,7 +268,7 @@
   .mmainNavBar .navbar-nav .nav-item {}
 
   .mmainNavBar .navbar-nav .nav-item .nav-lin {
-    font-family: 'Rubik', sans-serif;
+    font-family: 'ABeeZee', sans-serif;
     font-size: 12px;
     font-weight: 400;
     display: block;
@@ -519,10 +641,11 @@
     box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);
     margin-bottom: 30px;
     border-radius: 20px;
-    padding: 20px 50px 40px;
+    padding: 20px 30px 40px;
     text-decoration: none;
     overflow: hidden;
     transition: all 0.5s;
+    background: #fff;
   }
 
 
@@ -534,17 +657,68 @@
 
   .surveyCatagoryItem .itemInner:after {
     position: absolute;
-    content: "";
-    bottom: 0;
-    left: 0;
-    width: 100px;
-    height: 100px;
-    background: #f9d3db;
-    border-radius: 50%;
-    transform: translate(-50%, 50%);
+content: "";
+bottom: -15px;
+left: -15px;
+width: 33px;
+height: 33px;
+background: #CE367F;
+border-radius: 50%;
+opacity: .3;
   }
 
-  .surveyCatagoryItem .itemInner .surveyCatIcon {}
+.catShapeRb {
+  position: absolute;
+  content: "";
+  bottom: -30px;
+  right: -30px;
+  width: 65px;
+  height: 65px;
+  background: #CE367F;
+  border-radius: 50%;
+  opacity: .3;
+}
+
+.catShapeRt {
+  position: absolute;
+  content: "";
+  top: 25px;
+  right: 27px;
+  width: 11px;
+  height: 11px;
+  background: #CE367F;
+  border-radius: 50%;
+  opacity: .3;
+}
+
+
+.catShapeLt {
+  position: absolute;
+  content: "";
+  left: 15px;
+  top: -37px;
+  width: 65px;
+  height: 65px;
+  background: #FFB925;
+  border-radius: 50%;
+  opacity: .3;
+}
+.catShapeLt:after {
+  position: absolute;
+  content: "";
+  left: 35px;
+  bottom: -30px;
+  width: 15px;
+  height: 15px;
+  background: #FFB925;
+  border-radius: 50%;
+  opacity: .3;
+}
+
+
+  .surveyCatagoryItem .itemInner .surveyCatIcon {
+    text-align: center;
+  }
 
   .surveyCatagoryItem .itemInner .surveyCatIcon .icon {
     position: relative;
@@ -557,9 +731,10 @@
     bottom: 0;
     left: 0;
     content: "";
-    width: 200px;
+    width: 100%;
     height: 3px;
-    background: darkgrey;
+    background: rgba(92, 89, 116, 0.4);
+    opacity: 0.2;
   }
 
   .surveyCatagoryItem .itemInner .surveyCatIcon .icon img {
@@ -569,7 +744,10 @@
 
   .surveyCatagoryItem .itemInner .surveyCatIcon .surveyCatTitle {
     font-size: 24px;
-    color: #5c5974;
+    color: #5C5974;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 400;
+    line-height: 34px;
   }
 
   .surveyCatagoryItem .itemInner .surveyCatCount {
@@ -1791,6 +1969,14 @@
 
   .menus_itm_highlight {
     color: #CE367F;
+  }
+
+
+  @media (max-width: 1650px) {
+    .bannerTitle {
+    font-size: 36px;
+    line-height: 48px;
+  }
   }
 
   @media (max-width: 767px) {

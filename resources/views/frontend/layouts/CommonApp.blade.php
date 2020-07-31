@@ -14,6 +14,8 @@
 </head>
 
 <body>
+    
+        @include('frontend.partials.header')
     <div class="bannerWrap aboutBannerWrap">
    <!-- <div class="topLeft">
          <img src="{{asset('frontend/image/Rectangle 142.png')}}" alt="img" class="img1">
@@ -44,7 +46,6 @@
     </div>
 </div>
 
-        @include('frontend.partials.header')
         @yield('content')
         @include('frontend.partials.footer')
 

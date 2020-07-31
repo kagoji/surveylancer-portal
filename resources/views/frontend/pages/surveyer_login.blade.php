@@ -22,10 +22,10 @@
               z-index: 2;
             }
 
-            .container{
+            /*.container{
               padding-top:50px;
               margin: auto;
-            }
+            }*/
   </style> 
         
 <div style="background-color: #F8F2F3;" class="container-fluid shadow p-3 mb-5 rounded">
