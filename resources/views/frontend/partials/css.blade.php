@@ -382,7 +382,7 @@
   }
 
   .innerDiv {
-    padding: 40px;
+    padding: 40px 80px 10px 0;
   }
 
   .innerDiv .progress {
