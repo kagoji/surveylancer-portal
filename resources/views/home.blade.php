@@ -85,8 +85,8 @@
 
 <br><br><br><br>
 <div class="container ourFeatures_2 secMarginBottom">
-  <h6 class="text-center ">Our Team</h6>
-  <h4 style="color: #666666;" class="text-center "><strong>We have a large number of dedicated members to have your survey done</strong></h4>
+  <h6 class="text-center mstt">Our Team</h6>
+  <h4 style="color: #666666;" class="text-center mst" ><strong>We have a large number of dedicated members to have your survey done</strong></h4>
   <br> <br>
   <div class="row" style=" text-align: justify;text-justify: inter-word;text-align: center;">
     <div class="col-md-4 col-sm-6 col-12">
@@ -119,8 +119,8 @@
 
 
 <div style="margin-top: -50px;" class="container ourFeatures secMarginBottom">
-  <h6 class="text-center ">OUR FEATURES</h6>
-  <h3 style="color: #CE367F;" class="text-center "><strong>Earn Money<br>Boost Your Business</strong></h3>
+  <h6 class="text-center mstt">OUR FEATURES</h6>
+  <h3 style="color: #CE367F;" class="text-center mst"><strong>Earn Money<br>Boost Your Business</strong></h3>
   <br><br><br>
 
   <div class="row" style=" text-align: justify;text-justify: inter-word;">
@@ -235,8 +235,8 @@
     <div class="row">
       <div class="col-12">
         <div class="survayTop text-center">
-          <h6>SURVEY CATEGORIES</h6>
-          <h3 style="color: #CE367F;"><strong>ALL CATEGORIES</strong></h3>
+          <h6 class="mstt">SURVEY CATEGORIES</h6>
+          <h3 style="color: #CE367F;" class="mst"><strong>ALL CATEGORIES</strong></h3>
         </div>
       </div>
     </div>
@@ -276,8 +276,8 @@
 
 
 <div class="container-fluid mostTrending">
-  <h6 class=" text-center">Survey List</h6>
-  <h3 class=" text-center" style="color: #CE367F;"><strong>Most Trending Survey</strong></h3>
+  <h6 class=" text-center mstt">Survey List</h6>
+  <h3 class=" text-center mst" style="color: #CE367F;"><strong>Most Trending Survey</strong></h3>
   <br>
   <div class="SurveyResultSliderWrap">
     <div class="SurveyResultSlider row">
@@ -316,20 +316,19 @@
 
 <br>
 <div class="container text-center">
-  <div class="row">
+  <div class="row align-items-center">
 
-    <div class="col-sm-6">
+    <div class="col-sm-6 col-12">
       <div class="">
         <img style="float:left;width: 100%;" src="{{asset('frontend/image/8.Freelancer Illustration-01.png')}}">
       </div>
     </div>
 
-    <div class="col-sm-6">
+    <div class="col-sm-6 col-12">
       <div>
-        <div style="">
-          <br><br><br><br>
-          <p style="text-align: left;">OPEN FREELNCER ACCOUNT</p>
-          <h4 style="color: #CE367F;text-align: left;margin-top: -5px;"><strong>Want to make money<br>while staying at home?</strong></h4>
+        <div class="coll2Action">
+          <p class="mstt" style="text-align: left;">OPEN FREELNCER ACCOUNT</p>
+          <h4 style="color: #CE367F;text-align: left;margin-top: -5px; margin-left: 0;" class="mst"><strong>Want to make money<br>while staying at home?</strong></h4>
 
           <p style="text-align: left;margin-top: 30px;">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at home, at a restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!<br><br>Want to earn today?</p>
 
@@ -346,15 +345,14 @@
 
 
 <div class="container text-center">
-  <div class="row">
+  <div class="row align-items-center">
 
     <div class="col-sm-6">
 
-      <div style="">
-        <br><br><br>
+      <div class="coll2Action">
 
-        <p style="text-align: left;">OPEN CLIENT ACCOUNT</p>
-        <h4 style="color: #CE367F;text-align: left;margin-top: -5px;"><strong>Know your customer<br>Boost your business!</strong></h4>
+        <p style="text-align: left;" class="mstt">OPEN CLIENT ACCOUNT</p>
+        <h4 style="color: #CE367F;text-align: left;margin-top: -5px; margin-left: 0;" class="mst"><strong>Know your customer<br>Boost your business!</strong></h4>
 
         <p style="text-align: left;margin-top: 30px;">Grow your business with a Customer Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.<br><br>Know where to focus!</p>
 

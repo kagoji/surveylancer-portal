@@ -33,10 +33,11 @@
     height: 100%;
     background: #fff;
   }
+
   .bnMapImg {
     margin-left: -70px;
     margin-bottom: -90px;
-}
+  }
 
   .regClientWrap {
     padding: 50px 0 70px;
@@ -644,8 +645,6 @@
     color: #CE367F;
   }
 
-
-
   .surveyCatagory {}
 
   .surveyCatagory .container {
@@ -656,9 +655,42 @@
     margin-bottom: 70px;
   }
 
+  .coll2Action {
+    max-width: 670px;
+    width: 100%;
+  }
+
+  .coll2Action p {
+    font-size: 20px;
+    font-family: 'Rubik', sans-serif;
+    line-height: 36px;
+  }
+
+  .coll2Action .mstt {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    color: #5C5974;
+  }
+
+  .coll2Action .mst {
+    font-family: 'Nunito', sans-serif;
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 700;
+    color: #CE367F;
+    max-width: 650px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .surveyCatagory .survayTop h6 {}
 
-  .surveyCatagory .survayTop h3 {}
+  .surveyCatagory .survayTop h3 {
+    font-family: 'Nunito', sans-serif;
+  }
 
   .surveyCatagoryItem {}
 
