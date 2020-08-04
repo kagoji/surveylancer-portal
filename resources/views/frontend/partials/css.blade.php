@@ -9,14 +9,34 @@
 <link href="https://fonts.googleapis.com/css2?family=ABeeZee&display=swap" rel="stylesheet">
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
-body {
-  background: #F8F2F3;
-}
+  body {
+    background: #F8F2F3;
+  }
+
   @media (min-width: 1650px) {
     .container {
       max-width: 1630px;
     }
   }
+
+  .surveyMapWrap {
+    position: relative;
+  }
+
+  .surveyMapWrap:before {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    width: 69%;
+    border-radius: 0 40px 40px 0;
+    height: 100%;
+    background: #fff;
+  }
+  .bnMapImg {
+    margin-left: -70px;
+    margin-bottom: -90px;
+}
 
   .regClientWrap {
     padding: 50px 0 70px;
@@ -63,126 +83,134 @@ body {
   }
 
 
-.regclientBtn .shapeLt {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-}
-.regclientBtn .shapeLt:before {
-  position: absolute;
-  top: -15px;
-  left: 13px;
-  content: "";
-  width: 33px;
-  height: 33px;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0.08;
-}
-.regclientBtn .shapeLt:after {
-  position: absolute;
-  content: "";
-  bottom: 10px;
-  left: 20px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0.08;
-}
+  .regclientBtn .shapeLt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+  }
 
-.regclientBtn .shapeRt {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-}
-.regclientBtn .shapeRt:before {
-  position: absolute;
-bottom: -16px;
-right: -15px;
-content: "";
-width: 52px;
-height: 52px;
-border-radius: 50%;
-background: #fff;
-opacity: 0.08;
-}
-.regclientBtn .shapeRt:after {
-  position: absolute;
-content: "";
-bottom: 40px;
-right: 30px;
-width: 18px;
-height: 18px;
-border-radius: 50%;
-background: #fff;
-opacity: 0.08;
-}
+  .regclientBtn .shapeLt:before {
+    position: absolute;
+    top: -15px;
+    left: 13px;
+    content: "";
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.08;
+  }
+
+  .regclientBtn .shapeLt:after {
+    position: absolute;
+    content: "";
+    bottom: 10px;
+    left: 20px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.08;
+  }
+
+  .regclientBtn .shapeRt {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+  }
+
+  .regclientBtn .shapeRt:before {
+    position: absolute;
+    bottom: -16px;
+    right: -15px;
+    content: "";
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.08;
+  }
+
+  .regclientBtn .shapeRt:after {
+    position: absolute;
+    content: "";
+    bottom: 40px;
+    right: 30px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.08;
+  }
 
   .regClientWrap .regBtnGlob.regfreeLanBtn {
     background: #CE367F;
   }
 
 
-.regfreeLanBtn .shapeLt {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-}
-.regfreeLanBtn .shapeLt:before {
-  position: absolute;
-  top: -15px;
-  right: 13px;
-  content: "";
-  width: 33px;
-  height: 33px;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0.08;
-}
-.regfreeLanBtn .shapeLt:after {
-  position: absolute;
-  content: "";
-  bottom: 10px;
-  right: 20px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0.08;
-}
+  .regfreeLanBtn .shapeLt {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+  }
 
-.regfreeLanBtn .shapeRt {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-}
-.regfreeLanBtn .shapeRt:before {
-  position: absolute;
-bottom: -16px;
-left: -15px;
-content: "";
-width: 52px;
-height: 52px;
-border-radius: 50%;
-background: #fff;
-opacity: 0.08;
-}
-.regfreeLanBtn .shapeRt:after {
-  position: absolute;
-content: "";
-bottom: 40px;
-left: 30px;
-width: 18px;
-height: 18px;
-border-radius: 50%;
-background: #fff;
-opacity: 0.08;
-}
+  .regfreeLanBtn .shapeLt:before {
+    position: absolute;
+    top: -15px;
+    right: 13px;
+    content: "";
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.08;
+  }
+
+  .regfreeLanBtn .shapeLt:after {
+    position: absolute;
+    content: "";
+    bottom: 10px;
+    right: 20px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.08;
+  }
+
+  .regfreeLanBtn .shapeRt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+  }
+
+  .regfreeLanBtn .shapeRt:before {
+    position: absolute;
+    bottom: -16px;
+    left: -15px;
+    content: "";
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.08;
+  }
+
+  .regfreeLanBtn .shapeRt:after {
+    position: absolute;
+    content: "";
+    bottom: 40px;
+    left: 30px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.08;
+  }
 
   .regClientWrap .regBtnGlob.regfreeLanBtn:hover {
     background: #9a1354;
@@ -354,7 +382,7 @@ opacity: 0.08;
   }
 
   .innerDiv {
-    padding: 50px;
+    padding: 40px;
   }
 
   .innerDiv .progress {
@@ -657,63 +685,64 @@ opacity: 0.08;
 
   .surveyCatagoryItem .itemInner:after {
     position: absolute;
-content: "";
-bottom: -15px;
-left: -15px;
-width: 33px;
-height: 33px;
-background: #CE367F;
-border-radius: 50%;
-opacity: .3;
+    content: "";
+    bottom: -15px;
+    left: -15px;
+    width: 33px;
+    height: 33px;
+    background: #CE367F;
+    border-radius: 50%;
+    opacity: .3;
   }
 
-.catShapeRb {
-  position: absolute;
-  content: "";
-  bottom: -30px;
-  right: -30px;
-  width: 65px;
-  height: 65px;
-  background: #CE367F;
-  border-radius: 50%;
-  opacity: .3;
-}
+  .catShapeRb {
+    position: absolute;
+    content: "";
+    bottom: -30px;
+    right: -30px;
+    width: 65px;
+    height: 65px;
+    background: #CE367F;
+    border-radius: 50%;
+    opacity: .3;
+  }
 
-.catShapeRt {
-  position: absolute;
-  content: "";
-  top: 25px;
-  right: 27px;
-  width: 11px;
-  height: 11px;
-  background: #CE367F;
-  border-radius: 50%;
-  opacity: .3;
-}
+  .catShapeRt {
+    position: absolute;
+    content: "";
+    top: 25px;
+    right: 27px;
+    width: 11px;
+    height: 11px;
+    background: #CE367F;
+    border-radius: 50%;
+    opacity: .3;
+  }
 
 
-.catShapeLt {
-  position: absolute;
-  content: "";
-  left: 15px;
-  top: -37px;
-  width: 65px;
-  height: 65px;
-  background: #FFB925;
-  border-radius: 50%;
-  opacity: .3;
-}
-.catShapeLt:after {
-  position: absolute;
-  content: "";
-  left: 35px;
-  bottom: -30px;
-  width: 15px;
-  height: 15px;
-  background: #FFB925;
-  border-radius: 50%;
-  opacity: .3;
-}
+  .catShapeLt {
+    position: absolute;
+    content: "";
+    left: 15px;
+    top: -37px;
+    width: 65px;
+    height: 65px;
+    background: #FFB925;
+    border-radius: 50%;
+    opacity: .3;
+  }
+
+  .catShapeLt:after {
+    position: absolute;
+    content: "";
+    left: 35px;
+    bottom: -30px;
+    width: 15px;
+    height: 15px;
+    background: #FFB925;
+    border-radius: 50%;
+    opacity: .3;
+  }
 
 
   .surveyCatagoryItem .itemInner .surveyCatIcon {
@@ -1974,9 +2003,9 @@ opacity: .3;
 
   @media (max-width: 1650px) {
     .bannerTitle {
-    font-size: 36px;
-    line-height: 48px;
-  }
+      font-size: 36px;
+      line-height: 48px;
+    }
   }
 
   @media (max-width: 767px) {
@@ -2059,9 +2088,6 @@ opacity: .3;
 
     .bannerWrap .bannerInner .bannerContent {
       padding: 60px 0;
-    }
-    .bannerWrap .bannerInner .bannerContent .bannerTitle {
-      m
     }
   }
 </style>

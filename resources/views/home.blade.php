@@ -9,54 +9,56 @@
     <div class="row">
       <div class="col-sm-6 col-12">
         <a href="#" class="regclientBtn regBtnGlob">
-<div class="shapeLt"></div>
-<div class="shapeRt"></div>
-          <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client</a>
+          <div class="shapeLt"></div>
+          <div class="shapeRt"></div>
+          <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client
+        </a>
       </div>
       <div class="col-sm-6 col-12">
         <a href="#" class="regfreeLanBtn regBtnGlob">
-<div class="shapeLt"></div>
-<div class="shapeRt"></div>
-<img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer</a>
+          <div class="shapeLt"></div>
+          <div class="shapeRt"></div>
+          <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer
+        </a>
       </div>
     </div>
   </div>
 </div>
 
-<div style="box-shadow: 0px 5px 40px 0px rgb(204 204 204 / 50%)" class="container shadow p-3 mb-5 bg-white rounded">
-  <div class="row align-items-center">
+<div class="surveyMapWrap">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-sm-6 col-12">
+        <div class="innerDiv">
+          <p style="text-align: left;color: #FFB925;">WELCOME TO</p>
+          <h1 class="BestsecTitle">Best <span>Survey Site</span> of Bangladesh</h1>
+          <!-- <h3 style="color: #CE367F;text-align: left;"><strong>Best Survey<br>Site in Bangladesh</strong></h3> -->
 
-    <div class="col-sm-6 col-12">
+          <!-- <p style="text-align: left;color: #CE367F;">Get to know your customers through <b>SurveyLancer</b>, the largest survey platform of Bangladesh. Your ultimate <b>NPS</b> (Net Promoters Score) solution.</p> -->
 
-      <div class="innerDiv" >
-        <p style="text-align: left;color: #FFB925;">WELCOME TO</p>
-        <h1 class="BestsecTitle">Best <span>Survey Site</span> of Bangladesh</h1>
-        <!-- <h3 style="color: #CE367F;text-align: left;"><strong>Best Survey<br>Site in Bangladesh</strong></h3> -->
+          <span>Survey Accuricy</span><span class="float-right">92%</span>
+          <div class="progress" style="margin-bottom: 12px;">
+            <div class="progress-bar bg-warning" style="width:92%"></div>
+          </div>
 
-        <!-- <p style="text-align: left;color: #CE367F;">Get to know your customers through <b>SurveyLancer</b>, the largest survey platform of Bangladesh. Your ultimate <b>NPS</b> (Net Promoters Score) solution.</p> -->
+          <span>Team Work</span><span class="float-right">90%</span>
+          <div class="progress" style="margin-bottom: 12px;">
+            <div class="progress-bar bg-warning" style="width:90%"></div>
+          </div>
 
-        <span>Survey Accuricy</span><span class="float-right">92%</span>
-        <div class="progress" style="margin-bottom: 12px;">
-          <div class="progress-bar bg-warning" style="width:92%"></div>
-        </div>
+          <span>Realistic Data</span><span class="float-right">86%</span>
+          <div class="progress">
+            <div class="progress-bar bg-warning" style="width:86%"></div>
+          </div>
 
-        <span>Team Work</span><span class="float-right">90%</span>
-        <div class="progress" style="margin-bottom: 12px;">
-          <div class="progress-bar bg-warning" style="width:90%"></div>
-        </div>
-
-        <span>Realistic Data</span><span class="float-right">86%</span>
-        <div class="progress">
-          <div class="progress-bar bg-warning" style="width:86%"></div>
         </div>
 
       </div>
 
-    </div>
-
-    <div class="col-sm-6 col-12">
-      <div class="bnMapImg">
-        <img class="img-fluid" src="{{asset('frontend/image/map_bangladesh.png')}}">
+      <div class="col-sm-6 col-12">
+        <div class="bnMapImg">
+          <img class="img-fluid" src="{{asset('frontend/image/map_bangladesh.png')}}">
+        </div>
       </div>
     </div>
   </div>
@@ -465,8 +467,8 @@
 
             <div class="sliderText" style="padding:5px 0 0px; margin-top: -10px">
               <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;">{{$data->news_date}}</h6>
-              <h4 style="font-family: Nunito,sans-serif;margin-top: 15px;">{{str_limit($data->news_title, 22)}}</h4>
-              <p style="color: #000000;">{{str_limit($data->news_details, 80)}}</p>
+              <h4 style="font-family: Nunito,sans-serif;margin-top: 15px;">{{($data->news_title)}}</h4>
+              <p style="color: #000000;">{{($data->news_details)}}</p>
             </div>
           </div>
         </a>
