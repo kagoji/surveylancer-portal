@@ -8,10 +8,16 @@
   <div class="container text-center">
     <div class="row">
       <div class="col-sm-6 col-12">
-        <a href="#" class="regclientBtn regBtnGlob"><img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client</a>
+        <a href="#" class="regclientBtn regBtnGlob">
+<div class="shapeLt"></div>
+<div class="shapeRt"></div>
+          <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client</a>
       </div>
       <div class="col-sm-6 col-12">
-        <a href="#" class="regfreeLanBtn regBtnGlob"><img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer</a>
+        <a href="#" class="regfreeLanBtn regBtnGlob">
+<div class="shapeLt"></div>
+<div class="shapeRt"></div>
+<img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer</a>
       </div>
     </div>
   </div>
@@ -236,7 +242,7 @@
       <!-- {{$mbl=Session::get('user_mobile')}} -->
       <!-- {{$typ=$user_role=Session::get('user_role')}} -->
       @foreach($datas2 as $data)
-      <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
+      <div class="col-md-3 col-sm-6 col-12 surveyCatagoryItem">
         @if(Session::get('hasLogin')== 'Yes')
         <a href='{{url("survey/$mbl/$typ")}}' class="itemInner">
           @endif
@@ -250,9 +256,9 @@
               </div>
               <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
             </div>
-            <div class="surveyCatCount">
-              <h4>{{$data->total_active_campaign}}</h4>
-            </div>
+            <div class="catShapeRb"></div>
+            <div class="catShapeRt"></div>
+            <div class="catShapeLt"></div>
           </a>
       </div>
       @endforeach
@@ -454,12 +460,13 @@
       <div class="col-12">
         <a style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
           <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
-            <h5 style="color: #CE367F;"><b>{{$data->author}}</b></h5>
+            <h5 style="color: #CE367F;"><b>{{ucfirst($data->news_type)}}</b></h5>
             <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
-            <div class="sliderText" style="padding: 0 0px;">
-              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
-              <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{$data->news_title}}</b></h2>
+            <div class="sliderText" style="padding:5px 0 0px; margin-top: -10px">
+              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;">{{$data->news_date}}</h6>
+              <h4 style="font-family: Nunito,sans-serif;margin-top: 15px;">{{str_limit($data->news_title, 22)}}</h4>
+              <p style="color: #000000;">{{str_limit($data->news_details, 80)}}</p>
             </div>
           </div>
         </a>

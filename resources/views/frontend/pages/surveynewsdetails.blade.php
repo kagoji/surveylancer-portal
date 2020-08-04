@@ -2,18 +2,19 @@
 @section('title', 'News Details')
 @section('content')
 <!-- Page Content -->
-
 @php
-$id=$id;
-$arrayIndex=$id-1;
+$ids=$id;
 @endphp
 
+@foreach($result_news as $newses)
+
+@if($newses->id==$ids)
 <div style="margin-top: -50px;position: relative;border-radius: 8px;" class="container text-left ourFeatures secMarginBottom bg-white">
   <div class="row">
       <div class="col-sm-8">
         <br>
-        <h5 style="margin-left: 20px;">{{$result_news[$arrayIndex]->news_type}}</h5>
-        <h1 style="color: #CE367F;margin-left: 20px;">{{$result_news[$arrayIndex]->news_title}}</h1>
+        <h5 style="margin-left: 20px;">{{$newses->news_type}}</h5>
+        <h1 style="color: #CE367F;margin-left: 20px;">{{$newses->news_title}}</h1>
         <br><br>
       </div>
       <div class="col-sm-4">
@@ -30,7 +31,7 @@ $arrayIndex=$id-1;
 <div style="margin-top: -60px;" class="container text-right">
   <div class="row">
       <div class="col-sm-12">
-      <i style="color: #666666" class="fa fa-calendar" aria-hidden="true"></i>&nbsp;News Date: {{$result_news[$arrayIndex]->news_date}}</i>
+      <i style="color: #666666" class="fa fa-calendar" aria-hidden="true"></i>&nbsp;News Date: {{$newses->news_date}}</i>
       </div>
   </div>
 </div>
@@ -78,7 +79,7 @@ $arrayIndex=$id-1;
       <div class="col-sm-12">
         <br>
         <h4 style="">About The Survey</h4>
-        <p style="color: #666666;">{{$result_news[$arrayIndex]->news_details}}</p>
+        <p style="color: #666666;">{{$newses->news_details}}</p>
         <br>
         
       </div>
@@ -118,7 +119,8 @@ for($i=0;$i<4;$i++){
 
     </div>
   </div> -->
-
+@endif
+@endforeach
 
 <div class="container-fluid seeTrending">
   <h6 class=" text-center">NEWS</h6>
@@ -148,6 +150,7 @@ for($i=0;$i<4;$i++){
     </div>
   </div>
 </div>
+
 
 
 @endsection
