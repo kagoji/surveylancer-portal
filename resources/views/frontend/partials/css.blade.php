@@ -1,5 +1,6 @@
 <link href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' rel='stylesheet'>
 <link rel="stylesheet" href="{{asset('frontend/css/main_css.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/css/SolaimanLipi/stylesheet.css')}}">
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/tiny-slider.css">
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
@@ -11,16 +12,77 @@
   /*   ====================================        surveyCatagory            ==================================   */
   body {
     background: #F8F2F3;
+    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+    font-size: 16px;
+    line-height: 24px;
   }
 
   @media (min-width: 1650px) {
-    .container {
+    /* .container {
       max-width: 1630px;
-    }
+    } */
   }
+
+  .clientLogoWrap {
+    margin-bottom: 70px;
+  }
+
+  .surveyNwesSliderWrap .SurveyResultSlider {}
+
+  .surveyNwesSliderWrap .sliderSingleItem {
+    transition: all 0.5s;
+  }
+
+  .surveyNwesSliderWrap .sliderSingleItem:hover {
+    transform: translateY(-10px);
+  }
+
+  .surveyNwesSliderWrap .sliderSingleItemInner {
+    outline: none;
+  }
+
+  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem {
+    box-shadow: none;
+  }
+
+  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderImg {}
+
+  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderImg img {
+    border-radius: 10px;
+  }
+
+  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderText {
+    padding: 0;
+  }
+
+  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderText .catName {
+    color: #CE367F;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderText .catName .date {
+    color: #8A8A8E;
+  }
+
+  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderText .catMainTitle {
+    color: #363062;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    max-height: 50px;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
 
   .surveyMapWrap {
     position: relative;
+    padding: 10px 0;
   }
 
   .surveyMapWrap:before {
@@ -28,19 +90,20 @@
     content: "";
     top: 0;
     left: 0;
-    width: 69%;
+    width: 65%;
     border-radius: 0 40px 40px 0;
     height: 100%;
     background: #fff;
   }
 
   .bnMapImg {
-    margin-left: -70px;
+    margin-left: -60px;
     margin-bottom: -90px;
+    margin-right: -80px;
   }
 
   .regClientWrap {
-    padding: 50px 0 70px;
+    padding: 50px 0;
   }
 
   .regClientWrap .row {
@@ -70,6 +133,8 @@
 
   .regClientWrap .regBtnGlob:hover {
     background: #140d4a;
+    box-shadow: 0px 15px 50px 0px rgb(20 13 74 / 0.4);
+    transform: translateY(-3px);
   }
 
   .regClientWrap .regBtnGlob img {
@@ -83,6 +148,9 @@
     width: 100%;
   }
 
+  .footerContactBox .input-group input {
+    border: none
+  }
 
   .regclientBtn .shapeLt {
     position: absolute;
@@ -214,7 +282,8 @@
   }
 
   .regClientWrap .regBtnGlob.regfreeLanBtn:hover {
-    background: #9a1354;
+    /* background: #9a1354; */
+    box-shadow: 0px 15px 50px 0px rgb(154 19 84 / 0.4);
   }
 
   .regClientWrap .regBtnGlob.regfreeLanBtn img {
@@ -375,20 +444,28 @@
 
   .BestsecTitle {
     color: #707070;
-    font-size: 48px;
-    line-height: 65px;
+    font-size: 34px;
+    line-height: 48px;
     font-family: 'Nunito', sans-serif;
     font-weight: 700;
     margin-bottom: 30px;
   }
 
   .innerDiv {
-    padding: 40px 80px 10px 0;
+    padding: 30px 40px 10px 0;
   }
 
   .innerDiv .progress {
     margin-bottom: 30px !important;
   }
+
+
+  .innerDiv .BestsecSubTitle {
+    color: #FFB925;
+    margin-bottom: 0;
+  }
+
+  .innerDiv .BestsecTitle {}
 
   .SurveyCategoryItemSlider .slick-arrow {
     transition: all 0.5s;
@@ -562,7 +639,7 @@
   }
 
   .ourFeatureItem h5 {
-    font-size: 20px;
+    font-size: 18px;
     color: #5c5974;
     font-weight: 700;
   }
@@ -592,6 +669,7 @@
     font-size: 14px;
     font-weight: 600;
     color: #CE367F;
+    text-align: left;
   }
 
 
@@ -610,6 +688,7 @@
   .ourFeatureItem_2:hover {
     transform: translateY(-5px);
     box-shadow: 0px 20px 50px 0px rgba(0, 0, 0, 0.2);
+    background: #fff;
   }
 
   .ourFeatureItem_2 h5 {
@@ -642,7 +721,7 @@
     margin-bottom: 0;
     font-size: 14px;
     font-weight: 600;
-    color: #CE367F;
+    color: #1f1c3a78;
   }
 
   .surveyCatagory {}
@@ -656,17 +735,44 @@
   }
 
   .coll2Action {
-    max-width: 670px;
+    max-width: 500px;
     width: 100%;
   }
 
-  .coll2Action p {
-    font-size: 20px;
-    font-family: 'Rubik', sans-serif;
-    line-height: 36px;
+  .coll2Action .callPara {
+    text-align: left;
   }
 
-  .coll2Action .mstt {
+  .coll2Action .callPara b {
+    font-weight: 500;
+  }
+
+  .coll2Action a {
+    margin-top: 20px;
+    display: inline-block;
+    border: 2px solid #CE367F;
+    border-radius: 6px;
+    padding: 7px 20px;
+    font-size: 14px;
+    color: #363062;
+    background: transparent;
+    text-decoration: none;
+    transition: all 0.5s;
+  }
+
+  .coll2Action a:hover {
+    background: #CE367F;
+    color: #fff;
+  }
+
+  .coll2Action p {
+    font-size: 16px;
+    font-family: 'Rubik', sans-serif;
+    line-height: 30px;
+  }
+
+  .coll2Action .mstt,
+  .mstt {
     font-family: 'Nunito', sans-serif;
     font-size: 16px;
     line-height: 22px;
@@ -674,6 +780,14 @@
     color: #5C5974;
   }
 
+  .coll2Action .mst {
+    color: #CE367F;
+    text-align: left;
+    margin-left: 0;
+    margin-bottom: 30px;
+  }
+
+  .mst,
   .coll2Action .mst {
     font-family: 'Nunito', sans-serif;
     font-size: 32px;
@@ -701,7 +815,7 @@
     box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.1);
     margin-bottom: 30px;
     border-radius: 20px;
-    padding: 20px 30px 40px;
+    padding: 20px 30px 15px;
     text-decoration: none;
     overflow: hidden;
     transition: all 0.5s;
@@ -718,25 +832,25 @@
   .surveyCatagoryItem .itemInner:after {
     position: absolute;
     content: "";
-    bottom: -15px;
-    left: -15px;
-    width: 33px;
-    height: 33px;
+    bottom: -10px;
+    left: -10px;
+    width: 35px;
+    height: 35px;
     background: #CE367F;
     border-radius: 50%;
-    opacity: .3;
+    opacity: .25;
   }
 
   .catShapeRb {
     position: absolute;
     content: "";
-    bottom: -30px;
-    right: -30px;
+    bottom: -20px;
+    right: -20px;
     width: 65px;
     height: 65px;
     background: #CE367F;
     border-radius: 50%;
-    opacity: .3;
+    opacity: .25;
   }
 
   .catShapeRt {
@@ -761,19 +875,18 @@
     height: 65px;
     background: #FFB925;
     border-radius: 50%;
-    opacity: .3;
+    opacity: .15;
   }
 
   .catShapeLt:after {
     position: absolute;
-    content: "";
+    /* content: ""; */
     left: 35px;
     bottom: -30px;
     width: 15px;
     height: 15px;
     background: #FFB925;
     border-radius: 50%;
-    opacity: .3;
   }
 
 
@@ -784,12 +897,12 @@
   .surveyCatagoryItem .itemInner .surveyCatIcon .icon {
     position: relative;
     padding: 0 0 15px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
   }
 
   .surveyCatagoryItem .itemInner .surveyCatIcon .icon:before {
     position: absolute;
-    bottom: 0;
+    bottom: 2px;
     left: 0;
     content: "";
     width: 100%;
@@ -801,6 +914,7 @@
   .surveyCatagoryItem .itemInner .surveyCatIcon .icon img {
     max-width: 65px;
     width: 100%;
+    margin-bottom: 10px;
   }
 
   .surveyCatagoryItem .itemInner .surveyCatIcon .surveyCatTitle {
@@ -835,6 +949,69 @@
     font-size: 30px;
   }
 
+  .mostTrendingWrap {}
+
+  .mostTrendingSingleItem {
+    transition: all 0.5s;
+  }
+
+  .mostTrendingSingleItem:hover {
+    transform: translateY(-10px);
+  }
+
+  .mostTrendingWrap .mostTrendingSingleItemInner {
+    text-decoration: none;
+    outline: none;
+  }
+
+  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem {
+    box-shadow: none;
+    padding-bottom: 0;
+  }
+
+  .ourFeaturesWrap {
+    background: #fff;
+    padding: 60px 0 10px;
+    margin-bottom: 60px;
+  }
+
+  .ourFeaturesWrap .secMarginBottom {
+    margin-bottom: 30px;
+  }
+
+  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .slideImgIn {}
+
+  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .slideImgIn img {
+    border-radius: 10px;
+  }
+
+  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .sliderText {
+    padding: 0;
+  }
+
+  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .sliderText h4 {
+    color: #363062;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    max-height: 50px;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .sliderText p {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 22px;
+    color: #363062;
+  }
+
+  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .sliderText p .start {
+    margin-right: 20px;
+  }
 
   /*  ==========================       rewardsContent       =====================  */
   .rewardsContent {
@@ -1416,7 +1593,11 @@
     cursor: pointer;
   }
 
-  .ourClientSliderWrap .sliderItem .sliderText {}
+  .ourClientSliderWrap .sliderItem .sliderText {
+    max-width: 750px;
+    width: 100%;
+    margin: 0 auto;
+  }
 
   .ourClientSliderWrap .sliderItem .sliderText p {
     font-size: 18px;
@@ -2040,6 +2221,12 @@
     }
   }
 
+  @media (max-width: 1550px) {
+    .surveyMapWrap:before {
+      width: 70%;
+    }
+  }
+
   @media (max-width: 767px) {
     .carousel-item .carousel-cap .btn {
       width: 170px;
@@ -2075,8 +2262,8 @@
     }
 
     .BestsecTitle {
-      font-size: 34px;
-      line-height: 40px;
+      font-size: 30px;
+      line-height: 36px;
     }
 
     .ourFeatures_2 h4 {
@@ -2121,5 +2308,53 @@
     .bannerWrap .bannerInner .bannerContent {
       padding: 60px 0;
     }
+
+    .bnMapImg {
+      margin-left: 0;
+      margin-bottom: 0;
+      margin-right: 0;
+    }
+
+    .surveyMapWrap:before {
+      width: 100%;
+      border-radius: 0;
+    }
+
+    .surveyMapWrap {
+      padding: 30px 0;
+      margin-bottom: 30px;
+    }
+
+    .mst,
+    .coll2Action .mst {
+      font-size: 26px;
+      line-height: 34px;
+      margin-bottom: 30px;
+    }
+
+    .secMarginBottom {
+      margin-bottom: 30px;
+    }
+
+    .call2ActionWrap {
+      margin-bottom: 30px;
+    }
+
+    .coll2Action {
+      margin-bottom: 50px;
+    }
+
+    .rorevMb {
+      flex-direction: column-reverse;
+    }
+
+    .clientLogoWrap {
+      margin-bottom: 50px;
+    }
+
+    .clientLogo {
+      margin-bottom: 30px;
+    }
+
   }
 </style>
