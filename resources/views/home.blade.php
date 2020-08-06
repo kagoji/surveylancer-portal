@@ -103,7 +103,6 @@
           <h2><strong style="color: #CE367F;">&nbsp;&nbsp;900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
         </div>
         <p>More than 900 active surveyors are participating in various categories of surveys everyday.</p>
-        <p>&nbsp;</p>
       </div>
     </div>
     <div class="col-md-4 col-sm-6 col-12">
