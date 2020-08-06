@@ -3,7 +3,7 @@
     <div class="row">
       <div class="col-12">
         <nav id="mainNavbar" class="navbar navbar-dark navbar-expand-md">
-          <a href="{{route('home')}}" class="navbar-brand"><img class="nav navbar-nav" src="{{asset('frontend/image/7.SurveyLancerLogo.png')}}"></a>
+          <a href="{{route('home')}}" class="navbar-brand"><img class="nav navbar-nav" src="{{asset('frontend/image/SurveyLancerLogo.png')}}"></a>
           <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
           </button>
@@ -69,7 +69,7 @@
               @endif
 
               @if(Session::get('hasLogin')== 'Yes')
-              <li class="nav-item" > <a href="{{route('surveyer_logout')}}" class="loginBtn nav-lin"><button type="button" class="btn btn-warning"><span style="font-size: 12px;" class="{{ Request::is('surveyer_logout') ? 'menus_itm_highlight' : '' }}">LOG OUT</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+              <li class="nav-item" > <a href="{{route('surveyer_logout')}}" class="loginBtn nav-lin"><button type="button" class="btn btn-warning"><span style="font-size: 12px;" class="{{ Request::is('surveyer_logout') ? 'menus_itm_highlight' : '' }}">LOG OUT</span></button></a></li>
               @endif
 
 

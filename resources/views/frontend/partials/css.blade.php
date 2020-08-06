@@ -17,6 +17,11 @@
     line-height: 24px;
   }
 
+  a:hover {
+    color: initial;
+    text-decoration: initial;
+  }
+
   @media (min-width: 1650px) {
     /* .container {
       max-width: 1630px;
@@ -29,40 +34,74 @@
     transition: all 0.5s;
   }
 
-  .surveyNwesSliderWrap .sliderSingleItem:hover {
+  .SurveyCategoryItemContentSliderItem {
+    padding-top: 20px;
+  }
+
+  .SurveyCategoryItemContentSliderItem .sliderSingleItemInner {
+    margin-bottom: 70px;
+  }
+
+
+  .sliderSingleItemInner {
+    display: inline-block;
+    transition: all 0.5s;
+    outline: none;
+    text-decoration: none;
+    color: #000000;
+  }
+
+  .sliderSingleItemInner:hover {
     transform: translateY(-10px);
   }
 
-  .surveyNwesSliderWrap .sliderSingleItemInner {
-    outline: none;
-  }
-
-  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem {
+  .sliderSingleItemInner .sliderItem {
     box-shadow: none;
   }
 
-  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderImg {}
-
-  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderImg img {
-    border-radius: 10px;
+  .sliderSingleItemInner .sliderItem .sliderImg {
+    position: relative;
   }
 
-  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderText {
+  .sliderSingleItemInner .sliderItem .sliderImg:before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgb(0 0 0 / 30%);
+    z-index: 1;
+    border-radius: 10px;
+    opacity: 0;
+    transition: all 0.5s;
+  }
+
+  .sliderSingleItemInner:hover .sliderItem .sliderImg:before {
+    opacity: 1;
+  }
+
+  .sliderSingleItemInner .sliderItem .sliderImg img {
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+
+  .sliderSingleItemInner .sliderItem .sliderText {
     padding: 0;
   }
 
-  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderText .catName {
+  .sliderSingleItemInner .sliderItem .sliderText .catName {
     color: #CE367F;
     font-weight: 600;
     font-size: 16px;
     line-height: 22px;
   }
 
-  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderText .catName .date {
+  .sliderSingleItemInner .sliderItem .sliderText .catName .date {
     color: #8A8A8E;
   }
 
-  .surveyNwesSliderWrap .sliderSingleItemInner .sliderItem .sliderText .catMainTitle {
+  .sliderSingleItemInner .sliderItem .sliderText .catMainTitle {
     color: #363062;
     font-size: 20px;
     line-height: 26px;
@@ -318,7 +357,7 @@
   }
 
   .carousel-item .carousel-cap small {
-    font-family: 'Nunito', sans-serif;
+
     text-transform: uppercase;
     font-weight: 600;
   }
@@ -342,6 +381,8 @@
 
   .mainHeader #mainNavbar {
     align-items: center;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .mainHeader #mainNavbar .navbar-brand {}
@@ -420,6 +461,7 @@
     line-height: 36px;
     color: #616161;
     font-family: 'Rubik', sans-serif;
+    font-weight: 400;
   }
 
   .SurveyCategoryWrap {
@@ -442,7 +484,7 @@
     color: #707070;
     font-size: 34px;
     line-height: 48px;
-    font-family: 'Nunito', sans-serif;
+
     font-weight: 700;
     margin-bottom: 30px;
   }
@@ -515,7 +557,7 @@
     color: #212121;
     font-size: 20px;
     text-align: center;
-    padding: 5px 5px;
+    padding: 10px 5px;
     border-radius: 12px;
     cursor: pointer;
   }
@@ -551,21 +593,21 @@
   .surCatSingleItem .sliderItem .sliderText {}
 
   .surCatSingleItem .sliderItem .sliderText h5 {
-    font-family: 'Nunito', sans-serif;
+
     font-size: 16px;
     text-transform: uppercase;
     font-weight: 600;
   }
 
   .surCatSingleItem .sliderItem .sliderText h4 {
-    font-family: 'Nunito', sans-serif;
+
     font-size: 20px;
     color: #212121;
     font-weight: 700;
   }
 
   .surCatSingleItem .sliderItem .sliderText p {
-    font-family: 'Nunito', sans-serif;
+
     font-size: 16px;
     color: #7A7A7A;
     font-weight: 700;
@@ -769,7 +811,7 @@
 
   .coll2Action .mstt,
   .mstt {
-    font-family: 'Nunito', sans-serif;
+
     font-size: 16px;
     line-height: 22px;
     font-weight: 600;
@@ -785,7 +827,7 @@
 
   .mst,
   .coll2Action .mst {
-    font-family: 'Nunito', sans-serif;
+
     font-size: 32px;
     line-height: 40px;
     font-weight: 700;
@@ -798,9 +840,7 @@
 
   .surveyCatagory .survayTop h6 {}
 
-  .surveyCatagory .survayTop h3 {
-    font-family: 'Nunito', sans-serif;
-  }
+  .surveyCatagory .survayTop h3 {}
 
   .surveyCatagoryItem {}
 
@@ -1165,7 +1205,7 @@
     height: 250px;
     border-radius: 50%;
     border: 1px solid;
-    margin: 0 auto 50px;
+    margin: 0 auto 20px;
     position: relative;
   }
 
@@ -1233,17 +1273,17 @@
     margin-bottom: 20px;
   }
 
-  .progileInfo .userInfoTab {
+  .userInfoTab {
     display: block;
   }
 
-  .progileInfo .userInfoTab .nav {
+  .userInfoTab .nav {
     display: block;
   }
 
-  .progileInfo .userInfoTab .nav .nav-item {}
+  .userInfoTab .nav .nav-item {}
 
-  .progileInfo .userInfoTab .nav .nav-item .nav-link {
+  .userInfoTab .nav .nav-item .nav-link {
     background: transparent;
     color: #5c5974;
     font-size: 18px;
@@ -1251,16 +1291,16 @@
     display: inline-block;
   }
 
-  .progileInfo .userInfoTab .nav .nav-item .nav-link i {
+  .userInfoTab .nav .nav-item .nav-link i {
     margin-right: 20px;
     color: #aaa7c4;
   }
 
-  .progileInfo .userInfoTab .nav .nav-item .nav-link.active {
+  .userInfoTab .nav .nav-item .nav-link.active {
     color: #CE367F;
   }
 
-  .progileInfo .userInfoTab .nav .nav-item .nav-link.active i {
+  .userInfoTab .nav .nav-item .nav-link.active i {
     color: #CE367F;
   }
 
@@ -1388,7 +1428,7 @@
 
   .bannerWrap .bannerInner .bannerContent {
     text-align: center;
-    
+
   }
 
   .bannerWrap .bannerInner .bannerContent .bannerTitle {
@@ -1669,13 +1709,9 @@
   .SurveyResultSliderWrap .sliderItem {
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0px 0px 50px 0px rgba(0, 0, 0, 0.3);
+    /* box-shadow: 0px 0px 50px 0px rgba(0, 0, 0, 0.3); */
     margin: 50px 0;
     padding-bottom: 20px;
-  }
-
-  .SurveyResultSliderWrap .sliderItem .sliderText {
-    padding: 0 20px;
   }
 
   .sliderText p {
@@ -1717,7 +1753,7 @@
   .bannerTitle {
     font-size: 48px;
     line-height: 56px;
-    font-family: 'Nunito', sans-serif;
+
     font-weight: 600;
   }
 
@@ -1866,6 +1902,7 @@
     color: #fff;
     padding-left: 10px;
   }
+
   .links li a:hover:before {
     left: 0;
     opacity: 1;
@@ -2225,7 +2262,9 @@
     color: #CE367F;
   }
 
-  /* custom */
+  /*=============================================================================
+                                      custom
+  =============================================================================*/
 
 
   .surveyCatagory.secMarginBottom {
@@ -2250,6 +2289,100 @@
   .clientLogoWrap {
     padding: 50px 0;
   }
+
+  .aboutPageTopImgWrap {
+    margin-bottom: 50px;
+  }
+
+  .abtTopContent {
+    padding-top: 30px;
+  }
+
+  .abtTopPara {
+    color: #FFB925;
+  }
+
+  .abtTitle {
+    margin-bottom: 25px;
+  }
+
+  .abtPara {
+    max-width: 420px;
+    width: 100%;
+    margin-bottom: 45px;
+  }
+
+  .num1SurSite {
+    border-left: 10px solid #CE367F;
+    background-color: #ffffff;
+    padding: 20px 20px 20px 50px;
+    position: relative;
+  }
+
+  .num1SurSite .comma {
+    position: absolute;
+    top: -20px;
+    right: 25px;
+  }
+
+  .num1SurSite h4 {
+    color: #5C5974;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 48px;
+  }
+
+  .ourStrategyWrap {
+    background: #fff;
+    padding: 60px 0;
+  }
+
+  .ourStrategyContent {}
+
+  .ourStrategyContent .mst {
+    margin-bottom: 20px;
+  }
+
+  .ourStrategyContent .ourStrategyPara {
+    margin-bottom: 35px;
+  }
+
+  .ourStrategyContent .ourStrategyProgressWrap {}
+
+  .ourStrategyContent .progressItem {}
+
+  .picsaveBtn {
+    margin-bottom: 30px;
+  }
+
+  .picsaveBtn .btn {
+    background-color: #CE367F;
+    color: #ffffff;
+    height: 35px;
+  }
+
+  .updateBtn {
+    padding-top: 30px;
+  }
+
+  .updateBtn .btn {
+    background-color: #CE367F;
+    border: 2px solid #CE367F;
+    color: #ffffff;
+    height: 45px;
+    padding: 0 25px;
+    transition: all 0.5s;
+  }
+
+  .updateBtn .btn:hover {
+    background: transparent;
+    color: #CE367F;
+
+  }
+
+  /*=============================================================================
+                                      custom
+  =============================================================================*/
 
 
   @media (max-width: 1650px) {

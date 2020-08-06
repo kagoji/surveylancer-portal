@@ -4,79 +4,79 @@
 <!-- Page Content -->
 
 @php
-    
-    if(Session::get('user_role')=='surveyer'){
-        $profile_image=$profileData->surveyer_profile_image;
-        $profile_name=$profileData->surveyer_name;
-        $profile_mobile=$profileData->surveyer_mobile;
-        $profile_gender=$profileData->participate_gender;
-        $profile_age=$profileData->participate_age;
-        $profile_religion=$profileData->participate_religion;
-        $profile_occupation=$profileData->participate_occupation;
-        $profile_email=$profileData->surveyer_email;
-        $profile_district=$profileData->surveyer_district;
-        $profile_nid=$profileData->surveyer_nid;
-        $profile_post_code=$profileData->surveyer_post_code;
-        $profile_address=$profileData->surveyer_address;
-        $profile_zone=$profileData->surveyer_zone;
 
-    }    
-    if(Session::get('user_role')=='participate'){
-        $profile_image=$profileData->participate_profile_image;
-        $profile_name=$profileData->participate_name;
-        $profile_mobile=$profileData->participate_mobile;
-        $profile_gender=$profileData->participate_gender;
-        $profile_age=$profileData->participate_age;
-        $profile_religion=$profileData->participate_religion;
-        $profile_occupation=$profileData->participate_occupation;
-        $profile_email=$profileData->participate_email;
-        $profile_district=$profileData->participate_district;
-        $profile_nid=$profileData->participate_nid;
-        $profile_post_code=$profileData->participate_post_code;
-        $profile_address=$profileData->participate_address;
-        $profile_zone=$profileData->participate_zone;
-    }
- 
+if(Session::get('user_role')=='surveyer'){
+$profile_image=$profileData->surveyer_profile_image;
+$profile_name=$profileData->surveyer_name;
+$profile_mobile=$profileData->surveyer_mobile;
+$profile_gender=$profileData->participate_gender;
+$profile_age=$profileData->participate_age;
+$profile_religion=$profileData->participate_religion;
+$profile_occupation=$profileData->participate_occupation;
+$profile_email=$profileData->surveyer_email;
+$profile_district=$profileData->surveyer_district;
+$profile_nid=$profileData->surveyer_nid;
+$profile_post_code=$profileData->surveyer_post_code;
+$profile_address=$profileData->surveyer_address;
+$profile_zone=$profileData->surveyer_zone;
 
-            if($profile_image) $point1=7;else{$point1=0;}
-            if($profile_name) $point2=10;else{$point2=0;}
-            if($profile_mobile) $point3=10;else{$point3=0;}
-            if($profile_gender) $point4=7;else{$point4=0;}
-            if($profile_age) $point5=7;else{$point5=0;}
-            if($profile_religion) $point6=7;else{$point6=0;}
-            if($profile_occupation) $point7=7;else{$point7=0;}
-            if($profile_email) $point8=10;else{$point8=0;}
-            if($profile_district) $point9=7;else{$point9=0;}
-            if($profile_nid) $point10=7;else{$point10=0;}
-            if($profile_post_code) $point11=7;else{$point11=0;}
-            if($profile_address) $point12=7;else{$point12=0;}
-            if($profile_zone) $point13=7;else{$point13=0;}
+}
+if(Session::get('user_role')=='participate'){
+$profile_image=$profileData->participate_profile_image;
+$profile_name=$profileData->participate_name;
+$profile_mobile=$profileData->participate_mobile;
+$profile_gender=$profileData->participate_gender;
+$profile_age=$profileData->participate_age;
+$profile_religion=$profileData->participate_religion;
+$profile_occupation=$profileData->participate_occupation;
+$profile_email=$profileData->participate_email;
+$profile_district=$profileData->participate_district;
+$profile_nid=$profileData->participate_nid;
+$profile_post_code=$profileData->participate_post_code;
+$profile_address=$profileData->participate_address;
+$profile_zone=$profileData->participate_zone;
+}
 
-            $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$point9+$point10+$point11+$point12+$point13;
+
+if($profile_image) $point1=7;else{$point1=0;}
+if($profile_name) $point2=10;else{$point2=0;}
+if($profile_mobile) $point3=10;else{$point3=0;}
+if($profile_gender) $point4=7;else{$point4=0;}
+if($profile_age) $point5=7;else{$point5=0;}
+if($profile_religion) $point6=7;else{$point6=0;}
+if($profile_occupation) $point7=7;else{$point7=0;}
+if($profile_email) $point8=10;else{$point8=0;}
+if($profile_district) $point9=7;else{$point9=0;}
+if($profile_nid) $point10=7;else{$point10=0;}
+if($profile_post_code) $point11=7;else{$point11=0;}
+if($profile_address) $point12=7;else{$point12=0;}
+if($profile_zone) $point13=7;else{$point13=0;}
+
+$totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$point9+$point10+$point11+$point12+$point13;
 @endphp
 
 
 <!-- ////////////MODAL////////////// -->
 
-  <div class="modal fade myModal" id="myModal" role="dialog">
+<div class="modal fade myModal" id="myModal" role="dialog">
     <div class="modal-dialog">
-    
-      <!-- Modal content-->
-      <div class="modal-content">
-        <div style="background-color: #CE367F;color: #ffffff;" class="modal-header align-items-center">
-          <button type="button" class="close " data-dismiss="modal">&times;</button>
-          <h4 class="modal-title">History Details</h4>
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div style="background-color: #CE367F;color: #ffffff;" class="modal-header align-items-center">
+                <button type="button" class="close " data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">History Details</h4>
+            </div>
+            <div class="modal-body">
+                <div class="show_table"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
         </div>
-        <div class="modal-body">
-          <div class="show_table"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-        </div>
-      </div>
-      
+
     </div>
-  </div>
+</div>
 <!-- ////////////MODAL////////////// -->
 
 
@@ -88,84 +88,90 @@
                 <div class="progileInfo">
                     <div class="profileImg">
 
-                    <form class="form-horizontal" role="form" method="POST" action="{{ url('profileImageUpdate') }}" enctype="multipart/form-data">
-                                            {{ csrf_field() }}
-                        <div class="imgBox">
-                            @if($profile_image)
-                            <img src="{{ $profile_image }}" alt="img">
-                            @endif
-                            @if(!$profile_image)
-                            <img src="{{asset('frontend/image/plain-white-background.jpg')}}" alt="img">
-                            @endif
-                            <label for="uploadImg" class="uploadImg">
-                                <i id="file" class="fa fa-camera"></i>
-                                <!-- <input type="file" id="uploadImg" name="surveyer_image"> -->
+                        <form class="form-horizontal" role="form" method="POST" action="{{ url('profileImageUpdate') }}" enctype="multipart/form-data">
+                            {{ csrf_field() }}
+                            <div class="imgBox">
+                                @if($profile_image)
+                                <img src="{{ $profile_image }}" alt="img">
+                                @endif
+                                @if(!$profile_image)
+                                <img src="{{asset('frontend/image/plain-white-background.jpg')}}" alt="img">
+                                @endif
+                                <label for="uploadImg" class="uploadImg">
+                                    <i id="file" class="fa fa-camera"></i>
+                                    <!-- <input type="file" id="uploadImg" name="surveyer_image"> -->
 
 
 
 
-                        <div id="hide"></div>
-                        <input type="file" name="surveyer_image" required=""></input>
-                        <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
-                        <script type="text/javascript">
-                        var wrapper = $('<div/>').css({height:0,width:0,'overflow':'hidden'});
-                        var fileInput = $(':file').wrap(wrapper);
+                                    <div id="hide"></div>
+                                    <input type="file" name="surveyer_image" required=""></input>
+                                    <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
+                                    <script type="text/javascript">
+                                        var wrapper = $('<div/>').css({
+                                            height: 0,
+                                            width: 0,
+                                            'overflow': 'hidden'
+                                        });
+                                        var fileInput = $(':file').wrap(wrapper);
 
-                        fileInput.change(function(){
-                            $this = $(this);
-                            $('#hide').text($this.val());
-                        })
+                                        fileInput.change(function() {
+                                            $this = $(this);
+                                            $('#hide').text($this.val());
+                                        })
 
-                        $('#file').click(function(){
-                            fileInput.click();
-                        }).show();
-                        </script>
-
-
-
-                            </label>
+                                        $('#file').click(function() {
+                                            fileInput.click();
+                                        }).show();
+                                    </script>
 
 
-              <input type="hidden" name="surveyer_mobile" value="{{Session::get('user_mobile')}}">
-              <input type="hidden" name="surveyer_type" value="{{Session::get('user_role')}}">
 
+                                </label>
+
+                                <input type="hidden" name="surveyer_mobile" value="{{Session::get('user_mobile')}}">
+                                <input type="hidden" name="surveyer_type" value="{{Session::get('user_role')}}">
+
+
+                            </div>
                             <!-- <br>  </p> -->
-<button type="submit" name="" style="background-color: #CE367F;color: #ffffff;height: 35px;" class="btn  form-control">Edit Photo</button>
+                            <div class="picsaveBtn text-center">
+                                <button type="submit" name="" class="btn">Save Photo</button>
+                            </div>
 
 
-                        </div>
-                    </form>
+                        </form>
                     </div>
                     <h3 class="userName">{{ $profile_name }}</h3>
                     <p class="phone">{{ $profile_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
-                    <div class="progress">
-                        <div class="progress-bar bg-info" role="progressbar" style="width: @php echo $totalPoint @endphp%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                    <p class="proComplete">Profile Complete @php echo $totalPoint @endphp %</p>
-                    <div class="userInfoTab">
-                        <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="far fa-user-circle"></i> Profile</a>
-                            </li>
-                             @php
+                        <div class="progress">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: @php echo $totalPoint @endphp%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <p class="proComplete">Profile Complete @php echo $totalPoint @endphp %</p>
+                        <div class="userInfoTab">
+                            <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="far fa-user-circle"></i> Profile</a>
+                                </li>
+                                @php
                                 if(Session::get('user_role')=='surveyer'){
-                            @endphp
+                                @endphp
 
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="pills-history-tab" data-toggle="pill" href="#pills-history" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-history"></i> History-ToDo</a>
-                            </li>
-                            @php
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-history-tab" data-toggle="pill" href="#pills-history" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-history"></i> History-ToDo</a>
+                                </li>
+                                @php
                                 }
-                            @endphp
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> History</a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="pills-notification-tab" data-toggle="pill" href="#pills-notification" role="tab" aria-controls="pills-contact" aria-selected="false"><i class="fas fa-bell"></i> Notification</a>
-                            </li>
-                        </ul>
-                    </div>
+                                @endphp
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> History</a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-notification-tab" data-toggle="pill" href="#pills-notification" role="tab" aria-controls="pills-contact" aria-selected="false"><i class="fas fa-bell"></i> Notification</a>
+                                </li>
+                            </ul>
+                        </div>
                 </div>
             </div>
             <div class="col-md-8 col-sm-12 col-12">
@@ -174,299 +180,300 @@
                         <div class="tab-content" id="pills-tabContent">
                             <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
                                 <form class="form-horizontal" role="form" method="POST" action="{{ url('profileUpdate') }}">
-                                            {{ csrf_field() }}
-                                <div class="historyTabContent">
-                                    <div class="userTabInfo">
-                                        <div class="infoTab">
-                                            <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                                                <li class="nav-item" role="presentation">
-                                                    <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pillshome" role="tab" aria-controls="pills-home" aria-selected="true">
-                                                        <div class="item">
-                                                            <p>Basic info</p>
-                                                            <div class="icon">
-                                                                <i class="fas fa-user-edit"></i>
+                                    {{ csrf_field() }}
+                                    <div class="historyTabContent">
+                                        <div class="userTabInfo">
+                                            <div class="infoTab">
+                                                <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                                                    <li class="nav-item" role="presentation">
+                                                        <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pillshome" role="tab" aria-controls="pills-home" aria-selected="true">
+                                                            <div class="item">
+                                                                <p>Basic info</p>
+                                                                <div class="icon">
+                                                                    <i class="fas fa-user-edit"></i>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </a>
-                                                </li>
-                                                <li class="nav-item" role="presentation">
-                                                    <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pillsrofile" role="tab" aria-controls="pills-profile" aria-selected="false">
-                                                        <div class="item">
-                                                            <p>Contact info</p>
-                                                            <div class="icon">
-                                                                <i class="fas fa-phone-volume"></i>
+                                                        </a>
+                                                    </li>
+                                                    <li class="nav-item" role="presentation">
+                                                        <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pillsrofile" role="tab" aria-controls="pills-profile" aria-selected="false">
+                                                            <div class="item">
+                                                                <p>Contact info</p>
+                                                                <div class="icon">
+                                                                    <i class="fas fa-phone-volume"></i>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </a>
-                                                </li>
-                                                <li class="nav-item" role="presentation">
-                                                    <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pillsontact" role="tab" aria-controls="pills-contact" aria-selected="false">
-                                                        <div class="item">
-                                                            <p>Education</p>
-                                                            <div class="icon">
-                                                                <i class="fas fa-graduation-cap"></i>
+                                                        </a>
+                                                    </li>
+                                                    <li class="nav-item" role="presentation">
+                                                        <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pillsontact" role="tab" aria-controls="pills-contact" aria-selected="false">
+                                                            <div class="item">
+                                                                <p>Education</p>
+                                                                <div class="icon">
+                                                                    <i class="fas fa-graduation-cap"></i>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </a>
-                                                </li>
-                                                <li class="nav-item" role="presentation">
-                                                    <a class="nav-link" id="pills-work-tab" data-toggle="pill" href="#pillswork" role="tab" aria-controls="pills-contact" aria-selected="false">
-                                                        <div class="item">
-                                                            <p>Work</p>
-                                                            <div class="icon">
-                                                                <i class="fas fa-briefcase"></i>
+                                                        </a>
+                                                    </li>
+                                                    <li class="nav-item" role="presentation">
+                                                        <a class="nav-link" id="pills-work-tab" data-toggle="pill" href="#pillswork" role="tab" aria-controls="pills-contact" aria-selected="false">
+                                                            <div class="item">
+                                                                <p>Work</p>
+                                                                <div class="icon">
+                                                                    <i class="fas fa-briefcase"></i>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </a>
-                                                </li>
-                                                <li class="nav-item" role="presentation">
-                                                    <a class="nav-link" id="pills-family-tab" data-toggle="pill" href="#pillsfamily" role="tab" aria-controls="pills-contact" aria-selected="false">
-                                                        <div class="item">
-                                                            <p>Family</p>
-                                                            <div class="icon">
-                                                                <i class="fas fa-users"></i>
+                                                        </a>
+                                                    </li>
+                                                    <li class="nav-item" role="presentation">
+                                                        <a class="nav-link" id="pills-family-tab" data-toggle="pill" href="#pillsfamily" role="tab" aria-controls="pills-contact" aria-selected="false">
+                                                            <div class="item">
+                                                                <p>Family</p>
+                                                                <div class="icon">
+                                                                    <i class="fas fa-users"></i>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="historyInfoContent">
-                                            <div class="tab-content" id="pills-tabContent">
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="historyInfoContent">
+                                                <div class="tab-content" id="pills-tabContent">
 
-                                            <input type="hidden" name="surveyer_type" value="{{Session::get('user_role')}}">
+                                                    <input type="hidden" name="surveyer_type" value="{{Session::get('user_role')}}">
 
-                                                <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
-                                                    <div class="row">
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Name
-                                                                </div>
-                                                                <!-- aita nicher class form-control userInput -->
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ $profile_name }}"> 
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Gender
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}"> 
+                                                    <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+                                                        <div class="row">
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Name
+                                                                    </div>
+                                                                    <!-- aita nicher class form-control userInput -->
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ $profile_name }}">
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Gender
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
 
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Blood
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value="AB+"> 
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Nation
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_nation" type="text" class="form-control border-info placeicon fas" value="Bangladesh"> 
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Blood
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value="AB+">
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Age
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}"> 
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Religion
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}">
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Nation
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_nation" type="text" class="form-control border-info placeicon fas" value="Bangladesh">
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                        
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Job
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}"> 
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    NID
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ $profile_nid }}"> 
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Age
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}">
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                         
-                                                    </div>
-                                                </div>
-                                                <div class="tab-pane fade" id="pillsrofile" role="tabpanel" aria-labelledby="pills-profile-tab">
-                                                    <div class="row">
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Mobile
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_mobile" type="text" class="form-control border-info placeicon fas" value="{{ $profile_mobile }}" readonly> 
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Religion
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}">
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                        
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Email
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_email" type="text" class="form-control border-info placeicon fas" value="{{ $profile_email }}">
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    District
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_district" type="text" class="form-control border-info placeicon fas"  value="{{ $profile_district }}"> 
+
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Job
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}">
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Postcode
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas"  value="{{ $profile_post_code }}"> 
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Address
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_address" type="text" class="form-control border-info placeicon fas"  value="{{ $profile_address }}"> 
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        NID
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ $profile_nid }}">
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Zone
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_zone" type="text" class="form-control border-info placeicon fas"  value="{{ $profile_zone }}"> 
-                                                                </div>
-                                                            </div>
+
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="tab-pane fade" id="pillsontact" role="tabpanel" aria-labelledby="pills-contact-tab">
-                                                    <div class="row">
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    School
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_school" type="text" class="form-control border-info placeicon fas"  value="Dhanmondi School"> 
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    College
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="Dhanmondi College"> 
+                                                    <div class="tab-pane fade" id="pillsrofile" role="tabpanel" aria-labelledby="pills-profile-tab">
+                                                        <div class="row">
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Mobile
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_mobile" type="text" class="form-control border-info placeicon fas" value="{{ $profile_mobile }}" readonly>
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    University
+
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Email
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_email" type="text" class="form-control border-info placeicon fas" value="{{ $profile_email }}">
+                                                                    </div>
                                                                 </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="Dhaka University"> 
+                                                            </div>
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        District
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_district" type="text" class="form-control border-info placeicon fas" value="{{ $profile_district }}">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Postcode
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="{{ $profile_post_code }}">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Address
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Zone
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" value="{{ $profile_zone }}">
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="tab-pane fade" id="pillswork" role="tabpanel" aria-labelledby="pills-work-tab">
-                                                    <div class="row">
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Company Name
-                                                                </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="Survey Lancer"> 
-                                                                    
+                                                    <div class="tab-pane fade" id="pillsontact" role="tabpanel" aria-labelledby="pills-contact-tab">
+                                                        <div class="row">
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        School
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="Dhanmondi School">
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Designation
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        College
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="Dhanmondi College">
+                                                                    </div>
                                                                 </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="Surveyer"> 
+                                                            </div>
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        University
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="Dhaka University">
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="tab-pane fade" id="pillsfamily" role="tabpanel" aria-labelledby="pills-family-tab">
-                                                    <div class="row">
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Family Member
+                                                    <div class="tab-pane fade" id="pillswork" role="tabpanel" aria-labelledby="pills-work-tab">
+                                                        <div class="row">
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Company Name
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="Survey Lancer">
+
+                                                                    </div>
                                                                 </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas"  value="5"> 
+                                                            </div>
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Designation
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="Surveyer">
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="col-md-6 col-sm-6 col-12">
-                                                            <div class="formInfo d-flex align-items-center">
-                                                                <div style="width: 140px;text-align:center;" class="inputLabel">
-                                                                    Family details
+                                                    </div>
+                                                    <div class="tab-pane fade" id="pillsfamily" role="tabpanel" aria-labelledby="pills-family-tab">
+                                                        <div class="row">
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Family Member
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="5">
+                                                                    </div>
                                                                 </div>
-                                                                <div class="">
-                                                                    <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="none"> 
+                                                            </div>
+                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                        Family details
+                                                                    </div>
+                                                                    <div class="">
+                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="none">
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -475,18 +482,19 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <button type="submit" name="" style="background-color: #CE367F;color: #ffffff;height: 45px;" class="btn  form-control">Update Profile</button>
-                                            </form>
+                                    <div class="updateBtn">
+                                        <button type="submit" name="" class="btn">Update Profile</button>
+                                    </div>
+                                </form>
                             </div>
                             <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab">
                                 <div class="historyInfoContent">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                             @php
-                                             if(Session::get('user_role')=='surveyer' && $toDoHistory_all_content!=''){
+                                            if(Session::get('user_role')=='surveyer' && $toDoHistory_all_content!=''){
                                             @endphp
-                                            
+
                                             @foreach($toDoHistory_all_content as $datas[0])
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
                                                 <div class="col-md-12 col-sm-6 col-12">
@@ -499,30 +507,30 @@
                                                             <h6 style=""> Duration: {{ $datas[0]->campaign_start_date }} to {{ $datas[0]->campaign_end_date }}</h6>
                                                             <h6 style=""> Category: <span style="color: #FFB925;">{{ $datas[0]->category_name }}</span> </h6>
                                                             <h6 style=""> Submission Date: 25 Feb 2020 </h6>
-                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="11" class="btn myModalBtn" >View Details</button>
+                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="11" class="btn myModalBtn">View Details</button>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <br>
-                                                @endforeach
+                                            @endforeach
 
-                                                @php
+                                            @php
 
                                             }
                                             @endphp
-                                            
+
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <div class="tab-pane fade" id="pills-rewards" role="tabpanel" aria-labelledby="pills-history-tab">
                                 <div class="historyInfoContent">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                             @php
-                                             if($LancerHistory_all_content!='There are no participate campaign info'){
+                                            if($LancerHistory_all_content!='There are no participate campaign info'){
                                             @endphp
 
                                             @foreach($LancerHistory_all_content as $data[0])
@@ -537,12 +545,12 @@
                                                             <h6 style=""> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
                                                             <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
                                                             <h6 style=""> Submission Date: {{ $data[0]->updated_at }}</h6>
-                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->campaign_id}}" data-role="12" class="btn myModalBtn" >View Details</button>
-                                
-                                
-                                     
-                                      <!-- The Modal -->
-                                      
+                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->campaign_id}}" data-role="12" class="btn myModalBtn">View Details</button>
+
+
+
+                                                            <!-- The Modal -->
+
                                                         </div>
                                                     </div>
                                                 </div>
@@ -551,9 +559,9 @@
 
 
                                             @endforeach
-                                                    
+
                                             @php
-                                                }
+                                            }
                                             @endphp
 
 
@@ -561,7 +569,7 @@
 
 
 
-  <!-- Modal -->
+                                            <!-- Modal -->
 
 
 
@@ -579,7 +587,7 @@
 
 
 
-                                            
+
 
                                             @foreach($PushHistory_all_content as $data[0])
 
@@ -596,16 +604,16 @@
                                                             <!-- <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->push_title }}</span> </h6>
                                                             <h6 style=""> Submission Date: {{ $data[0]->push_title }}</h6> -->
                                                             <!-- <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->push_title}}" data-role="12" class="btn myModalBtn" >View Details</button> -->
-                                                    @php
-                                                        $campaign_id=$data[0]->push_campaign_id;
+                                                            @php
+                                                            $campaign_id=$data[0]->push_campaign_id;
 
-                                                    @endphp
+                                                            @endphp
                                                             <a href='{{url("/ParticipateAdd_Assign/$campaign_id")}}' type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Start Survey</a>
-                                
-                                
-                                     
-                                      <!-- The Modal -->
-                                      
+
+
+
+                                                            <!-- The Modal -->
+
                                                         </div>
                                                     </div>
                                                 </div>
@@ -619,7 +627,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                
+
                             </div>
                             <!-- Notification Section END-->
                         </div>
@@ -634,36 +642,36 @@
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script>
-$(document).ready(function(){
-  $(".myModalBtn").click(function(){
-   var mobile = jQuery(this).data('mobile');
-   var campain = jQuery(this).data('campain');
-   var role = jQuery(this).data('role');
+    $(document).ready(function() {
+        $(".myModalBtn").click(function() {
+            var mobile = jQuery(this).data('mobile');
+            var campain = jQuery(this).data('campain');
+            var role = jQuery(this).data('role');
 
-             $.ajax({
-                    url: '/show-detailse',
-                    type: "POST",
-                    // dataType: 'json',
-                    headers: {
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    data: {
-                        mobile: mobile,
-                        campain: campain,
-                        role: role
-                    },
-                    success: function (response) {
-                        //alert('hi');
-                        $('.show_table').html(response);
-                        $('.myModal').modal();
-                    },
-                    
-                });
+            $.ajax({
+                url: '/show-detailse',
+                type: "POST",
+                // dataType: 'json',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                data: {
+                    mobile: mobile,
+                    campain: campain,
+                    role: role
+                },
+                success: function(response) {
+                    //alert('hi');
+                    $('.show_table').html(response);
+                    $('.myModal').modal();
+                },
 
-  
-  //  $(".myModal").modal();
-  });
-});
+            });
+
+
+            //  $(".myModal").modal();
+        });
+    });
 </script>
 
 
