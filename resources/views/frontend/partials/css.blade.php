@@ -1380,11 +1380,15 @@
   .bannerWrap .bannerInner {
     position: relative;
     z-index: 1;
+    height: 420px;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
   }
 
   .bannerWrap .bannerInner .bannerContent {
     text-align: center;
-    padding: 200px 0 180px;
+    
   }
 
   .bannerWrap .bannerInner .bannerContent .bannerTitle {
