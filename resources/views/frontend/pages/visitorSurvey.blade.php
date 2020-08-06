@@ -78,34 +78,34 @@
 
 
           @if($questionData)
+            @foreach($questionData as $show_questions)
 
-
-              <h3 style="color: #CE367F;margin-left: 20px;">{{ $questionData[$counter]->question_title }}</h3>
+              <h3 style="color: #CE367F;margin-left: 20px;">{{ $show_questions->question_title }}</h3>
 
 @php
-if($questionData[$counter]->question_type=='single'){
+if($show_questions->question_type=='single'){
 @endphp
 
                 <label class="radio-inline surveyquestion_option">
-    <input type="radio" name="question_optn" value="{{ $questionData[$counter]->question_option_1 }}">
-    <input hidden name="question_option_1" value="{{ $questionData[$counter]->question_option_1 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_1 }}</label>
+    <input type="radio" name="question_optn" value="{{ $show_questions->question_option_1 }}">
+    <input hidden name="question_option_1" value="{{ $show_questions->question_option_1 }}">
+                  <label>&nbsp;{{ $show_questions->question_option_1 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-    <input type="radio" name="question_optn" value="{{ $questionData[$counter]->question_option_2 }}">
-    <input hidden name="question_option_2" value="{{ $questionData[$counter]->question_option_2 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_2 }}</label>
+    <input type="radio" name="question_optn" value="{{ $show_questions->question_option_2 }}">
+    <input hidden name="question_option_2" value="{{ $show_questions->question_option_2 }}">
+                  <label>&nbsp;{{ $show_questions->question_option_2 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-    <input type="radio" name="question_optn"  value="{{ $questionData[$counter]->question_option_3 }}">
-    <input hidden name="question_option_3" value="{{ $questionData[$counter]->question_option_3 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_3 }}</label>
+    <input type="radio" name="question_optn"  value="{{ $show_questions->question_option_3 }}">
+    <input hidden name="question_option_3" value="{{ $show_questions->question_option_3 }}">
+                  <label>&nbsp;{{ $show_questions->question_option_3 }}</label>
                 </label>
-                @if(isset($questionData[$counter]->question_option_4))
+                @if(isset($show_questions->question_option_4))
                 <label class="radio-inline surveyquestion_option">
-    <input type="radio" name="question_optn" value="{{ $questionData[$counter]->question_option_4 }}">
-    <input hidden name="question_option_4" value="{{ $questionData[$counter]->question_option_4 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_4 }}</label>
+    <input type="radio" name="question_optn" value="{{ $show_questions->question_option_4 }}">
+    <input hidden name="question_option_4" value="{{ $show_questions->question_option_4 }}">
+                  <label>&nbsp;{{ $show_questions->question_option_4 }}</label>
                 </label>
                 @endif
 
@@ -115,32 +115,34 @@ if($questionData[$counter]->question_type=='single'){
 }else{
 @endphp
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_1"  value="{{ $questionData[$counter]->question_option_1 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_1 }}</label>
+                  <input type="radio" name="question_option_1"  value="{{ $show_questions->question_option_1 }}">
+                  <label>&nbsp;{{ $show_questions->question_option_1 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_2" value="{{ $questionData[$counter]->question_option_2 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_2 }}</label>
+                  <input type="radio" name="question_option_2" value="{{ $show_questions->question_option_2 }}">
+                  <label>&nbsp;{{ $show_questions->question_option_2 }}</label>
                 </label>
                 <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_3"  value="{{ $questionData[$counter]->question_option_3 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_3 }}</label>
+                  <input type="radio" name="question_option_3"  value="{{ $show_questions->question_option_3 }}">
+                  <label>&nbsp;{{ $show_questions->question_option_3 }}</label>
                 </label>
-                @if(isset($questionData[$counter]->question_option_4))
+                @if(isset($show_questions->question_option_4))
                 <label class="radio-inline surveyquestion_option">
                   <input type="radio" name="question_option_4" value="{{ $questionData[$counter]->question_option_4 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_4 }}</label>
+                  <label>&nbsp;{{ $show_questions->question_option_4 }}</label>
                 </label>
               @endif
 
-@php
-   } 
-@endphp
+        @php
+           } 
+        @endphp
 
-              <input type="hidden"  name="question_position" value="{{ $questionData[$counter]->question_position }}">
-              <input type="hidden"  name="question_answer_title" value="{{ $questionData[$counter]->question_title }}">
-              <input type="hidden"  name="campaign_id" value="{{ $questionData[$counter]->question_campaign_id }}">
-          @endif
+              <input type="hidden"  name="question_position" value="{{ $show_questions->question_position }}">
+              <input type="hidden"  name="question_answer_title" value="{{ $show_questions->question_title }}">
+              <input type="hidden"  name="campaign_id" value="{{ $show_questions->question_campaign_id }}">
+
+        @endforeach
+      @endif
                 @php
                   $counter = $counter + 1;
                 
@@ -155,22 +157,8 @@ if($questionData[$counter]->question_type=='single'){
 
               @if(!isset($message))
               
-                  <br>
-                  @if($counter>1)
-                  
-                  <button onclick="history.go(-1);return false;" style="background-color: #CE367F;color: #ffffff;width: 190px;padding: 20px;margin: 20px;" class="btn btn-lg">Previous</button>
-
-                  <button style="background-color: #CE367F;color: #ffffff;width: 190px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Submit&nbsp;&&nbsp;Next</button>
-
-                  <button style="background-color: #CE367F;color: #ffffff;width: 190px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Skip</button> <br><br><br><br>
-
-                  @endif 
-                  @if($counter==1)
-
-                  <button style="background-color: #CE367F;color: #ffffff;width: 300px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Submit&nbsp;&&nbsp;Next</button>
-
-                  <button style="background-color: #CE367F;color: #ffffff;width: 300px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Skip</button> <br><br><br><br>
-                  @endif
+                <br>
+                <button style="background-color: #CE367F;color: #ffffff;width: 300px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Submit&nbsp;&&nbsp;Next</button>
 
               @endif   
 
