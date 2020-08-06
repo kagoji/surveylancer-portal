@@ -63,7 +63,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
 
         <!-- Modal content-->
         <div class="modal-content">
-            <div style="background-color: #CE367F;color: #ffffff;" class="modal-header align-items-center">
+            <div  class="modal-header align-items-center">
                 <button type="button" class="close " data-dismiss="modal">&times;</button>
                 <h4 class="modal-title">History Details</h4>
             </div>
@@ -251,7 +251,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                     </div>
                                                                     <!-- aita nicher class form-control userInput -->
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ $profile_name }}">
+                                                                        <input class="userInput" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ $profile_name }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -261,7 +261,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Gender
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}">
+                                                                        <input class="userInput" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -272,7 +272,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Blood
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value="AB+">
+                                                                        <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value="AB+">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -282,7 +282,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Nation
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_nation" type="text" class="form-control border-info placeicon fas" value="Bangladesh">
+                                                                        <input class="userInput" name="surveyer_nation" type="text" class="form-control border-info placeicon fas" value="Bangladesh">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -292,7 +292,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Age
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}">
+                                                                        <input class="userInput" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -302,7 +302,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Religion
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}">
+                                                                        <input class="userInput" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -313,7 +313,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Job
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}">
+                                                                        <input class="userInput" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -323,7 +323,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         NID
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ $profile_nid }}">
+                                                                        <input class="userInput" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ $profile_nid }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -338,7 +338,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Mobile
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_mobile" type="text" class="form-control border-info placeicon fas" value="{{ $profile_mobile }}" readonly>
+                                                                        <input class="userInput" name="surveyer_mobile" type="text" class="form-control border-info placeicon fas" value="{{ $profile_mobile }}" readonly>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -349,7 +349,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Email
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_email" type="text" class="form-control border-info placeicon fas" value="{{ $profile_email }}">
+                                                                        <input class="userInput" name="surveyer_email" type="text" class="form-control border-info placeicon fas" value="{{ $profile_email }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -359,7 +359,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         District
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_district" type="text" class="form-control border-info placeicon fas" value="{{ $profile_district }}">
+                                                                        <input class="userInput" name="surveyer_district" type="text" class="form-control border-info placeicon fas" value="{{ $profile_district }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -369,7 +369,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Postcode
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="{{ $profile_post_code }}">
+                                                                        <input class="userInput" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="{{ $profile_post_code }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -379,7 +379,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Address
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}">
+                                                                        <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -389,7 +389,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Zone
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" value="{{ $profile_zone }}">
+                                                                        <input class="userInput" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" value="{{ $profile_zone }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -403,7 +403,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         School
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="Dhanmondi School">
+                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="Dhanmondi School">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -413,7 +413,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         College
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="Dhanmondi College">
+                                                                        <input class="userInput" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="Dhanmondi College">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -423,7 +423,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         University
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="Dhaka University">
+                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="Dhaka University">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -437,7 +437,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Company Name
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="Survey Lancer">
+                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="Survey Lancer">
 
                                                                     </div>
                                                                 </div>
@@ -448,7 +448,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Designation
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="Surveyer">
+                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="Surveyer">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -462,7 +462,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Family Member
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="5">
+                                                                        <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="5">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -472,7 +472,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Family details
                                                                     </div>
                                                                     <div class="">
-                                                                        <input style="background-color: #f7f0f2;padding: 15px 30px;" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="none">
+                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="none">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -498,16 +498,18 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                             @foreach($toDoHistory_all_content as $datas[0])
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
                                                 <div class="col-md-12 col-sm-6 col-12">
-                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
-                                                        <div style="" class="inputLabel">
+                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
+                                                        <div class="inputLabel">
                                                             <img style="width: 160px;height: 160px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $datas[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
-                                                        <div class="">
+                                                        <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $datas[0]->campaign_title }}</b></h5>
-                                                            <h6 style=""> Duration: {{ $datas[0]->campaign_start_date }} to {{ $datas[0]->campaign_end_date }}</h6>
-                                                            <h6 style=""> Category: <span style="color: #FFB925;">{{ $datas[0]->category_name }}</span> </h6>
-                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
-                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="11" class="btn myModalBtn">View Details</button>
+                                                            <h6> Duration: {{ $datas[0]->campaign_start_date }} to {{ $datas[0]->campaign_end_date }}</h6>
+                                                            <h6> Category: <span style="color: #FFB925;">{{ $datas[0]->category_name }}</span> </h6>
+                                                            <h6> Submission Date: 25 Feb 2020 </h6>
+                                                            <div class="viewBtn">
+                                                                <button type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="11" class="btn myModalBtn">View Details</button>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -536,16 +538,18 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                             @foreach($LancerHistory_all_content as $data[0])
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
                                                 <div class="col-md-12 col-sm-6 col-12">
-                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
-                                                        <div style="" class="inputLabel">
+                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
+                                                        <div class="inputLabel">
                                                             <img style="width: 160px;height: 160px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
-                                                        <div class="">
+                                                        <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $data[0]->campaign_title }}</b></h5>
-                                                            <h6 style=""> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
-                                                            <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
-                                                            <h6 style=""> Submission Date: {{ $data[0]->updated_at }}</h6>
-                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->campaign_id}}" data-role="12" class="btn myModalBtn">View Details</button>
+                                                            <h6> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
+                                                            <h6> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
+                                                            <h6> Submission Date: {{ $data[0]->updated_at }}</h6>
+                                                            <div class="viewBtn">
+                                                                <button  type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->campaign_id}}" data-role="12" class="btn myModalBtn">View Details</button>
+                                                            </div>
 
 
 
@@ -595,21 +599,22 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
-                                                        <div style="" class="inputLabel">
+                                                        <div class="inputLabel">
                                                             <img style="width: 140px;height: 140px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->push_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="">
                                                             <h5 style="color:#CE367F;"><b>{{ $data[0]->push_title }}</b></h5>
-                                                            <h6 style=""> Date: {{ $data[0]->created_at }}</h6>
-                                                            <!-- <h6 style=""> Category: <span style="color: #FFB925;">{{ $data[0]->push_title }}</span> </h6>
-                                                            <h6 style=""> Submission Date: {{ $data[0]->push_title }}</h6> -->
-                                                            <!-- <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->push_title}}" data-role="12" class="btn myModalBtn" >View Details</button> -->
+                                                            <h6> Date: {{ $data[0]->created_at }}</h6>
+                                                            <!-- <h6 > Category: <span style="color: #FFB925;">{{ $data[0]->push_title }}</span> </h6>
+                                                            <h6 > Submission Date: {{ $data[0]->push_title }}</h6> -->
+                                                            <!-- <button  type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->push_title}}" data-role="12" class="btn myModalBtn" >View Details</button> -->
                                                             @php
                                                             $campaign_id=$data[0]->push_campaign_id;
 
                                                             @endphp
-                                                            <a href='{{url("/ParticipateAdd_Assign/$campaign_id")}}' type="button" style="background-color: #CE367F;color: #ffffff;" class="btn">Start Survey</a>
-
+                                                            <div class="viewBtn">
+                                                                <a href='{{url("/ParticipateAdd_Assign/$campaign_id")}}' type="button"  class="btn">Start Survey</a>
+                                                            </div>
 
 
                                                             <!-- The Modal -->

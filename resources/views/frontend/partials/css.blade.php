@@ -1015,17 +1015,37 @@
     margin-bottom: 30px;
   }
 
-  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .slideImgIn {}
+  .mostTrendingWrap .sliderItem .slideImgIn {
+    position: relative;
+  }
 
-  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .slideImgIn img {
+  .mostTrendingWrap .sliderItem .slideImgIn:before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgb(0 0 0 / 30%);
+    z-index: 1;
+    border-radius: 10px;
+    opacity: 0;
+    transition: all 0.5s;
+  }
+
+  .mostTrendingWrap .sliderItem:hover .slideImgIn:before {
+    opacity: 1;
+  }
+
+  .mostTrendingWrap .sliderItem .slideImgIn img {
     border-radius: 10px;
   }
 
-  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .sliderText {
+  .mostTrendingWrap .sliderItem .sliderText {
     padding: 0;
   }
 
-  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .sliderText h4 {
+  .mostTrendingWrap .sliderItem .sliderText h4 {
     color: #363062;
     font-size: 20px;
     line-height: 26px;
@@ -1038,14 +1058,14 @@
     -webkit-box-orient: vertical;
   }
 
-  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .sliderText p {
+  .mostTrendingWrap .sliderItem .sliderText p {
     font-weight: 600;
     font-size: 14px;
     line-height: 22px;
     color: #363062;
   }
 
-  .mostTrendingWrap .mostTrendingSingleItemInner .sliderItem .sliderText p .start {
+  .mostTrendingWrap .sliderItem .sliderText p .start {
     margin-right: 20px;
   }
 
@@ -1195,7 +1215,7 @@
     border-radius: 15px;
     padding: 100px;
     box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
-    height: 100%;
+    /* height: 100%; */
   }
 
   .progileInfo .profileImg {}
@@ -1233,11 +1253,12 @@
 
   .progileInfo .profileImg .uploadImg i {
     transition: all 0.5s;
-    font-size: 35px;
+    font-size: 30px;
+    color: #CE367F;
   }
 
   .progileInfo .profileImg .uploadImg:hover i {
-    color: #CE367F;
+    transform: scale(1.2);
   }
 
   .progileInfo .profileImg .uploadImg input[type='file'] {
@@ -1375,7 +1396,7 @@
     box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
     background-color: #fff;
     border-radius: 15px;
-    padding: 70px;
+    padding: 50px;
   }
 
   .historyInfoContent .tab-content .formInfo {
@@ -1384,7 +1405,7 @@
   }
 
   .historyInfoContent .tab-content .formInfo .inputLabel {
-    margin-right: 50px;
+    margin-right: 30px;
     font-size: 18px;
   }
 
@@ -1393,7 +1414,13 @@
     color: #4c4b4b;
     padding: 15px 30px;
     border: none;
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 20px;
+    border-radius: 6px;
+  }
+
+  .historyInfoContent .tab-content .formInfo .userInput:focus {
+    border-color: #CE367F;
   }
 
   /*  ==========================       profileMainContent       =====================  */
@@ -2377,8 +2404,33 @@
   .updateBtn .btn:hover {
     background: transparent;
     color: #CE367F;
-
   }
+
+  .viewBtn {
+    position: absolute;
+    top: 50%;
+    right: 50px;
+    transform: translateY(-50%);
+  }
+
+  .viewBtn .btn {
+    background-color: #CE367F;
+    border: 2px solid #CE367F;
+    color: #ffffff;
+    transition: all 0.5s;
+  }
+  .viewBtn .btn:hover {
+    background-color: transparent;
+    color: #CE367F;
+  }
+
+  .signInBody {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100%;
+}
 
   /*=============================================================================
                                       custom
