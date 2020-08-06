@@ -381,55 +381,56 @@
 
 </div>
 
-<br><br>
-<div class="container text-center ourClientWrap">
-  <h6 class="mstt">TESTEMONIALS</h6>
-  <h3 class="mst"><strong>What Our's Users Say!</strong></h3>
-  <br>
+<div class="teastemonialWrap">
+  <div class="container text-center ourClientWrap">
+    <h6 class="mstt">TESTEMONIALS</h6>
+    <h3 class="mst"><strong>What Our's Users Say!</strong></h3>
+    <br>
 
-  <div class="row ourClientSliderWrap">
-    <div class="col-12">
-      <div class="clientImgSlider">
-        <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me.jpg')}}" alt=""></div>
-        </div>
-        <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
-        </div>
-        <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me02.jpg')}}" alt=""></div>
-        </div>
-        <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
-        </div>
-      </div>
-      <div class="clientTextSlider">
-        <div class="sliderItem">
-          <div class="sliderText">
-            <p class="testimonial">&nbsp;In marketing, things are moving so fast that we need a tool to be up to date with the market. And I found Survey Lancer is the best platform to analyze market data and turn the data into important information so that we can understand the market and satisfy our customers. Thank you Survey Lancer.</p>
-            <h5 class="name">Rifat Hasan</h5>
-            <p class="type">Freelancer</p>
+    <div class="row ourClientSliderWrap">
+      <div class="col-12">
+        <div class="clientImgSlider">
+          <div class="sliderItem">
+            <div class="imgBox"><img src="{{asset('frontend/image/me.jpg')}}" alt=""></div>
+          </div>
+          <div class="sliderItem">
+            <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
+          </div>
+          <div class="sliderItem">
+            <div class="imgBox"><img src="{{asset('frontend/image/me02.jpg')}}" alt=""></div>
+          </div>
+          <div class="sliderItem">
+            <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
           </div>
         </div>
-        <div class="sliderItem">
-          <div class="sliderText">
-            <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
-            <h5 class="name">Michael Holz</h5>
-            <p class="type">Freelancer</p>
+        <div class="clientTextSlider">
+          <div class="sliderItem">
+            <div class="sliderText">
+              <p class="testimonial">&nbsp;In marketing, things are moving so fast that we need a tool to be up to date with the market. And I found Survey Lancer is the best platform to analyze market data and turn the data into important information so that we can understand the market and satisfy our customers. Thank you Survey Lancer.</p>
+              <h5 class="name">Rifat Hasan</h5>
+              <p class="type">Freelancer</p>
+            </div>
           </div>
-        </div>
-        <div class="sliderItem">
-          <div class="sliderText">
-            <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
-            <h5 class="name">Michael Holz</h5>
-            <p class="type">Freelancer</p>
+          <div class="sliderItem">
+            <div class="sliderText">
+              <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
+              <h5 class="name">Michael Holz</h5>
+              <p class="type">Freelancer</p>
+            </div>
           </div>
-        </div>
-        <div class="sliderItem">
-          <div class="sliderText">
-            <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
-            <h5 class="name">Michael Holz</h5>
-            <p class="type">Freelancer</p>
+          <div class="sliderItem">
+            <div class="sliderText">
+              <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
+              <h5 class="name">Michael Holz</h5>
+              <p class="type">Freelancer</p>
+            </div>
+          </div>
+          <div class="sliderItem">
+            <div class="sliderText">
+              <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
+              <h5 class="name">Michael Holz</h5>
+              <p class="type">Freelancer</p>
+            </div>
           </div>
         </div>
       </div>

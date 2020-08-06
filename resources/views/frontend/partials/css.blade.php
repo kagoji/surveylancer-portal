@@ -23,10 +23,6 @@
     } */
   }
 
-  .clientLogoWrap {
-    margin-bottom: 70px;
-  }
-
   .surveyNwesSliderWrap .SurveyResultSlider {}
 
   .surveyNwesSliderWrap .sliderSingleItem {
@@ -1536,10 +1532,6 @@
     transform: translateY(50%);
   }
 
-  .ourClientSliderWrap {
-    margin-bottom: 50px;
-  }
-
   .ourClientSliderWrap .clientImgSlider {
     max-width: 450px;
     margin: 0 auto 50px;
@@ -1848,15 +1840,31 @@
   }
 
   .links li a {
-    color: white;
-    transition: color .2s;
+    color: #fff;
+    transition: all .5s;
+    position: relative;
+  }
 
-
+  .links li a:before {
+    position: absolute;
+    content: "";
+    width: 3px;
+    height: 1px;
+    background: #fff;
+    transition: all .5s;
+    top: 50%;
+    left: 5px;
+    opacity: 0;
   }
 
   .links li a:hover {
     text-decoration: none;
-    color: #4180CB;
+    color: #fff;
+    padding-left: 10px;
+  }
+  .links li a:hover:before {
+    left: 0;
+    opacity: 1;
   }
 
   .about-company i {
@@ -2213,6 +2221,32 @@
     color: #CE367F;
   }
 
+  /* custom */
+
+
+  .surveyCatagory.secMarginBottom {
+    margin-bottom: 40px;
+  }
+
+  .mostTrendingWrap {
+    background: #fff;
+    padding: 60px 0 20px;
+  }
+
+  .teastemonialWrap {
+    background: #fff;
+    padding: 50px 0 30px;
+  }
+
+  .surveyNwesSliderWrap {
+    background: #fff;
+    padding: 50px 0 20px;
+  }
+
+  .clientLogoWrap {
+    padding: 50px 0;
+  }
+
 
   @media (max-width: 1650px) {
     .bannerTitle {
@@ -2346,10 +2380,6 @@
 
     .rorevMb {
       flex-direction: column-reverse;
-    }
-
-    .clientLogoWrap {
-      margin-bottom: 50px;
     }
 
     .clientLogo {
