@@ -1,6 +1,7 @@
+
+
+<!-- style -->
 <link href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' rel='stylesheet'>
-<link rel="stylesheet" href="{{asset('frontend/css/main_css.css')}}">
-<link rel="stylesheet" href="{{asset('frontend/css/SolaimanLipi/stylesheet.css')}}">
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/tiny-slider.css">
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
@@ -8,6 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=ABeeZee&display=swap" rel="stylesheet">
+
+<!-- custom style -->
+<link rel="stylesheet" href="{{asset('frontend/css/main_css.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/css/SolaimanLipi/stylesheet.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/css/flat-icon/flaticon.css')}}">
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
   body {
@@ -512,8 +518,7 @@
   }
 
   .SurveyCategoryItemSlider .slick-arrow:before {
-    font-family: "Font Awesome 5 Free";
-    font-weight: 900;
+    font-family: "Flaticon";
     color: #ce367f;
     font-size: 35px;
   }
@@ -523,19 +528,19 @@
   }
 
   .SurveyCategoryItemSlider .slick-prev {
-    left: 0;
+    left: -15px;
   }
 
   .SurveyCategoryItemSlider .slick-prev:before {
-    content: "\f053";
+    content: "\f100";
   }
 
   .SurveyCategoryItemSlider .slick-next {
-    right: 0;
+    right: -15px;
   }
 
   .SurveyCategoryItemSlider .slick-next:before {
-    content: "\f054";
+    content: "\f101";
   }
 
   .SurveyCategoryItemSlider .slick-next {}
@@ -614,6 +619,8 @@
   }
 
 
+  .signInBody .loginForm select,
+  .signInBody .loginForm select.form-control:not([size]):not([multiple]),
   .loginForm .form-control {
     border: 1px solid white !important;
     background: transparent;
@@ -621,6 +628,14 @@
     outline: none;
     box-shadow: none;
     color: #fff;
+    border-radius: 12px;
+    font-family: 'Nunito', 'solaimanlipinormal',"Font Awesome 5 Free", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  
+  .signInBody .loginForm select option {
+    color: #333;
   }
 
   .loginForm .text-white {
@@ -2419,6 +2434,7 @@
     color: #ffffff;
     transition: all 0.5s;
   }
+
   .viewBtn .btn:hover {
     background-color: transparent;
     color: #CE367F;
@@ -2430,7 +2446,114 @@
     justify-content: center;
     height: 100vh;
     width: 100%;
-}
+  }
+
+  .loginBtn {
+    background-color: #ffffff;
+    font-weight: 600;
+    color: #CE367F;
+    height: 60px;
+    border-radius: 12px;
+    font-family: 'Rubik', sans-serif;
+    transition: all 0.5s;
+  }
+
+  .loginBtn:hover {
+    box-shadow: 0px 15px 20px 0px rgb(113 11 60 / 0.3);
+    transform: translateY(-3px);
+  }
+
+  .donThave {
+    color: #F89EC9;
+  }
+
+  .donThave a {
+    color: #fff;
+    display: inline-block;
+    position: relative;
+  }
+
+  .donThave a:before {
+    position: absolute;
+    content: "";
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 1px;
+    transition: all 0.5s;
+    opacity: 0;
+    background: #fff;
+  }
+
+  .donThave a:hover:before {
+    opacity: 1;
+    width: 100%;
+    right: auto;
+    left: 0;
+  }
+
+  .loginImg {
+    background: #fff;
+    border-radius: 12px 0 0 12px;
+    padding: 50px;
+    display: flex;
+    align-items: center;
+  }
+
+  .loginTitle {
+    font-weight: 500;
+    font-family: 'Rubik', sans-serif;
+    color: #5C5974;
+    font-size: 30px;
+  }
+
+  .loginSubTitle {
+    font-weight: 500;
+    font-family: 'Rubik', sans-serif;
+    color: #5C5974;
+    font-size: 20px;
+  }
+
+  .loginFormContent {
+    background-color: #CE367F;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .loginImg .mainContent .img {
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .signUpForm {
+    max-height: 450px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    padding: 10px 0 0px;
+    margin-bottom: 20px;
+    position: relative;
+    -ms-scroll-chaining: none;
+    overscroll-behavior: contain;
+  }
+
+
+  .signUpForm::-webkit-scrollbar-track {
+    box-shadow: none;
+    -webkit-box-shadow: none;
+    background-color: transparent;
+    border-radius: 10px;
+  }
+
+  .signUpForm::-webkit-scrollbar {
+    width: 10px;
+    background-color: transparent;
+  }
+
+  .signUpForm::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: #FFF;
+    background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
+  }
 
   /*=============================================================================
                                       custom

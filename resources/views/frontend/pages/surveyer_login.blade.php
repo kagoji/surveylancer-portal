@@ -21,35 +21,25 @@
     position: relative;
     z-index: 2;
   }
-
-  /*.container{
-              padding-top:50px;
-              margin: auto;
-            }*/
+  
 </style>
 
 <div class="signInBody">
   <div class="container">
     <div class="row">
-
-      <div class="col-sm-1 float-center">
-        <div class="">
+      <div class="col-sm-6 col-12 loginImg">
+        <div class="mainContent">
+          <h2 class="loginTitle">Welcome Back!</strong></h2>
+          <h3 class="loginSubTitle" class="text-left">Do Survey and Earn Money from <span style="color: #CE367F;">Survey Lancer</span></h3>
+          <div class="img">
+            <img class="img-fluid" src="{{asset('frontend/image/Group 877.png')}}">
+          </div>
         </div>
       </div>
 
-      <div style="border-radius: 8px;" class="col-sm-5 bg-white text-center">
-        <div class="">
-          <h2><strong>&nbsp;</strong></h2>
-          <p>&nbsp;</p>
-          <h2 style="color: #333333;" class="text-left"><strong>Welcome Back!</strong></h2>
-          <h3 style="color: #444444;" class="text-left">Do Survey and Earn Money from <span style="color: #CE367F;">Survey Lancer</span></h3>
-          <img style="width: 80%;" src="{{asset('frontend/image/Group 877.png')}}"><br><br>
-        </div>
-      </div>
+      <div class="col-sm-6 col-12 loginFormContent">
 
-      <div style="background-color: #CE367F;border-radius: 8px;" class="col-sm-5">
-
-        <div style="">
+        <div>
           <br><br><br><br>
           <h2 style="color: #ffffff;text-align: center;"><strong>Sign In</strong></h2>
           <br><br><br>
@@ -70,7 +60,7 @@
             <!-- Select Items -->
             {{ csrf_field() }}
             <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
+                    <div class="col-11 px-0">
                       <select class="selectpicker form-control" name="user_type" data-live-search="true" required="">
                         <option data-tokens="ketchup mustard" value="surveyer">Surveyer</option>
                         <option data-tokens="ketchup mustard" value="surveyer">Participate</option>
@@ -79,7 +69,7 @@
                 </div> -->
             <!-- User Name Input -->
             <div class="form-group row justify-content-center px-3 loginForm">
-              <div class="col-9 px-0">
+              <div class="col-11 px-0">
                 <!-- value="01777777777" -->
                 <div class="inputField">
                   <label class="inputTitle">Mobile</label>
@@ -89,9 +79,9 @@
             </div>
             <!-- Password Input -->
             <div class="form-group row justify-content-center px-3 loginForm">
-              <div class="col-9 px-0">
+              <div class="col-11 px-0">
                 <!-- value="123456" -->
-                <div class="inputField">
+                <div class="inputField mb-0">
                   <label class="inputTitle">Password</label>
                   <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> -->
 
@@ -102,9 +92,9 @@
             </div>
             <!-- CheckBox Forgot Password-->
             <div class="form-group row justify-content-center px-3">
-              <div class="col-9">
+              <div class="col-11">
                 <div class="row">
-                  <div class="col-12 px-0 text-right"> <span><a href="{{route('forgotpassword')}}" class="text-white">Forgot Password?</a></span>
+                  <div class="col-12 px-0 text-right"> <span class="donThave"><a href="{{route('forgotpassword')}}" class="text-white">Forgot Password?</a></span>
                   </div>
                 </div>
               </div>
@@ -112,15 +102,15 @@
             <!-- Log in Button -->
             <br>
             <div class="form-group row justify-content-center px-3">
-              <div class="col-9 px-0">
+              <div class="col-11 px-0">
                 <!--  <a href="" style="background-color: #ffffff;color: #CE367F;height: 45px;" type="button" class="btn  form-control border-info placeicon"><b>Log&nbsp;In</b></a> -->
-                <button type="submit" name="" style="background-color: #ffffff; font-weight: 600; color: #CE367F;height: 60px;" class="btn form-control placeicon">Log In</button>
+                <button type="submit" name="" class="btn form-control loginBtn">Log In</button>
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
-              <div class="col-9">
+              <div class="col-11">
                 <div class="row">
-                  <div class="col-12 px-0 text-center"> <span class="text-dark">Don't have an account?&nbsp;&nbsp;<a href="{{route('surveyer_signUp')}}" class="text-white"><b>Sign&nbsp;Up</b></a></span>
+                  <div class="col-12 px-0 text-center"> <span class="donThave">Don't have an account?&nbsp;&nbsp;<a href="{{route('surveyer_signUp')}}"><b>Sign Up</b></a></span>
 
                   </div>
                 </div>
@@ -128,11 +118,6 @@
             </div>
           </form>
 
-        </div>
-      </div>
-
-      <div class="col-sm-1 float-center">
-        <div class="">
         </div>
       </div>
     </div>

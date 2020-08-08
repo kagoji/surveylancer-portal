@@ -126,7 +126,7 @@
           <div class="row catRow">
 
 
-          @foreach($result_news as $data)
+            @foreach($result_news as $data)
             <div class="col-md-4 col-sm-6 col-12 catItem">
               <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
                 <div class="sliderItem">
