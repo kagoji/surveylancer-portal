@@ -1,5 +1,3 @@
-
-
 <!-- style -->
 <link href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' rel='stylesheet'>
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
@@ -629,11 +627,11 @@
     box-shadow: none;
     color: #fff;
     border-radius: 12px;
-    font-family: 'Nunito', 'solaimanlipinormal',"Font Awesome 5 Free", sans-serif;
+    font-family: 'Nunito', 'solaimanlipinormal', "Font Awesome 5 Free", sans-serif;
     font-size: 16px;
     line-height: 24px;
   }
-  
+
   .signInBody .loginForm select option {
     color: #333;
   }
@@ -1815,10 +1813,10 @@
     /*font-family: 'Source Serif Pro', serif*/
   }
 
-  .navbar.scrolled {
+  /* .navbar.scrolled {
     background: rgb(34, 31, 31);
     transition: background 500ms
-  }
+  } */
 
   .font-weight-light {
     /*font-family: 'Source Serif Pro', serif*/
@@ -2448,7 +2446,7 @@
     width: 100%;
   }
 
-  .loginBtn {
+  .signInBody .loginBtn {
     background-color: #ffffff;
     font-weight: 600;
     color: #CE367F;
@@ -2458,7 +2456,7 @@
     transition: all 0.5s;
   }
 
-  .loginBtn:hover {
+  .signInBody .loginBtn:hover {
     box-shadow: 0px 15px 20px 0px rgb(113 11 60 / 0.3);
     transform: translateY(-3px);
   }
@@ -2553,6 +2551,83 @@
     border-radius: 10px;
     background-color: #FFF;
     background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
+  }
+
+
+  .questionAnswerStoreWrap {
+    margin-top: -350px;
+    position: relative;
+    border-radius: 8px;
+    z-index: 1;
+  }
+
+  .questionAnswerStore {
+    background: #fff;
+    border-radius: 12px;
+  }
+
+  .topSecSurv {
+    padding: 50px 50px 0px;
+  }
+
+  .topSecSurv .sliderText {
+    border-bottom: 3px solid #eee;
+    margin-bottom: 30px;
+  }
+
+  .topSecSurv .rightText {
+    padding-left: 30px;
+  }
+
+  .topSecSurv .sliderText h5 {
+    font-size: 20px;
+  }
+
+  .topSecSurv .sliderText h4 {
+    font-size: 34px;
+    font-family: 'Rubik', sans-serif;
+  }
+
+  .topSecSurv .sliderText p {
+    margin-bottom: 30px;
+  }
+
+  .topSecSurv .sliderText p span {}
+
+  .questionMainBody {}
+
+  .questionMainBody .questionSingleItem {
+    padding: 0 50px;
+  }
+
+  .questionMainBody .questionSingleItem .questionCount {}
+
+  .questionMainBody .questionSingleItem .questionTitle {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .questionMainBody .questionSingleItem .surveyquestion_option {
+    background: transparent;
+    width: fit-content;
+    padding: 0;
+    margin: 0 0 15px;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+  }
+
+  .questionMainBody .questionSingleItem .surveyquestion_option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    outline: none;
+    box-shadow: none;
+  }
+
+  .questionMainBody .questionSingleItem .surveyquestion_option label {
+    margin: 0 0 0 15px;
+    display: inline-block;
+    cursor: pointer;
   }
 
   /*=============================================================================

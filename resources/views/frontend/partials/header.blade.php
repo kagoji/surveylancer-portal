@@ -65,7 +65,7 @@
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
               <li class="nav-item" > <a href="{{route('surveyer_login')}}" class="loginBtn nav-lin"><button type="button" class="btn btn-warning">
-                    <span style="font-size: 12px;" class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+                    <span style="font-size: 12px;" class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button></a></li>
               @endif
 
               @if(Session::get('hasLogin')== 'Yes')

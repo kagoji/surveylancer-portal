@@ -133,7 +133,7 @@
               <p>Entertainment&nbsp;({{$get_category[5]->total_active_campaign}})</p>
             </div>
             <div class="SurveyCategoryItemSliderItem">
-              <p>Social&nbsp;0</p>
+              <p>Social&nbsp;({{$get_category[6]->total_active_campaign}})</p>
             </div>
           </div>
         </div>
