@@ -104,22 +104,8 @@
 
 
 
-                        <div id="hide"></div>
                         <input type="file" name="surveyer_image" required=""></input>
-                        <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
-                        <script type="text/javascript">
-                        var wrapper = $('<div/>').css({height:0,width:0,'overflow':'hidden'});
-                        var fileInput = $(':file').wrap(wrapper);
-
-                        fileInput.change(function(){
-                            $this = $(this);
-                            $('#hide').text($this.val());
-                        })
-
-                        $('#file').click(function(){
-                            fileInput.click();
-                        }).show();
-                        </script>
+                        
 
 
 
@@ -499,7 +485,7 @@
                                                             <h6 style=""> Duration: {{ $datas[0]->campaign_start_date }} to {{ $datas[0]->campaign_end_date }}</h6>
                                                             <h6 style=""> Category: <span style="color: #FFB925;">{{ $datas[0]->category_name }}</span> </h6>
                                                             <h6 style=""> Submission Date: 25 Feb 2020 </h6>
-                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="11" class="btn myModalBtn" >View Details</button>
+                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="11pp" class="btn myModalBtn" >View Details</button>
                                                         </div>
                                                     </div>
                                                 </div>

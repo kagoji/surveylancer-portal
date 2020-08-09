@@ -21,8 +21,9 @@ Route::get('visitor/{id}','HomeController@Visitor_question_show');
 Route::get('/question/{camp_id}/{is_disclose}/{mobile}','HomeController@participate_question_show');
 Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@anonymous_question_show');
 
-Route::get('survey','HomeController@survey_index')->name('survey');
-Route::get('survey/{surveyer_mobile}/{user_role}','HomeController@survey_index_login');
+// Route::get('survey','HomeController@survey_index')->name('survey');
+
+Route::get('survey','HomeController@survey_index_login')->name('survey');
 
 Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_Assign');
 
@@ -30,18 +31,22 @@ Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign')
 
 // Route::get('/surveyquestion_form/{survey_id}','HomeController@surveyquestion_form');
 
-Route::get('/surveyprofile_form/{surveyer_mobile}/{user_role}','HomeController@surveyprofile_form');
+Route::get('profile','HomeController@profile')->name('profile');
 Route::get('/reward_page/{surveyer_mobile}/{user_role}','HomeController@reward_page');
 
 
 Route::get('news','HomeController@news_index')->name('news');
 Route::get('about_us','HomeController@about_us_index')->name('about_us');
-Route::get('profile','HomeController@profile_index')->name('profile');
+# testing
+// Route::get('profile','HomeController@profile_index')->name('profile');
 
 Route::get('rewardPage','HomeController@reward_index')->name('rewardPage');
 
 Route::get('surveydetails','HomeController@surveydetails_index')->name('surveydetails');
+
+//Not use
 Route::get('surveyquestion','HomeController@surveyquestion_index')->name('surveyquestion');
+
 Route::get('surveynewsdetails/{id}','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
 Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
 
@@ -60,7 +65,7 @@ Route::POST('apipasswordchange','apiAuthController@api_passwordchange_index');
 Route::POST('apisignup','apiAuthController@checkSignUp');
 Route::get('category_count','apiAuthController@category_count');
 Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo');
-// Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo');
+// Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo'); #Testing
 Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQuestionAnswerStore');
 
 Route::POST('/resubmitQuestionAnswerStore','apiAuthController@resubmitQuestionAnswerStore');
