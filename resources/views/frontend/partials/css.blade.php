@@ -1913,6 +1913,8 @@
   .footer {
     background: #332D5E;
     color: white;
+    position: relative;
+    z-index: 2;
   }
 
   .links ul {
@@ -2568,11 +2570,12 @@
 
   .topSecSurv {
     padding: 50px 50px 0px;
+    position: relative;
+    z-index: 100;
   }
 
   .topSecSurv .sliderText {
     border-bottom: 3px solid #eee;
-    margin-bottom: 30px;
   }
 
   .topSecSurv .rightText {
@@ -2594,24 +2597,43 @@
 
   .topSecSurv .sliderText p span {}
 
-  .questionMainBody {}
+  .questionMainBody {
+    height: 450px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    padding: 0 50px;
+    margin-bottom: 50px;
+    margin-top: 20px;
+  }
+
+  .submitBtnWrap {
+    padding-top: 50px;
+  }
+
+  .submitBtnWrap .btn {
+    background-color: #CE367F;
+    color: #ffffff;
+    width: 200px;
+    padding: 20px;
+  }
 
   .questionMainBody .questionSingleItem {
-    padding: 0 50px;
+    /* padding: 0 50px; */
+    margin-bottom: 50px;
   }
 
   .questionMainBody .questionSingleItem .questionCount {}
 
   .questionMainBody .questionSingleItem .questionTitle {
     font-size: 28px;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
   }
 
   .questionMainBody .questionSingleItem .surveyquestion_option {
     background: transparent;
     width: fit-content;
     padding: 0;
-    margin: 0 0 15px;
+    margin: 0 0 25px;
     display: flex;
     align-items: center;
     font-size: 18px;
@@ -2628,6 +2650,39 @@
     margin: 0 0 0 15px;
     display: inline-block;
     cursor: pointer;
+  }
+
+  .overlayWrap {
+    position: -webkit-sticky;
+    position: sticky;
+    top: calc(50vh - 220px);
+    z-index: 1;
+  }
+
+  .overlayWrap:before {
+    position: absolute;
+    content: "";
+    top: -260px;
+    width: 100%;
+    height: 300px;
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#fff), color-stop(#fff), color-stop(#fff), to(transparent));
+    background-image: -webkit-linear-gradient(#fff, #fff, #fff, transparent);
+    background-image: -o-linear-gradient(#fff, #fff, #fff, transparent);
+    background-image: linear-gradient(#fff, #fff, #fff, transparent);
+    z-index: 1;
+  }
+
+  .overlayWrap:after {
+    position: absolute;
+    content: "";
+    bottom: calc(-50vh + -220px);
+    width: 100%;
+    height: 350px;
+    background-image: -webkit-gradient(linear, left top, left bottom, from(transparent), color-stop(#fff), color-stop(#fff), to(#fff));
+    background-image: -webkit-linear-gradient(transparent, #fff, #fff, #fff);
+    background-image: -o-linear-gradient(transparent, #fff, #fff, #fff);
+    background-image: linear-gradient(transparent, #fff, #fff, #fff);
+    z-index: 1;
   }
 
   /*=============================================================================

@@ -78,6 +78,7 @@
           @endif
 
           <div class="questionMainBody">
+          <!-- <div class="overlayWrap"></div> -->
 
             @if($questionData)
             @foreach($questionData as $show_questions)
@@ -160,7 +161,6 @@
 
             @endforeach
             @endif
-          </div>
           @php
           $counter = $counter + 1;
           @endphp
@@ -170,12 +170,13 @@
 
           @if(!isset($message))
 
-          <div class="sdfasdf">
+          <div class="submitBtnWrap">
 
-            <button style="background-color: #CE367F;color: #ffffff;width: 300px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Submit & Next</button>
+            <button type="submit" class="btn btn-lg">Submit</button>
           </div>
 
           @endif
+          </div>
 
         </form>
       </div>
