@@ -104,6 +104,10 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
 
 
 
+<<<<<<< HEAD
+                        <input type="file" name="surveyer_image" required=""></input>
+                        
+=======
                                     <div id="hide"></div>
                                     <input type="file" name="surveyer_image" required=""></input>
                                     <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
@@ -124,6 +128,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                             fileInput.click();
                                         }).show();
                                     </script>
+>>>>>>> f6d2d02410232c6f59a18b3af372e96440e2b839
 
 
 
@@ -504,12 +509,19 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $datas[0]->campaign_title }}</b></h5>
+<<<<<<< HEAD
+                                                            <h6 style=""> Duration: {{ $datas[0]->campaign_start_date }} to {{ $datas[0]->campaign_end_date }}</h6>
+                                                            <h6 style=""> Category: <span style="color: #FFB925;">{{ $datas[0]->category_name }}</span> </h6>
+                                                            <h6 style=""> Submission Date: 25 Feb 2020 </h6>
+                                                            <button style="background-color: #CE367F;color: #ffffff;" type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="11pp" class="btn myModalBtn" >View Details</button>
+=======
                                                             <h6> Duration: {{ $datas[0]->campaign_start_date }} to {{ $datas[0]->campaign_end_date }}</h6>
                                                             <h6> Category: <span style="color: #FFB925;">{{ $datas[0]->category_name }}</span> </h6>
                                                             <h6> Submission Date: 25 Feb 2020 </h6>
                                                             <div class="viewBtn">
                                                                 <button type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="11" class="btn myModalBtn">View Details</button>
                                                             </div>
+>>>>>>> f6d2d02410232c6f59a18b3af372e96440e2b839
                                                         </div>
                                                     </div>
                                                 </div>

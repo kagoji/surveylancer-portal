@@ -145,8 +145,8 @@ for ($i=0; $i <count($sessionData) ; $i++) {
               "campaigninfo"=>[
                 "disclose_name"=>0,
                 "campaign_id"=>$sessionData[$i]['campaign_id'],
-                "campaign_participate_longitude"=>34432432,
-                "campaign_participate_latitude"=>34432432
+                // "campaign_participate_longitude"=>null,
+                // "campaign_participate_latitude"=>null
               ],
               "questionanswerinfo"=>[
                 "question_position"=>$sessionData[$i]['question_position'],
@@ -549,40 +549,74 @@ for ($i=0; $i <count($sessionData) ; $i++) {
 
          $mobile=$request->surveyer_mobile;
          $user_role=$request->surveyer_type;
-         $user_image=$request->surveyer_image;
+         $user_image =$request->file('surveyer_image');
+         // $user_image=$request->surveyer_image;
 
-          //dd($user_role,$mobile,$user_image);
-              $data_surv = json_encode(array(
-                  "user_image" => $request->surveyer_image, 
-                  "mobile" => $request->surveyer_mobile,
-               ));
+dd($user_image);
 
-//dd($data_surv);
-                $curl = curl_init();
+    $data = $_POST;
+    $data['api_token'] = $token_datas;
+    if(isset($_FILES['image'])){
+        // we have an image, get the image data
+        // $data['user_image'] = base64_encode(file_get_contents($_FILES['user_image']['tmp_name']));
+        $data['user_role'] = $user_role;
+        $data['user_image'] = $user_image;
+        $data['mobile'] = $mobile;
+    }
+    $json_data = json_encode($data);
+    $ch = curl_init();
 
-                  curl_setopt_array($curl, array(
-                  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/userImageUpload",
-                  CURLOPT_RETURNTRANSFER => true,
-                  CURLOPT_ENCODING => "",
-                  CURLOPT_MAXREDIRS => 10,
-                  CURLOPT_TIMEOUT => 0,
-                  CURLOPT_FOLLOWLOCATION => true,
-                  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                  CURLOPT_CUSTOMREQUEST => "POST",
-  CURLOPT_POSTFIELDS => array('user_image'=> new CURLFILE('ayatul_kursi.jpg'),'mobile' => '01681430547'),
-  CURLOPT_HTTPHEADER => array(
-    "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTQ4MDk3MjgsImV4cCI6MTU5NjAxOTMyOCwibmJmIjoxNTk0ODA5NzI4LCJqdGkiOiJXRUpPb1JaRWY0dTAxbjZuIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.Dv_btLqsHqDgVTVCriBfaTiQ5ZcdqhCHVbsebrvQWt8"
-  ),
-));
+    curl_setopt($ch, CURLOPT_URL,"http://cms.surveylancer.com/api/v2/userImageUpload");
+    curl_setopt($ch, CURLOPT_POST, 1);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $json_data);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, array(                                                                          
+        'Content-Type: application/json',
+        "Authorization: Bearer ".$token_datas,
+        'Accept: application/json',                                                                            
+        'Content-Length: ' . strlen($json_data))                                                                       
+    ); 
 
-                $response_surv_profile = curl_exec($curl);
+    $api_result = curl_exec ($ch);
+    // $api_result 'success' if successful!
 
-                curl_close($curl);
+    curl_close ($ch);
+dd($api_result);
 
-              $result_response_surv_profile = json_decode($response_surv_profile);
-              dd($result_response_surv_profile);
 
-               //dd($result_response_surv_profile);
+//           //dd($user_role,$mobile,$user_image);
+//               $data_surv = json_encode(array(
+//                   "user_image" => $request->surveyer_image, 
+//                   "mobile" => $request->surveyer_mobile,
+//                ));
+
+// //dd($data_surv);
+//                 $curl = curl_init();
+
+//                   curl_setopt_array($curl, array(
+//                   CURLOPT_URL => "http://cms.surveylancer.com/api/v2/userImageUpload",
+//                   CURLOPT_RETURNTRANSFER => true,
+//                   CURLOPT_ENCODING => "",
+//                   CURLOPT_MAXREDIRS => 10,
+//                   CURLOPT_TIMEOUT => 0,
+//                   CURLOPT_FOLLOWLOCATION => true,
+//                   CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+//                   CURLOPT_CUSTOMREQUEST => "POST",
+//   CURLOPT_POSTFIELDS => array('user_image'=> new CURLFILE('ayatul_kursi.jpg'),'mobile' => '01681430547'),
+//   CURLOPT_HTTPHEADER => array(
+//     "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9jbXMuc3VydmV5bGFuY2VyLmNvbVwvYXBpXC92MlwvZ2V0QWNjZXNzVG9rZW4iLCJpYXQiOjE1OTQ4MDk3MjgsImV4cCI6MTU5NjAxOTMyOCwibmJmIjoxNTk0ODA5NzI4LCJqdGkiOiJXRUpPb1JaRWY0dTAxbjZuIiwic3ViIjozLCJwcnYiOiI4N2UwYWYxZWY5ZmQxNTgxMmZkZWM5NzE1M2ExNGUwYjA0NzU0NmFhIn0.Dv_btLqsHqDgVTVCriBfaTiQ5ZcdqhCHVbsebrvQWt8"
+//   ),
+// ));
+
+//                 $response_surv_profile = curl_exec($curl);
+
+//                 curl_close($curl);
+
+//               $result_response_surv_profile = json_decode($response_surv_profile);
+//               dd($result_response_surv_profile);
+
+//                //dd($result_response_surv_profile);
 
         return redirect("surveyprofile_form/$mobile/$user_role");
       }
@@ -666,6 +700,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
            
 
       }
+
 
     public function getCampaignQuestionInfo(Request $request){
       
@@ -755,8 +790,8 @@ if ($request->question_optn) {
               "campaigninfo"=>[
                 "disclose_name"=>$request->is_disclose,
                 "campaign_id"=>$request->campaign_id,
-                "campaign_participate_longitude"=>34432432,
-                "campaign_participate_latitude"=>34432432
+                // "campaign_participate_longitude"=>null,
+                // "campaign_participate_latitude"=>null
               ],
               "questionanswerinfo"=>[
                 "question_position"=>$request->question_position,
@@ -804,8 +839,8 @@ if ($request->question_optn) {
               "campaigninfo"=>[
                 "disclose_name"=>$request->is_disclose,
                 "campaign_id"=>$request->campaign_id,
-                "campaign_participate_longitude"=>34432432,
-                "campaign_participate_latitude"=>34432432
+                // "campaign_participate_longitude"=>34432432,
+                // "campaign_participate_latitude"=>34432432
               ],
               "questionanswerinfo"=>[
                 "question_position"=>$request->question_position,
@@ -954,8 +989,8 @@ if ($request->question_optn) {
               "campaigninfo"=>[
                 "disclose_name"=>$request->is_disclose,
                 "campaign_id"=>$request->campaign_id,
-                "campaign_participate_longitude"=>34432432,
-                "campaign_participate_latitude"=>34432432
+                // "campaign_participate_longitude"=>null,
+                // "campaign_participate_latitude"=>34432432
               ],
               "questionanswerinfo"=>[
                 "question_position"=>$request->question_position,
@@ -1003,8 +1038,8 @@ if ($request->question_optn) {
               "campaigninfo"=>[
                 "disclose_name"=>$request->is_disclose,
                 "campaign_id"=>$request->campaign_id,
-                "campaign_participate_longitude"=>34432432,
-                "campaign_participate_latitude"=>34432432
+                // "campaign_participate_longitude"=>34432432,
+                // "campaign_participate_latitude"=>34432432
               ],
               "questionanswerinfo"=>[
                 "question_position"=>$request->question_position,
@@ -1188,8 +1223,8 @@ if ($request->question_optn) {
               "campaigninfo"=>[
                 "disclose_name"=>$request->campaign_id,
                 "campaign_id"=>$request->campaign_id,
-                "campaign_participate_longitude"=>34432432,
-                "campaign_participate_latitude"=>34432432
+                // "campaign_participate_longitude"=>34432432,
+                // "campaign_participate_latitude"=>34432432
               ],
               "questionanswerinfo"=>[
                 "question_position"=>$request->question_position,

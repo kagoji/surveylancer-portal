@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Session;
 
 class HomeController extends Controller
 {
@@ -96,8 +97,8 @@ private function getToken(){
                       "participate_religion"=>null,
                       "participate_occupation"=>null,
                       "participate_zone"=>null,
-                      "campaign_participate_longitude"=>null,
-                      "campaign_participate_latitude"=>null
+                      // "campaign_participate_longitude"=>null,
+                      // "campaign_participate_latitude"=>null
                     ]
                    ]
                   );
@@ -176,7 +177,7 @@ private function getToken(){
                   
 
 
-                //dd('without');
+                #dd('without');
 
                 $data_campaign_id = json_encode(array(
                       "campaigninfo"  =>  array(   
@@ -274,12 +275,12 @@ private function getToken(){
                 $countArray = count($questionData);
                 
                 $questionDataJson = json_encode($questionData);
-                $response_addParticipate=123;
+                // $response_addParticipate=123;
                 $counter = 0;
-                $participate_mbl=121;
+                // $participate_mbl=121;
 
         $data['page_title'] = $this->page_title;
-                return view('frontend.pages.visitorSurvey',compact('response_addParticipate','questionData','countArray','counter','questionDataJson','participate_mbl','data'));
+                return view('frontend.pages.visitorSurvey',compact('questionData','countArray','counter','questionDataJson','data'));
 
       }
 
@@ -492,10 +493,15 @@ $participate_mbl=$mbl;
 
 
 
-    public function surveyprofile_form($id,$user_role){
+    public function profile(Request $request){
 
 // $category_id=$campaign_id;
 // dd($campaign_id);
+
+        $mobile=Session::get('user_mobile');
+        $user_role=Session::get('user_role');
+
+
          $tokenValues = $this->getToken();
 
          $token_data = json_decode($tokenValues);
@@ -505,8 +511,6 @@ if ($user_role=='surveyer') {
   //dd(21);
 
 ///////////////////SURVEYER Profile Section//////////////////
-      $surveyer_mbl = $id;
-      // dd($survey_id);
 
             $dataSurveyer = json_encode([
                 "accessinfo"=>[
@@ -514,7 +518,7 @@ if ($user_role=='surveyer') {
                   "token"=>$token_datas
                 ],
                 "userinfo"=>[
-                "surveyer_mobile"=>$surveyer_mbl
+                "surveyer_mobile"=>$mobile
                 ]
               ]);
 
@@ -554,7 +558,7 @@ if ($user_role=='surveyer') {
                   "token"=>$token_datas
                 ],
                 "userinfo"=>[
-                "surveyer_mobile"=>$id
+                "surveyer_mobile"=>$mobile
                 ]
               ]);
 
@@ -589,8 +593,6 @@ if ($user_role=='participate') {
   //dd(21);
 
 ///////////////////Participate Profile Section//////////////////
-      $participate_mbl = $id;
-      // dd($survey_id);
 
             $dataParticipate = json_encode([
                 "accessinfo"=>[
@@ -598,7 +600,7 @@ if ($user_role=='participate') {
                   "token"=>$token_datas
                 ],
                 "userinfo"=>[
-                "participate_mobile"=>$participate_mbl
+                "participate_mobile"=>$mobile
                 ]
               ]);
 
@@ -640,7 +642,7 @@ if ($user_role=='participate') {
                   "token"=>$token_datas
                 ],
                 "userinfo"=>[
-                "participate_mobile"=>$id
+                "participate_mobile"=>$mobile
                 ]
               ]);
 
@@ -782,7 +784,7 @@ if ($user_role=='participate') {
 
         /////HISTORY DRTAILS SURVEYER//
 
-       if ($role=='11') {
+       if ($role=='11pp') {
 
             $data = json_encode([
                 "accessinfo"=>[
@@ -960,6 +962,10 @@ if ($user_role=='participate') {
      * Survey Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
+
+
+    # TESTING survey_index()--->
+
     public function survey_index()
     {
 
@@ -1198,16 +1204,17 @@ if ($user_role=='participate') {
 
             $get_category=$datas->categoryinfo;
             //dd($datas2);
-$is_visited=[]; 
-///////////// Category Count END
+        $is_visited=[]; 
+        ///////////// Category Count END
+        
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.survey' , compact('data','data_Telecom','data_Food','data_Sports','data_LifeStyle','data_Entertainment','get_category','data_Fun','is_visited'));
     }
 
 
-        public function survey_index_login($id,$user_role)
+        public function survey_index_login(Request $request)
     {
-//dd($id);
+
          $tokenValues = $this->getToken();
 
          $token_data = json_decode($tokenValues);
@@ -1445,12 +1452,13 @@ $is_visited=[];
 
 ///////////// Category Count END
 
+            $surveyer_mobile=Session::get('user_mobile');
+            $user_role=Session::get('user_role');
 
-if ($user_role=='surveyer') {
+          if ($user_role=='surveyer') {
 
-        // TO-DO Category START
-$surveyer_mobile=$id;
-//dd($surveyer_mobile);
+                  // TO-DO Category START
+
             $data_toDo = json_encode(array(
               "userinfo"  =>  array(   
               "surveyer_mobile" => $surveyer_mobile,
@@ -1488,8 +1496,7 @@ $surveyer_mobile=$id;
 
 /////Campain List Start
         // TO-DO Category START
-          $surveyer_mobile=$id;
-//dd($surveyer_mobile);
+
             $data_getCamp = json_encode(array(
               "userinfo"  =>  array(   
               "participate_mobile" => $surveyer_mobile,
@@ -1660,7 +1667,7 @@ $is_visited=[];
         // return view('frontend.pages.rewardPage' , $data);
     }
 
-    public function reward_page($id,$user_role)
+    public function reward_page($surveyer_mobile,$user_role)
     {
 
          $tokenValues = $this->getToken();
@@ -1668,7 +1675,7 @@ $is_visited=[];
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
-          $surveyer_mobile = $id;
+          $surveyer_mobile = $surveyer_mobile;
 //dd($surveyer_mobile);
 
             $data_Telec = json_encode(array(
