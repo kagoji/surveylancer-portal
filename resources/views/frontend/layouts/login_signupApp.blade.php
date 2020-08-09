@@ -16,10 +16,7 @@
 <body>
 
 
-        @include('frontend.partials.header')
         @yield('content')
-        @include('frontend.partials.footer')
-
         
         @include('frontend.partials.js')
         @yield('js')

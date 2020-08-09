@@ -135,30 +135,117 @@
         }
         clientSliderContent();
 
-        function sdfsdfsdfsdf() {
-            $('.sdfsdfsdfxsdf').slick({
-                arrows: true,
+        //js for SurveyCategoryItemSlider
+        function SurveyCategoryItemSlider() {
+            $('.SurveyCategoryItemSlider').slick({
                 slidesToShow: 5,
                 slidesToScroll: 1,
-                autoplay: true,
-                autoplaySpeed: 2000,
+                autoplay: false,
+                autoplaySpeed: 1500,
+                speed: 50,
+                arrows: true,
+                fade: false,
                 dots: false,
-                swipeToSlide: true,
+                asNavFor: '.SurveyCategoryItemContentSlider',
+                focusOnSelect: true,
+                infinite: false,
                 responsive: [{
                         breakpoint: 991,
                         settings: {
-
+                            slidesToShow: 4,
                         }
                     },
                     {
-                        breakpoint: 768,
+                        breakpoint: 640,
                         settings: {
-                            arrows: false,
+                            arrows: true,
+                            slidesToShow: 2,
                         }
                     }
                 ]
             });
         }
-        sdfsdfsdfsdf();
+        SurveyCategoryItemSlider();
+
+        //js for SurveyCategoryItemContentSlider
+        function SurveyCategoryItemContentSlider() {
+            $('.SurveyCategoryItemContentSlider').slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: false,
+                autoplaySpeed: 1500,
+                speed: 500,
+                arrows: false,
+                dots: false,
+                fade: true,
+                asNavFor: '.SurveyCategoryItemSlider',
+                infinite: false,
+                adaptiveHeight: true,
+                responsive: [{
+                        breakpoint: 991,
+                        settings: {
+                            dots: false,
+                        }
+                    },
+                    {
+                        breakpoint: 640,
+                        settings: {
+                            arrows: false,
+                            dots: false,
+                        }
+                    }
+                ]
+            });
+        }
+        SurveyCategoryItemContentSlider();
+
+        function bootstrapTabControl() {
+            var i, items = $('.SurveyCategoryItemTab .nav-link'),
+                pane = $('.tab-pane');
+
+                let llll = items.length;
+                console.log(llll);
+
+                $('.nexttab, .prevtab').hide();
+                if (llll > 4 ) {
+                    $('.nexttab, .prevtab').show();
+                }
+
+            // next
+            $('.nexttab').on('click', function() {
+                for (i = 0; i < items.length; i++) {
+                    if ($(items[i]).hasClass('active') == true) {
+                        break;
+                    }
+                }
+                if (i < items.length - 1) {
+                    // for tab
+                    $(items[i]).removeClass('active');
+                    $(items[i + 1]).addClass('active');
+                    // for pane
+                    $(pane[i]).removeClass('active show');
+                    $(pane[i + 1]).addClass('active show');
+                }
+
+            });
+            // Prev
+            $('.prevtab').on('click', function() {
+                for (i = 0; i < items.length; i++) {
+                    if ($(items[i]).hasClass('active') == true) {
+                        break;
+                    }
+                }
+                if (i != 0) {
+                    // for tab
+                    $(items[i]).removeClass('active');
+                    $(items[i - 1]).addClass('active');
+                    // for pane
+                    $(pane[i]).removeClass('active show');
+                    $(pane[i - 1]).addClass('active show');
+                }
+            });
+        }
+        bootstrapTabControl();
+
     });
 </script>

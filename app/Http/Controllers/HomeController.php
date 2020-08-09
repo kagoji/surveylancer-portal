@@ -581,7 +581,7 @@ if ($user_role=='surveyer') {
               curl_close($curl);
               $toDoHistory = json_decode($response_toDoHistory);
 
-              $toDoHistory_all_content=$toDoHistory->all_content;
+              $toDoHistory_all_content=isset($toDoHistory->all_content)? $toDoHistory->all_content :'';
               //dd($toDoHistory);
 }
 

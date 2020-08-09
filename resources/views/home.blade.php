@@ -4,60 +4,61 @@
 <!-- Page Content -->
 
 
-
-
-<div class="container text-center" style="margin-top: -40px;color: #ffffff;">
-  <div class="row">
-
-    <div class="col-sm-6" style="background-color: #332D5E;height: 100px;border-top-left-radius: 13px;">
-      <br>
-      <h3>Register as a Corporate Client<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
-    </div>
-
-    <div class="col-sm-6" style="background-color: #CE367F;border-top-right-radius: 13px;">
-      <br>
-      <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_login')}}">
-        <h3>Register as a Freelancer<img style="width: 15%;" class="float-right" src="{{asset('frontend/image/Group 900.png')}}"></h3>
-      </a>
+<div class="regClientWrap">
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-sm-6 col-12">
+        <a href="#" class="regclientBtn regBtnGlob">
+          <div class="shapeLt"></div>
+          <div class="shapeRt"></div>
+          <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client
+        </a>
+      </div>
+      <div class="col-sm-6 col-12">
+        <a href="#" class="regfreeLanBtn regBtnGlob">
+          <div class="shapeLt"></div>
+          <div class="shapeRt"></div>
+          <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer
+        </a>
+      </div>
     </div>
   </div>
 </div>
 
-<div style="box-shadow: 5px 5px 5px #cccccc;" class="container shadow p-3 mb-5 bg-white rounded">
-  <div class="row">
+<div class="surveyMapWrap">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-sm-6 col-12">
+        <div class="innerDiv">
+          <p class="BestsecSubTitle">WELCOME TO</p>
+          <h1 class="BestsecTitle">Best <span>Survey Site</span> of Bangladesh</h1>
+          <!-- <h3 style="color: #CE367F;text-align: left;"><strong>Best Survey<br>Site in Bangladesh</strong></h3> -->
 
-    <div class="col-sm-6">
+          <!-- <p style="text-align: left;color: #CE367F;">Get to know your customers through <b>SurveyLancer</b>, the largest survey platform of Bangladesh. Your ultimate <b>NPS</b> (Net Promoters Score) solution.</p> -->
 
-      <div style="">
-        <br><br><br>
+          <span>Survey Accuricy</span><span class="float-right">92%</span>
+          <div class="progress" style="margin-bottom: 12px;">
+            <div class="progress-bar bg-warning" style="width:92%"></div>
+          </div>
 
-        <p style="text-align: left;color: #FFB925;">WELCOME TO</p>
-        <h3 style="color: #CE367F;text-align: left;"><strong>Best Survey<br>Site in Bangladesh</strong></h3>
+          <span>Team Work</span><span class="float-right">90%</span>
+          <div class="progress" style="margin-bottom: 12px;">
+            <div class="progress-bar bg-warning" style="width:90%"></div>
+          </div>
 
-        <p style="text-align: left;color: #CE367F;">Get to know your customers through <b>SurveyLancer</b>, the largest survey platform of Bangladesh. Your ultimate <b>NPS</b> (Net Promoters Score) solution.</p>
+          <span>Realistic Data</span><span class="float-right">86%</span>
+          <div class="progress">
+            <div class="progress-bar bg-warning" style="width:86%"></div>
+          </div>
 
-        <span>Survey Accuricy</span><span class="float-right">92%</span>
-        <div class="progress" style="margin-bottom: 12px;">
-          <div class="progress-bar bg-warning" style="width:92%"></div>
-        </div>
-
-        <span>Team Work</span><span class="float-right">90%</span>
-        <div class="progress" style="margin-bottom: 12px;">
-          <div class="progress-bar bg-warning" style="width:90%"></div>
-        </div>
-
-        <span>Realistic Data</span><span class="float-right">86%</span>
-        <div class="progress">
-          <div class="progress-bar bg-warning" style="width:86%"></div>
         </div>
 
       </div>
 
-    </div>
-
-    <div class="col-sm-6">
-      <div class="">
-        <img style="float:right;width: 90%;" src="{{asset('frontend/image/Group 877.png')}}">
+      <div class="col-sm-6 col-12">
+        <div class="bnMapImg">
+          <img class="img-fluid" src="{{asset('frontend/image/map_bangladesh.png')}}">
+        </div>
       </div>
     </div>
   </div>
@@ -84,9 +85,9 @@
 
 <br><br><br><br>
 <div class="container ourFeatures_2 secMarginBottom">
-  <h6 class="text-center ">Our Team</h6>
-  <h4 style="color: #666666;" class="text-center "><strong>We have a large number of dedicated members to have your survey done</strong></h4>
-  <br>  <br>
+  <h6 class="text-center mstt">Our Team</h6>
+  <h4 style="color: #666666;" class="text-center mst"><strong>We have a large number of dedicated members to have your survey done</strong></h4>
+  <br> <br>
   <div class="row" style=" text-align: justify;text-justify: inter-word;text-align: center;">
     <div class="col-md-4 col-sm-6 col-12">
       <div class="ourFeatureItem_2">
@@ -102,7 +103,6 @@
           <h2><strong style="color: #CE367F;">&nbsp;&nbsp;900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
         </div>
         <p>More than 900 active surveyors are participating in various categories of surveys everyday.</p>
-        <p>&nbsp;</p>
       </div>
     </div>
     <div class="col-md-4 col-sm-6 col-12">
@@ -116,48 +116,49 @@
   </div>
 </div>
 
+<div class="ourFeaturesWrap">
+  <div class="container ourFeatures secMarginBottom">
+    <h6 class="text-center mstt">OUR FEATURES</h6>
+    <h3 style="color: #CE367F;" class="text-center mst"><strong>Earn Money<br>Boost Your Business</strong></h3>
+    <br><br>
 
-<div style="margin-top: -50px;" class="container ourFeatures secMarginBottom">
-  <h6 class="text-center ">OUR FEATURES</h6>
-  <h3 style="color: #CE367F;" class="text-center "><strong>Earn Money<br>Boost Your Business</strong></h3>
-  <br><br><br>
-
-  <div class="row" style=" text-align: justify;text-justify: inter-word;">
-    <div class="col-md-3 col-sm-6 col-12">
-      <div class="ourFeatureItem">
-        <h5>SIGN UP</h5>
-        <div class="icon">
-          <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+    <div class="row" style=" text-align: justify;text-justify: inter-word;">
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="ourFeatureItem">
+          <h5>SIGN UP</h5>
+          <div class="icon">
+            <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+          </div>
+          <p style="color: #555555;">Sign up with your active email/phone number & get latest paid survey updates</p>
         </div>
-        <p style="color: #555555;">Sign up with your active email/phone number & get latest paid survey updates</p>
       </div>
-    </div>
-    <div class="col-md-3 col-sm-6 col-12">
-      <div class="ourFeatureItem">
-        <h5>TAKE SURVEYS</h5>
-        <div class="icon">
-          <img src="{{asset('frontend/image/4.How it works-01.png')}}" class="img-responsive" alt="Image">
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="ourFeatureItem">
+          <h5>TAKE SURVEYS</h5>
+          <div class="icon">
+            <img src="{{asset('frontend/image/4.How it works-01.png')}}" class="img-responsive" alt="Image">
+          </div>
+          <p style="color: #555555;">Receive survey invitations and participate in open surveys based on your interest.</p>
         </div>
-        <p style="color: #555555;">Receive survey invitations and participate in open surveys based on your interest.</p>
       </div>
-    </div>
-    <div class="col-md-3 col-sm-6 col-12">
-      <div class="ourFeatureItem">
-        <h5>EARN POINTS</h5>
-        <div class="icon">
-          <img src="{{asset('frontend/image/5.Latest News-01.png')}}" class="img-responsive" alt="Image">
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="ourFeatureItem">
+          <h5>EARN POINTS</h5>
+          <div class="icon">
+            <img src="{{asset('frontend/image/5.Latest News-01.png')}}" class="img-responsive" alt="Image">
+          </div>
+          <p style="color: #555555;">Participate and complete your paid surveys and earn your points.</p>
+          <!-- <p>&nbsp;</p><p>&nbsp;</p> -->
         </div>
-        <p style="color: #555555;">Participate and complete your paid surveys and earn your points.</p>
-        <!-- <p>&nbsp;</p><p>&nbsp;</p> -->
       </div>
-    </div>
-    <div class="col-md-3 col-sm-6 col-12">
-      <div class="ourFeatureItem">
-        <h5>GET REWARDS</h5>
-        <div class="icon">
-          <img src="{{asset('frontend/image/6.Use Surveylancer-01.png')}}" class="img-responsive" alt="Image">
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="ourFeatureItem">
+          <h5>GET REWARDS</h5>
+          <div class="icon">
+            <img src="{{asset('frontend/image/6.Use Surveylancer-01.png')}}" class="img-responsive" alt="Image">
+          </div>
+          <p style="color: #555555;">Collect rewards with your points. Like: Data Pack upto 8 GB, T-Shirts, Mugs etc.</p>
         </div>
-        <p style="color: #555555;">Collect rewards with your points. Like: Data Pack upto 8 GB, T-Shirts, Mugs etc.</p>
       </div>
     </div>
   </div>
@@ -234,248 +235,268 @@
     <div class="row">
       <div class="col-12">
         <div class="survayTop text-center">
-          <h6>SURVEY CATEGORIES</h6>
-          <h3 style="color: #CE367F;"><strong>ALL CATEGORIES</strong></h3>
+          <h6 class="mstt">SURVEY CATEGORIES</h6>
+          <h3 style="color: #CE367F;" class="mst"><strong>ALL CATEGORIES</strong></h3>
         </div>
       </div>
     </div>
+<<<<<<< HEAD
     <div class="row">
                   <!-- {{$mbl=Session::get('user_mobile')}} -->
                   <!-- {{$typ=$user_role=Session::get('user_role')}} -->
     @foreach($datas2 as $data)
       <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
 
+=======
+    <div class="row justify-content-center">
+      <!-- {{$mbl=Session::get('user_mobile')}} -->
+      <!-- {{$typ=$user_role=Session::get('user_role')}} -->
+      @foreach($datas2 as $data)
+      <div class="col-md-3 col-sm-6 col-12 surveyCatagoryItem">
+>>>>>>> f6d2d02410232c6f59a18b3af372e96440e2b839
         @if(Session::get('hasLogin')== 'Yes')
         <a href='{{url("survey/$mbl/$typ")}}' class="itemInner">
-        @endif
-        @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-        <a href="{{route('survey')}}" class="itemInner">
-        @endif
-
-          <div class="surveyCatIcon">
-            <div style="" class="icon">
-              <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
-            </div>
-            <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
-          </div>
-          <div class="surveyCatCount">
-            <h4>{{$data->total_active_campaign}}</h4>
-          </div>
-        </a>
-      </div>
-    @endforeach
-
-    </div>
-  </div>
-</div>
-
-<div class="container-fluid text-center surveyCatagory secMarginBottom">
-  <button style="background-color: #CE367F;color: #ffffff;margin-top: -120px;" type="button" class="btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>More</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
-</div>
-
-
-
-<div class="container-fluid mostTrending">
-  <h6 class=" text-center">Survey List</h6>
-  <h3 class=" text-center" style="color: #CE367F;"><strong>Most Trending Survey</strong></h3>
-  <br>
-  <div class="SurveyResultSliderWrap">
-    <div class="SurveyResultSlider row">
-
-
-                        @foreach($result_slider as $data)
-      <div class="col-12">
-            @if(Session::get('hasLogin')== 'Yes')
-            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_id}}">
-
-            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-            @php
-            $campaign_id=$data->campaign_id;
-
-            @endphp
-            <a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+          @endif
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+          <a href="{{route('survey')}}" class="itemInner">
             @endif
 
-          <div class="sliderItem">
-            <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div style="color: #000000;" class="sliderText">
-              <!-- <h5><span style="color: #CE367F;text-transform: capitalize; ">SPORTS</span> </h5> -->
-              <h4>{{$data->campaign_title}}</h4>
-              <p>Start: {{$data->campaign_start_date}}<br>End: {{$data->campaign_end_date}}<span class="float-right rightText"> {{$data->campaign_target_user}} </span></p>
+            <div class="surveyCatIcon">
+              <div style="" class="icon">
+                <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
+              </div>
+              <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
             </div>
-          </div>
-        </a>
+            <div class="catShapeRb"></div>
+            <div class="catShapeRt"></div>
+            <div class="catShapeLt"></div>
+          </a>
       </div>
       @endforeach
 
-
     </div>
   </div>
 </div>
 
-<br>
-<div class="container text-center">
-  <div class="row">
+<!-- <div class="container-fluid text-center surveyCatagory secMarginBottom">
+  <button style="background-color: #CE367F;color: #ffffff;margin-top: -120px;" type="button" class="btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>More</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
+</div> -->
 
-    <div class="col-sm-6">
-      <div class="">
-        <img style="float:left;width: 100%;" src="{{asset('frontend/image/8.Freelancer Illustration-01.png')}}">
-      </div>
-    </div>
 
-    <div class="col-sm-6">
-      <div>
-        <div style="">
-          <br><br><br><br>
-          <p style="text-align: left;">OPEN FREELNCER ACCOUNT</p>
-          <h4 style="color: #CE367F;text-align: left;margin-top: -5px;"><strong>Want to make money<br>while staying at home?</strong></h4>
+<div class="mostTrendingWrap">
+  <div class="container-fluid mostTrending">
+    <h6 class=" text-center mstt">Survey List</h6>
+    <h3 class=" text-center mst" style="color: #CE367F;"><strong>Most Trending Survey</strong></h3>
+    <br>
+    <div class="SurveyResultSliderWrap">
+      <div class="SurveyResultSlider row">
 
-          <p style="text-align: left;margin-top: 30px;">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at home, at a restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!<br><br>Want to earn today?</p>
 
-          <a style="text-decoration: none;color: #ffffff;" href="{{route('surveyer_signUp')}}">
-            <button type="button" class="btn" style="float:left;border:2px solid #CE367F;">FREELANCER REGISTER</button>
+        @foreach($result_slider as $data)
+        <div class="col-12  mostTrendingSingleItem">
+          @if(Session::get('hasLogin')== 'Yes')
+
+          @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+          @php
+          $campaign_id=$data->campaign_id;
+
+          @endphp
+          <a class="mostTrendingSingleItemInner" href='{{url("visitor/$campaign_id")}}'>
+            @endif
+
+            <div class="sliderItem">
+              <div class="slideImgIn">
+                <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
+              </div>
+
+              <div class="sliderText">
+                <h4>{{$data->campaign_title}} <span class="float-right rightText"> {{$data->campaign_target_user}} </span></h4>
+                <p> <span class="start">Start: {{$data->campaign_start_date}} </span> <span class="end">End: {{$data->campaign_end_date}}</span></p>
+              </div>
+            </div>
           </a>
         </div>
+        @endforeach
+
 
       </div>
     </div>
   </div>
 </div>
 
+<div class="call2ActionWrap">
 
+  <div class="container">
+    <div class="row align-items-center">
 
-<div class="container text-center">
-  <div class="row">
-
-    <div class="col-sm-6">
-
-      <div style="">
-        <br><br><br>
-
-        <p style="text-align: left;">OPEN CLIENT ACCOUNT</p>
-        <h4 style="color: #CE367F;text-align: left;margin-top: -5px;"><strong>Know your customer<br>Boost your business!</strong></h4>
-
-        <p style="text-align: left;margin-top: 30px;">Grow your business with a Customer  Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.<br><br>Know where to focus!</p>
-
-        <button type="button" class="btn" style="float:left;border:2px solid #CE367F;">CLIENT REGISTER</button>
-
-      </div>
-
-    </div>
-
-    <div class="col-sm-6">
-      <div class="">
-        <img style="float:right;width: 100%;" src="{{asset('frontend/image/9.Client Illustration-01.png')}}">
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<br><br>
-<div class="container text-center ourClientWrap">
-  <h6>TESTEMONIALS</h6>
-  <h3 style="color: #CE367F;"><strong>What Our's Users Say!</strong></h3>
-  <br>
-
-  <div class="row ourClientSliderWrap">
-    <div class="col-12">
-      <div class="clientImgSlider">
-        <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me.jpg')}}" alt=""></div>
-        </div>
-        <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
-        </div>
-        <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me02.jpg')}}" alt=""></div>
-        </div>
-        <div class="sliderItem">
-          <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
+      <div class="col-sm-6 col-12">
+        <div class="">
+          <img class="img-fluid" src="{{asset('frontend/image/8.Freelancer Illustration-01.png')}}">
         </div>
       </div>
-      <div class="clientTextSlider">
-        <div class="sliderItem">
-          <div class="sliderText">
-            <p class="testimonial">&nbsp;In marketing, things are moving so fast that we need a tool to be up to date with the market. And I found Survey Lancer is the best platform to analyze market data and turn the data into important information so that we can understand the market and satisfy our customers. Thank you Survey Lancer.</p>
-            <h5 class="name">Rifat Hasan</h5>
-            <p class="type">Freelancer</p>
+
+      <div class="col-sm-6 col-12">
+        <div>
+          <div class="coll2Action">
+            <p class="mstt" style="text-align: left;">OPEN FREELNCER ACCOUNT</p>
+            <h4 class="mst"><strong>Want to make money<br>while staying at home?</strong></h4>
+
+            <p class="callPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at home, at a restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!
+            </p>
+            <p class="callPara">
+              <b>Want to earn today?</b>
+            </p>
+
+            <a href="{{route('surveyer_signUp')}}">FREELANCER REGISTER</a>
           </div>
-        </div>
-        <div class="sliderItem">
-          <div class="sliderText">
-            <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
-            <h5 class="name">Michael Holz</h5>
-            <p class="type">Freelancer</p>
-          </div>
-        </div>
-        <div class="sliderItem">
-          <div class="sliderText">
-            <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
-            <h5 class="name">Michael Holz</h5>
-            <p class="type">Freelancer</p>
-          </div>
-        </div>
-        <div class="sliderItem">
-          <div class="sliderText">
-            <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
-            <h5 class="name">Michael Holz</h5>
-            <p class="type">Freelancer</p>
-          </div>
+
         </div>
       </div>
     </div>
   </div>
 
 
-</div>
 
+  <div class="container">
+    <div class="row align-items-center rorevMb">
 
-<div class="container text-center">
-  <div class="row">
-    <div class="col-sm-3">
-      <img src="{{asset('frontend/image/bata.png')}}" class="img-responsive" style="width:100%;" alt="Image">
-    </div>
-    <div class="col-sm-3">
-      <img src="{{asset('frontend/image/brac.png')}}" class="img-responsive" style="width:100%;" alt="Image">
-    </div>
-    <div class="col-sm-3">
-      <img src="{{asset('frontend/image/nescafe.png')}}" class="img-responsive" style="width:100%" alt="Image">
-    </div>
-    <div class="col-sm-3">
-      <img src="{{asset('frontend/image/samsung.png')}}" class="img-responsive" style="width:100%" alt="Image">
+      <div class="col-sm-6">
+
+        <div class="coll2Action">
+
+          <p class="mstt">OPEN CLIENT ACCOUNT</p>
+          <h4 class="mst"><strong>Know your customer<br>Boost your business!</strong></h4>
+
+          <p class="callPara">Grow your business with a Customer Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.
+          </p>
+          <p class="callPara">
+            <b>Know where to focus!</b>
+          </p>
+
+          <a href="#">CLIENT REGISTER</a>
+
+        </div>
+
+      </div>
+
+      <div class="col-sm-6">
+        <div class="">
+          <img class="img-fluid" src="{{asset('frontend/image/9.Client Illustration-01.png')}}">
+        </div>
+      </div>
     </div>
   </div>
+
 </div>
 
+<div class="teastemonialWrap">
+  <div class="container text-center ourClientWrap">
+    <h6 class="mstt">TESTEMONIALS</h6>
+    <h3 class="mst"><strong>What Our's Users Say!</strong></h3>
+    <br>
 
-<br><br><br><br>
-<div class="container-fluid seeTrending">
-  <h6 class=" text-center">NEWS</h6>
-  <h3 class=" text-center" style="color: #CE367F;"><strong>See Trending Survey News!</strong></h3>
-  <br>
-  <div class="SurveyResultSliderWrap">
-    <div class="SurveyResultSlider row">
-
-    @foreach($result_news as $data)
+    <div class="row ourClientSliderWrap">
       <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
-          <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
-            <h5 style="color: #CE367F;"><b>{{$data->author}}</b></h5>
-            <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
-
-            <div class="sliderText" style="padding: 0 0px;">
-              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
-              <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{$data->news_title}}</b></h2>
-              <p style="margin-top: -3px;">{{str_limit($data->news_details, 80)}}</p>
+        <div class="clientImgSlider">
+          <div class="sliderItem">
+            <div class="imgBox"><img src="{{asset('frontend/image/me.jpg')}}" alt=""></div>
+          </div>
+          <div class="sliderItem">
+            <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
+          </div>
+          <div class="sliderItem">
+            <div class="imgBox"><img src="{{asset('frontend/image/me02.jpg')}}" alt=""></div>
+          </div>
+          <div class="sliderItem">
+            <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
+          </div>
+        </div>
+        <div class="clientTextSlider">
+          <div class="sliderItem">
+            <div class="sliderText">
+              <p class="testimonial">&nbsp;In marketing, things are moving so fast that we need a tool to be up to date with the market. And I found Survey Lancer is the best platform to analyze market data and turn the data into important information so that we can understand the market and satisfy our customers. Thank you Survey Lancer.</p>
+              <h5 class="name">Rifat Hasan</h5>
+              <p class="type">Freelancer</p>
             </div>
           </div>
-        </a>
+          <div class="sliderItem">
+            <div class="sliderText">
+              <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
+              <h5 class="name">Michael Holz</h5>
+              <p class="type">Freelancer</p>
+            </div>
+          </div>
+          <div class="sliderItem">
+            <div class="sliderText">
+              <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
+              <h5 class="name">Michael Holz</h5>
+              <p class="type">Freelancer</p>
+            </div>
+          </div>
+          <div class="sliderItem">
+            <div class="sliderText">
+              <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa. Etiam hendrerit dolor eget rutrum.</p>
+              <h5 class="name">Michael Holz</h5>
+              <p class="type">Freelancer</p>
+            </div>
+          </div>
+        </div>
       </div>
-    @endforeach
-                              
+    </div>
+  </div>
+</div>
 
+<div class="clientLogoWrap">
+  <div class="container text-center">
+    <div class="row align-items-center">
+      <div class="col-sm-3 col-12">
+        <div class="clientLogo">
+          <img src="{{asset('frontend/image/client_icon_3.png')}}" class="img-fluid" alt="Image">
+        </div>
+      </div>
+      <div class="col-sm-3 col-12">
+        <div class="clientLogo">
+          <img src="{{asset('frontend/image/client_icon_2.png')}}" class="img-fluid" alt="Image">
+        </div>
+      </div>
+      <div class="col-sm-3 col-12">
+        <div class="clientLogo">
+          <img src="{{asset('frontend/image/client_icon_1.png')}}" class="img-fluid" alt="Image">
+        </div>
+      </div>
+      <div class="col-sm-3 col-12">
+        <div class="clientLogo">
+          <img src="{{asset('frontend/image/client_icon_4.png')}}" class="img-fluid" alt="Image">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="surveyNwesSliderWrap">
+  <div class="container-fluid seeTrending">
+    <h6 class=" text-center mstt">NEWS</h6>
+    <h3 class=" text-center mst"><strong>See Trending Survey Result</strong></h3>
+    <br>
+    <div class="SurveyResultSliderWrap">
+      <div class="SurveyResultSlider row">
+        @foreach($result_news as $data)
+        <div class="col-12 sliderSingleItem">
+          <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
+            <div class="sliderItem">
+              <div class="sliderImg">
+                <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+              </div>
+              <div class="sliderText">
+                <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                <h4 class="catMainTitle">{{($data->news_title)}}</h4>
+              </div>
+            </div>
+          </a>
+        </div>
+        @endforeach
+      </div>
     </div>
   </div>
 </div>
