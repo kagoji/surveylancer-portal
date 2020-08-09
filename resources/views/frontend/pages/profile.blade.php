@@ -64,6 +64,8 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
         <!-- Modal content-->
         <div class="modal-content">
             <div  class="modal-header align-items-center">
+
+<br><br><br><br>
                 <button type="button" class="close " data-dismiss="modal">&times;</button>
                 <h4 class="modal-title">History Details</h4>
             </div>
@@ -102,9 +104,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                     <!-- <input type="file" id="uploadImg" name="surveyer_image"> -->
 
 
-
-
-                                    <div id="hide"></div>
+                           <div id="hide"></div>
                                     <input type="file" name="surveyer_image" required=""></input>
                                     <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
                                     <script type="text/javascript">
@@ -504,12 +504,14 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $datas[0]->campaign_title }}</b></h5>
+
                                                             <h6> Duration: {{ $datas[0]->campaign_start_date }} to {{ $datas[0]->campaign_end_date }}</h6>
                                                             <h6> Category: <span style="color: #FFB925;">{{ $datas[0]->category_name }}</span> </h6>
                                                             <h6> Submission Date: 25 Feb 2020 </h6>
                                                             <div class="viewBtn">
-                                                                <button type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="11" class="btn myModalBtn">View Details</button>
+                                                                <button type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="HistoryToDo" class="btn myModalBtn">View Details</button>
                                                             </div>
+
                                                         </div>
                                                     </div>
                                                 </div>
