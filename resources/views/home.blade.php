@@ -240,20 +240,12 @@
         </div>
       </div>
     </div>
-<<<<<<< HEAD
-    <div class="row">
-                  <!-- {{$mbl=Session::get('user_mobile')}} -->
-                  <!-- {{$typ=$user_role=Session::get('user_role')}} -->
-    @foreach($datas2 as $data)
-      <div class="col-md-4 col-sm-6 col-12 surveyCatagoryItem">
 
-=======
     <div class="row justify-content-center">
       <!-- {{$mbl=Session::get('user_mobile')}} -->
       <!-- {{$typ=$user_role=Session::get('user_role')}} -->
       @foreach($datas2 as $data)
       <div class="col-md-3 col-sm-6 col-12 surveyCatagoryItem">
->>>>>>> f6d2d02410232c6f59a18b3af372e96440e2b839
         @if(Session::get('hasLogin')== 'Yes')
         <a href='{{url("survey/$mbl/$typ")}}' class="itemInner">
           @endif
