@@ -18,20 +18,20 @@
                         <img src="{{asset('frontend/image/52.Reward-01.png')}}" alt="img" class="img-fluid">
                     </div>
                     @if($data_Level)
-                    <!-- {{Session::get('user_mobile')}} -->
-                    <p class="rewardPoints text-center">Reward Points:{{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
+                        <!-- {{Session::get('user_mobile')}} -->
+                        <p class="rewardPoints text-center">Reward Points:{{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
 
-                    <p class="surveyAttended text-center">Survey Attended: {{ $data_Tele->total_participate_campaign }}
-                        <br>Total Earn: {{ $data_Level->participate_total_earn_points }}
-                        <br>Purchase Gift: {{ $data_Level->participate_total_paid_points }}</p>
+                        <p class="surveyAttended text-center">Survey Attended: {{ $data_Tele->total_participate_campaign }}
+                            <br>Total Earn: {{ $data_Level->participate_total_earn_points }}
+                            <br>Purchase Gift: {{ $data_Level->participate_total_paid_points }}</p>
                     @elseif(!$data_Level)
 
-                    <!-- {{Session::get('user_mobile')}} -->
-                    <p class="rewardPoints text-center">Reward Points: 0</p>
+                        <!-- {{Session::get('user_mobile')}} -->
+                        <p class="rewardPoints text-center">Reward Points: 0</p>
 
-                    <p class="surveyAttended text-center">Survey Attended: 0
-                        <br>Total Earn: 0
-                        <br>Purchase Gift: 0</p>
+                        <p class="surveyAttended text-center">Survey Attended: 0
+                            <br>Total Earn: 0
+                            <br>Purchase Gift: 0</p>
                     @endif
 
                     <div class="userInfoTab">
@@ -73,7 +73,9 @@
                                                     $mbl=Session::get('user_mobile');
                                                     $gift_id=$data->gift_id;
                                                     $typ=$user_role=Session::get('user_role');
-                                                    if($rewards_point>$gift_point){
+                                                    if(Session::get('user_mobile')){
+                                                        if($rewards_point>$gift_point){
+                                                    }
                                                     @endphp
 
                                                     <a href='{{url("giftClaim/$mbl/$gift_id/$typ")}}' class="claim" type="button" class="btn btn-primary">Claim</a>
@@ -124,7 +126,9 @@
                                                         $mbl=Session::get('user_mobile');
                                                         $gift_id=$data->gift_name;
                                                         $typ=$user_role=Session::get('user_role');
-                                                        if($rewards_point>$gift_point){
+                                                        if(Session::get('user_mobile')){
+                                                            if($rewards_point>$gift_point){
+                                                        }
                                                         @endphp
 
                                                         <a class="claim" type="button" class="btn btn-primary">Received</a>

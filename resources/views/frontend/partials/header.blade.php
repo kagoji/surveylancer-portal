@@ -49,13 +49,7 @@
               @endif
 
 
-
-              @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-              <li class="nav-item"> <a href="{{route('rewardPage')}}" class="nav-lin"><span class="{{ Request::is('rewardPage') ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
-              @endif
-              @if(Session::get('hasLogin')== 'Yes')
-              <li class="nav-item"> <a href='{{url("reward_page/$mbl/$user_role")}}' class="nav-lin"><span class="{{ Request::is("reward_page/$mbl/$user_role") ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
-              @endif
+              <li class="nav-item"> <a href="{{route('reward')}}" class="nav-lin"><span class="{{ Request::is("reward") ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
 
               <li>&nbsp;</li>
 

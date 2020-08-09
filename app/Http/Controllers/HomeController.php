@@ -784,7 +784,7 @@ if ($user_role=='participate') {
 
         /////HISTORY DRTAILS SURVEYER//
 
-       if ($role=='11pp') {
+       if ($role=='HistoryToDo') {
 
             $data = json_encode([
                 "accessinfo"=>[
@@ -1667,7 +1667,7 @@ $is_visited=[];
         // return view('frontend.pages.rewardPage' , $data);
     }
 
-    public function reward_page($surveyer_mobile,$user_role)
+    public function reward_page(Request $request)
     {
 
          $tokenValues = $this->getToken();
@@ -1675,12 +1675,13 @@ $is_visited=[];
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
-          $surveyer_mobile = $surveyer_mobile;
-//dd($surveyer_mobile);
+
+        $mobile=Session::get('user_mobile');
+        $user_role=Session::get('user_role');
 
             $data_Telec = json_encode(array(
               "userinfo"  =>  array(   
-              "participate_mobile" => $surveyer_mobile,
+              "participate_mobile" => $mobile,
             )));
 
             $curl = curl_init();
@@ -1761,7 +1762,7 @@ $is_visited=[];
 
             $data_gift_histry = json_encode([
               "userinfo"=>[
-                "participate_mobile"=>$surveyer_mobile,
+                "participate_mobile"=>$mobile,
               ]
             ]);
 
@@ -1991,7 +1992,7 @@ $is_visited=[];
               $result_giftClaim = json_decode($response_gift);
 //dd($result_giftClaim);
 
-        return redirect("reward_page/$mbl/$typ");
+        return redirect("reward");
       }
 
 
