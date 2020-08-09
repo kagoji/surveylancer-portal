@@ -146,7 +146,6 @@ $click_status=0;
           <h2><strong style="color: #CE367F;">&nbsp;&nbsp;900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
         </div>
         <p>More than 900 active surveyors are participating in various categories of surveys everyday.</p>
-        <p>&nbsp;</p>
       </div>
     </div>
     <div class="col-md-4 col-sm-6 col-12">
@@ -518,7 +517,7 @@ $click_status=0;
       <div class="SurveyResultSlider row">
         @foreach($result_news as $data)
         <div class="col-12 sliderSingleItem">
-          <a class="sliderSingleItemInner" style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
+          <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
             <div class="sliderItem">
               <div class="sliderImg">
                 <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">

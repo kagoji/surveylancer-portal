@@ -56,20 +56,21 @@
         <div class="container">
           <div class="row catRow">
 
-      @foreach($result_news as $data)
-          <div class="col-md-4 col-sm-6 col-12 catItem">
-              <a class="surCatSingleItem" href='{{url("surveynewsdetails/$data->id")}}'>
+            @foreach($result_news as $data)
+            <div class="col-md-4 col-sm-6 col-12 catItem">
+              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
                 <div class="sliderItem">
-                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  <div class="sliderImg">
+                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  </div>
                   <div class="sliderText">
-                    <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;">{{$data->news_date}}</h6>
-                    <h4 style="font-family: Nunito,sans-serif;margin-top: 15px;">{{str_limit($data->news_title, 22)}}</h4>
-                    <p style="color: #000000;">{{str_limit($data->news_details, 80)}}</p>
+                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
                   </div>
                 </div>
               </a>
             </div>
-      @endforeach
+            @endforeach
 
           </div>
         </div>
@@ -79,35 +80,15 @@
           <div class="row catRow">
 
 
-          <div class="col-md-4 col-sm-6 col-12 catItem">
-              <a class="surCatSingleItem" href='#'>
+            <div class="col-md-4 col-sm-6 col-12 catItem">
+              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
                 <div class="sliderItem">
-                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/images/survey/campaign/small/telecom-of-bangladesh-1594728131-5522750.jpg" class="img-fluid tendingSliderImg" alt="Image">
-                  <div class="sliderText">
-                    <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;">2020-07-26</h6>
-                    <h4 style="font-family: Nunito,sans-serif;margin-top: 15px;">COVID-19 VACCINE</h4>
-                    <p style="color: #000000;">The results of two phase COVID-19 vaccine trials published earlier this week...</p>
+                  <div class="sliderImg">
+                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
                   </div>
-                </div>
-              </a>
-            </div>
-
-          </div>
-        </div>
-      </div>
-      <div class="SurveyCategoryItemContentSliderItem">
-        <div class="container">
-          <div class="row catRow">
-
-
-          <div class="col-md-4 col-sm-6 col-12 catItem">
-              <a class="surCatSingleItem" href='#'>
-                <div class="sliderItem">
-                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/images/survey/campaign/small/telecom-of-bangladesh-1594728131-5522750.jpg" class="img-fluid tendingSliderImg" alt="Image">
                   <div class="sliderText">
-                    <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;">2020-07-26</h6>
-                    <h4 style="font-family: Nunito,sans-serif;margin-top: 15px;">COVID-19 VACCINE</h4>
-                    <p style="color: #000000;">The results of two phase COVID-19 vaccine trials published earlier this week...</p>
+                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
                   </div>
                 </div>
               </a>
@@ -121,17 +102,20 @@
           <div class="row catRow">
 
 
-          <div class="col-md-4 col-sm-6 col-12 catItem">
-              <a class="surCatSingleItem" href='#'>
+            <div class="col-md-4 col-sm-6 col-12 catItem">
+
+              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
                 <div class="sliderItem">
-                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/images/survey/campaign/small/telecom-of-bangladesh-1594728131-5522750.jpg" class="img-fluid tendingSliderImg" alt="Image">
+                  <div class="sliderImg">
+                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  </div>
                   <div class="sliderText">
-                    <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;">2020-07-26</h6>
-                    <h4 style="font-family: Nunito,sans-serif;margin-top: 15px;">COVID-19 VACCINE</h4>
-                    <p style="color: #000000;">The results of two phase COVID-19 vaccine trials published earlier this week...</p>
+                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
                   </div>
                 </div>
               </a>
+
             </div>
 
           </div>
@@ -142,14 +126,40 @@
           <div class="row catRow">
 
 
-          <div class="col-md-4 col-sm-6 col-12 catItem">
-              <a class="surCatSingleItem" href='#'>
+            @foreach($result_news as $data)
+            <div class="col-md-4 col-sm-6 col-12 catItem">
+              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
                 <div class="sliderItem">
-                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/images/survey/campaign/small/telecom-of-bangladesh-1594728131-5522750.jpg" class="img-fluid tendingSliderImg" alt="Image">
+                  <div class="sliderImg">
+                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  </div>
                   <div class="sliderText">
-                    <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;">2020-07-26</h6>
-                    <h4 style="font-family: Nunito,sans-serif;margin-top: 15px;">COVID-19 VACCINE</h4>
-                    <p style="color: #000000;">The results of two phase COVID-19 vaccine trials published earlier this week...</p>
+                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
+                  </div>
+                </div>
+              </a>
+            </div>
+            @endforeach
+
+          </div>
+        </div>
+      </div>
+      <div class="SurveyCategoryItemContentSliderItem">
+        <div class="container">
+          <div class="row catRow">
+
+
+            <div class="col-md-4 col-sm-6 col-12 catItem">
+
+              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
+                <div class="sliderItem">
+                  <div class="sliderImg">
+                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  </div>
+                  <div class="sliderText">
+                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
                   </div>
                 </div>
               </a>
@@ -163,13 +173,15 @@
           <div class="row catRow">
 
             <div class="col-md-4 col-sm-6 col-12 catItem">
-              <a class="surCatSingleItem" href='#'>
+
+              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
                 <div class="sliderItem">
-                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/images/survey/campaign/small/telecom-of-bangladesh-1594728131-5522750.jpg" class="img-fluid tendingSliderImg" alt="Image">
+                  <div class="sliderImg">
+                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  </div>
                   <div class="sliderText">
-                    <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;">2020-07-26</h6>
-                    <h4 style="font-family: Nunito,sans-serif;margin-top: 15px;">COVID-19 VACCINE</h4>
-                    <p style="color: #000000;">The results of two phase COVID-19 vaccine trials published earlier this week...</p>
+                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
                   </div>
                 </div>
               </a>
@@ -183,13 +195,15 @@
           <div class="row catRow">
 
             <div class="col-md-4 col-sm-6 col-12 catItem">
-              <a class="surCatSingleItem" href='#'>
+
+              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
                 <div class="sliderItem">
-                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/images/survey/campaign/small/telecom-of-bangladesh-1594728131-5522750.jpg" class="img-fluid tendingSliderImg" alt="Image">
+                  <div class="sliderImg">
+                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  </div>
                   <div class="sliderText">
-                    <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;">2020-07-26</h6>
-                    <h4 style="font-family: Nunito,sans-serif;margin-top: 15px;">COVID-19 VACCINE</h4>
-                    <p style="color: #000000;">The results of two phase COVID-19 vaccine trials published earlier this week...</p>
+                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
                   </div>
                 </div>
               </a>

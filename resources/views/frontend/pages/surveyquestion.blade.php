@@ -59,7 +59,7 @@
       @endif
           
           <h5 style="text-align: center;">
-             <button style="background-color: #CE367F;color: #ffffff;height: 45px;width: 200px;tex"  type="button" class="btn btn-default" data-dismiss="modal">Submit</button>
+             <button style="background-color: #CE367F;color: #ffffff;height: 45px;width: 200px;"  type="button" class="btn btn-default" data-dismiss="modal">Submit</button>
           </h5>
 
       </div>
