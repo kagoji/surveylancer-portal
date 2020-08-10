@@ -32,7 +32,7 @@ $click_status=0;
     $trafic_data['created_at']=$now;
     $trafic_data['updated_at']=$now;
 
-    $trafic_data_insert = \DB::table('trafic_tbl')->insert($trafic_data);
+    //$trafic_data_insert = \DB::table('trafic_tbl')->insert($trafic_data);
 
 
 
