@@ -2,7 +2,7 @@
 @section('title', 'Home')
 @section('content')
 <!-- Page Content -->
-<<<<<<< HEAD
+
 @php
 
 $now=date('Y-m-d H:i:s');
@@ -46,8 +46,6 @@ $click_status=0;
     return $key;
   }
 @endphp
-=======
->>>>>>> 7f475d743c0cfa299245bcf62675581d1d803e66
 
  
 
@@ -293,15 +291,10 @@ $click_status=0;
       <!-- {{$typ=$user_role=Session::get('user_role')}} -->
       @foreach($datas2 as $data)
       <div class="col-md-3 col-sm-6 col-12 surveyCatagoryItem">
-        @if(Session::get('hasLogin')== 'Yes')
-        <a href='{{url("survey/$mbl/$typ")}}' class="itemInner">
-          @endif
-          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-          <a href="{{route('survey')}}" class="itemInner">
-            @endif
+          <a href="survey/{{$data->category_name}}/#SurveyCategoryWrap" class="itemInner">
 
             <div class="surveyCatIcon">
-              <div style="" class="icon">
+              <div class="icon">
                 <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
               </div>
               <h3 class="surveyCatTitle">{{$data->category_name}}</h3>

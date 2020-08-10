@@ -549,7 +549,7 @@
 
   .SurveyCategoryItemSliderItem .slick-current {}
 
-  .SurveyCategoryItemSliderItem.slick-current p {
+  .SurveyCategoryItemSliderItem.categaryTabActive p {
     color: #fff;
     background: #CE367F;
   }

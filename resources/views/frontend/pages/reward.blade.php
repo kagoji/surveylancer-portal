@@ -148,7 +148,9 @@
 
                                                 @endforeach
                                                 @elseif(!$data_gift_history)
-                                                You have no gift history.
+                                                <div class="col-12">
+                                                    <p class="mb-5">You have no gift history.</p>
+                                                </div>
                                                 @endif
                                             </div>
                                         </div>

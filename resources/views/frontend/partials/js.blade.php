@@ -146,8 +146,7 @@
                 arrows: true,
                 fade: false,
                 dots: false,
-                asNavFor: '.SurveyCategoryItemContentSlider',
-                focusOnSelect: true,
+                focusOnSelect: false,
                 infinite: false,
                 responsive: [{
                         breakpoint: 991,
@@ -197,7 +196,7 @@
                 ]
             });
         }
-        SurveyCategoryItemContentSlider(); 
+        //SurveyCategoryItemContentSlider(); 
 
         function bootstrapTabControl() {
             var i, items = $('.SurveyCategoryItemTab .nav-link'),
