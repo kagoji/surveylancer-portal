@@ -23,7 +23,7 @@
 
               <!-- Survey Page Start -->
 
-              <li class="nav-item"> <a href="{{route('survey')}}" class="nav-lin"><span class="{{ Request::is('survey') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/1') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/2') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/3') ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="survey/Telecom#SurveyCategoryWrap" class="nav-lin"><span class="{{ Request::is('survey') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/1') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/2') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/3') ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
               <!-- Survey Page End -->
 

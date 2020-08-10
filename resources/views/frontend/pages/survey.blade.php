@@ -117,7 +117,7 @@ $roule=Session::get('user_role');
 
             @if($categoryName)
             @foreach($categories as $data)
-            <a href="{{$data->category_name}}/#SurveyCategoryWrap">
+            <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
               <div class="{{($categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
                 <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
               </div>
@@ -125,7 +125,7 @@ $roule=Session::get('user_role');
             @endforeach
             @else
             @foreach($categories as $data)
-            <a href="{{$data->category_name}}/#SurveyCategoryWrap">
+            <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
               <div class="SurveyCategoryItemSliderItem">
                 <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
               </div>
