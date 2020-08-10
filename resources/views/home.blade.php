@@ -3,7 +3,7 @@
 @section('content')
 <!-- Page Content -->
 
-
+ 
 
 <div class="regClientWrap">
   <div class="container text-center">
