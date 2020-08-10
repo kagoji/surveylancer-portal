@@ -2605,8 +2605,7 @@
     height: 600px;
     overflow-x: hidden;
     overflow-y: scroll;
-    padding: 30px;
-    margin-bottom: 0;
+    padding: 30px 30px 50px;
     -ms-scroll-chaining: none;
     overscroll-behavior: contain;
   }
@@ -2628,9 +2627,7 @@
     background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
   }
 
-  .questionMainBody {
-    
-  }
+  .questionMainBody {}
 
   .submitBtnWrap {
     padding-top: 50px;
@@ -2643,6 +2640,12 @@
     color: #ffffff;
     width: 200px;
     padding: 20px;
+    transition: all 0.5s;
+  }
+
+  .submitBtnWrap .btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 5px 30px rgb(206 54 127 / 0.5);
   }
 
   .questionMainBody .questionSingleItem {
@@ -2650,6 +2653,7 @@
   }
 
   .questionMainBody .questionSingleItem .questionCount {}
+
   .questionMainBody .questionSingleItem .questionCount h5 {
     font-size: 16px;
   }
