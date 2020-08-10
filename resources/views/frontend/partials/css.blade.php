@@ -2589,7 +2589,7 @@
   .topSecSurv .sliderText h4 {
     font-size: 26px;
     font-family: 'Rubik', sans-serif;
-  }
+  } 
 
   .topSecSurv .sliderText p {
     margin-bottom: 30px;

@@ -1,7 +1,6 @@
 <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
 <script type='text/javascript' src='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js'></script>
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-<script type="text/javascript" src="{{asset('frontend/js/test.js')}}"></script>
 
 <script>
     $(function() {
@@ -198,7 +197,7 @@
                 ]
             });
         }
-        SurveyCategoryItemContentSlider();
+        SurveyCategoryItemContentSlider(); 
 
         function bootstrapTabControl() {
             var i, items = $('.SurveyCategoryItemTab .nav-link'),

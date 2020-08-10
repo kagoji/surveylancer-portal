@@ -8,7 +8,7 @@
       $mbl=Session::get('user_mobile');
       $roule=Session::get('user_role');
   @endphp
-
+ 
 
 @if(Session::get('user_role')=='surveyer')
 <div class="container text-center ourFeatures secMarginBottom">
