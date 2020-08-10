@@ -2,6 +2,7 @@
 @section('title', 'Home')
 @section('content')
 <!-- Page Content -->
+<<<<<<< HEAD
 @php
 
 $now=date('Y-m-d H:i:s');
@@ -45,7 +46,10 @@ $click_status=0;
     return $key;
   }
 @endphp
+=======
+>>>>>>> 7f475d743c0cfa299245bcf62675581d1d803e66
 
+ 
 
 <div class="regClientWrap">
   <div class="container text-center">
@@ -67,6 +71,7 @@ $click_status=0;
     </div>
   </div>
 </div>
+
 
 <div class="surveyMapWrap">
   <div class="container">

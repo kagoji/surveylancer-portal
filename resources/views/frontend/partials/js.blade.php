@@ -197,19 +197,19 @@
                 ]
             });
         }
-        SurveyCategoryItemContentSlider();
+        SurveyCategoryItemContentSlider(); 
 
         function bootstrapTabControl() {
             var i, items = $('.SurveyCategoryItemTab .nav-link'),
                 pane = $('.tab-pane');
 
-                let llll = items.length;
-                console.log(llll);
+            let llll = items.length;
+            console.log(llll);
 
-                $('.nexttab, .prevtab').hide();
-                if (llll > 4 ) {
-                    $('.nexttab, .prevtab').show();
-                }
+            $('.nexttab, .prevtab').hide();
+            if (llll > 4) {
+                $('.nexttab, .prevtab').show();
+            }
 
             // next
             $('.nexttab').on('click', function() {
