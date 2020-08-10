@@ -2559,7 +2559,18 @@
     margin-top: -350px;
     position: relative;
     border-radius: 8px;
-    z-index: 1;
+    z-index: 1112;
+  }
+
+  .close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    transition: all 0.5s;
+  }
+
+  .close a {
+    color: #CE367F;
   }
 
   .questionAnswerStore {
@@ -2589,7 +2600,7 @@
   .topSecSurv .sliderText h4 {
     font-size: 26px;
     font-family: 'Rubik', sans-serif;
-  } 
+  }
 
   .topSecSurv .sliderText p {
     margin-bottom: 30px;
@@ -2598,7 +2609,7 @@
   .topSecSurv .sliderText p span {}
 
   .questionAnswerStore .form-horizontal {
-    padding: 20px;
+    padding: 60px 80px;
   }
 
   .questionAnswerBody {
@@ -2617,14 +2628,14 @@
   }
 
   .questionAnswerBody::-webkit-scrollbar {
-    width: 10px;
+    width: 5px;
     background-color: transparent;
   }
 
   .questionAnswerBody::-webkit-scrollbar-thumb {
     border-radius: 10px;
     background-color: #FFF;
-    background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
+    background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#fff), to(#fff), color-stop(0.6, #ff97c9));
   }
 
   .questionMainBody {}
@@ -2635,17 +2646,35 @@
     z-index: 1;
   }
 
+  .overLayFullBody {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgb(0 0 0 / 60%);
+    top: 0;
+    left: 0;
+    z-index: 1111;
+  }
+
   .submitBtnWrap .btn {
-    background-color: #CE367F;
-    color: #ffffff;
-    width: 200px;
-    padding: 20px;
+    justify-content: center;
+    color: #CE367F;
+    background: #fff;
+    width: 150px;
+    padding: 0 20px;
     transition: all 0.5s;
+    height: 60px;
+    line-height: 60px;
+    display: flex;
+    border-radius: 8px;
+    border: 2px solid #CE367F;
   }
 
   .submitBtnWrap .btn:hover {
     transform: translateY(-5px);
-    box-shadow: 0px 5px 30px rgb(206 54 127 / 0.5);
+    /* box-shadow: 0px 5px 30px rgb(206 54 127 / 0.5); */
+    background-color: #CE367F;
+    color: #ffffff;
   }
 
   .questionMainBody .questionSingleItem {
@@ -2659,8 +2688,9 @@
   }
 
   .questionMainBody .questionSingleItem .questionTitle {
-    font-size: 20px;
+    font-size: 22px;
     margin-bottom: 30px;
+    color: #3d3a56;
   }
 
   .questionMainBody .questionSingleItem .surveyquestion_option {

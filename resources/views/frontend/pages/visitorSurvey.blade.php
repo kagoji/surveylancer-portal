@@ -53,6 +53,7 @@
     <div class="row">
       <div class="col-sm-12 col-12">
         <div class="ourFeatures questionAnswerStore">
+          <div class="close"> <a href="{{route('survey')}}">X</a></div>
           <form class="form-horizontal" role="form" method="POST" action="{{ url('/VisitorQuestionAnswerStore') }}">
             <div class="questionAnswerBody">
 
@@ -103,6 +104,19 @@
                   @endphp
 
                   <label class="radio-inline surveyquestion_option">
+                    <input type="checkbox" name="question_optn" id="demo11" value="{{ $show_questions->question_option_1 }}">
+                    <input hidden name="question_option_1" value="{{ $show_questions->question_option_1 }}">
+                    <label for="demo11">{{ $show_questions->question_option_1 }}</label>
+                  </label>
+
+                  <label class="radio-inline surveyquestion_option">
+                    <input type="checkbox" name="question_optn" id="demo21" value="{{ $show_questions->question_option_2 }}">
+                    <input hidden name="question_option_2" value="{{ $show_questions->question_option_2 }}">
+                    <label for="demo21">{{ $show_questions->question_option_2 }}</label>
+                  </label>
+
+
+                  <label class="radio-inline surveyquestion_option">
                     <input type="radio" name="question_optn" id="demo1" value="{{ $show_questions->question_option_1 }}">
                     <input hidden name="question_option_1" value="{{ $show_questions->question_option_1 }}">
                     <label for="demo1">{{ $show_questions->question_option_1 }}</label>
@@ -117,7 +131,8 @@
                     <input type="radio" name="question_optn" id="demo3" value="{{ $show_questions->question_option_3 }}">
                     <input hidden name="question_option_3" value="{{ $show_questions->question_option_3 }}">
                     <label for="demo3">{{ $show_questions->question_option_3 }}</label>
-                  </label> 
+                  </label>
+
                   @if(isset($show_questions->question_option_4))
                   <label class="radio-inline surveyquestion_option">
                     <input type="radio" name="question_optn" id="demo4" value="{{ $show_questions->question_option_4 }}">
@@ -125,6 +140,9 @@
                     <label for="demo4">{{ $show_questions->question_option_4 }}</label>
                   </label>
                   @endif
+                  <div class="okBtn">
+                    <button class="btn">OK</button>
+                  </div>
 
                   <input type="hidden" name="question_type" value="single">
 
