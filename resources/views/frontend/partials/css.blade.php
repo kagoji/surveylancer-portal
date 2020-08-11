@@ -1226,7 +1226,7 @@
   .progileInfo {
     background: #fff;
     border-radius: 15px;
-    padding: 100px;
+    padding: 30px;
     box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
     /* height: 100%; */
   }
@@ -1234,8 +1234,8 @@
   .progileInfo .profileImg {}
 
   .progileInfo .profileImg .imgBox {
-    width: 250px;
-    height: 250px;
+    width: 180px;
+    height: 180px;
     border-radius: 50%;
     border: 1px solid;
     margin: 0 auto 20px;
@@ -1252,8 +1252,8 @@
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 70px;
-    height: 70px;
+    width: 50px;
+    height: 50px;
     display: flex;
     background: #fff;
     align-items: center;
@@ -1266,7 +1266,7 @@
 
   .progileInfo .profileImg .uploadImg i {
     transition: all 0.5s;
-    font-size: 30px;
+    font-size: 20px;
     color: #CE367F;
   }
 
@@ -1353,7 +1353,7 @@
     margin-bottom: 50px;
     background-color: #fff;
     border-radius: 15px;
-    padding: 30px 70px;
+    padding: 30px;
   }
 
   .historyTabContent .userTabInfo .infoTab .nav {}
@@ -1367,7 +1367,7 @@
     font-size: 18px;
     font-weight: 500;
     padding: 0;
-    margin-right: 70px;
+    margin-right: 50px;
   }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item {}
@@ -1414,12 +1414,16 @@
 
   .historyInfoContent .tab-content .formInfo {
     margin-bottom: 70px;
-    padding-right: 70px;
   }
 
   .historyInfoContent .tab-content .formInfo .inputLabel {
     margin-right: 30px;
     font-size: 18px;
+    width: 150px;
+  }
+
+  .historyInfoContent .tab-content .formInfo .userInputField {
+    width: 100%;
   }
 
   .historyInfoContent .tab-content .formInfo .userInput {
@@ -1430,10 +1434,25 @@
     font-weight: 600;
     font-size: 20px;
     border-radius: 6px;
+    width: 100%;
   }
 
   .historyInfoContent .tab-content .formInfo .userInput:focus {
     border-color: #CE367F;
+  }
+
+  .historyInfoContent .tab-content .formInfo.historyItem .inputLabel {
+    width: 100px;
+  }
+
+  .historyInfoContent .tab-content .formInfo.historyItem .historyContent h6 {
+    font-size: 14px;
+  }
+
+  .historyInfoContent .tab-content .formInfo.historyItem .inputLabel img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
   }
 
   /*  ==========================       profileMainContent       =====================  */
@@ -2424,7 +2443,7 @@
   .viewBtn {
     position: absolute;
     top: 50%;
-    right: 50px;
+    right: 30px;
     transform: translateY(-50%);
   }
 
