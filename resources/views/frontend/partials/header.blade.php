@@ -23,10 +23,10 @@
 
               <!-- Survey Page Start -->
 
-              <li class="nav-item"> <a href="{{route('survey')}}" class="nav-lin"><span class="{{ Request::is('survey') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/1') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/2') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/3') ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="survey/Telecom#SurveyCategoryWrap" class="nav-lin"><span class="{{ Request::is('survey') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/1') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/2') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/3') ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
               <!-- Survey Page End -->
-
+   
 
               <li class="nav-item"> <a href="{{route('news')}}" class="nav-lin"><span class="{{ Request::is('news') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveynewsdetails') ? 'menus_itm_highlight' : '' }}">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
@@ -49,13 +49,7 @@
               @endif
 
 
-
-              @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-              <li class="nav-item"> <a href="{{route('rewardPage')}}" class="nav-lin"><span class="{{ Request::is('rewardPage') ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
-              @endif
-              @if(Session::get('hasLogin')== 'Yes')
-              <li class="nav-item"> <a href='{{url("reward_page/$mbl/$user_role")}}' class="nav-lin"><span class="{{ Request::is("reward_page/$mbl/$user_role") ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
-              @endif
+              <li class="nav-item"> <a href="{{route('reward')}}" class="nav-lin"><span class="{{ Request::is("reward") ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
 
               <li>&nbsp;</li>
 

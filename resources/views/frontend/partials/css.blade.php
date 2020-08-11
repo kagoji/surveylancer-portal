@@ -549,7 +549,7 @@
 
   .SurveyCategoryItemSliderItem .slick-current {}
 
-  .SurveyCategoryItemSliderItem.slick-current p {
+  .SurveyCategoryItemSliderItem.categaryTabActive p {
     color: #fff;
     background: #CE367F;
   }
@@ -1913,6 +1913,8 @@
   .footer {
     background: #332D5E;
     color: white;
+    position: relative;
+    z-index: 2;
   }
 
   .links ul {
@@ -2539,7 +2541,6 @@
     box-shadow: none;
     -webkit-box-shadow: none;
     background-color: transparent;
-    border-radius: 10px;
   }
 
   .signUpForm::-webkit-scrollbar {
@@ -2558,7 +2559,18 @@
     margin-top: -350px;
     position: relative;
     border-radius: 8px;
-    z-index: 1;
+    z-index: 1112;
+  }
+
+  .close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    transition: all 0.5s;
+  }
+
+  .close a {
+    color: #CE367F;
   }
 
   .questionAnswerStore {
@@ -2567,12 +2579,14 @@
   }
 
   .topSecSurv {
-    padding: 50px 50px 0px;
+    /* padding: 30px 50px 20px;  */
+    position: relative;
+    z-index: 2;
   }
 
   .topSecSurv .sliderText {
     border-bottom: 3px solid #eee;
-    margin-bottom: 30px;
+    margin-bottom: 50px;
   }
 
   .topSecSurv .rightText {
@@ -2584,7 +2598,7 @@
   }
 
   .topSecSurv .sliderText h4 {
-    font-size: 34px;
+    font-size: 26px;
     font-family: 'Rubik', sans-serif;
   }
 
@@ -2594,40 +2608,145 @@
 
   .topSecSurv .sliderText p span {}
 
+  .questionAnswerStore .form-horizontal {
+    padding: 60px 80px;
+  }
+
+  .questionAnswerBody {
+    height: 600px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    padding: 30px 30px 50px;
+    -ms-scroll-chaining: none;
+    overscroll-behavior: contain;
+  }
+
+  .questionAnswerBody::-webkit-scrollbar-track {
+    box-shadow: none;
+    -webkit-box-shadow: none;
+    background-color: transparent;
+  }
+
+  .questionAnswerBody::-webkit-scrollbar {
+    width: 5px;
+    background-color: transparent;
+  }
+
+  .questionAnswerBody::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: #FFF;
+    background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#fff), to(#fff), color-stop(0.6, #ff97c9));
+  }
+
   .questionMainBody {}
 
+  .submitBtnWrap {
+    padding-top: 50px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .overLayFullBody {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgb(0 0 0 / 60%);
+    top: 0;
+    left: 0;
+    z-index: 1111;
+  }
+
+  .submitBtnWrap .btn {
+    justify-content: center;
+    color: #CE367F;
+    background: #fff;
+    width: 150px;
+    padding: 0 20px;
+    transition: all 0.5s;
+    height: 60px;
+    line-height: 60px;
+    display: flex;
+    border-radius: 8px;
+    border: 2px solid #CE367F;
+  }
+
+  .submitBtnWrap .btn:hover {
+    transform: translateY(-5px);
+    /* box-shadow: 0px 5px 30px rgb(206 54 127 / 0.5); */
+    background-color: #CE367F;
+    color: #ffffff;
+  }
+
   .questionMainBody .questionSingleItem {
-    padding: 0 50px;
+    margin-bottom: 50px;
   }
 
   .questionMainBody .questionSingleItem .questionCount {}
 
+  .questionMainBody .questionSingleItem .questionCount h5 {
+    font-size: 16px;
+  }
+
   .questionMainBody .questionSingleItem .questionTitle {
-    font-size: 28px;
-    margin-bottom: 20px;
+    font-size: 22px;
+    margin-bottom: 30px;
+    color: #3d3a56;
   }
 
   .questionMainBody .questionSingleItem .surveyquestion_option {
     background: transparent;
     width: fit-content;
     padding: 0;
-    margin: 0 0 15px;
+    margin: 0 0 25px;
     display: flex;
     align-items: center;
     font-size: 18px;
   }
 
   .questionMainBody .questionSingleItem .surveyquestion_option input[type="radio"] {
-    width: 20px;
-    height: 20px;
+    width: 15px;
+    height: 15px;
     outline: none;
     box-shadow: none;
   }
 
   .questionMainBody .questionSingleItem .surveyquestion_option label {
-    margin: 0 0 0 15px;
+    margin: 0 0 0 10px;
     display: inline-block;
     cursor: pointer;
+  }
+
+  .overlayWrap {
+    position: -webkit-sticky;
+    position: sticky;
+    top: calc(50vh - 220px);
+    z-index: 1;
+  }
+
+  .overlayWrap:before {
+    position: absolute;
+    content: "";
+    top: -300px;
+    width: 100%;
+    height: 170px;
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#fff), color-stop(#fff), color-stop(#fff), to(transparent));
+    background-image: -webkit-linear-gradient(#fff, #fff, #fff, transparent);
+    background-image: -o-linear-gradient(#fff, #fff, #fff, transparent);
+    background-image: linear-gradient(#fff, #fff, #fff, transparent);
+    z-index: 1;
+  }
+
+  .overlayWrap:after {
+    position: absolute;
+    content: "";
+    bottom: calc(-50vh + 100px);
+    width: 100%;
+    height: 200px;
+    background-image: -webkit-gradient(linear, left top, left bottom, from(transparent), color-stop(#fff), color-stop(#fff), to(#fff));
+    background-image: -webkit-linear-gradient(transparent, #fff, #fff, #fff);
+    background-image: -o-linear-gradient(transparent, #fff, #fff, #fff);
+    background-image: linear-gradient(transparent, #fff, #fff, #fff);
+    z-index: 1;
   }
 
   /*=============================================================================

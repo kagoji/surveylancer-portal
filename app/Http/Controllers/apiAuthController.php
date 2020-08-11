@@ -1101,7 +1101,7 @@ if ($request->question_optn) {
         $mobile=$request->participate_mobile;
         $user_role=$request->surveyer_type;
         //dd($user_role);
-        return redirect("surveyprofile_form/$mobile/$user_role");
+        return redirect("profile");
 
       }
 

@@ -14,6 +14,7 @@
 </head>
 
 <body>
+    <div class="overLayFullBody"></div>
         @include('frontend.partials.header')
     <div class="bannerWrap aboutBannerWrap">
    <!-- <div class="topLeft">

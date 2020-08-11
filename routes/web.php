@@ -24,6 +24,7 @@ Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@ano
 // Route::get('survey','HomeController@survey_index')->name('survey');
 
 Route::get('survey','HomeController@survey_index_login')->name('survey');
+Route::get('survey/{category_name}','HomeController@survey_index_login');
 
 Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_Assign');
 
@@ -32,7 +33,7 @@ Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign')
 // Route::get('/surveyquestion_form/{survey_id}','HomeController@surveyquestion_form');
 
 Route::get('profile','HomeController@profile')->name('profile');
-Route::get('/reward_page/{surveyer_mobile}/{user_role}','HomeController@reward_page');
+Route::get('reward','HomeController@reward_page')->name('reward');
 
 
 Route::get('news','HomeController@news_index')->name('news');
