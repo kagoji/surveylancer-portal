@@ -2468,13 +2468,16 @@
   }
 
   .signInBody .loginBtn {
-    background-color: #ffffff;
+    background-color: #ffb925;
     font-weight: 600;
-    color: #CE367F;
+    color: #ce367f;
     height: 60px;
     border-radius: 12px;
     font-family: 'Rubik', sans-serif;
     transition: all 0.5s;
+    outline: none;
+    box-shadow: none;
+    border: none;
   }
 
   .signInBody .loginBtn:hover {
