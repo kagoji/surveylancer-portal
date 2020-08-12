@@ -2778,6 +2778,99 @@
     padding: 100px 0;
   }
 
+  .questionAnswerStoreWrap input[type=checkbox],
+  .questionAnswerStoreWrap input[type=radio] {
+    display: none;
+  }
+
+  .questionAnswerStoreWrap input[type=checkbox]+label:before,
+  .questionAnswerStoreWrap input[type=radio]+label:before {
+    position: absolute;
+    content: "";
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #333;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    line-height: 20px;
+  }
+
+  .questionAnswerStoreWrap input[type=radio]:checked+label:before {
+    /* background: url("{{asset('frontend/image/checked.png')}}") no-repeat scroll center center / 18px auto; */
+    border: 6px solid #ce367f;
+  }
+
+  .questionAnswerStoreWrap input[type=checkbox]+label:before {
+    border-radius: 5px;
+  }
+
+  .questionAnswerStoreWrap input[type=checkbox]:checked+label:before {
+    content: "✓";
+    background: #ce367f;
+    border-color: #ce367f;
+  }
+
+  .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix {
+    margin: 0 !important;
+  }
+
+  .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix .btn {
+    justify-content: center;
+    color: #CE367F;
+    background: #fff;
+    width: 150px;
+    padding: 0 20px;
+    transition: all 0.5s;
+    height: 60px;
+    line-height: 60px;
+    display: flex;
+    border-radius: 8px;
+    border: 2px solid #CE367F;
+    box-shadow: none;
+  }
+
+  .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix .btn:hover {
+    transform: translateY(-5px);
+    background-color: #CE367F;
+    color: #ffffff;
+  }
+
+  .questionAnswerStoreWrap .question-row .ok-button {
+    background-color: #CE367F;
+    border: none;
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .questionAnswerStoreWrap .survey-page {
+    font-size: 18px;
+    font-weight: 100;
+    color: #5a5863;
+    margin-bottom: 15px;
+    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+  }
+  .questionAnswerStoreWrap .survey-page h4,
+  .questionAnswerStoreWrap .survey-page .h4 {
+    font-size: 20px;
+    font-weight: 100;
+    color: #5a5863;
+    margin-bottom: 15px;
+    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+  }
+
+  .questionAnswerHTML .bannerWrap .bannerInner {
+    height: 180px;
+    min-height: 180px;
+  }
+
   /*=============================================================================
                                       custom
   =============================================================================*/
