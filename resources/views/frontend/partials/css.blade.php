@@ -2612,9 +2612,10 @@
     font-size: 20px;
   }
 
-  .topSecSurv .sliderText h4 {
-    font-size: 26px;
+  .topSecSurv .sliderText h3 {
+    font-size: 24px;
     font-family: 'Rubik', sans-serif;
+    font-weight: 400;
   }
 
   .topSecSurv .sliderText p {
@@ -2771,9 +2772,7 @@
     box-shadow: none;
   }
 
-  .questionAnswerHTML {}
-
-  .questionAnswerHTML .questionAnswerStoreWrap {
+  .questionAnswerStoreWrap {
     background: #fff;
     padding: 100px 0;
   }
