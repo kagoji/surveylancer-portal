@@ -2793,6 +2793,10 @@
     .surveyMapWrap:before {
       width: 70%;
     }
+
+    .overlayWrap:after {
+      bottom: calc(-50vh + 50px);
+    }
   }
 
   @media (max-width: 767px) {
