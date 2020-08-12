@@ -1,4 +1,6 @@
 <!-- style -->
+<link rel="stylesheet" href="{{asset('frontend/scroll/scroll.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/scroll/scroll1.css')}}">
 <link href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' rel='stylesheet'>
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/tiny-slider.css">
@@ -12,7 +14,6 @@
 <link rel="stylesheet" href="{{asset('frontend/css/main_css.css')}}">
 <link rel="stylesheet" href="{{asset('frontend/css/SolaimanLipi/stylesheet.css')}}">
 <link rel="stylesheet" href="{{asset('frontend/css/flat-icon/flaticon.css')}}">
-<link rel="stylesheet" href="{{asset('frontend/scroll/scroll.css')}}">
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
   body {
@@ -2847,6 +2848,13 @@
     border: none;
     color: #fff;
     box-shadow: none;
+    margin: 20px 0 0;
+    min-height: inherit;
+    font-size: 14px;
+    padding: 5px 20px;
+    min-width: auto;
+    line-height: initial;
+    border-radius: 5px;
   }
 
   .questionAnswerStoreWrap .survey-page {
