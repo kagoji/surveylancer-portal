@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="{{asset('frontend/css/main_css.css')}}">
 <link rel="stylesheet" href="{{asset('frontend/css/SolaimanLipi/stylesheet.css')}}">
 <link rel="stylesheet" href="{{asset('frontend/css/flat-icon/flaticon.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/scroll/scroll.css')}}">
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
   body {
@@ -2576,14 +2577,6 @@
     background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
   }
 
-
-  .questionAnswerStoreWrap {
-    margin-top: -350px;
-    position: relative;
-    border-radius: 8px;
-    z-index: 1112;
-  }
-
   .close {
     position: absolute;
     top: 20px;
@@ -2723,6 +2716,7 @@
     display: flex;
     align-items: center;
     font-size: 18px;
+    width: 100%;
   }
 
   .questionMainBody .questionSingleItem .surveyquestion_option input[type="radio"] {
@@ -2777,6 +2771,13 @@
     box-shadow: none;
   }
 
+  .questionAnswerHTML {}
+
+  .questionAnswerHTML .questionAnswerStoreWrap {
+    background: #fff;
+    padding: 100px 0;
+  }
+
   /*=============================================================================
                                       custom
   =============================================================================*/
@@ -2800,6 +2801,7 @@
   }
 
   @media (max-width: 767px) {
+
     .carousel-item .carousel-cap .btn {
       width: 170px;
     }
@@ -2923,6 +2925,23 @@
     .clientLogo {
       margin-bottom: 30px;
     }
+
+    .questionAnswerStore .form-horizontal {
+      padding: 30px 0px;
+    }
+
+    .ourFeatures.questionAnswerStore {
+      margin-bottom: 0;
+    }
+
+    .questionAnswerBody {
+      height: 80vh;
+    }
+
+    .questionAnswerBody .overlayWrap {
+      display: none;
+    }
+
 
   }
 </style>

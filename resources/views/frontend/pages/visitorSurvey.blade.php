@@ -48,164 +48,307 @@
   </div>
 </div>
 
+
 <div class="questionAnswerStoreWrap">
   <div class="container">
     <div class="row">
       <div class="col-sm-12 col-12">
-        <div class="ourFeatures questionAnswerStore">
-          <div class="close"> <a href="{{route('survey')}}">X</a></div>
-          <form class="form-horizontal" role="form" method="POST" action="{{ url('/VisitorQuestionAnswerStore') }}">
-            <div class="questionAnswerBody">
-
-              <div class="topSecSurv">
-                <div class="sliderText">
-                  <h5>Food <span class="float-right rightText"> 500000 </span> </h5>
-                  <h4>Best Street Food</h4>
-                  <p>Duration: 2020-04-19 <span>to</span> 2021-04-19</p>
-                  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptate, aperiam ab molestiae ullam dignissimos iure libero commodi corporis saepe ipsum. ipsum dolor, sit amet consectetur adipisicing elit. Rerum accusantium culpa quos sunt consequuntur nemo ut consequatur laboriosam pariatur sed. Porro debitis fugiat ab animi consectetur mollitia quibusdam voluptatum, quia quis ratione ad cumque maiores.</p>
-                </div>
+        <article class="survey-page survey-page-white auto-scroll">
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('/VisitorQuestionAnswerStore') }}" novalidate data-survey-page-form>
+            <div class="questions clearfix">
+              <div class="question-click-shield" tabindex="-1"></div>
+              <div class="question-row clearfix overlay " tabindex="-1">
+                <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container ">
+                  <div id="question-field-617913911" data-qnumber="1" data-qdispnumber="1" data-question-id="617913911" class=" question-single-choice-radio qn question vertical_two_col">
+                    <fieldset class=" question-fieldset" data-radio-button-group>
+                      <legend class="question-legend">
+                        <h4 id="question-title-617913911" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">1<span class="question-dot">.</span></span><span class="user-generated notranslate">How often do you buy products online?</span></h4>
+                      </legend>
+                      <div class="question-body clearfix notranslate ">
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913911"><input id="617913911_7160658926" aria-labelledby="617913911_7160658926_label" name="617913911" type="radio" role="radio" class="radio-button-input " value="7160658926" aria-checked="{}" /><label data-sm-radio-button-label id="617913911_7160658926_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913911_7160658926"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Extremely often</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913911"><input id="617913911_7160658927" aria-labelledby="617913911_7160658927_label" name="617913911" type="radio" role="radio" class="radio-button-input " value="7160658927" aria-checked="{}" /><label data-sm-radio-button-label id="617913911_7160658927_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913911_7160658927"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Quite often</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913911"><input id="617913911_7160658928" aria-labelledby="617913911_7160658928_label" name="617913911" type="radio" role="radio" class="radio-button-input " value="7160658928" aria-checked="{}" /><label data-sm-radio-button-label id="617913911_7160658928_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913911_7160658928"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Moderately often</span></label></div>
+                          </div>
+                        </div>
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913911"><input id="617913911_7160658929" aria-labelledby="617913911_7160658929_label" name="617913911" type="radio" role="radio" class="radio-button-input " value="7160658929" aria-checked="{}" /><label data-sm-radio-button-label id="617913911_7160658929_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913911_7160658929"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Slightly often</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913911"><input id="617913911_7160658930" aria-labelledby="617913911_7160658930_label" name="617913911" type="radio" role="radio" class="radio-button-input " value="7160658930" aria-checked="{}" /><label data-sm-radio-button-label id="617913911_7160658930_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913911_7160658930"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Not at all often</span></label></div>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div><button id="617913911-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
               </div>
-
-              {{ csrf_field() }}
-
-              @if(isset($message))
-
-              <script type="text/javascript">
-                $(window).load(function() {
-                  $('#myModal').modal('show');
-                });
-              </script>
-
-              <h3 style="text-align: center;color: #CE367F">You have to sign up for exciting gift offer.</h3>
-
-              @endif
-
-              <div class="questionMainBody">
-                <div class="overlayWrap"></div>
-
-                @if($questionData)
-                @foreach($questionData as $show_questions)
-
-
-                <div class="questionSingleItem">
-
-                  <div class="questionCount">
-                    <div class="text-right">
-                      @if($counter <= $countArray) <h5><span>Question {{$counter}} of {{$countArray}}</span></h5>
-                        @endif
+              <div class="question-click-shield" tabindex="-1"></div>
+              <div class="question-row clearfix overlay" tabindex="-1">
+                <div data-question-type="open_ended_essay" data-rq-question-type="open_ended" class="question-container">
+                  <div id="question-field-617913912" data-qnumber="2" data-qdispnumber="2" data-question-id="617913912" class=" question-essay qn question essay">
+                    <h3 class="screenreader-only">Question Title</h3>
+                    <div class=" question-fieldset question-legend">
+                      <h4 id="question-title-617913912" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">2<span class="question-dot">.</span></span><span class="user-generated notranslate">What types of products do you typically buy online?</span></h4>
+                      <div class="question-body clearfix notranslate ">
+                        <div class="textarea-container"><textarea aria-labelledby="question-title-617913912" id="617913912" aria-required="true" name="617913912" class="textarea" spellcheck="true" rows="3" cols="50" data-sm-textarea></textarea></div>
+                      </div>
                     </div>
                   </div>
-
-
-                  <h3 class="questionTitle">{{ $show_questions->question_title }}</h3>
-
-                  @php
-                  if($show_questions->question_type=='single'){
-                  @endphp
-
-                  <label class="radio-inline surveyquestion_option">
-                    <input type="checkbox" name="question_optn" id="demo11" value="{{ $show_questions->question_option_1 }}">
-                    <input hidden name="question_option_1" value="{{ $show_questions->question_option_1 }}">
-                    <label for="demo11">{{ $show_questions->question_option_1 }}</label>
-                  </label>
-
-                  <label class="radio-inline surveyquestion_option">
-                    <input type="checkbox" name="question_optn" id="demo21" value="{{ $show_questions->question_option_2 }}">
-                    <input hidden name="question_option_2" value="{{ $show_questions->question_option_2 }}">
-                    <label for="demo21">{{ $show_questions->question_option_2 }}</label>
-                  </label>
-
-
-                  <label class="radio-inline surveyquestion_option">
-                    <input type="radio" name="question_optn" id="demo1" value="{{ $show_questions->question_option_1 }}">
-                    <input hidden name="question_option_1" value="{{ $show_questions->question_option_1 }}">
-                    <label for="demo1">{{ $show_questions->question_option_1 }}</label>
-                  </label>
-
-                  <label class="radio-inline surveyquestion_option">
-                    <input type="radio" name="question_optn" id="demo2" value="{{ $show_questions->question_option_2 }}">
-                    <input hidden name="question_option_2" value="{{ $show_questions->question_option_2 }}">
-                    <label for="demo2">{{ $show_questions->question_option_2 }}</label>
-                  </label>
-                  <label class="radio-inline surveyquestion_option">
-                    <input type="radio" name="question_optn" id="demo3" value="{{ $show_questions->question_option_3 }}">
-                    <input hidden name="question_option_3" value="{{ $show_questions->question_option_3 }}">
-                    <label for="demo3">{{ $show_questions->question_option_3 }}</label>
-                  </label>
-
-                  @if(isset($show_questions->question_option_4))
-                  <label class="radio-inline surveyquestion_option">
-                    <input type="radio" name="question_optn" id="demo4" value="{{ $show_questions->question_option_4 }}">
-                    <input hidden name="question_option_4" value="{{ $show_questions->question_option_4 }}">
-                    <label for="demo4">{{ $show_questions->question_option_4 }}</label>
-                  </label>
-                  @endif
-                  <div class="okBtn">
-                    <button class="btn">OK</button>
+                </div><button id="617913912-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+              </div>
+              <div class="question-click-shield" tabindex="-1"></div>
+              <div class="question-row clearfix overlay" tabindex="-1">
+                <div data-question-type="open_ended_essay" data-rq-question-type="open_ended" class="question-container">
+                  <div id="question-field-617913913" data-qnumber="3" data-qdispnumber="3" data-question-id="617913913" class=" question-essay qn question essay">
+                    <h3 class="screenreader-only">Question Title</h3>
+                    <div class=" question-fieldset question-legend">
+                      <h4 id="question-title-617913913" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">3<span class="question-dot">.</span></span><span class="user-generated notranslate">Which online retailers do you typically use?</span></h4>
+                      <div class="question-body clearfix notranslate ">
+                        <div class="textarea-container"><textarea aria-labelledby="question-title-617913913" id="617913913" aria-required="true" name="617913913" class="textarea" spellcheck="true" rows="3" cols="50" data-sm-textarea></textarea></div>
+                      </div>
+                    </div>
                   </div>
-
-                  <input type="hidden" name="question_type" value="single">
-
-                  @php
-                  }else{
-                  @endphp
-                  <label class="radio-inline surveyquestion_option">
-                    <input type="radio" name="{{$show_questions->question_option_1}}" id="{{$show_questions->question_option_1}}" value="{{ $show_questions->question_option_1 }}">
-                    <label for="{{$show_questions->question_option_1}}">{{ $show_questions->question_option_1 }}</label>
-                  </label>
-                  <label class="radio-inline surveyquestion_option">
-                    <input type="radio" name="{{$show_questions->question_option_2}}" id="{{$show_questions->question_option_2}}" value="{{ $show_questions->question_option_2 }}">
-                    <label for="{{$show_questions->question_option_2}}">{{ $show_questions->question_option_2 }}</label>
-                  </label>
-                  <label class="radio-inline surveyquestion_option">
-                    <input type="radio" name="{{$show_questions->question_option_3}}" id="{{$show_questions->question_option_3}}" value="{{ $show_questions->question_option_3 }}">
-                    <label for="{{$show_questions->question_option_3}}">{{ $show_questions->question_option_3 }}</label>
-                  </label>
-                  @if(isset($show_questions->question_option_4))
-                  <label class="radio-inline surveyquestion_option">
-                    <input type="radio" name="{{$show_questions->question_option_4}}" id="{{$show_questions->question_option_4}}" value="{{ $questionData[$counter]->question_option_4 }}">
-                    <label for="{{$show_questions->question_option_4}}">{{ $show_questions->question_option_4 }}</label>
-                  </label>
-                  @endif
-
-                  @php
-                  }
-                  @endphp
-
-                  <input type="hidden" name="question_position" value="{{ $show_questions->question_position }}">
-                  <input type="hidden" name="question_answer_title" value="{{ $show_questions->question_title }}">
-                  <input type="hidden" name="campaign_id" value="{{ $show_questions->question_campaign_id }}">
-
-
-                </div>
-
-                @endforeach
-                @endif
-                @php
-                $counter = $counter + 1;
-                @endphp
-                <input type="hidden" name="counter" value="{{$counter}}">
-                <input type="hidden" name="questionDataJson" value="{{$questionDataJson}}">
-                <input type="hidden" name="countArray" value="{{$countArray}}">
-
-                @if(!isset($message))
-
-                <div class="submitBtnWrap">
-
-                  <button type="submit" class="btn btn-lg">Submit</button>
-                </div>
-
-                @endif
+                </div><button id="617913913-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+              </div>
+              <div class="question-click-shield" tabindex="-1"></div>
+              <div class="question-row clearfix overlay" tabindex="-1">
+                <div data-question-type="open_ended_essay" data-rq-question-type="open_ended" class="question-container">
+                  <div id="question-field-617913914" data-qnumber="4" data-qdispnumber="4" data-question-id="617913914" class=" question-essay qn question essay">
+                    <h3 class="screenreader-only">Question Title</h3>
+                    <div class=" question-fieldset question-legend">
+                      <h4 id="question-title-617913914" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">4<span class="question-dot">.</span></span><span class="user-generated notranslate">What are your biggest concerns about buying products online?</span></h4>
+                      <div class="question-body clearfix notranslate ">
+                        <div class="textarea-container"><textarea aria-labelledby="question-title-617913914" id="617913914" aria-required="true" name="617913914" class="textarea" spellcheck="true" rows="3" cols="50" data-sm-textarea></textarea></div>
+                      </div>
+                    </div>
+                  </div>
+                </div><button id="617913914-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+              </div>
+              <div class="question-click-shield" tabindex="-1"></div>
+              <div class="question-row clearfix overlay" tabindex="-1">
+                <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                  <div id="question-field-617913915" data-qnumber="5" data-qdispnumber="5" data-question-id="617913915" class=" question-single-choice-radio qn question vertical_two_col">
+                    <h3 class="screenreader-only">Question Title</h3>
+                    <fieldset class=" question-fieldset" data-radio-button-group>
+                      <legend class="question-legend">
+                        <h4 id="question-title-617913915" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">5<span class="question-dot">.</span></span><span class="user-generated notranslate">How comfortable are you buying products online from a company you know?</span></h4>
+                      </legend>
+                      <div class="question-body clearfix notranslate ">
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="617913915_7160658931" aria-labelledby="617913915_7160658931_label" name="617913915" type="radio" role="radio" class="radio-button-input " value="7160658931" aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658931_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913915_7160658931"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Extremely comfortable</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="617913915_7160658932" aria-labelledby="617913915_7160658932_label" name="617913915" type="radio" role="radio" class="radio-button-input " value="7160658932" aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658932_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913915_7160658932"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Quite comfortable</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="617913915_7160658933" aria-labelledby="617913915_7160658933_label" name="617913915" type="radio" role="radio" class="radio-button-input " value="7160658933" aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658933_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913915_7160658933"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Moderately comfortable</span></label></div>
+                          </div>
+                        </div>
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="617913915_7160658934" aria-labelledby="617913915_7160658934_label" name="617913915" type="radio" role="radio" class="radio-button-input " value="7160658934" aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658934_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913915_7160658934"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Slightly comfortable</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="617913915_7160658935" aria-labelledby="617913915_7160658935_label" name="617913915" type="radio" role="radio" class="radio-button-input " value="7160658935" aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658935_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913915_7160658935"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Not at all comfortable</span></label></div>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div><button id="617913915-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+              </div>
+              <div class="question-click-shield" tabindex="-1"></div>
+              <div class="question-row clearfix overlay" tabindex="-1">
+                <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                  <div id="question-field-617913916" data-qnumber="6" data-qdispnumber="6" data-question-id="617913916" class=" question-single-choice-radio qn question vertical_two_col">
+                    <h3 class="screenreader-only">Question Title</h3>
+                    <fieldset class=" question-fieldset" data-radio-button-group>
+                      <legend class="question-legend">
+                        <h4 id="question-title-617913916" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">6<span class="question-dot">.</span></span><span class="user-generated notranslate">How confident are you that your personal information is kept confidential when buying products online?</span></h4>
+                      </legend>
+                      <div class="question-body clearfix notranslate ">
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913916"><input id="617913916_7160658936" aria-labelledby="617913916_7160658936_label" name="617913916" type="radio" role="radio" class="radio-button-input " value="7160658936" aria-checked="{}" /><label data-sm-radio-button-label id="617913916_7160658936_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913916_7160658936"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Extremely confident</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913916"><input id="617913916_7160658937" aria-labelledby="617913916_7160658937_label" name="617913916" type="radio" role="radio" class="radio-button-input " value="7160658937" aria-checked="{}" /><label data-sm-radio-button-label id="617913916_7160658937_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913916_7160658937"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Quite confident</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913916"><input id="617913916_7160658938" aria-labelledby="617913916_7160658938_label" name="617913916" type="radio" role="radio" class="radio-button-input " value="7160658938" aria-checked="{}" /><label data-sm-radio-button-label id="617913916_7160658938_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913916_7160658938"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Moderately confident</span></label></div>
+                          </div>
+                        </div>
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913916"><input id="617913916_7160658939" aria-labelledby="617913916_7160658939_label" name="617913916" type="radio" role="radio" class="radio-button-input " value="7160658939" aria-checked="{}" /><label data-sm-radio-button-label id="617913916_7160658939_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913916_7160658939"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Slightly confident</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913916"><input id="617913916_7160658940" aria-labelledby="617913916_7160658940_label" name="617913916" type="radio" role="radio" class="radio-button-input " value="7160658940" aria-checked="{}" /><label data-sm-radio-button-label id="617913916_7160658940_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913916_7160658940"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Not at all confident</span></label></div>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div><button id="617913916-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+              </div>
+              <div class="question-click-shield" tabindex="-1"></div>
+              <div class="question-row clearfix overlay" tabindex="-1">
+                <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                  <div id="question-field-617913917" data-qnumber="7" data-qdispnumber="7" data-question-id="617913917" class=" question-single-choice-radio qn question vertical_two_col">
+                    <h3 class="screenreader-only">Question Title</h3>
+                    <fieldset class=" question-fieldset" data-radio-button-group>
+                      <legend class="question-legend">
+                        <h4 id="question-title-617913917" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">7<span class="question-dot">.</span></span><span class="user-generated notranslate">How confident are you that your payment information is kept secure when buying products online?</span></h4>
+                      </legend>
+                      <div class="question-body clearfix notranslate ">
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913917"><input id="617913917_7160658942" aria-labelledby="617913917_7160658942_label" name="617913917" type="radio" role="radio" class="radio-button-input " value="7160658942" aria-checked="{}" /><label data-sm-radio-button-label id="617913917_7160658942_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913917_7160658942"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Extremely confident</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913917"><input id="617913917_7160658943" aria-labelledby="617913917_7160658943_label" name="617913917" type="radio" role="radio" class="radio-button-input " value="7160658943" aria-checked="{}" /><label data-sm-radio-button-label id="617913917_7160658943_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913917_7160658943"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Quite confident</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913917"><input id="617913917_7160658944" aria-labelledby="617913917_7160658944_label" name="617913917" type="radio" role="radio" class="radio-button-input " value="7160658944" aria-checked="{}" /><label data-sm-radio-button-label id="617913917_7160658944_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913917_7160658944"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Moderately confident</span></label></div>
+                          </div>
+                        </div>
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913917"><input id="617913917_7160658945" aria-labelledby="617913917_7160658945_label" name="617913917" type="radio" role="radio" class="radio-button-input " value="7160658945" aria-checked="{}" /><label data-sm-radio-button-label id="617913917_7160658945_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913917_7160658945"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Slightly confident</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913917"><input id="617913917_7160658946" aria-labelledby="617913917_7160658946_label" name="617913917" type="radio" role="radio" class="radio-button-input " value="7160658946" aria-checked="{}" /><label data-sm-radio-button-label id="617913917_7160658946_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913917_7160658946"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Not at all confident</span></label></div>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div><button id="617913917-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+              </div>
+              <div class="question-click-shield" tabindex="-1"></div>
+              <div class="question-row clearfix overlay" tabindex="-1">
+                <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                  <div id="question-field-617913918" data-qnumber="8" data-qdispnumber="8" data-question-id="617913918" class=" question-single-choice-radio qn question vertical_two_col">
+                    <h3 class="screenreader-only">Question Title</h3>
+                    <fieldset class=" question-fieldset" data-radio-button-group>
+                      <legend class="question-legend">
+                        <h4 id="question-title-617913918" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">8<span class="question-dot">.</span></span><span class="user-generated notranslate">How often do privacy concerns prevent you from buying products online?</span></h4>
+                      </legend>
+                      <div class="question-body clearfix notranslate ">
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913918"><input id="617913918_7160658947" aria-labelledby="617913918_7160658947_label" name="617913918" type="radio" role="radio" class="radio-button-input " value="7160658947" aria-checked="{}" /><label data-sm-radio-button-label id="617913918_7160658947_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913918_7160658947"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Always</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913918"><input id="617913918_7160658948" aria-labelledby="617913918_7160658948_label" name="617913918" type="radio" role="radio" class="radio-button-input " value="7160658948" aria-checked="{}" /><label data-sm-radio-button-label id="617913918_7160658948_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913918_7160658948"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Most of the time</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913918"><input id="617913918_7160658949" aria-labelledby="617913918_7160658949_label" name="617913918" type="radio" role="radio" class="radio-button-input " value="7160658949" aria-checked="{}" /><label data-sm-radio-button-label id="617913918_7160658949_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913918_7160658949"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">About half the time</span></label></div>
+                          </div>
+                        </div>
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913918"><input id="617913918_7160658950" aria-labelledby="617913918_7160658950_label" name="617913918" type="radio" role="radio" class="radio-button-input " value="7160658950" aria-checked="{}" /><label data-sm-radio-button-label id="617913918_7160658950_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913918_7160658950"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Once in a while</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913918"><input id="617913918_7160658951" aria-labelledby="617913918_7160658951_label" name="617913918" type="radio" role="radio" class="radio-button-input " value="7160658951" aria-checked="{}" /><label data-sm-radio-button-label id="617913918_7160658951_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913918_7160658951"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Never</span></label></div>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div><button id="617913918-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+              </div>
+              <div class="question-click-shield" tabindex="-1"></div>
+              <div class="question-row clearfix overlay" tabindex="-1">
+                <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                  <div id="question-field-617913919" data-qnumber="9" data-qdispnumber="9" data-question-id="617913919" class=" question-single-choice-radio qn question vertical_two_col">
+                    <h3 class="screenreader-only">Question Title</h3>
+                    <fieldset class=" question-fieldset" data-radio-button-group>
+                      <legend class="question-legend">
+                        <h4 id="question-title-617913919" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">9<span class="question-dot">.</span></span><span class="user-generated notranslate">Which payment method do you use most often when buying products online?</span></h4>
+                      </legend>
+                      <div class="question-body clearfix notranslate ">
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913919"><input id="617913919_7160658959" aria-labelledby="617913919_7160658959_label" name="617913919" type="radio" role="radio" class="radio-button-input " value="7160658959" aria-checked="{}" /><label data-sm-radio-button-label id="617913919_7160658959_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913919_7160658959"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Debit card</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913919"><input id="617913919_7160658958" aria-labelledby="617913919_7160658958_label" name="617913919" type="radio" role="radio" class="radio-button-input " value="7160658958" aria-checked="{}" /><label data-sm-radio-button-label id="617913919_7160658958_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913919_7160658958"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Credit card</span></label></div>
+                          </div>
+                        </div>
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913919"><input id="617913919_7160658960" aria-labelledby="617913919_7160658960_label" name="617913919" type="radio" role="radio" class="radio-button-input " value="7160658960" aria-checked="{}" /><label data-sm-radio-button-label id="617913919_7160658960_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913919_7160658960"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">PayPal</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913919"><input id="617913919_7160658961" aria-labelledby="617913919_7160658961_label" name="617913919" type="radio" role="radio" class="radio-button-input " value="7160658961" aria-checked="{}" /><label data-sm-radio-button-label id="617913919_7160658961_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913919_7160658961"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Google Checkout</span></label></div>
+                          </div>
+                        </div>
+                        <div class="other-answer-container other-answer-option-container">
+                          <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913919"><input id="617913919_7160658964" aria-labelledby="617913919_7160658964_label" name="617913919" type="radio" role="radio" class="radio-button-input " value="7160658964" aria-checked="{}" data-other-answer /><label data-sm-radio-button-label id="617913919_7160658964_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913919_7160658964"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Other (please specify)</span></label></div><input id="617913919_other" name="617913919_other" type="text" class="text other-answer-text" size="50" aria-label="Other (please specify)" data-other-text />
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div><button id="617913919-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+              </div>
+              <div class="question-click-shield" tabindex="-1"></div>
+              <div class="question-row clearfix overlay" tabindex="-1">
+                <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                  <div id="question-field-617913920" data-qnumber="10" data-qdispnumber="10" data-question-id="617913920" class=" question-single-choice-radio qn question vertical_two_col">
+                    <h3 class="screenreader-only">Question Title</h3>
+                    <fieldset class=" question-fieldset" data-radio-button-group>
+                      <legend class="question-legend">
+                        <h4 id="question-title-617913920" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">10<span class="question-dot">.</span></span><span class="user-generated notranslate">On which website are you most comfortable buying from an individual you don&#39;t know?</span></h4>
+                      </legend>
+                      <div class="question-body clearfix notranslate ">
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913920"><input id="617913920_7160658969" aria-labelledby="617913920_7160658969_label" name="617913920" type="radio" role="radio" class="radio-button-input " value="7160658969" aria-checked="{}" /><label data-sm-radio-button-label id="617913920_7160658969_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913920_7160658969"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">eBay</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913920"><input id="617913920_7160658973" aria-labelledby="617913920_7160658973_label" name="617913920" type="radio" role="radio" class="radio-button-input " value="7160658973" aria-checked="{}" /><label data-sm-radio-button-label id="617913920_7160658973_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913920_7160658973"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Amazon Marketplace</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913920"><input id="617913920_7160658970" aria-labelledby="617913920_7160658970_label" name="617913920" type="radio" role="radio" class="radio-button-input " value="7160658970" aria-checked="{}" /><label data-sm-radio-button-label id="617913920_7160658970_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913920_7160658970"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">craigslist</span></label></div>
+                          </div>
+                        </div>
+                        <div class="answer-option-colanswer-option-col-2">
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913920"><input id="617913920_7160658972" aria-labelledby="617913920_7160658972_label" name="617913920" type="radio" role="radio" class="radio-button-input " value="7160658972" aria-checked="{}" /><label data-sm-radio-button-label id="617913920_7160658972_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913920_7160658972"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">eBid</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913920"><input id="617913920_7160658971" aria-labelledby="617913920_7160658971_label" name="617913920" type="radio" role="radio" class="radio-button-input " value="7160658971" aria-checked="{}" /><label data-sm-radio-button-label id="617913920_7160658971_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913920_7160658971"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">uBid</span></label></div>
+                          </div>
+                          <div class="answer-option-cell">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913920"><input id="617913920_7160658974" aria-labelledby="617913920_7160658974_label" name="617913920" type="radio" role="radio" class="radio-button-input " value="7160658974" aria-checked="{}" /><label data-sm-radio-button-label id="617913920_7160658974_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913920_7160658974"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Google Product Search</span></label></div>
+                          </div>
+                        </div>
+                        <div class="other-answer-container other-answer-option-container">
+                          <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913920"><input id="617913920_7160658977" aria-labelledby="617913920_7160658977_label" name="617913920" type="radio" role="radio" class="radio-button-input " value="7160658977" aria-checked="{}" data-other-answer /><label data-sm-radio-button-label id="617913920_7160658977_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913920_7160658977"><span class="radio-button-display "></span><span class="radio-button-label-text question-body-font-theme user-generated ">Other (please specify)</span></label></div><input id="617913920_other" name="617913920_other" type="text" class="text other-answer-text" size="50" aria-label="Other (please specify)" data-other-text />
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div><button id="617913920-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
               </div>
             </div>
-
+            <div class="survey-submit-actions center-text clearfix"><button type="submit" data-submit-page-button class="btn small done-button survey-page-button user-generated notranslate">DONE</button></div>
           </form>
-        </div>
+        </article>
       </div>
     </div>
   </div>
-
 </div>
-
+</div>
 
 @endsection
