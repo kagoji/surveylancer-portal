@@ -117,7 +117,7 @@
                           $("#Should_Be_Same_ID").removeClass('hide');
                         }
                         else {
-                          $("#Should_Be_Same_ID").addClass('hide');
+                          $("#Should_Be_Same_ID").addClass('hide'); 
                         }
                       };
                       countChecked();
