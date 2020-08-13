@@ -2783,6 +2783,12 @@
     display: none;
   }
 
+  .questionAnswerStoreWrap label {
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 15px;
+  }
+
   .questionAnswerStoreWrap input[type=checkbox]+label:before,
   .questionAnswerStoreWrap input[type=radio]+label:before {
     position: absolute;
@@ -2864,6 +2870,7 @@
     margin-bottom: 15px;
     font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
   }
+
   .questionAnswerStoreWrap .survey-page h4,
   .questionAnswerStoreWrap .survey-page .h4 {
     font-size: 20px;
@@ -3042,6 +3049,9 @@
       display: none;
     }
 
+    .questionAnswerStoreWrap {
+      padding: 50px 0;
+    }
 
   }
 </style>

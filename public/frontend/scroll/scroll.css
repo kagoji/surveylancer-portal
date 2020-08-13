@@ -835,9 +835,7 @@ article.quiz-results .question-row.overlay {
     opacity: 1;
 }
 @media only screen and (max-width: 505px) and (orientation: portrait) {
-    html.auto-scroll .modern-browser .question-row {
-        margin: 0 0 270px 0 !important;
-    }
+    
     html.auto-scroll h3.page-subtitle,
     html.auto-scroll .h3.page-subtitle {
         margin: 0 0 270px 0 !important;
@@ -856,7 +854,7 @@ article.quiz-results .question-row.overlay {
 }
 @media only screen and (max-width: 736px) and (orientation: landscape) {
     html.auto-scroll .modern-browser .question-row {
-        margin: 0 0 270px 0 !important;
+        margin: 0 0 0px 0 !important;
     }
     html.auto-scroll h3.page-subtitle,
     html.auto-scroll .h3.page-subtitle {
@@ -3559,8 +3557,8 @@ textarea.textarea {
 .modern-browser .answer-option-cell .checkbox-button-label,
 .modern-browser .other-answer-container .checkbox-button-label {
     padding: 5px 8px 7px 8px;
-    margin-left: -8px;
-    margin-right: -8px;
+    margin-left: 0px;
+    margin-right: 0px;
 }
 @media only screen and (min-width: 480px) {
     .modern-browser .answer-option-col .radio-button-label,
