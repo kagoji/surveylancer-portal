@@ -3130,7 +3130,7 @@
 
     .profileBodyContent .userTabMainContent .historyTabContent {
       padding: 0; 
-    }
+    }   
 
     .rewardsContent {
       margin-bottom: 100px;
