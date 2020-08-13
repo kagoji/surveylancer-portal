@@ -333,6 +333,7 @@ $click_status=0;
           
           @php
               $campaign_id=$data->campaign_id;
+              $campaign_id=base64_encode('maz_'.$campaign_id);
           @endphp
 
           @if(Session::get('hasLogin')== 'Yes' && $user_role=='participate')

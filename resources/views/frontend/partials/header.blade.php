@@ -23,7 +23,7 @@
 
               <!-- Survey Page Start -->
 
-              <li class="nav-item"> <a href="survey/Telecom#SurveyCategoryWrap" class="nav-lin"><span class="{{ $headerActive=='surveyActive' ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="/survey/Telecom#SurveyCategoryWrap" class="nav-lin"><span class="{{ $headerActive=='surveyActive' ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
               <!-- Survey Page End -->
    
