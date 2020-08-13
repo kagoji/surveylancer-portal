@@ -1,4 +1,4 @@
-@extends('frontend.layouts.SurveyApp')
+@extends('frontend.layouts.CommonApp')
 @section('title', 'News Details')
 @section('content')
 <!-- Page Content -->
@@ -139,6 +139,7 @@ for($i=0;$i<4;$i++){
             <div class="sliderText" style="padding: 0 0px;">
               <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
               <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{$data->news_title}}</b></h2>
+              <p style="margin-top: -3px;">{{str_limit($data->news_details, 80)}}</p>
             </div>
           </div>
         </a>

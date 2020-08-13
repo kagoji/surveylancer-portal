@@ -193,7 +193,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
         }
 
 
-        return redirect("surveyprofile_form/$mobile/$user_role");
+        return redirect("profile");
             // return \Redirect::route('surveyprofile_form/', ['surveyer_mobile'=>$mobile]);
        }
        elseif(property_exists($loginVal,'errors')){
@@ -221,7 +221,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
             Session::put('requester_id','');
 
 
-         return redirect('surveyer_login');
+         return redirect('home');
     }
 
 
@@ -535,7 +535,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
           }
 
 
-        return redirect("surveyprofile_form/$mobile/$user_role");
+        return redirect("profile");
       }
 
 
@@ -618,7 +618,7 @@ dd($api_result);
 
 //                //dd($result_response_surv_profile);
 
-        return redirect("surveyprofile_form/$mobile/$user_role");
+        return redirect("profile");
       }
 
 

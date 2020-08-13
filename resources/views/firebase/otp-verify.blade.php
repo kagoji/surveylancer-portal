@@ -168,7 +168,7 @@
     function codeverify() {
         var code=document.getElementById('verificationCode').value;
         coderesult.confirm(code).then(function (result) {
-            alert("Successfully registered");
+            // alert("Successfully registered");
             /*$('.message-box').html('<div class="alert alert-success alert-dismissible">\n' +
                                 '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +
                                 '<strong>Success! </strong> Successfully registered.</div>');*/

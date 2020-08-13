@@ -94,7 +94,7 @@
             <div class="form-group row justify-content-center px-3">
               <div class="col-11">
                 <div class="row">
-                  <div class="col-12 px-0 text-right"> <span class="donThave"><a href="{{route('forgotpassword')}}" class="text-white">Forgot Password?</a></span>
+                  <div class="col-12 px-0 text-right"> <span class="donThave"><a href='/otp/verifications' class="text-white">Forgot Password?</a></span>
                   </div>
                 </div>
               </div>
@@ -110,7 +110,7 @@
             <div class="form-group row justify-content-center px-3">
               <div class="col-11">
                 <div class="row">
-                  <div class="col-12 px-0 text-center"> <span class="donThave">Don't have an account?&nbsp;&nbsp;<a href="{{route('surveyer_signUp')}}"><b>Sign Up</b></a></span>
+                  <div class="col-12 px-0 text-center"> <span class="donThave">Don't have an account?&nbsp;&nbsp;<a href='/otp/verification'><b>Sign Up</b></a></span>
 
                   </div>
                 </div>

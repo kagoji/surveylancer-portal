@@ -6,7 +6,7 @@
 $camp_id_ano=0;
 
 $mbl=Session::get('user_mobile');
-$roule=Session::get('user_role');
+$user_role=Session::get('user_role');
 @endphp
 
 
@@ -14,10 +14,7 @@ $roule=Session::get('user_role');
 <div class="container text-center ourFeatures secMarginBottom">
   <div class="historyTabContent">
     <div class="userTabInfo">
-      <br>
-      <h1 style="color: #CE367F;">Choose a Survey Category</h1>
-      <br>
-      <h5 style="color: #666666;">We value your own area of choice. Explore the various categories of survey and choose the survey that matches with your interest.</h5>
+
       <br><br><br>
       <div class="infoTab">
         <h4 style="color: #CE367F;">Task Assign Info</h4>
@@ -100,12 +97,10 @@ $roule=Session::get('user_role');
   <div class="container text-center ourFeatures secMarginBottom">
     <div class="historyTabContent">
       <div class="userTabInfo">
-        @if(Session::get('user_role')!='surveyer')
         <br>
         <h1 class="SurVsecTitle" style="color: #CE367F;">Choose a Survey Category</h1>
         <br>
         <h5 class="SurOPRA" style="color: #666666;">We value your own area of choice. Explore the various categories of survey and choose the survey that matches with your interest.</h5>
-        @endif
       </div>
     </div>
   </div>
@@ -159,7 +154,7 @@ $roule=Session::get('user_role');
             <div class="col-md-4 col-sm-6 col-12 catItem">
               @if(Session::get('hasLogin')== 'Yes')
 
-              <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$camp_id/0/$mbl")}}'>
+              <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$camp_id/0")}}'>
 
                 @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
                 @php
@@ -211,6 +206,57 @@ $roule=Session::get('user_role');
 
 
 </div>
+
+<!-- 
+<div class="mostTrendingWrap">
+  <div class="container-fluid mostTrending">
+    <h6 class=" text-center mstt">Survey List</h6>
+    <h3 class=" text-center mst" style="color: #CE367F;"><strong>Most Trending Survey</strong></h3>
+    <br>
+    <div class="SurveyResultSliderWrap">
+      <div class="SurveyResultSlider row">
+
+
+        @foreach($result_slider as $data)
+        <div class="col-12  mostTrendingSingleItem">
+          
+          @php
+              $campaign_id=$data->campaign_id;
+          @endphp
+
+          @if(Session::get('hasLogin')== 'Yes' && $user_role=='participate')
+
+            <a style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+
+          @elseif(Session::get('hasLogin')== 'Yes' && $user_role=='surveyer')
+
+            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/$campaign_id">
+
+          @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+
+          <a class="mostTrendingSingleItemInner" href='{{url("visitor/$campaign_id")}}'>
+            @endif
+
+            <div class="sliderItem">
+              <div class="slideImgIn">
+                <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
+              </div>
+
+              <div class="sliderText">
+                <h4>{{$data->campaign_title}} <span class="float-right rightText"> {{$data->campaign_target_user}} </span></h4>
+                <p> <span class="start">Start: {{$data->campaign_start_date}} </span> <span class="end">End: {{$data->campaign_end_date}}</span></p>
+              </div>
+            </div>
+          </a>
+        </div>
+        @endforeach
+
+
+      </div>
+    </div>
+  </div>
+</div>
+ -->
 
 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"></script>

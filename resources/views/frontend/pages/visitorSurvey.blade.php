@@ -86,20 +86,20 @@
                               <label for="checkbox_1">Extremely often</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="checkbox_1" />
-                              <label for="checkbox_1">Quite often</label>
+                              <input type="checkbox" id="checkbox_2" />
+                              <label for="checkbox_2">Quite often</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="checkbox_1" />
-                              <label for="checkbox_1">Moderately often</label>
+                              <input type="checkbox" id="checkbox_3" />
+                              <label for="checkbox_3">Moderately often</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="checkbox_1" />
-                              <label for="checkbox_1">Slightly often</label>
+                              <input type="checkbox" id="checkbox_4" />
+                              <label for="checkbox_4">Slightly often</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="checkbox_1" />
-                              <label for="checkbox_1">Extremely often</label>
+                              <input type="checkbox" id="checkbox_5" />
+                              <label for="checkbox_5">Extremely often</label>
                             </div>
                           </div>
                         </div>
