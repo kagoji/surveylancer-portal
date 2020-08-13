@@ -86,20 +86,20 @@
                               <label for="checkbox_1">Extremely often</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="checkbox_2" />
-                              <label for="checkbox_2">Quite often</label>
+                              <input type="checkbox" id="checkbox_1" />
+                              <label for="checkbox_1">Quite often</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="checkbox_3" />
-                              <label for="checkbox_3">Moderately often</label>
+                              <input type="checkbox" id="checkbox_1" />
+                              <label for="checkbox_1">Moderately often</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="checkbox_4" />
-                              <label for="checkbox_4">Slightly often</label>
+                              <input type="checkbox" id="checkbox_1" />
+                              <label for="checkbox_1">Slightly often</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="checkbox_5" />
-                              <label for="checkbox_5">Not at all often</label>
+                              <input type="checkbox" id="checkbox_1" />
+                              <label for="checkbox_1">Extremely often</label>
                             </div>
                           </div>
                         </div>
@@ -143,24 +143,21 @@
                         <div class="question-body clearfix notranslate ">
                           <div class="answer-option-colanswer-option-col-2">
                             <div class="answer-option-cell">
-                              <input type="radio" name="f" id="radio_1" />
-                              <label for="radio_1">Extremely comfortable</label>
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="617913915_7160658931" aria-labelledby="617913915_7160658931_label" name="617913915" type="radio" role="radio" class="radio-button-input " value="7160658931" aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658931_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913915_7160658931"><span class="radio-button-label-text question-body-font-theme user-generated ">Extremely comfortable</span></label></div>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="radio" name="f" id="radio_2" />
-                              <label for="radio_2">Quite comfortable</label>
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="617913915_7160658932" aria-labelledby="617913915_7160658932_label" name="617913915" type="radio" role="radio" class="radio-button-input " value="7160658932" aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658932_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913915_7160658932"><span class="radio-button-label-text question-body-font-theme user-generated ">Quite comfortable</span></label></div>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="radio" name="f" id="radio_3" />
-                              <label for="radio_3">Moderately comfortable</label>
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="617913915_7160658933" aria-labelledby="617913915_7160658933_label" name="617913915" type="radio" role="radio" class="radio-button-input " value="7160658933" aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658933_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913915_7160658933"><span class="radio-button-label-text question-body-font-theme user-generated ">Moderately comfortable</span></label></div>
+                            </div>
+                          </div>
+                          <div class="answer-option-colanswer-option-col-2">
+                            <div class="answer-option-cell">
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="617913915_7160658934" aria-labelledby="617913915_7160658934_label" name="617913915" type="radio" role="radio" class="radio-button-input " value="7160658934" aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658934_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913915_7160658934"><span class="radio-button-label-text question-body-font-theme user-generated ">Slightly comfortable</span></label></div>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="radio" name="f" id="radio_4" />
-                              <label for="radio_4">Slightly comfortable</label>
-                            </div>
-                            <div class="answer-option-cell">
-                              <input type="radio" name="f" id="radio_5" />
-                              <label for="radio_5">Not at all comfortable</label>
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="617913915_7160658935" aria-labelledby="617913915_7160658935_label" name="617913915" type="radio" role="radio" class="radio-button-input " value="7160658935" aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658935_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913915_7160658935"><span class="radio-button-label-text question-body-font-theme user-generated ">Not at all comfortable</span></label></div>
                             </div>
                           </div>
                         </div>
@@ -180,24 +177,21 @@
                         <div class="question-body clearfix notranslate ">
                           <div class="answer-option-colanswer-option-col-2">
                             <div class="answer-option-cell">
-                              <input type="radio" name="m" id="radio_6" />
-                              <label for="radio_6">Always</label>
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913918"><input id="617913918_7160658947" aria-labelledby="617913918_7160658947_label" name="617913918" type="radio" role="radio" class="radio-button-input " value="7160658947" aria-checked="{}" /><label data-sm-radio-button-label id="617913918_7160658947_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913918_7160658947"><span class="radio-button-label-text question-body-font-theme user-generated ">Always</span></label></div>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="radio" name="m" id="radio_7" />
-                              <label for="radio_7">Most of the time</label>
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913918"><input id="617913918_7160658948" aria-labelledby="617913918_7160658948_label" name="617913918" type="radio" role="radio" class="radio-button-input " value="7160658948" aria-checked="{}" /><label data-sm-radio-button-label id="617913918_7160658948_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913918_7160658948"><span class="radio-button-label-text question-body-font-theme user-generated ">Most of the time</span></label></div>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="radio" name="m" id="radio_8" />
-                              <label for="radio_8">About half the time</label>
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913918"><input id="617913918_7160658949" aria-labelledby="617913918_7160658949_label" name="617913918" type="radio" role="radio" class="radio-button-input " value="7160658949" aria-checked="{}" /><label data-sm-radio-button-label id="617913918_7160658949_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913918_7160658949"><span class="radio-button-label-text question-body-font-theme user-generated ">About half the time</span></label></div>
+                            </div>
+                          </div>
+                          <div class="answer-option-colanswer-option-col-2">
+                            <div class="answer-option-cell">
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913918"><input id="617913918_7160658950" aria-labelledby="617913918_7160658950_label" name="617913918" type="radio" role="radio" class="radio-button-input " value="7160658950" aria-checked="{}" /><label data-sm-radio-button-label id="617913918_7160658950_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913918_7160658950"><span class="radio-button-label-text question-body-font-theme user-generated ">Once in a while</span></label></div>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="radio" name="m" id="radio_9" />
-                              <label for="radio_9">Once in a while</label>
-                            </div>
-                            <div class="answer-option-cell">
-                              <input type="radio" name="m" id="radio_10" />
-                              <label for="radio_10">Never</label>
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913918"><input id="617913918_7160658951" aria-labelledby="617913918_7160658951_label" name="617913918" type="radio" role="radio" class="radio-button-input " value="7160658951" aria-checked="{}" /><label data-sm-radio-button-label id="617913918_7160658951_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913918_7160658951"><span class="radio-button-label-text question-body-font-theme user-generated ">Never</span></label></div>
                             </div>
                           </div>
                         </div>
