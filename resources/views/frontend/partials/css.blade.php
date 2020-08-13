@@ -2959,6 +2959,7 @@
 
     .SurveyCategoryWrap {
       padding: 40px 0 0;
+      margin-bottom: 100px;
     }
 
     .SurOPRA {
@@ -2968,7 +2969,7 @@
     }
 
     .SurveyCategoryItemSlider {
-      padding: 0 40px;
+      padding: 0 20px;
     }
 
     .ourFeatures {
@@ -3050,6 +3051,96 @@
     }
 
     .questionAnswerStoreWrap {
+      padding: 50px 0;
+    }
+
+    .qutionBodyContent {
+      margin-bottom: 50px;
+    }
+
+    .bannerWrap .bannerInner {
+      height: 250px;
+      min-height: 250px;
+    }
+
+    .historyTabContent {
+      padding: 50px 0 0;
+    }
+
+    .historyInfoContent .sliderItem img {
+      margin-bottom: 10px;
+    }
+
+    .SurveyCategoryItemSlider .slick-arrow {
+      width: 35px;
+      height: 35px;
+    }
+
+    .SurveyCategoryItemSlider .slick-arrow:before {
+      font-size: 24px;
+    }
+
+    .SurveyCategoryItems {
+      margin-bottom: 0;
+    }
+
+    .catRow {
+      margin: 0 -15px;
+    }
+
+    .catItem {
+      padding: 0 15px;
+    }
+
+    .num1SurSite {
+      padding: 30px 20px;
+    }
+
+    .num1SurSite .comma {
+      top: -10px;
+      right: 10px;
+    }
+
+    .num1SurSite .comma img {
+      max-width: 60px;
+      width: 100%;
+    }
+
+    .num1SurSite h4 {
+      font-size: 30px;
+      line-height: 40px;
+    }
+
+    .ourMissionWrap .sliderItem {
+      margin-bottom: 30px;
+    }
+
+    .ourTeamWrap {
+      padding: 50px 0;
+      margin-bottom: 50px;
+    }
+
+    .picsaveBtn .btn {
+      margin-bottom: 0;
+    }
+
+    .picsaveBtn {
+      margin-bottom: 10px;
+    }
+
+    .profileBodyContent .userTabMainContent .historyTabContent {
+      padding: 0;
+    }
+
+    .rewardsContent {
+      margin-bottom: 100px;
+    }
+    .loginImg {
+      border-radius: 0;
+    }
+
+    .loginFormContent {
+      border-radius: 0;
       padding: 50px 0;
     }
 

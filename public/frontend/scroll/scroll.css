@@ -3552,6 +3552,14 @@ textarea.textarea {
     background-clip: padding-box;
     margin: 0;
 }
+.modern-browser .answer-option-cell .radio-button-label,
+.modern-browser .other-answer-container .radio-button-label,
+.modern-browser .answer-option-cell .checkbox-button-label,
+.modern-browser .other-answer-container .checkbox-button-label {
+    position: relative;
+    padding: 0 0 0 35px;
+    margin-bottom: 15px;
+}
 @media only screen and (min-width: 480px) {
     .modern-browser .answer-option-col .radio-button-label,
     .modern-browser .question-col .radio-button-label,

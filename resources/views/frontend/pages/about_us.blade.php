@@ -26,7 +26,7 @@
             <div class="comma">
               <img src="{{asset('frontend/image/comma.png')}}" alt="" class="img-fluid">
             </div>
-            <h4>Number 1 Survey<br>Site Of Bangladesh</h4>
+            <h4>Number 1 Survey <br /> Site Of Bangladesh</h4>
           </div>
 
         </div>
@@ -38,21 +38,23 @@
 
 
 <br><br>
-<div class="container text-left surveyCatagory secMarginBottom">
-  <div class="row">
-    <div class="col-sm-4">
-      <div class="sliderItem">
-        <img style="border-radius: 10px;" src="{{asset('frontend/image/test01.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+<div class="ourMissionWrap">
+  <div class="container text-left surveyCatagory secMarginBottom">
+    <div class="row">
+      <div class="col-sm-4">
+        <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/test01.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+        </div>
       </div>
-    </div>
-    <div class="col-sm-4">
-      <div class="sliderItem">
-        <img style="border-radius: 10px;" src="{{asset('frontend/image/test02.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+      <div class="col-sm-4">
+        <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/test02.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+        </div>
       </div>
-    </div>
-    <div class="col-sm-4">
-      <div class="sliderItem">
-        <img style="border-radius: 10px;" src="{{asset('frontend/image/test03.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+      <div class="col-sm-4">
+        <div class="sliderItem">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/test03.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+        </div>
       </div>
     </div>
   </div>
@@ -99,33 +101,35 @@
 </div>
 
 <br><br><br><br>
-<div class="container ourFeatures_2 secMarginBottom">
-  <h6 class="text-center ">Our Team</h6>
-  <h4 style="color: #666666;" class="text-center "><strong>We have a large number of dedicated members to have your survey done</strong></h4>
-  <br> <br>
-  <div class="row" style=" text-align: justify;text-justify: inter-word;text-align: center;">
-    <div class="col-md-4 col-sm-6 col-12">
-      <div class="ourFeatureItem_2">
-        <div class="icon">
-          <h2><strong style="color: #CE367F;">&nbsp;500<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">SURVEY</span></h2>
+<div class="ourTeamWrap">
+  <div class="container ourFeatures_2 secMarginBottom">
+    <h6 class="text-center ">Our Team</h6>
+    <h4 style="color: #666666;" class="text-center "><strong>We have a large number of dedicated members to have your survey done</strong></h4>
+    <br> <br>
+    <div class="row" style=" text-align: justify;text-justify: inter-word;text-align: center;">
+      <div class="col-md-4 col-sm-6 col-12">
+        <div class="ourFeatureItem_2">
+          <div class="icon">
+            <h2><strong style="color: #CE367F;">&nbsp;500<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">SURVEY</span></h2>
+          </div>
+          <p>We have conducted more than 500 Surveys so far about various categories of products and services.</p>
         </div>
-        <p>We have conducted more than 500 Surveys so far about various categories of products and services.</p>
       </div>
-    </div>
-    <div class="col-md-4 col-sm-6 col-12">
-      <div class="ourFeatureItem_2">
-        <div class="icon">
-          <h2><strong style="color: #CE367F;">&nbsp;&nbsp;900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
+      <div class="col-md-4 col-sm-6 col-12">
+        <div class="ourFeatureItem_2">
+          <div class="icon">
+            <h2><strong style="color: #CE367F;">&nbsp;&nbsp;900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
+          </div>
+          <p>More than 900 active surveyors are participating in various categories of surveys everyday.</p>
         </div>
-        <p>More than 900 active surveyors are participating in various categories of surveys everyday.</p>
       </div>
-    </div>
-    <div class="col-md-4 col-sm-6 col-12">
-      <div class="ourFeatureItem_2">
-        <div class="icon">
-          <h2><strong style="color: #CE367F;">&nbsp;110<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">CLIENT</span></h2>
+      <div class="col-md-4 col-sm-6 col-12">
+        <div class="ourFeatureItem_2">
+          <div class="icon">
+            <h2><strong style="color: #CE367F;">&nbsp;110<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">CLIENT</span></h2>
+          </div>
+          <p>We are serving more than 110 valuable clients in receiving their customer feedback, employee satisfaction and customer loyalty.</p>
         </div>
-        <p>We are serving more than 110 valuable clients in receiving their customer feedback, employee satisfaction and customer loyalty.</p>
       </div>
     </div>
   </div>
