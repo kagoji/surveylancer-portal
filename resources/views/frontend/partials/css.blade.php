@@ -3129,7 +3129,7 @@
     }
 
     .profileBodyContent .userTabMainContent .historyTabContent {
-      padding: 0;
+      padding: 0; 
     }
 
     .rewardsContent {
