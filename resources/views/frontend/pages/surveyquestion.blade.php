@@ -57,7 +57,7 @@
                 <div class="question-click-shield" tabindex="-1"></div>
                 <div class="question-row clearfix overlay " tabindex="-1">
                   <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container ">
-                    <div id="question-field-617913911" data-qnumber="1" data-qdispnumber="1" data-question-id="617913911" class=" question-single-choice-radio qn question vertical_two_col">
+                    <div id="{{ $Questionary->question_position}}question-field-617913911" data-qnumber="1" data-qdispnumber="1" data-question-id="617913911" class=" question-single-choice-radio qn question vertical_two_col">
                       <fieldset class=" question-fieldset" data-radio-button-group>
                         <legend class="question-legend">
                           <h4 id="question-title-617913911" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span></h4>
@@ -65,20 +65,20 @@
                         <div class="question-body clearfix notranslate ">
                           <div class="answer-option-colanswer-option-col-2">
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="{{ $Questionary->question_option_1}}" />
-                              <label for="{{ $Questionary->question_option_1}}">{{ $Questionary->question_option_1}}</label>
+                              <input type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_1}}" />
+                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_1}}">{{ $Questionary->question_option_1}}</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="{{ $Questionary->question_option_2}}" />
-                              <label for="{{ $Questionary->question_option_2}}">{{ $Questionary->question_option_2}}</label>
+                              <input type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_2}}" />
+                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_2}}">{{ $Questionary->question_option_2}}</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="{{ $Questionary->question_option_3}}" />
-                              <label for="{{ $Questionary->question_option_3}}">{{ $Questionary->question_option_3}}</label>
+                              <input type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_3}}" />
+                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_3}}">{{ $Questionary->question_option_3}}</label>
                             </div>
                             <div class="answer-option-cell">
-                              <input type="checkbox" id="{{ $Questionary->question_option_4}}" />
-                              <label for="{{ $Questionary->question_option_4}}">{{ $Questionary->question_option_4}}</label>
+                              <input type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_4}}" />
+                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_4}}">{{ $Questionary->question_option_4}}</label>
                             </div>
                           </div>
                         </div>
@@ -88,12 +88,12 @@
 
                   <script>
                     $(document).ready(function() {
-                      $("input[type=checkbox]").on("click", function() {
-                        $("#Should_Be_Same_ID").removeClass('hide');
+                      $("#{{ $Questionary->question_position}}question-field-617913911 input[type=checkbox]").on("click", function() {
+                        $("#{{ $Questionary->question_position}}Should_Be_Same_ID").removeClass('hide');
                       });
                     });
                   </script>
-                  <button id="Should_Be_Same_ID" class="new-button ok-button user-generated notranslate hide " type="submit">OK</button>
+                  <button id="{{ $Questionary->question_position}}Should_Be_Same_ID" class="new-button ok-button user-generated notranslate hide " type="submit">OK</button>
 
                 </div>
 
