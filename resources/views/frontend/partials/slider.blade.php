@@ -21,10 +21,10 @@
                                 <br>
 
                                 @if(Session::get('hasLogin')== 'Yes')
-                                <a href="{{url('/ParticipateAdd_Assign/3')}}" type="button" class="btn">Take This Survey</a>
+                                <a href='{{url("question/bWF6XzM=/0")}}' type="button" class="btn">Take This Survey</a>
 
                                 @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href="{{url('visitor/1')}}" type="button" class="btn">Take This Survey</a>
+                                <a href="{{url('visitor/bWF6XzM=')}}" type="button" class="btn">Take This Survey</a>
                                 @endif
 
 
@@ -48,10 +48,10 @@
                                 <br> -->
 
                                 @if(Session::get('hasLogin')== 'Yes')
-                                <a href="{{url('/ParticipateAdd_Assign/5')}}" type="button" class="btn">Take This Survey</a>
+                                <a href='{{url("question/bWF6XzU=/0")}}' type="button" class="btn">Take This Survey</a>
 
                                 @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href="{{url('visitor/5')}}" type="button" class="btn">Take This Survey</a>
+                                <a href="{{url('visitor/bWF6XzU=')}}" type="button" class="btn">Take This Survey</a>
                                 @endif
 
                                 @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
@@ -74,10 +74,10 @@
                                 <br> -->
 
                                 @if(Session::get('hasLogin')== 'Yes')
-                                <a href="{{url('/ParticipateAdd_Assign/5')}}" type="button" class="btn">Take This Survey</a>
+                                <a href='{{url("question/bWF6XzU=/0")}}' type="button" class="btn">Take This Survey</a>
 
                                 @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href="{{url('visitor/5')}}" type="button" class="btn">Take This Survey</a>
+                                <a href="{{url('visitor/bWF6XzU=')}}" type="button" class="btn">Take This Survey</a>
                                 @endif
 
                                 @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)

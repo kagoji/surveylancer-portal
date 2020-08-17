@@ -196,17 +196,21 @@ private function getToken(){
 
 
     public function Visitor_question_show($id){
-      
+
+        //dd($camp_id,$is_disclose);
+
+        $camp_id=base64_decode($id);
+        $camp_id= (explode("_",$camp_id)[1]);
+        //dd($camp_id);
 
          $tokenValues = $this->getToken();
-
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
 
-            $data_campaign_id = json_encode(array(
+          $data_campaign_id = json_encode(array(
                 "campaigninfo"  =>  array(   
-                "campaign_id" => $id,
+                "campaign_id" => $camp_id,
              )));
 
           $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
@@ -220,12 +224,23 @@ private function getToken(){
             $data['questionDataJson'] = json_encode($questionData);
             $data['counter'] = 0;
 
-          $data['headerActive']='profileActive';
-          $data['page_title'] = $this->page_title;
-          
-          return view('frontend.pages.visitorSurvey', $data);
+          $data['headerActive']='surveyActive';      
+
+          $data['campaign_id']=$id;
+
+        $data['page_title'] = $this->page_title;
+
+          $message = "NotCompleted";
+
+          $data['message']=$message;
+        
+        //dd($data);
+
+        return view('frontend.pages.visitorSurvey',$data);
 
       }
+
+
 
     public function resubmit_question_show($camp_id,$question_position,$mbl){
       
@@ -1437,34 +1452,17 @@ if ($user_role=='participate') {
               ]
             ]);
 
-            $curl = curl_init();
-            curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getNewsInfo",
-              CURLOPT_RETURNTRANSFER => true,
-              CURLOPT_ENCODING => "",
-              CURLOPT_MAXREDIRS => 10,
-              CURLOPT_TIMEOUT => 0,
-              CURLOPT_FOLLOWLOCATION => true,
-              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-              CURLOPT_CUSTOMREQUEST => "POST",
-              CURLOPT_POSTFIELDS =>$data_news,
-              CURLOPT_HTTPHEADER => array(
-                "Content-Type: application/json",
-                "Authorization: Bearer ".$token_datas
-                ),
-              ));
 
-            $response_news = curl_exec($curl);
+          $datas_news= CurlApiSystem::getRequestApi('getNewsInfo', $data_news, $token_datas);
+          $result_news=$datas_news->news_info;
+          $data['result_news']=$result_news;
+          $data['headerActive']='newsActive'; 
+          $data['id']=$id; 
 
-            curl_close($curl);
-            
-            $datas_news = json_decode($response_news);
 
-            $result_news=$datas_news->news_info;
-            //dd($result_news);
 
         $data['page_title'] = $this->page_title;
-        return view('frontend.pages.surveynewsdetails' , compact('data','result_news','id'));
+        return view('frontend.pages.surveynewsdetails' , $data);
     }
     /**
      * surveyer_login Page

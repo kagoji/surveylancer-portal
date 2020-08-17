@@ -32,10 +32,9 @@
               
               {{ csrf_field() }}
 
-{{$campaign_id}}
-<input  name="participate_mobile" value="{{$participate_mbl}}" type="text"> 
-<input  name="is_disclose" value="{{$is_disclose}}" type="text"> 
-<input  name="campaign_id" value="{{$campaign_id}}" type="text"> 
+<input hidden name="participate_mobile" value="{{$participate_mbl}}" type="text"> 
+<input hidden name="is_disclose" value="{{$is_disclose}}" type="text"> 
+<input hidden name="campaign_id" value="{{$campaign_id}}" type="text"> 
 
 
             <div class="qutionBodyContent">
@@ -70,7 +69,7 @@
                         <legend class="question-legend">
                           <h4 id="question-title-617913911" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span></h4>
 
-                          <input type="text" name="count" value="{{$Questionary->question_position}}">
+                          <input hidden type="text" name="count" value="{{$Questionary->question_position}}">
                         </legend>
 
                         <!-- End: Queition Section  -->
@@ -80,8 +79,8 @@
                           <div class="answer-option-colanswer-option-col-2">
                             <div class="answer-option-cell">
                                 <!-- question_option_1{{$Questionary->id}} -->
-                                 <input name="{{$Questionary->question_position}}[]" value="{{$Questionary->question_position}}" type="text"> 
-                                 <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_title }}" type="text"> 
+                                 <input hidden name="{{$Questionary->question_position}}[]" value="{{$Questionary->question_position}}" type="text"> 
+                                 <input hidden name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_title }}" type="text"> 
 
 
                               <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_1 }}_1" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_1}}" />
@@ -121,7 +120,7 @@
                 @endphp
                 
 
-                          <input type="text" name="count" value="{{$Questionary->question_position}}">
+                          <input hidden type="text" name="count" value="{{$Questionary->question_position}}">
 
                 <div class="question-click-shield" tabindex="-1"></div>
                 <div class="question-row clearfix overlay" tabindex="-1">
@@ -137,8 +136,8 @@
 
 
                                 <!-- question_option_1{{$Questionary->id}} -->
-                                 <input name="{{$Questionary->question_position}}[]" value="{{$Questionary->question_position}}" type="text"> 
-                                 <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_title }}" type="text"> 
+                                 <input hidden name="{{$Questionary->question_position}}[]" value="{{$Questionary->question_position}}" type="text"> 
+                                 <input hidden name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_title }}" type="text"> 
 
                             <div class="answer-option-cell">
                               <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_1}}_1" id="{{ $Questionary->question_position}}617913915_7160658931" aria-labelledby="{{ $Questionary->question_position}}617913915_7160658931_label" type="radio" role="radio" class="radio-button-input " aria-checked="{}" /><label data-sm-radio-button-label id="{{ $Questionary->question_position}}617913915_7160658931_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}617913915_7160658931"><span class="radio-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_1}}</span></label></div>

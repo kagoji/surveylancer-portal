@@ -85,7 +85,7 @@ $ids=$id;
       </div>
       <div class="col-sm-12 text-center">
         <br>
-        <a href="{{route('survey')}}" style="border:2px solid #FFB925;color: #000000;padding: 20px;width: 300px;" type="button" class="btn btn-lg">Want&nbsp;To&nbsp;Share&nbsp;Your&nbsp;Opinion!</a>
+        <a href="{{route('survey')}}" style="background-color: #ffae00; border:2px solid #FFB925;color: #000000;padding: 20px;width: 300px;" type="button" class="btn btn-lg">Want&nbsp;To&nbsp;Share&nbsp;Your&nbsp;Opinion!</a>
         <br>
       </div>
       
