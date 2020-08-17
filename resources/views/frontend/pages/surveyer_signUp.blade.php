@@ -337,7 +337,7 @@
                   <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> -->
 
                   <input id="myInput" type="password" class="form-control" name="password" required="">
-                  <span style="color: #ffffff;margin-right: 5px;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
+                  <span style="color: #ffffff;margin-right: 15px;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
                 </div>
               </div>
             </div>

@@ -19,18 +19,18 @@
             <!-- {{$typ=$user_role=Session::get('user_role')}} -->
 
             <ul class="navbar-nav ml-auto menus_itm">
-              <li class="nav-item"> <a href="{{route('home')}}" class="nav-lin"><span class="{{ Request::is('home') ? 'menus_itm_highlight' : '' }}">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="/" class="nav-lin"><span class="{{ $headerActive=='homeActive' ? 'menus_itm_highlight' : '' }}">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
               <!-- Survey Page Start -->
 
-              <li class="nav-item"> <a href="survey/Telecom#SurveyCategoryWrap" class="nav-lin"><span class="{{ Request::is('survey') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/1') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/2') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveyquestion_form/3') ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="/survey/Telecom#SurveyCategoryWrap" class="nav-lin"><span class="{{ $headerActive=='surveyActive' ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
               <!-- Survey Page End -->
    
 
-              <li class="nav-item"> <a href="{{route('news')}}" class="nav-lin"><span class="{{ Request::is('news') ? 'menus_itm_highlight' : '' }} {{ Request::is('surveynewsdetails') ? 'menus_itm_highlight' : '' }}">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="{{route('news')}}" class="nav-lin"><span class="{{ $headerActive=='newsActive' ? 'menus_itm_highlight' : ''  }}">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
-              <li class="nav-item"> <a href="{{route('about_us')}}" class="nav-lin"><span class="{{ Request::is('about_us') ? 'menus_itm_highlight' : '' }}">ABOUT US&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="{{route('about_us')}}" class="nav-lin"><span class="{{ $headerActive=='about_usActive' ? 'menus_itm_highlight' : '' }}">ABOUT US&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
 
 
@@ -40,7 +40,7 @@
               <!-- {{$mbl=Session::get('user_mobile')}} -->
               <!-- {{$typ=$user_role=Session::get('user_role')}} -->
               <!-- {{$campaign_id=1}} -->
-              <li class="nav-item"> <a href="{{route('profile')}}" class="nav-lin"><span class="{{ Request::is("profile") ? 'menus_itm_highlight' : '' }}">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="{{route('profile')}}" class="nav-lin"><span class="{{ $headerActive=='profileActive' ? 'menus_itm_highlight' : '' }}">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
               @endif
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
@@ -49,17 +49,17 @@
               @endif
 
 
-              <li class="nav-item"> <a href="{{route('reward')}}" class="nav-lin"><span class="{{ Request::is("reward") ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
+              <li class="nav-item"> <a href="{{route('reward')}}" class="nav-lin"><span class="{{ $headerActive=='rewardActive' ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
 
               <li>&nbsp;</li>
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
               <li class="nav-item" > <a href="{{route('surveyer_login')}}" class="loginBtn nav-lin"><button type="button" class="btn btn-warning">
-                    <span style="font-size: 12px;" class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button></a></li>
+                    <span style="font-size: 12px;" class="{{ $headerActive=='loginActive' ? 'menus_itm_highlight' : '' }}">LOG IN</span></button></a></li>
               @endif
 
               @if(Session::get('hasLogin')== 'Yes')
-              <li class="nav-item" > <a href="{{route('surveyer_logout')}}" class="loginBtn nav-lin"><button type="button" class="btn btn-warning"><span style="font-size: 12px;" class="{{ Request::is('surveyer_logout') ? 'menus_itm_highlight' : '' }}">LOG OUT</span></button></a></li>
+              <li class="nav-item" > <a href="{{route('surveyer_logout')}}" class="loginBtn nav-lin"><button type="button" class="btn btn-warning"><span style="font-size: 12px;" class="{{ $headerActive=='logoutActive' ? 'menus_itm_highlight' : '' }}">LOG OUT</span></button></a></li>
               @endif
 
 

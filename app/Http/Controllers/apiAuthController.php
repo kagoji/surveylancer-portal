@@ -193,7 +193,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
         }
 
 
-        return redirect("surveyprofile_form/$mobile/$user_role");
+        return redirect("profile");
             // return \Redirect::route('surveyprofile_form/', ['surveyer_mobile'=>$mobile]);
        }
        elseif(property_exists($loginVal,'errors')){
@@ -221,7 +221,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
             Session::put('requester_id','');
 
 
-         return redirect('surveyer_login');
+         return redirect('home');
     }
 
 
@@ -535,7 +535,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
           }
 
 
-        return redirect("surveyprofile_form/$mobile/$user_role");
+        return redirect("profile");
       }
 
 
@@ -618,7 +618,7 @@ dd($api_result);
 
 //                //dd($result_response_surv_profile);
 
-        return redirect("surveyprofile_form/$mobile/$user_role");
+        return redirect("profile");
       }
 
 
@@ -752,85 +752,114 @@ dd($api_result);
 
     public function participateQuestionAnswerStore(Request $request){
       
-       
+      $count=$_POST['count'];
+
+
+      $x=1;
+      while($x <= $count) {
+      if(!empty($_POST[$x])) {
+          
+             print_r($_POST[$x]);
+
+/*
+          foreach($_POST[$x] as $check) {
+
+
+            echo $check; 
+        }
+        */
+        echo "<br>";
+       }
+       $x++;
+     }
+
+
+
+/*
+      $main=$request->all()['ids'];
+      // dd(sizeof($main));
+      dd($main);
+      $x=0;
+      while($x <= sizeof($main)-1) {
+
+           $str=array_values($main)[$x];
+
+            $q_position = explode("#|#",$str)[0];
+            $q_title = explode("#|#",$str)[1];
+            $q_option_select = explode("#|#",$str)[2];
+            $q_option = explode("#|#",$str)[3];
+
+
+
+ $q_option1="null"; $q_option2="null"; $q_option3="null"; $q_option4="null";
+
+
+if ($q_option_select=='question_option_1') {
+  $q_option1=$q_option;
+}
+elseif ($q_option_select=='question_option_2') {
+  $q_option2=$q_option;
+}
+elseif ($q_option_select=='question_option_3') {
+  $q_option3=$q_option;
+}
+elseif ($q_option_select=='question_option_4') {
+  $q_option4=$q_option;
+}
+
+
+             $body='"questionanswerinfo":{
+              "question_position":"'.$q_position.'",
+              "question_answer_title":"'.$q_title.'",
+              "question_option_1":"'.$q_option1.'",
+              "question_option_2":"'.$q_option2.'",
+              "question_option_3":"'.$q_option3.'",
+              "question_option_4":"'.$q_option4.'",
+              "question_option_new":"CT"
+              }';
+
+              echo $body;
+           $x++;
+          } 
+*/
+
+/*
+      for ($i=0; $i <sizeof($main); $i++) { 
+              //dd($_POST['ids'][0]);
+
+             //dd($main);
+             //dd(array_values($main)[0]);
+         
+
+
+
+
+            $body='"questionanswerinfo":{
+              "question_position":"'.$q_position.'",
+              "question_answer_title":"'.$q_title.'",
+              "question_option_1":"'.$q_option.'",
+              "question_option_2":"'.$q_option.'",
+              "question_option_3":"'.$q_option.'",
+              "question_option_4":"'.$q_option.'",
+              "question_option_new":"CT"
+              }';
+
+           //dd($i);
+              return $i;
+      }
+
+*/
+
+
          $tokenValues = $this->getToken();
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
-if ($request->question_optn) {
 
-
-      if ($request->question_optn==$request->question_option_1) {
-          $option_1=$request->question_option_1;
-          $option_2=null; $option_3=null; $option_4=null;
-      }
-      elseif ($request->question_optn==$request->question_option_2) {
-          $option_2=$request->question_option_2;
-          $option_1=null; $option_3=null; $option_4=null;
-      }
-      elseif ($request->question_optn==$request->question_option_3) {
-          $option_3=$request->question_option_3;
-          $option_1=null; $option_2=null; $option_4=null;
-      }
-      elseif ($request->question_optn==$request->question_option_4) {
-          $option_4=$request->question_option_4;
-          $option_1=null; $option_2=null; $option_3=null;
-      }
       
 
-//dd($request->question_option_2);
-        ////  Start submit
 
-          $data = json_encode(
-            [
- 
-              "userinfo"=>[
-                "participate_mobile"=>$request->participate_mobile
-              ],
-              "campaigninfo"=>[
-                "disclose_name"=>$request->is_disclose,
-                "campaign_id"=>$request->campaign_id,
-                // "campaign_participate_longitude"=>null,
-                // "campaign_participate_latitude"=>null
-              ],
-              "questionanswerinfo"=>[
-                "question_position"=>$request->question_position,
-                "question_answer_title"=>$request->question_answer_title,
-                "question_option_1"=>$option_1,
-                "question_option_2"=>$option_2,
-                "question_option_3"=>$option_3,
-                "question_option_4"=>$option_4,
-
-                "question_option_new"=>null
-              ]
-             ]
-            );
-
-            $curl = curl_init();
-//dd($data);
-            curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
-              CURLOPT_RETURNTRANSFER => true,
-              CURLOPT_ENCODING => "",
-              CURLOPT_MAXREDIRS => 10,
-              CURLOPT_TIMEOUT => 0,
-              CURLOPT_FOLLOWLOCATION => true,
-              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-              CURLOPT_CUSTOMREQUEST => "POST",
-              CURLOPT_POSTFIELDS =>$data,
-              CURLOPT_HTTPHEADER => array(
-                  "Content-Type: application/json",
-                  "Authorization: Bearer ".$token_datas
-                  ),
-              ));
-            $response = curl_exec($curl);
-
-            curl_close($curl);
-          $response_sendAns = json_decode($response);
-}else{
-        ////  Start submit
-
-          $data = json_encode(
+          $data_multi = json_encode(
             [
  
               "userinfo"=>[
@@ -855,28 +884,13 @@ if ($request->question_optn) {
              ]
             );
 
-            $curl = curl_init();
-//dd($data);
-            curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
-              CURLOPT_RETURNTRANSFER => true,
-              CURLOPT_ENCODING => "",
-              CURLOPT_MAXREDIRS => 10,
-              CURLOPT_TIMEOUT => 0,
-              CURLOPT_FOLLOWLOCATION => true,
-              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-              CURLOPT_CUSTOMREQUEST => "POST",
-              CURLOPT_POSTFIELDS =>$data,
-              CURLOPT_HTTPHEADER => array(
-                  "Content-Type: application/json",
-                  "Authorization: Bearer ".$token_datas
-                  ),
-              ));
-            $response = curl_exec($curl);
+      dd(12);
 
-            curl_close($curl);
-          $response_sendAns = json_decode($response);
-}
+
+          $submit_question_multi= CurlApiSystem::getRequestApi('participateQuestionAnswerStore', $data_multi, $token_datas);
+
+            
+      
           // dd($response_sendAns);
 
           $participate_mbl=$request->participate_mobile;
@@ -895,53 +909,8 @@ if ($request->question_optn) {
             $questionData = '';
             $message = "Completed";
 
-/////After all answered REVIEW START
-             $data = json_encode([
-                "accessinfo"=>[
-                  "imei_no"=>"532334",
-                  "token"=>$token_datas
-                ],
-                "userinfo"=>[
-                "participate_mobile"=>$request->participate_mobile
-                ],
-                "campaigninfo"=>[
-                "campaign_id"=>$request->campaign_id,
-                ]
-              ]);
-                  $curl = curl_init();
 
-                    curl_setopt_array($curl, array(
-                    CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateQuestionAnswerInfo",
-                    CURLOPT_RETURNTRANSFER => true,
-                    CURLOPT_ENCODING => "",
-                    CURLOPT_MAXREDIRS => 10,
-                    CURLOPT_TIMEOUT => 0,
-                    CURLOPT_FOLLOWLOCATION => true,
-                    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                    CURLOPT_CUSTOMREQUEST => "POST",
-                    CURLOPT_POSTFIELDS =>$data,
-                    CURLOPT_HTTPHEADER => array(
-                      "Content-Type: application/json",
-                      "Authorization: Bearer ".$token_datas
-                      ),
-                    ));
-
-                $response = curl_exec($curl);
-
-                curl_close($curl);
-
-                $LancerHistory_detail = json_decode($response);
-
-                $LancerHistory_details=$LancerHistory_detail->question_answer_info;
-                $LancerHistory_det=$LancerHistory_detail->campaign_info;
-                //dd($LancerHistory_details);
-                //$role=12;
-
-              // $temp =  strval(  view( 'table_template', compact( 'LancerHistory_details','LancerHistory_det','role' ) ));
-
-/////After all answered REVIEW START
-
-            return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl','LancerHistory_details'));
+            return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl'));
           }
 
          return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','response_sendAns','participate_mbl'));

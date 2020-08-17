@@ -2,212 +2,220 @@
 @section('title', 'Survey Question')
 @section('content')
 <!-- Page Content -->
+
+
+
+
 <style type="text/css">
-  input[type=radio]:checked + label {
+  input[type=radio]:checked+label {
 
     color: #CE367F;
 
     font-style: normal;
 
-}
+  }
 </style>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+
+
+
+
+<script type="text/javascript" src="{{asset('frontend/scroll/jquery.min.js')}}"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-<div id="myModal" class="modal fade" role="dialog">
-  <div class="modal-dialog">
-    <!-- Modal content-->
-    <div class="modal-content" style="text-align: center;margin-left: -20%;">
-      <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal">&times;</button>
-        <!-- <h4 class="modal-title">Modal Header</h4> -->
-      </div>
-      <div class="modal-body">
 
 
-@if(isset($LancerHistory_details))           
-        <h5 style="text-align: center;">Review question you have answered.</h5>
-        <br>
-        @foreach($LancerHistory_details as $data[0])
-          <div style="background-color: #F8F2F3;border-radius: 10px;">
-            <br>
-            <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $data[0]->question_answer_title }}</h6>
-            <h6 style="color: #00b386;">&nbsp;Your Answer:&nbsp;
-              @php
-              $camp_id=$data[0]->answer_campaign_id;
-              $question_position=$data[0]->answer_question_id;
-              $mbl=$data[0]->answer_participate_mobile;
-
-                  if(($data[0]->question_answer_option_1) && ($data[0]->question_answer_option_2) && ($data[0]->question_answer_option_3) && ($data[0]->question_answer_option_4)){
-              @endphp
-                No Answer
-              @php
-                  }else{
-              @endphp
-
-              {{ $data[0]->question_answer_option_1 }} 
-              {{ $data[0]->question_answer_option_2 }} 
-              {{ $data[0]->question_answer_option_3 }} 
-              {{ $data[0]->question_answer_option_4 }}
-              @php
-                }
-              @endphp
-            </h6>
-            <br>
-          </div>
-          <br>
-        @endforeach
-      @endif
-          
-          <h5 style="text-align: center;">
-             <button style="background-color: #CE367F;color: #ffffff;height: 45px;width: 200px;"  type="button" class="btn btn-default" data-dismiss="modal">Submit</button>
-          </h5>
-
-      </div>
-      <!-- <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-      </div> -->
-    </div>
-
-  </div>
-</div>
-
-<div style="margin-top: -70px;position: relative;border-radius: 8px;" class="container text-left ourFeatures secMarginBottom bg-white">
-  <div class="row">
 
 
-      <div class="col-sm-9">
-        <form class="form-horizontal" role="form" method="POST" action="{{ url('/participateQuestionAnswerStore') }}">
-          <br>
-          {{ csrf_field() }}
-          
-          @if(isset($message))
-                                <script type="text/javascript">
-                    $(window).load(function(){        
-                      $('#myModal').modal('show');
-                    }); 
-                </script>
 
 
-          <h3 class="align-right" style="color: #CE367F;text-align: center;">Successfully submitted.</h3>
-         @endif
-          @if($questionData)
 
+<div class="questionAnswerStoreWrap translate survey-body modern-browser">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12 col-12">
+        <article class="survey-page survey-page-white auto-scroll">
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('/participateQuestionAnswerStore') }}" novalidate data-survey-page-form>
+              
+              {{ csrf_field() }}
 
-              <h3 style="color: #CE367F;margin-left: 20px;">{{ $questionData[$counter]->question_title }}</h3>
+            <div class="qutionBodyContent">
+              <div class="topSecSurv">
+                <div class="sliderText">
+                  <h5>Food <span class="float-right rightText"> 500000 </span> </h5>
+                  <h3>Best Street Food</h3>
+                  <p>Duration: 2020-04-19 <span>to</span> 2021-04-19</p>
+                  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptate, aperiam ab molestiae ullam dignissimos iure libero commodi corporis saepe ipsum. ipsum dolor, sit amet consectetur adipisicing elit. Rerum accusantium culpa quos sunt consequuntur nemo ut consequatur laboriosam pariatur sed. Porro debitis fugiat ab animi consectetur mollitia quibusdam voluptatum, quia quis ratione ad cumque maiores.</p>
+                </div>
+              </div>
 
-@php
-if($questionData[$counter]->question_type=='single'){
-@endphp
+              <div class="questions clearfix">
 
-                <label class="radio-inline surveyquestion_option">
-    <input type="radio" name="question_optn" value="{{ $questionData[$counter]->question_option_1 }}">
-    <input hidden name="question_option_1" value="{{ $questionData[$counter]->question_option_1 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_1 }}</label>
-                </label>
-                <label class="radio-inline surveyquestion_option">
-    <input type="radio" name="question_optn" value="{{ $questionData[$counter]->question_option_2 }}">
-    <input hidden name="question_option_2" value="{{ $questionData[$counter]->question_option_2 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_2 }}</label>
-                </label>
-                <label class="radio-inline surveyquestion_option">
-    <input type="radio" name="question_optn"  value="{{ $questionData[$counter]->question_option_3 }}">
-    <input hidden name="question_option_3" value="{{ $questionData[$counter]->question_option_3 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_3 }}</label>
-                </label>
-                @if(isset($questionData[$counter]->question_option_4))
-                <label class="radio-inline surveyquestion_option">
-    <input type="radio" name="question_optn" value="{{ $questionData[$counter]->question_option_4 }}">
-    <input hidden name="question_option_4" value="{{ $questionData[$counter]->question_option_4 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_4 }}</label>
-                </label>
-                @endif
+                @if($questionData)
+                @foreach($questionData as $Questionary)
 
-                <input type="hidden"  name="question_type" value="single">
-
-@php
-}else{
-@endphp
-                <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_1"  value="{{ $questionData[$counter]->question_option_1 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_1 }}</label>
-                </label>
-                <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_2" value="{{ $questionData[$counter]->question_option_2 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_2 }}</label>
-                </label>
-                <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_3"  value="{{ $questionData[$counter]->question_option_3 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_3 }}</label>
-                </label>
-                @if(isset($questionData[$counter]->question_option_4))
-                <label class="radio-inline surveyquestion_option">
-                  <input type="radio" name="question_option_4" value="{{ $questionData[$counter]->question_option_4 }}">
-                  <label>&nbsp;{{ $questionData[$counter]->question_option_4 }}</label>
-                </label>
-                @endif
-@php
-   } 
-@endphp
-              <input type="hidden"  name="question_position" value="{{ $questionData[$counter]->question_position }}">
-              <input type="hidden"  name="question_answer_title" value="{{ $questionData[$counter]->question_title }}">
-              <input type="hidden"  name="campaign_id" value="{{ $questionData[$counter]->question_campaign_id }}">
-          @endif
                 @php
-                  $counter = $counter + 1;
-                
+
+                if($Questionary->question_type=='multi'){
                 @endphp
 
-                @if($participate_mbl==121)
-                <input type="hidden"  name="participate_mobile" value="{{ Session::get('user_mobile') }}">
-                @elseif($participate_mbl!=121)
-                <input type="hidden"  name="participate_mobile" value="{{$participate_mbl}}">
+
+
+                <div class="question-click-shield" tabindex="-1"></div>
+                <div class="question-row clearfix overlay " tabindex="-1">
+                  <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container ">
+                    <div id="{{ $Questionary->question_position}}question-field-617913911" data-qnumber="1" data-qdispnumber="1" data-question-id="617913911" class=" question-single-choice-radio qn question vertical_two_col">
+
+                      <fieldset class=" question-fieldset" data-radio-button-group>
+                        <!-- Start: Queition Section  -->
+                        <legend class="question-legend">
+                          <h4 id="question-title-617913911" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span></h4>
+
+                          <input type="text" name="count" value="{{$Questionary->question_position}}">
+                        </legend>
+
+                        <!-- End: Queition Section  -->
+
+                        <!-- Start: Queition Options  -->
+                        <div class="question-body clearfix notranslate ">
+                          <div class="answer-option-colanswer-option-col-2">
+                            <div class="answer-option-cell">
+                                <!-- question_option_1{{$Questionary->id}} -->
+                                 <input name="{{$Questionary->question_position}}[]" value="{{$Questionary->question_position}}" type="text"> 
+                                 <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_title }}" type="text"> 
+
+
+                              <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_1 }}" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_1}}" />
+                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_1}}">{{ $Questionary->question_option_1}}</label>
+                            </div>
+                            <div class="answer-option-cell">
+                              <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_2}}" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_2}}" />
+                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_2}}">{{ $Questionary->question_option_2}}</label>
+                            </div>
+                            <div class="answer-option-cell">
+                              <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_3}}" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_3}}" />
+                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_3}}">{{ $Questionary->question_option_3}}</label>
+                            </div>
+                            <div class="answer-option-cell">
+                              <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_4}}" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_4}}" />
+                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_4}}">{{ $Questionary->question_option_4}}</label>
+                            </div>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                  </div>
+
+                  <script>
+                    $(document).ready(function() {
+                      $("#{{ $Questionary->question_position}}question-field-617913911 input[type=checkbox]").on("click", function() {
+                        $("#{{ $Questionary->question_position}}Should_Be_Same_ID").removeClass('hide');
+                      });
+                    });
+                  </script>
+                  <button id="{{ $Questionary->question_position}}Should_Be_Same_ID" class="new-button ok-button user-generated notranslate hide " type="submit">OK</button>
+
+                </div>
+
+                @php
+                }elseif($Questionary->question_type=='single'){
+                @endphp
+                
+
+
+                <div class="question-click-shield" tabindex="-1"></div>
+                <div class="question-row clearfix overlay" tabindex="-1">
+                  <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                    <div id="question-field-617913915" data-qnumber="5" data-qdispnumber="5" data-question-id="617913915" class=" question-single-choice-radio qn question vertical_two_col">
+                      <h3 class="screenreader-only">Question Title</h3>
+                      <fieldset class=" question-fieldset" data-radio-button-group>
+                        <legend class="question-legend">
+                          <h4 id="question-title-617913915" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">{{ $Questionary->question_title }}</span></h4>
+                        </legend>
+                        <div class="question-body clearfix notranslate ">
+                          <div class="answer-option-colanswer-option-col-2">
+                            <div class="answer-option-cell">
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="{{ $Questionary->question_position}}617913915_7160658931" aria-labelledby="{{ $Questionary->question_position}}617913915_7160658931_label"  name="question_option_1{{$Questionary->id}}" value="{{ $Questionary->question_option_1 }}" type="radio" role="radio" class="radio-button-input " aria-checked="{}" /><label data-sm-radio-button-label id="{{ $Questionary->question_position}}617913915_7160658931_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}617913915_7160658931"><span class="radio-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_1}}</span></label></div>
+                            </div>
+                            <div class="answer-option-cell">
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="{{ $Questionary->question_position}}617913915_7160658932" aria-labelledby="617913915_7160658932_label"  name="question_option_2{{$Questionary->id}}" value="{{ $Questionary->question_option_2 }}" type="radio" role="radio" class="radio-button-input " aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658932_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}617913915_7160658932"><span class="radio-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_2}}</span></label></div>
+                            </div>
+                            <div class="answer-option-cell">
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="{{ $Questionary->question_position}}617913915_7160658933" aria-labelledby="617913915_7160658933_label"  name="question_option_3{{$Questionary->id}}" value="{{ $Questionary->question_option_3 }}" type="radio" role="radio" class="radio-button-input " aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658933_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}617913915_7160658933"><span class="radio-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_3}}</span></label></div>
+                            </div>
+                          </div>
+                          <div class="answer-option-colanswer-option-col-2">
+                            <div class="answer-option-cell">
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input id="{{ $Questionary->question_position}}617913915_7160658934" aria-labelledby="617913915_7160658934_label" name="question_option_4{{$Questionary->id}}" value="{{ $Questionary->question_option_4 }}" type="radio" role="radio" class="radio-button-input " aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658934_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}617913915_7160658934"><span class="radio-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_4}}</span></label></div>
+                            </div>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                  </div><button id="617913915-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+                </div>
+
+                @php
+                }elseif($Questionary->question_type=='singleWithOption'){
+                @endphp
+
+
+                <div class="question-click-shield" tabindex="-1"></div>
+                <div class="question-row clearfix overlay" tabindex="-1">
+                  <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                    <div id="question-field-617913919" data-qnumber="9" data-qdispnumber="9" data-question-id="617913919" class=" question-single-choice-radio qn question vertical_two_col">
+                      <h3 class="screenreader-only">Question Title</h3>
+                      <fieldset class=" question-fieldset" data-radio-button-group>
+                        <legend class="question-legend">
+                          <h4 id="question-title-617913919" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span></h4>
+                        </legend>
+                        <div class="question-body clearfix notranslate ">
+                          <div class="answer-option-colanswer-option-col-2">
+                            <div class="answer-option-cell">
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913919"><input id="617913919_7160658959" aria-labelledby="617913919_7160658959_label" name="617913919" type="radio" role="radio" class="radio-button-input " value="7160658959" aria-checked="{}" /><label data-sm-radio-button-label id="617913919_7160658959_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913919_7160658959"><span class="radio-button-label-text question-body-font-theme user-generated ">Debit card</span></label></div>
+                            </div>
+                            <div class="answer-option-cell">
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913919"><input id="617913919_7160658958" aria-labelledby="617913919_7160658958_label" name="617913919" type="radio" role="radio" class="radio-button-input " value="7160658958" aria-checked="{}" /><label data-sm-radio-button-label id="617913919_7160658958_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913919_7160658958"><span class="radio-button-label-text question-body-font-theme user-generated ">Credit card</span></label></div>
+                            </div>
+                          </div>
+                          <div class="answer-option-colanswer-option-col-2">
+                            <div class="answer-option-cell">
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913919"><input id="617913919_7160658960" aria-labelledby="617913919_7160658960_label" name="617913919" type="radio" role="radio" class="radio-button-input " value="7160658960" aria-checked="{}" /><label data-sm-radio-button-label id="617913919_7160658960_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913919_7160658960"><span class="radio-button-label-text question-body-font-theme user-generated ">PayPal</span></label></div>
+                            </div>
+                            <div class="answer-option-cell">
+                              <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913919"><input id="617913919_7160658961" aria-labelledby="617913919_7160658961_label" name="617913919" type="radio" role="radio" class="radio-button-input " value="7160658961" aria-checked="{}" /><label data-sm-radio-button-label id="617913919_7160658961_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913919_7160658961"><span class="radio-button-label-text question-body-font-theme user-generated ">Google Checkout</span></label></div>
+                            </div>
+                          </div>
+                          <div class="other-answer-container other-answer-option-container">
+                            <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913919"><input id="617913919_7160658964" aria-labelledby="617913919_7160658964_label" name="617913919" type="radio" role="radio" class="radio-button-input " value="7160658964" aria-checked="{}" data-other-answer /><label data-sm-radio-button-label id="617913919_7160658964_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="617913919_7160658964"><span class="radio-button-label-text question-body-font-theme user-generated ">Other (please specify)</span></label></div><input id="617913919_other" name="617913919_other" type="text" class="text other-answer-text" size="50" aria-label="Other (please specify)" data-other-text />
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                  </div><button id="617913919-ok" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+                </div>
+
+                @php
+                }
+                @endphp
+
+
+                @endforeach
                 @endif
+              </div>
+              <div class="survey-submit-actions center-text clearfix"><button type="submit" data-submit-page-button class="btn small done-button survey-page-button user-generated notranslate">DONE</button>
+              </div>
+            </div>
 
 
-              <input type="hidden" name="counter" value="{{$counter}}">
-              <input type="hidden" name="questionDataJson" value="{{$questionDataJson}}">
-              <input type="hidden" name="countArray" value="{{$countArray}}">
-              @php
-              if(isset($is_disclose)){
-              $is_disclose=$is_disclose;}
-              else{$is_disclose=0;}
-              @endphp
-              <input type="hidden" name="is_disclose" value="{{$is_disclose}}">
+            <input type="hidden" id="survey_data" name="survey_data" value="4FoTYerhlqpl9PSGmuD5IbEFSzB2G86C7XCJUaIshr_2F_2FswLj_2BjpXHY0c7AkDYj1gX_2Fj2KgCMtGJACE7_2BXx2tj8_2F1793GVu0DN47RDLgDu11D5fZjZ5_2FznP4MmWIBKWKU63SdbNYO4N_2BGTlgA72L_2B2KXe8ZONHFmYrd1unqIna5pSFvK6D_2FoBlN4C7VKo8Mjt_2BNgBx6WeMX0tDUyEas_2FPIhool1B_2BokEsSDnF2WjV5HPQf4VY8c0DJoXl_2FA4FoWp4ohKAhfruYkitZsPna_2FzBipnXWla4ZCONKLHQzl6EWxX3wtizSf5RXNEvXkXS8n3dn9YdyBhi_2BS_2FHI_2BNcBPb0OOiiSTAwLUJNwOwTyRIE2UmZfiDhTtJZ_2BoIUrLRzSjAy2xGHBX74OF_2FW57KHxIX9q0S1TocISQZg0HqR0jK1sdiSh1GNANN_2FQawLrYx9ds4D4p_2FboxiHuI9nptrftJAGoa_2FVD7_2Bwl3l8_2BOs7JHoSSazTWbYOcbRC_2F9sgOh15UhEIwLBwTBb8o_2FcuD2F1N47agvqDnGnuh_2Bm_2FLkxJTqmq94mWT_2BYqum_2FjS3PCzA9LTZ2d" />
+            <input type="hidden" data-response-quality id="response_quality_data" name="response_quality_data" value="{}" /><input type="hidden" id="is_previous" name="is_previous" value="false" /><input type="hidden" id="disable_survey_buttons_on_submit" name="disable_survey_buttons_on_submit" value="" />
 
-              @if(!isset($message))
-                  <br>
-                  @if($counter>1)
-                  
-                  <button onclick="history.go(-1);return false;" style="background-color: #CE367F;color: #ffffff;width: 190px;padding: 20px;margin: 20px;" class="btn btn-lg">Previous</button>
-
-                  <button style="background-color: #CE367F;color: #ffffff;width: 190px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Submit&nbsp;&&nbsp;Next</button>
-
-                  <button style="background-color: #CE367F;color: #ffffff;width: 190px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Skip</button> <br><br><br><br>
-
-                  @endif 
-                  @if($counter==1)
-
-                  <button style="background-color: #CE367F;color: #ffffff;width: 300px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Submit&nbsp;&&nbsp;Next</button>
-
-                  <button style="background-color: #CE367F;color: #ffffff;width: 300px;padding: 20px;margin: 20px;" type="submit" class="btn btn-lg">Skip</button> <br><br><br><br>
-
-                  @endif  
-              @endif   
-
-        </form>
+          </form>
+        </article>
       </div>
-
-
-      <div class="col-sm-3">
-        <div class="text-right">
-          <br>
-          @if($counter <= $countArray)
-          <h5 style="color: #666666;"><span>Question {{$counter}} of {{$countArray}}&nbsp;&nbsp;</span></h5>
-          @endif
-        </div>
-      </div>
+    </div>
   </div>
 </div>
+
 
 
 @endsection

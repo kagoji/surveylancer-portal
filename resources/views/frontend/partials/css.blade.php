@@ -1,4 +1,6 @@
 <!-- style -->
+<link rel="stylesheet" href="{{asset('frontend/scroll/scroll.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/scroll/scroll1.css')}}">
 <link href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' rel='stylesheet'>
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/tiny-slider.css">
@@ -1226,7 +1228,7 @@
   .progileInfo {
     background: #fff;
     border-radius: 15px;
-    padding: 100px;
+    padding: 30px;
     box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
     /* height: 100%; */
   }
@@ -1234,8 +1236,8 @@
   .progileInfo .profileImg {}
 
   .progileInfo .profileImg .imgBox {
-    width: 250px;
-    height: 250px;
+    width: 180px;
+    height: 180px;
     border-radius: 50%;
     border: 1px solid;
     margin: 0 auto 20px;
@@ -1252,8 +1254,8 @@
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 70px;
-    height: 70px;
+    width: 50px;
+    height: 50px;
     display: flex;
     background: #fff;
     align-items: center;
@@ -1266,7 +1268,7 @@
 
   .progileInfo .profileImg .uploadImg i {
     transition: all 0.5s;
-    font-size: 30px;
+    font-size: 20px;
     color: #CE367F;
   }
 
@@ -1353,7 +1355,7 @@
     margin-bottom: 50px;
     background-color: #fff;
     border-radius: 15px;
-    padding: 30px 70px;
+    padding: 30px;
   }
 
   .historyTabContent .userTabInfo .infoTab .nav {}
@@ -1367,7 +1369,7 @@
     font-size: 18px;
     font-weight: 500;
     padding: 0;
-    margin-right: 70px;
+    margin-right: 50px;
   }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item {}
@@ -1414,12 +1416,16 @@
 
   .historyInfoContent .tab-content .formInfo {
     margin-bottom: 70px;
-    padding-right: 70px;
   }
 
   .historyInfoContent .tab-content .formInfo .inputLabel {
     margin-right: 30px;
     font-size: 18px;
+    width: 150px;
+  }
+
+  .historyInfoContent .tab-content .formInfo .userInputField {
+    width: 100%;
   }
 
   .historyInfoContent .tab-content .formInfo .userInput {
@@ -1430,10 +1436,25 @@
     font-weight: 600;
     font-size: 20px;
     border-radius: 6px;
+    width: 100%;
   }
 
   .historyInfoContent .tab-content .formInfo .userInput:focus {
     border-color: #CE367F;
+  }
+
+  .historyInfoContent .tab-content .formInfo.historyItem .inputLabel {
+    width: 100px;
+  }
+
+  .historyInfoContent .tab-content .formInfo.historyItem .historyContent h6 {
+    font-size: 14px;
+  }
+
+  .historyInfoContent .tab-content .formInfo.historyItem .inputLabel img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
   }
 
   /*  ==========================       profileMainContent       =====================  */
@@ -2424,7 +2445,7 @@
   .viewBtn {
     position: absolute;
     top: 50%;
-    right: 50px;
+    right: 30px;
     transform: translateY(-50%);
   }
 
@@ -2449,13 +2470,16 @@
   }
 
   .signInBody .loginBtn {
-    background-color: #ffffff;
+    background-color: #ffb925;
     font-weight: 600;
-    color: #CE367F;
+    color: #ce367f;
     height: 60px;
     border-radius: 12px;
     font-family: 'Rubik', sans-serif;
     transition: all 0.5s;
+    outline: none;
+    box-shadow: none;
+    border: none;
   }
 
   .signInBody .loginBtn:hover {
@@ -2554,14 +2578,6 @@
     background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
   }
 
-
-  .questionAnswerStoreWrap {
-    margin-top: -350px;
-    position: relative;
-    border-radius: 8px;
-    z-index: 1112;
-  }
-
   .close {
     position: absolute;
     top: 20px;
@@ -2597,9 +2613,10 @@
     font-size: 20px;
   }
 
-  .topSecSurv .sliderText h4 {
-    font-size: 26px;
+  .topSecSurv .sliderText h3 {
+    font-size: 24px;
     font-family: 'Rubik', sans-serif;
+    font-weight: 400;
   }
 
   .topSecSurv .sliderText p {
@@ -2701,6 +2718,7 @@
     display: flex;
     align-items: center;
     font-size: 18px;
+    width: 100%;
   }
 
   .questionMainBody .questionSingleItem .surveyquestion_option input[type="radio"] {
@@ -2749,6 +2767,124 @@
     z-index: 1;
   }
 
+  .okBtn .btn {
+    background: #CE367F;
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .questionAnswerStoreWrap {
+    background: #fff;
+    padding: 100px 0;
+  }
+
+  .questionAnswerStoreWrap input[type=checkbox],
+  .questionAnswerStoreWrap input[type=radio] {
+    display: none;
+  }
+
+  .questionAnswerStoreWrap label {
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 15px;
+  }
+
+  .questionAnswerStoreWrap input[type=checkbox]+label:before,
+  .questionAnswerStoreWrap input[type=radio]+label:before {
+    position: absolute;
+    content: "";
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #333;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    line-height: 20px;
+  }
+
+  .questionAnswerStoreWrap input[type=radio]:checked+label:before {
+    /* background: url("{{asset('frontend/image/checked.png')}}") no-repeat scroll center center / 18px auto; */
+    border: 6px solid #ce367f;
+  }
+
+  .questionAnswerStoreWrap input[type=checkbox]+label:before {
+    border-radius: 5px;
+  }
+
+  .questionAnswerStoreWrap input[type=checkbox]:checked+label:before {
+    content: "✓";
+    background: #ce367f;
+    border-color: #ce367f;
+  }
+
+  .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix {
+    margin: 0 !important;
+  }
+
+  .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix .btn {
+    justify-content: center;
+    color: #CE367F;
+    background: #fff;
+    width: 150px;
+    padding: 0 20px;
+    transition: all 0.5s;
+    height: 60px;
+    line-height: 60px;
+    display: flex;
+    border-radius: 8px;
+    border: 2px solid #CE367F;
+    box-shadow: none;
+  }
+
+  .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix .btn:hover {
+    transform: translateY(-5px);
+    background-color: #CE367F;
+    color: #ffffff;
+  }
+
+  .questionAnswerStoreWrap .question-row .ok-button {
+    background-color: #CE367F;
+    border: none;
+    color: #fff;
+    box-shadow: none;
+    margin: 20px 0 0;
+    min-height: inherit;
+    font-size: 14px;
+    padding: 5px 20px;
+    min-width: auto;
+    line-height: initial;
+    border-radius: 5px;
+  }
+
+  .questionAnswerStoreWrap .survey-page {
+    font-size: 18px;
+    font-weight: 100;
+    color: #5a5863;
+    margin-bottom: 15px;
+    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+  }
+
+  .questionAnswerStoreWrap .survey-page h4,
+  .questionAnswerStoreWrap .survey-page .h4 {
+    font-size: 20px;
+    font-weight: 100;
+    color: #5a5863;
+    margin-bottom: 15px;
+    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+  }
+
+  .questionAnswerHTML .bannerWrap .bannerInner {
+    height: 180px;
+    min-height: 180px;
+  }
+
   /*=============================================================================
                                       custom
   =============================================================================*/
@@ -2765,9 +2901,14 @@
     .surveyMapWrap:before {
       width: 70%;
     }
+
+    .overlayWrap:after {
+      bottom: calc(-50vh + 50px);
+    }
   }
 
   @media (max-width: 767px) {
+
     .carousel-item .carousel-cap .btn {
       width: 170px;
     }
@@ -2818,6 +2959,7 @@
 
     .SurveyCategoryWrap {
       padding: 40px 0 0;
+      margin-bottom: 100px;
     }
 
     .SurOPRA {
@@ -2827,7 +2969,7 @@
     }
 
     .SurveyCategoryItemSlider {
-      padding: 0 40px;
+      padding: 0 20px;
     }
 
     .ourFeatures {
@@ -2890,6 +3032,116 @@
 
     .clientLogo {
       margin-bottom: 30px;
+    }
+
+    .questionAnswerStore .form-horizontal {
+      padding: 30px 0px;
+    }
+
+    .ourFeatures.questionAnswerStore {
+      margin-bottom: 0;
+    }
+
+    .questionAnswerBody {
+      height: 80vh;
+    }
+
+    .questionAnswerBody .overlayWrap {
+      display: none;
+    }
+
+    .questionAnswerStoreWrap {
+      padding: 50px 0;
+    }
+
+    .qutionBodyContent {
+      margin-bottom: 50px;
+    }
+
+    .bannerWrap .bannerInner {
+      height: 250px;
+      min-height: 250px;
+    }
+
+    .historyTabContent {
+      padding: 50px 0 0;
+    }
+
+    .historyInfoContent .sliderItem img {
+      margin-bottom: 10px;
+    }
+
+    .SurveyCategoryItemSlider .slick-arrow {
+      width: 35px;
+      height: 35px;
+    }
+
+    .SurveyCategoryItemSlider .slick-arrow:before {
+      font-size: 24px;
+    }
+
+    .SurveyCategoryItems {
+      margin-bottom: 0;
+    }
+
+    .catRow {
+      margin: 0 -15px;
+    }
+
+    .catItem {
+      padding: 0 15px;
+    }
+
+    .num1SurSite {
+      padding: 30px 20px;
+    }
+
+    .num1SurSite .comma {
+      top: -10px;
+      right: 10px;
+    }
+
+    .num1SurSite .comma img {
+      max-width: 60px;
+      width: 100%;
+    }
+
+    .num1SurSite h4 {
+      font-size: 30px;
+      line-height: 40px;
+    }
+
+    .ourMissionWrap .sliderItem {
+      margin-bottom: 30px;
+    }
+
+    .ourTeamWrap {
+      padding: 50px 0;
+      margin-bottom: 50px;
+    }
+
+    .picsaveBtn .btn {
+      margin-bottom: 0;
+    }
+
+    .picsaveBtn {
+      margin-bottom: 10px;
+    }
+
+    .profileBodyContent .userTabMainContent .historyTabContent {
+      padding: 0; 
+    }   
+
+    .rewardsContent {
+      margin-bottom: 100px;
+    }
+    .loginImg {
+      border-radius: 0;
+    }
+
+    .loginFormContent {
+      border-radius: 0;
+      padding: 50px 0;
     }
 
   }

@@ -5,6 +5,10 @@
 
 @php
 
+    $mobile=Session::get('user_mobile');
+    $user_role=Session::get('user_role');
+
+
 $now=date('Y-m-d H:i:s');
   if(isset($_REQUEST['publisher_id'])){
 
@@ -60,7 +64,7 @@ $click_status=0;
         </a>
       </div>
       <div class="col-sm-6 col-12">
-        <a href="#" class="regfreeLanBtn regBtnGlob">
+        <a href="{{route('surveyer_signUp')}}" class="regfreeLanBtn regBtnGlob">
           <div class="shapeLt"></div>
           <div class="shapeRt"></div>
           <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer
@@ -82,19 +86,19 @@ $click_status=0;
 
           <!-- <p style="text-align: left;color: #CE367F;">Get to know your customers through <b>SurveyLancer</b>, the largest survey platform of Bangladesh. Your ultimate <b>NPS</b> (Net Promoters Score) solution.</p> -->
 
-          <span>Survey Accuricy</span><span class="float-right">92%</span>
-          <div class="progress" style="margin-bottom: 12px;">
-            <div class="progress-bar bg-warning" style="width:92%"></div>
-          </div>
-
-          <span>Team Work</span><span class="float-right">90%</span>
+          <span>Survey Accuricy</span><span class="float-right">90%</span>
           <div class="progress" style="margin-bottom: 12px;">
             <div class="progress-bar bg-warning" style="width:90%"></div>
           </div>
 
-          <span>Realistic Data</span><span class="float-right">86%</span>
-          <div class="progress">
+          <span>Team Work</span><span class="float-right">86%</span>
+          <div class="progress" style="margin-bottom: 12px;">
             <div class="progress-bar bg-warning" style="width:86%"></div>
+          </div>
+
+          <span>Realistic Data</span><span class="float-right">92%</span>
+          <div class="progress">
+            <div class="progress-bar bg-warning" style="width:92%"></div>
           </div>
 
         </div>
@@ -327,13 +331,22 @@ $click_status=0;
 
         @foreach($result_slider as $data)
         <div class="col-12  mostTrendingSingleItem">
-          @if(Session::get('hasLogin')== 'Yes')
+          
+          @php
+              $campaign_id=$data->campaign_id;
+              $campaign_id=base64_encode('maz_'.$campaign_id);
+          @endphp
+
+          @if(Session::get('hasLogin')== 'Yes' && $user_role=='participate')
+
+            <a style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+
+          @elseif(Session::get('hasLogin')== 'Yes' && $user_role=='surveyer')
+
+            <a style="text-decoration: none;" href='{{url("/ParticipateAdd_Assign/$campaign_id")}}'>
 
           @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-          @php
-          $campaign_id=$data->campaign_id;
 
-          @endphp
           <a class="mostTrendingSingleItemInner" href='{{url("visitor/$campaign_id")}}'>
             @endif
 

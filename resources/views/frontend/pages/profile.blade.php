@@ -83,8 +83,8 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
 
 
 <!-- class="profileMainContent" -->
-<div class="rewardsContent">
-    <div class="container-fluid">
+<div class="rewardsContent profileContent">
+    <div class="container">
         <div class="row">
             <div class="col-md-4 col-sm-12 col-12">
                 <div class="progileInfo">
@@ -244,85 +244,85 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
 
                                                     <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                                         <div class="row">
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Name
                                                                     </div>
                                                                     <!-- aita nicher class form-control userInput -->
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ $profile_name }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Gender
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
 
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Blood
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value="AB+">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Nation
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_nation" type="text" class="form-control border-info placeicon fas" value="Bangladesh">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Age
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Religion
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
 
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Job
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         NID
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ $profile_nid }}">
                                                                     </div>
                                                                 </div>
@@ -332,63 +332,63 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                     </div>
                                                     <div class="tab-pane fade" id="pillsrofile" role="tabpanel" aria-labelledby="pills-profile-tab">
                                                         <div class="row">
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Mobile
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_mobile" type="text" class="form-control border-info placeicon fas" value="{{ $profile_mobile }}" readonly>
                                                                     </div>
                                                                 </div>
                                                             </div>
 
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Email
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_email" type="text" class="form-control border-info placeicon fas" value="{{ $profile_email }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         District
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_district" type="text" class="form-control border-info placeicon fas" value="{{ $profile_district }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Postcode
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="{{ $profile_post_code }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Address
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Zone
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" value="{{ $profile_zone }}">
                                                                     </div>
                                                                 </div>
@@ -397,32 +397,32 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                     </div>
                                                     <div class="tab-pane fade" id="pillsontact" role="tabpanel" aria-labelledby="pills-contact-tab">
                                                         <div class="row">
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         School
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="Dhanmondi School">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         College
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="Dhanmondi College">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         University
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="Dhaka University">
                                                                     </div>
                                                                 </div>
@@ -431,23 +431,23 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                     </div>
                                                     <div class="tab-pane fade" id="pillswork" role="tabpanel" aria-labelledby="pills-work-tab">
                                                         <div class="row">
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Company Name
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="Survey Lancer">
 
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Designation
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="Surveyer">
                                                                     </div>
                                                                 </div>
@@ -456,22 +456,22 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                     </div>
                                                     <div class="tab-pane fade" id="pillsfamily" role="tabpanel" aria-labelledby="pills-family-tab">
                                                         <div class="row">
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Family Member
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="5">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6 col-sm-6 col-12">
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div style="width: 140px;text-align:center;" class="inputLabel">
+                                                                    <div class="inputLabel">
                                                                         Family details
                                                                     </div>
-                                                                    <div class="">
+                                                                    <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="none">
                                                                     </div>
                                                                 </div>
@@ -500,7 +500,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img style="width: 160px;height: 160px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $datas[0]->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $datas[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $datas[0]->campaign_title }}</b></h5>
@@ -542,7 +542,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img style="width: 160px;height: 160px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $data[0]->campaign_title }}</b></h5>
@@ -600,9 +600,9 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
 
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
                                                 <div class="col-md-12 col-sm-6 col-12">
-                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="formInfo d-flex align-items-center">
+                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img style="width: 140px;height: 140px;" class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->push_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->push_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="">
                                                             <h5 style="color:#CE367F;"><b>{{ $data[0]->push_title }}</b></h5>

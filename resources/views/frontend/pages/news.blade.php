@@ -4,223 +4,61 @@
 <!-- Page Content -->
 
 
-
 <!-- Survey Category  -->
-<div class="SurveyCategoryWrap">
+<div class="SurveyCategoryWrap" id="SurveyCategoryWrap">
 
   <!-- Page Content -->
   <div class="container text-center ourFeatures secMarginBottom">
     <div class="historyTabContent">
       <div class="userTabInfo">
         <br>
-        <h1 class="SurVsecTitle" style="color: #CE367F;">Choose a Survey Category</h1>
+        <h1 class="SurVsecTitle" style="color: #CE367F;">Recent Survey News</h1>
         <br>
-        <h5 class="SurOPRA" style="color: #666666;">We value your own area of choice. Explore the various categories of survey and choose the survey that matches with your interest.</h5>
+        <h5 class="SurOPRA" style="color: #666666;">We are specialist in both economics and information technology and we apply our full range of talent to creating the perfect solution for each client's needs.</h5>
       </div>
     </div>
   </div>
-  <div class="SurveyCategoryItems">
-    <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <div class="SurveyCategoryItemSlider">
-            <div class="SurveyCategoryItemSliderItem">
-              <p>Telecom</p>
-            </div>
-            <div class="SurveyCategoryItemSliderItem">
-              <p>Food</p>
-            </div>
-            <div class="SurveyCategoryItemSliderItem">
-              <p>Sports</p>
-            </div>
-            <div class="SurveyCategoryItemSliderItem">
-              <p>Lifestyle</p>
-            </div>
-            <div class="SurveyCategoryItemSliderItem">
-              <p>Fun</p>
-            </div>
-            <div class="SurveyCategoryItemSliderItem">
-              <p>Entertainment</p>
-            </div>
-            <div class="SurveyCategoryItemSliderItem">
-              <p>Social</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+
   <div class="SurveyCategoryItemsContent">
     <div class="SurveyCategoryItemContentSlider">
       <div class="SurveyCategoryItemContentSliderItem">
         <div class="container">
           <div class="row catRow">
 
+
+            @if($result_news)
             @foreach($result_news as $data)
+
             <div class="col-md-4 col-sm-6 col-12 catItem">
-              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
-                <div class="sliderItem">
-                  <div class="sliderImg">
-                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+
+              <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("surveynewsdetails/$data->id")}}'>
+
+                  <!-- <a class="surCatSingleItem" href='#'> -->
+                  <div class="sliderItem">
+                    <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                    <div class="sliderText">
+                      <h5><span>{{ucfirst($data->news_type)}}</span> <span class="float-right "> {{$data->news_date}} </span> </h5>
+                      <h4>{{($data->news_title)}}</h4>
+                    </div>
                   </div>
-                  <div class="sliderText">
-                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
-                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
-                  </div>
-                </div>
-              </a>
+                </a>
+
             </div>
+
             @endforeach
-
+            @endif
           </div>
         </div>
       </div>
-      <div class="SurveyCategoryItemContentSliderItem">
-        <div class="container">
-          <div class="row catRow">
 
 
-            <div class="col-md-4 col-sm-6 col-12 catItem">
-              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
-                <div class="sliderItem">
-                  <div class="sliderImg">
-                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
-                  </div>
-                  <div class="sliderText">
-                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
-                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-          </div>
-        </div>
-      </div>
-      <div class="SurveyCategoryItemContentSliderItem">
-        <div class="container">
-          <div class="row catRow">
 
 
-            <div class="col-md-4 col-sm-6 col-12 catItem">
-
-              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
-                <div class="sliderItem">
-                  <div class="sliderImg">
-                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
-                  </div>
-                  <div class="sliderText">
-                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
-                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
-                  </div>
-                </div>
-              </a>
-
-            </div>
-
-          </div>
-        </div>
-      </div>
-      <div class="SurveyCategoryItemContentSliderItem">
-        <div class="container">
-          <div class="row catRow">
-
-
-            @foreach($result_news as $data)
-            <div class="col-md-4 col-sm-6 col-12 catItem">
-              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
-                <div class="sliderItem">
-                  <div class="sliderImg">
-                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
-                  </div>
-                  <div class="sliderText">
-                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
-                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
-                  </div>
-                </div>
-              </a>
-            </div>
-            @endforeach
-
-          </div>
-        </div>
-      </div>
-      <div class="SurveyCategoryItemContentSliderItem">
-        <div class="container">
-          <div class="row catRow">
-
-
-            <div class="col-md-4 col-sm-6 col-12 catItem">
-
-              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
-                <div class="sliderItem">
-                  <div class="sliderImg">
-                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
-                  </div>
-                  <div class="sliderText">
-                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
-                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-          </div>
-        </div>
-      </div>
-      <div class="SurveyCategoryItemContentSliderItem">
-        <div class="container">
-          <div class="row catRow">
-
-            <div class="col-md-4 col-sm-6 col-12 catItem">
-
-              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
-                <div class="sliderItem">
-                  <div class="sliderImg">
-                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
-                  </div>
-                  <div class="sliderText">
-                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
-                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-          </div>
-        </div>
-      </div>
-      <div class="SurveyCategoryItemContentSliderItem">
-        <div class="container">
-          <div class="row catRow">
-
-            <div class="col-md-4 col-sm-6 col-12 catItem">
-
-              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
-                <div class="sliderItem">
-                  <div class="sliderImg">
-                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
-                  </div>
-                  <div class="sliderText">
-                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
-                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
-                  </div>
-                </div>
-              </a>
-            </div>
-
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </div>
 <!-- Survey Category  -->
 
-
-
-
-</div>
 
 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"></script>
