@@ -144,25 +144,32 @@ $user_role=Session::get('user_role');
             @foreach($categoryContents as $data)
 
             @php
-            $camp_id=$data->campaign_id;
-            $is_disclose=$data->is_disclose;
 
-            //if (!in_array($data->campaign_id, $is_visited))
-            // {
+              $camp_id=$data->campaign_id;
+              $is_disclose=$data->is_disclose;
+
+
+              $campaign_id=$data->campaign_id;
+              $campaign_id=base64_encode('maz_'.$campaign_id);
+
+
+              //if (!in_array($data->campaign_id, $is_visited))
+              // {
+
             @endphp
 
             <div class="col-md-4 col-sm-6 col-12 catItem">
+              
               @if(Session::get('hasLogin')== 'Yes')
 
-              <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$camp_id/0")}}'>
+              
+                <a style="text-decoration: none;color: #000000;" href='{{url("question/$campaign_id/0")}}'>
 
-                @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
-                @php
-                $campaign_id=$data->campaign_id;
-
-                @endphp
+              @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
+                
                 <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
-                  @endif
+
+              @endif
 
                   <!-- <a class="surCatSingleItem" href='#'> -->
                   <div class="sliderItem">

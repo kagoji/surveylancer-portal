@@ -336,18 +336,14 @@ $click_status=0;
               $campaign_id=base64_encode('maz_'.$campaign_id);
           @endphp
 
-          @if(Session::get('hasLogin')== 'Yes' && $user_role=='participate')
+          @if(Session::get('hasLogin')== 'Yes')
 
             <a style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
-
-          @elseif(Session::get('hasLogin')== 'Yes' && $user_role=='surveyer')
-
-            <a style="text-decoration: none;" href='{{url("/ParticipateAdd_Assign/$campaign_id")}}'>
 
           @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
           <a class="mostTrendingSingleItemInner" href='{{url("visitor/$campaign_id")}}'>
-            @endif
+          @endif
 
             <div class="sliderItem">
               <div class="slideImgIn">
