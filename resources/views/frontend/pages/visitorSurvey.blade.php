@@ -33,7 +33,7 @@
           <p style="text-align: center;">You have to sign up for exciting gifts & offers.</p>
 
           <h5 style="text-align: center;">
-            <a href="{{route('surveyer_signUp')}}" type="button" style="background-color: #CE367F;color: #ffffff;height: 40px;width: 200px;" class="btn ">Sign Up</a>
+            <a href='/otp/verification' type="button" style="background-color: #CE367F;color: #ffffff;height: 40px;width: 200px;" class="btn ">Sign Up</a>
           </h5>
 
           <br>
