@@ -321,7 +321,8 @@ $participate_mbl=$mbl;
         $user_role=Session::get('user_role');
 
 
-//dd($camp_id,$is_disclose);
+        //dd($camp_id,$is_disclose);
+
         $camp_id=base64_decode($camp_id);
         $camp_id= (explode("_",$camp_id)[1]);
         //dd($camp_id);
