@@ -1112,7 +1112,8 @@ if ($user_role=='participate') {
             // $result_toDo=$data_toDo_->all_content;
             $result_toDo=isset($data_toDo_->all_content)? $data_toDo_->all_content : '';
             $data['result_toDo']=$result_toDo;
-            $data['result_campaign_participate']=$data_toDo_->campaign_participate;
+            // $data['result_campaign_participate']=$data_toDo_->campaign_participate;
+            $data['result_campaign_participate']=isset($data_toDo_->campaign_participate)? $data_toDo_->campaign_participate : '';
 }
 
 
