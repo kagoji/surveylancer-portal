@@ -211,17 +211,19 @@ private function getToken(){
           $data_campaign_id = json_encode(array(
                 "campaigninfo"  =>  array(   
                 "campaign_id" => $camp_id,
-             )));
+            )));
+
 
           $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+
           $questionData=$questionDatas->all_question;
           $data['questionData']=$questionDatas->all_question;
 
 
 
-            $data['countArray'] = count($questionData);
+            // $data['countArray'] = count($questionData);
             
-            $data['questionDataJson'] = json_encode($questionData);
+            // $data['questionDataJson'] = json_encode($questionData);
             $data['counter'] = 0;
 
           $data['headerActive']='surveyActive';      
@@ -620,7 +622,7 @@ if ($user_role=='participate') {
 
         /////HISTORY DRTAILS SURVEYER//
 
-       if ($role=='HistoryToDo') {
+       if ($role=='11') {
 
             $data = json_encode([
                 "accessinfo"=>[

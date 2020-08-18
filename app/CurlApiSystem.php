@@ -14,7 +14,7 @@ class CurlApiSystem extends Model
             $curl = curl_init();
 
                 curl_setopt_array($curl, array(
-                CURLOPT_URL => env('BASE_URL').$api,
+                CURLOPT_URL => 'http://cms.surveylancer.com/api/v2/'.$api,
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,
@@ -31,13 +31,13 @@ class CurlApiSystem extends Model
 
               $response = curl_exec($curl);
               curl_close($curl);
-            
+                        
             return json_decode($response);
         }else{
             $curl = curl_init();
 
                 curl_setopt_array($curl, array(
-                CURLOPT_URL => env('BASE_URL').$api,
+                CURLOPT_URL => 'http://cms.surveylancer.com/api/v2/'.$api,
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,
@@ -103,7 +103,6 @@ class CurlApiSystem extends Model
              ]
             );
 
-
           $curl = curl_init();
 
                 curl_setopt_array($curl, array(
@@ -125,7 +124,7 @@ class CurlApiSystem extends Model
               $response = curl_exec($curl);
               curl_close($curl);
             
-            return json_decode($response);
+             $submit=json_decode($response);
 
           //dd($submit_question_multi);
     }

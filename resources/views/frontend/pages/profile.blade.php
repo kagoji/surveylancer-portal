@@ -493,6 +493,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                             @php
                                             if(Session::get('user_role')=='surveyer' && $toDoHistory_all_content!=''){
+                                            //print_r($toDoHistory_all_content);
                                             @endphp
 
                                             @foreach($toDoHistory_all_content as $datas[0])
@@ -507,9 +508,9 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
 
                                                             <h6> Duration: {{ $datas[0]->campaign_start_date }} to {{ $datas[0]->campaign_end_date }}</h6>
                                                             <h6> Category: <span style="color: #FFB925;">{{ $datas[0]->category_name }}</span> </h6>
-                                                            <h6> Submission Date: 25 Feb 2020 </h6>
+                                                            <h6> Submission Date: {{ $datas[0]->campaign_start_date }} </h6>
                                                             <div class="viewBtn">
-                                                                <button type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->category_id}}" data-role="HistoryToDo" class="btn myModalBtn">View Details</button>
+                                                                <button type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->id}}" data-role="11" class="btn myModalBtn">View Details</button>
                                                             </div>
 
                                                         </div>

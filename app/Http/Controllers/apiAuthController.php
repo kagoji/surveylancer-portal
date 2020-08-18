@@ -254,7 +254,8 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                   "surveyer_religion" => $request->surveyer_religion, 
                   "surveyer_occupation" => $request->surveyer_occupation, 
                   "surveyer_zone" => $request->surveyer_zone, 
-                  "password" => $request->password, 
+                  "password" => $request->password,
+                  "publisher_id" =>Session::get('publisher_id'), 
                )));
 
 
@@ -318,8 +319,11 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                   "participate_religion" => $request->surveyer_religion, 
                   "participate_occupation" => $request->surveyer_occupation, 
                   "participate_zone" => $request->surveyer_zone, 
-                  "password" => $request->password, 
+                  "password" => $request->password,
+                  "publisher_id" =>Session::get('publisher_id'),
                )));
+
+dd($data_participate_registration);
 
 
                 $curl = curl_init();
