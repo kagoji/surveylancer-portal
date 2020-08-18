@@ -1131,10 +1131,12 @@ if ($user_role=='participate') {
 
 
           $is_visited=[]; 
+          if(!empty($result_ParticipateInfo)){
             foreach ($result_ParticipateInfo as $key) {
                 array_push( $is_visited, $key->campaign_id);
               }
               $data['is_visited'] = $is_visited;
+          }
     
 
 
