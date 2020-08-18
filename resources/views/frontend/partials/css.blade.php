@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=ABeeZee&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
 <!-- custom style -->
 <link rel="stylesheet" href="{{asset('frontend/css/main_css.css')}}">
@@ -2885,6 +2886,39 @@
     min-height: 180px;
   }
 
+  .todoWrap {
+    background: #fff;
+    padding: 80px 0 50px;
+  }
+
+  .todoSingleItem {
+    margin-bottom: 70px;
+  }
+  .todoSingleItem h3 {
+    font-size: 32px;
+    font-weight: 500;
+    font-family: 'Cuprum', sans-serif;
+    margin: 0 0 15px;
+    color: #3c4858;
+  }
+
+  .todoSingleItem h4 {
+    font-size: 27px;
+    font-weight: 500;
+    font-family: 'Cuprum', sans-serif;
+    margin: 0 0 15px;
+    color: #3c4858;
+    color: #3c4858;
+  }
+
+  .todoSingleItem p {
+    font-size: 18px;
+    font-weight: 400;
+    color: #3c4858;
+    font-family: 'ABeeZee', sans-serif;
+    margin: 0 0 30px;
+  }
+
   /*=============================================================================
                                       custom
   =============================================================================*/
@@ -3129,12 +3163,13 @@
     }
 
     .profileBodyContent .userTabMainContent .historyTabContent {
-      padding: 0; 
-    }   
+      padding: 0;
+    }
 
     .rewardsContent {
       margin-bottom: 100px;
     }
+
     .loginImg {
       border-radius: 0;
     }
