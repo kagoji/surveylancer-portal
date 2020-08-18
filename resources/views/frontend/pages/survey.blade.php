@@ -63,13 +63,12 @@ $user_role=Session::get('user_role');
                           <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->surveyer_prize_amount }} </span> </h5>
                           <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
                           <p style="color: #666666;"> Date: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }} <br>Duration: {{ $data->campaign_num_of_days}}<br>Task's Pending:
-                            @if(!empty($result_campaign_participate))
+
                             @foreach($result_campaign_participate as $datad)
                             @if($data->id==$datad->id)
                             {{ $datad->total_participate}}
                             @endif
                             @endforeach
-                            @endif
                             /&nbsp;{{ $data->assign_target}}</p>
                         </div>
                       </div>
