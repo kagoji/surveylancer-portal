@@ -53,7 +53,7 @@ class Handler extends ExceptionHandler
         if(!empty($exception->getMessage())){
             $message = "Message : ".$exception->getMessage().", File : ".$exception->getFile().", Line : ".$exception->getLine();
         }
-        return \View::make('pages.error.404');
+        // return \View::make('pages.error.404');
         // return \Redirect::to('/error/404');
 
         return parent::render($request, $exception);
