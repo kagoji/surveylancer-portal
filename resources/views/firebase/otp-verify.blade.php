@@ -150,15 +150,15 @@
             window.confirmationResult=confirmationResult;
             coderesult=confirmationResult;
             console.log(coderesult);
-            alert("Message sent successfully");
-            /*$('.message-box').html('<div class="alert alert-success alert-dismissible">\n' +
+            // alert("Message sent successfully");
+            $('.message-box').html('<div class="alert alert-success alert-dismissible">\n' +
                                 '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +
-                                '<strong>Success! </strong> Message sent successfully.</div>');*/
+                                '<strong>Success! </strong> Message sent successfully.</div>');
 
         }).catch(function (error) {
-            alert(error.message);
-            /*$('.message-box').html('<div class="alert alert-danger alert-dismissible">\n' +
-                                '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +error.message+ '</div>');*/
+            // alert(error.message);
+            $('.message-box').html('<div class="alert alert-danger alert-dismissible">\n' +
+                                '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +error.message+ '</div>');
         });
 
 
@@ -169,16 +169,16 @@
         var code=document.getElementById('verificationCode').value;
         coderesult.confirm(code).then(function (result) {
             // alert("Successfully registered");
-            /*$('.message-box').html('<div class="alert alert-success alert-dismissible">\n' +
+            $('.message-box').html('<div class="alert alert-success alert-dismissible">\n' +
                                 '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +
-                                '<strong>Success! </strong> Successfully registered.</div>');*/
+                                '<strong>Success! </strong> Successfully registered.</div>');
             var user=result.user;
             console.log(user);
             window.location.href = site_url+"/final/redirect/page-"+number;
         }).catch(function (error) {
-            alert(error.message);
-             /*$('.message-box').html('<div class="alert alert-danger alert-dismissible">\n' +
-                                '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +error.message+ '</div>');*/
+            // alert(error.message);
+             $('.message-box').html('<div class="alert alert-danger alert-dismissible">\n' +
+                                '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +error.message+ '</div>');
         });
     }
 
