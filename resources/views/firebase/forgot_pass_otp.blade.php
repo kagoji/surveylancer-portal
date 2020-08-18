@@ -84,16 +84,18 @@
 <script>
   // Your web app's Firebase configuration
   var firebaseConfig = {
-    apiKey: "AIzaSyAPniJASS0GdNERrlUh6pXG4_IjHhaEmsI",
-    authDomain: "surveylancer-a1d09.firebaseapp.com",
-    databaseURL: "https://surveylancer-a1d09.firebaseio.com",
-    projectId: "surveylancer-a1d09",
-    storageBucket: "surveylancer-a1d09.appspot.com",
-    messagingSenderId: "986341320373",
-    appId: "1:986341320373:web:f831ce1db11db3619580fc"
+    apiKey: "AIzaSyDfVwHzWUYfR7HnQTEsTAGHAjj5GXbNbqE",
+    authDomain: "surveylancer-web.firebaseapp.com",
+    databaseURL: "https://surveylancer-web.firebaseio.com",
+    projectId: "surveylancer-web",
+    storageBucket: "surveylancer-web.appspot.com",
+    messagingSenderId: "67177198136",
+    appId: "1:67177198136:web:9567ce31851e969bfeaccd",
+    measurementId: "G-R5T62PRJ1C"
   };
   // Initialize Firebase
   firebase.initializeApp(firebaseConfig);
+  firebase.analytics();
 </script>
 
 
