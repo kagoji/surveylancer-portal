@@ -56,8 +56,9 @@ class FirebaseController extends Controller
             \Cookie::queue('get_mobile_number',$formatted_msisdn,4320);
             return redirect()->to('/otp/verification')->with('message',"OTP verification successfully completed.");*/
 
-            $_SESSION['verified_mobile']=$mobile;
-            return redirect()->to('/surveyer_signUp/')->with('message',"OTP verification successfully completed.");
+            $mobile=base64_encode($mobile);
+
+            return redirect()->to('/surveyer_signUp/'.$mobile)->with('message',"OTP verification successfully completed.");
 
         }else{
             return redirect()->to('/otp/verification')->with('errormessage',"Mobile number is not verified");
@@ -101,7 +102,9 @@ class FirebaseController extends Controller
             \Cookie::queue('user_msisdn', $formatted_msisdn, 4320);
             \Cookie::queue('get_mobile_number',$formatted_msisdn,4320);
             return redirect()->to('/otp/verification')->with('message',"OTP verification successfully completed.");*/
-            // $_SESSION['verified_mobile']=$mobile;
+
+
+              $mobile=base64_encode($mobile);
 
             return redirect()->to('/forgotpassword/'.$mobile)->with('message',"OTP verification successfully completed.");
 
