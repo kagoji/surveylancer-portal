@@ -86,23 +86,13 @@
 
 
 
-            <div class="form-group row justify-content-center px-3 loginForm">
-              <div class="col-11 px-0">
-                <!-- value="123456" -->
-                <div class="inputField">
-                  <label class="inputTitle">Mobile</label>
-                  @if(!isset($mobile))
-                  <input name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas mobile_verify" required="">
-                  @endif
+
                   @php
-                  $mbl=str_replace("+88","","$mobile");
+                  $mobile=str_replace("+88","","$mobile");
+                  $mobile=base64_decode($mobile);
                   @endphp
-                  @if(isset($mobile))
-                  <input name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mbl}}" readonly="">
-                  @endif
-                </div>
-              </div>
-            </div>
+                  
+                  <input hidden name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mobile}}" readonly="">
 
             <!-- Password Input -->
             <div class="form-group row justify-content-center px-3 loginForm">

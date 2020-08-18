@@ -12,11 +12,58 @@
   }
 </style>
 
-
-
-
 <script type="text/javascript" src="{{asset('frontend/scroll/jquery.min.js')}}"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+
+@php
+
+
+      $now=date('Y-m-d H:i:s');
+        if(isset($_REQUEST['publisher_id'])){
+
+            $publisher_id=$_REQUEST['publisher_id'];
+
+        }else{
+
+            $publisher_id=101;
+            
+        }
+
+      $_SESSION['publisher_id']=$publisher_id;
+
+
+  if(isset($_REQUEST['publisher_id'])){
+      
+      $click_id=$publisher_id."_".click_id(10);
+      $campaign_id=1;
+      $publisher_msisdn=55;
+      $click_status=0;
+
+
+      $trafic_data['publisher_id']=$publisher_id;
+      $trafic_data['click_id']=$click_id;
+      $trafic_data['publisher_campaign_id'] = $campaign_id;
+      $trafic_data['click_date']=$now;
+      $trafic_data['click_status']=$click_status;
+      $trafic_data['publisher_msisdn']=$publisher_msisdn;
+      $trafic_data['created_at']=$now;
+      $trafic_data['updated_at']=$now;
+
+      $trafic_data_insert = \DB::table('trafic_tbl')->insert($trafic_data);
+
+
+      function click_id($length) {
+          $key = '';
+          $keys = array_merge(range(0, 9),range('a', 'z'),range(0, 9),range('A','Z'));
+          for ($i = 0; $i < $length; $i++) {
+              $key .= $keys[array_rand($keys)];
+          }
+        return $key;
+      }
+  }
+
+@endphp
 
 
 <div id="myModal" class="modal fade" role="dialog">

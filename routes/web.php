@@ -23,6 +23,8 @@ Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@ano
 
 // Route::get('survey','HomeController@survey_index')->name('survey');
 
+Route::get('todo','HomeController@todo_index')->name('todo');
+
 Route::get('survey','HomeController@survey_index_login')->name('survey');
 Route::get('survey/{category_name}','HomeController@survey_index_login');
 

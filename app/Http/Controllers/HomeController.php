@@ -211,17 +211,19 @@ private function getToken(){
           $data_campaign_id = json_encode(array(
                 "campaigninfo"  =>  array(   
                 "campaign_id" => $camp_id,
-             )));
+            )));
+
 
           $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+
           $questionData=$questionDatas->all_question;
           $data['questionData']=$questionDatas->all_question;
 
 
 
-            $data['countArray'] = count($questionData);
+            // $data['countArray'] = count($questionData);
             
-            $data['questionDataJson'] = json_encode($questionData);
+            // $data['questionDataJson'] = json_encode($questionData);
             $data['counter'] = 0;
 
           $data['headerActive']='surveyActive';      
@@ -620,7 +622,7 @@ if ($user_role=='participate') {
 
         /////HISTORY DRTAILS SURVEYER//
 
-       if ($role=='HistoryToDo') {
+       if ($role=='11') {
 
             $data = json_encode([
                 "accessinfo"=>[
@@ -1107,7 +1109,8 @@ if ($user_role=='participate') {
             )));
             
             $data_toDo_ = CurlApiSystem::getRequestApi('getSurveyerCampaignInfo',$data_toDo, $token_datas);
-            $result_toDo=$data_toDo_->all_content;
+            // $result_toDo=$data_toDo_->all_content;
+            $result_toDo=isset($data_toDo_->all_content)? $data_toDo_->all_content : '';
             $data['result_toDo']=$result_toDo;
             $data['result_campaign_participate']=$data_toDo_->campaign_participate;
 }
@@ -1156,6 +1159,17 @@ if ($user_role=='participate') {
         $data['page_title'] = $this->page_title;
         //  dd($data);
         return view('frontend.pages.survey', $data);
+    }
+
+
+        public function todo_index(Request $request)
+    {
+
+
+        $data['headerActive']='todoActive';
+        $data['page_title'] = $this->page_title;
+        //  dd($data);
+        return view('frontend.pages.todo', $data);
     }
     /**
      * News Page

@@ -4,16 +4,11 @@
 <!-- Page Content -->
 
 
-<div style="background-color: #F8F2F3;" class="container-fluid shadow p-3 mb-5 rounded">
-  <br><br><br><br><br>
+<div style="background-color: #F8F2F3;" class="container shadow p-3 mb-5 rounded">
   <div class="row">
 
-    <div class="col-sm-1 float-center">
-      <div class="">
-      </div>
-    </div>
 
-    <div style="border-radius: 8px;" class="col-sm-5 bg-white text-center">
+    <div style="border-radius: 8px;" class="col-sm-6 bg-white text-center">
       <div class="">
         <h2><strong>&nbsp;</strong></h2>
         <p>&nbsp;</p>
@@ -23,10 +18,10 @@
       </div>
     </div>
 
-    <div style="background-color: #CE367F;border-radius: 8px;" class="col-sm-5">
+    <div style="background-color: #CE367F;border-radius: 8px;" class="col-sm-6">
 
       <div style="">
-        <br><br><br><br>
+        <br><br>
         <h2 style="color: #ffffff;text-align: center;"><strong>Password Change</strong></h2>
         <br><br><br>
         
@@ -55,23 +50,16 @@
                     </div>
                 </div> --> 
                             <!-- User Name Input -->
-          <div class="form-group row justify-content-center px-3 loginForm">
-            <div class="col-9 px-0">
               <!-- value="123456" -->
-              <div class="inputField">
-                <label class="inputTitle">Mobile</label>
-@if(!isset($mobile))
-                <input style="height: 45px;" name="user_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas mobile_verify" required="">
-@endif
-@if(isset($mobile))
 @php
-$mbl=str_replace("+88","","$mobile");
+    $mobile=str_replace("+88","","$mobile");
+    $mobile=base64_decode($mobile);
 @endphp
-                <input style="height: 45px;" name="user_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mbl}}" readonly="">
-@endif
-              </div>
-            </div>
-          </div>
+
+
+
+
+                <input hidden style="height: 45px;" name="user_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mobile}}" readonly="">
 
           <div class="form-group row justify-content-center px-3 loginForm">
             <div class="col-9 px-0">
@@ -126,10 +114,6 @@ $mbl=str_replace("+88","","$mobile");
             </form>
                    
          </div>
-      </div>
-
-    <div class="col-sm-1 float-center">
-      <div class="">
       </div>
     </div>
   </div>
