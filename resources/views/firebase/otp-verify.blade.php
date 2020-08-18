@@ -174,7 +174,9 @@
                                 '<strong>Success! </strong> Successfully registered.</div>');*/
             var user=result.user;
             console.log(user);
-            window.location.href = site_url+"/final/redirect/page-"+number;
+            
+            $_SESSION['verified_mobile']=$mobile;
+            window.location.href = site_url+"/final/redirect/page-";
         }).catch(function (error) {
             alert(error.message);
              /*$('.message-box').html('<div class="alert alert-danger alert-dismissible">\n' +

@@ -1159,6 +1159,17 @@ if ($user_role=='participate') {
         //  dd($data);
         return view('frontend.pages.survey', $data);
     }
+
+
+        public function todo_index(Request $request)
+    {
+
+
+        $data['headerActive']='todoActive';
+        $data['page_title'] = $this->page_title;
+        //  dd($data);
+        return view('frontend.pages.todo', $data);
+    }
     /**
      * News Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View

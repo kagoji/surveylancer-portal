@@ -119,7 +119,7 @@
 <script>
 
     // var site_url = $('.site_url').val();
-    var site_url = "<?php echo 'http://surveylancer.com/' ?>";
+    var site_url = "<?php echo 'http://localhost:8000/' ?>";
     var number;
     window.onload=function () {
         render();

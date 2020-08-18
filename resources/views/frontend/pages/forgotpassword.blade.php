@@ -58,16 +58,12 @@
           <div class="form-group row justify-content-center px-3 loginForm">
             <div class="col-9 px-0">
               <!-- value="123456" -->
+              {{Session::get('verified_mobile')}}
+@if(Session::get('verified_mobile'))
               <div class="inputField">
                 <label class="inputTitle">Mobile</label>
-@if(!isset($mobile))
-                <input style="height: 45px;" name="user_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas mobile_verify" required="">
-@endif
-@if(isset($mobile))
-@php
-$mbl=str_replace("+88","","$mobile");
-@endphp
-                <input style="height: 45px;" name="user_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mbl}}" readonly="">
+
+                <input style="height: 45px;" name="user_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{Session::get('verified_mobile')}}" readonly="">
 @endif
               </div>
             </div>

@@ -30,6 +30,8 @@
 
               <li class="nav-item"> <a href="{{route('news')}}" class="nav-lin"><span class="{{ $headerActive=='newsActive' ? 'menus_itm_highlight' : ''  }}">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
+              <li class="nav-item"> <a href="{{route('todo')}}" class="nav-lin"><span class="{{ $headerActive=='todoActive' ? 'menus_itm_highlight' : ''  }}">HOW TO EARN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+
               <li class="nav-item"> <a href="{{route('about_us')}}" class="nav-lin"><span class="{{ $headerActive=='about_usActive' ? 'menus_itm_highlight' : '' }}">ABOUT US&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
 

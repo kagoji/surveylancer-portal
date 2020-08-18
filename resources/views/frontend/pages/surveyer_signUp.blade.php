@@ -98,7 +98,7 @@
                   $mbl=str_replace("+88","","$mobile");
                   @endphp
                   @if(isset($mobile))
-                  <input name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mbl}}" readonly="">
+                  <input hidden name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mbl}}" readonly="">
                   @endif
                 </div>
               </div>

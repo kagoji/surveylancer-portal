@@ -23,6 +23,8 @@ Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@ano
 
 // Route::get('survey','HomeController@survey_index')->name('survey');
 
+Route::get('todo','HomeController@todo_index')->name('todo');
+
 Route::get('survey','HomeController@survey_index_login')->name('survey');
 Route::get('survey/{category_name}','HomeController@survey_index_login');
 
@@ -100,5 +102,5 @@ Route::get('final/redirect/page-{number}', array('as' => 'Final Redirect Page', 
 #Forgot password OTP Confirmation
 Route::get('/otp/verifications', array('as' => 'OTP Verification', 'desc'=>'view & detail', 'uses' => 'FirebaseController@OTPVerification_pass'));
 
-Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage_pass'));
+Route::get('finals/redirect/page-', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage_pass'));
 
