@@ -48,7 +48,13 @@
                             <!-- Select Items -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="campaign_id" type="text" placeholder="surveyId" class="form-control border-info placeicon fas" value="{{$surveyId}}" readonly hidden> 
+                      <input style="height: 45px;" name="campaign_id" type="text" placeholder="surveyId" class="form-control border-info placeicon fas" value="{{$survey_id}}" hidden readonly > 
+                    </div>
+                </div> 
+
+                <div class="form-group row justify-content-center px-3">
+                    <div class="col-9 px-0">
+                      <input style="height: 45px;" name="is_disclose" type="text" placeholder="surveyId" class="form-control border-info placeicon fas" value="0" hidden readonly > 
                     </div>
                 </div> 
 
@@ -68,10 +74,10 @@
                       <button type="submit" name="submitbutton" value="with_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Submit</button> 
                       
                       <br><br>
-                      <p style="text-align: center;color: #ffffff;">OR</p>
+                      <!-- <p style="text-align: center;color: #ffffff;">OR</p>
 
                       
-                      <button type="submit" name="submitbutton" value="without_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Participate as Individual Surveyor</button>
+                      <button type="submit" name="submitbutton" value="without_participate" style="background-color: #ffffff;color: #CE367F;height: 45px;" class="btn  form-control border-info placeicon">Participate as Individual Surveyor</button> -->
                       <p>&nbsp;</p>
                       <br>@php
                         }

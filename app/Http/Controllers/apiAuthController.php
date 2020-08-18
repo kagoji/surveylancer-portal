@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\CurlApiSystem;
 use Auth;
 use Illuminate\Http\Request;
 use Session;
@@ -751,29 +752,174 @@ dd($api_result);
 
 
     public function participateQuestionAnswerStore(Request $request){
-      
-      $count=$_POST['count'];
+               
+         $tokenValues = $this->getToken();
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
 
+                $participate_mobile=$request->participate_mobile;
+                $disclose_name=$request->is_disclose;
+                $campaign_id=$request->campaign_id;
+
+
+
+
+      $count=$_POST['count'];
+$q_option1='';
+$q_option2='';
+$q_option3='';
+$q_option4='';
 
       $x=1;
       while($x <= $count) {
       if(!empty($_POST[$x])) {
+
+      
+         if(sizeof($_POST[$x])>2){
           
-             print_r($_POST[$x]);
+             $q_position=$_POST[$x][0];
+             $q_title=$_POST[$x][1];
+             $ans_str=$_POST[$x][2];
 
-/*
-          foreach($_POST[$x] as $check) {
+
+              if(sizeof($_POST[$x])==3){
+                      $ans_str_1=$_POST[$x][2];
+
+                      $q_option1='';
+$q_option2='';
+$q_option3='';
+$q_option4='';
+
+                 if(explode("_",$ans_str_1)[1]==1){ $q_option1=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==2){ $q_option2=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==3){ $q_option3=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==4){ $q_option4=explode("_",$ans_str_1)[0]; }
+           }
+
+                       
+           if(sizeof($_POST[$x])==4){
+                      $ans_str_1=$_POST[$x][2];
+                      $ans_str_2=$_POST[$x][3];
+
+                     
+$q_option1='';
+$q_option2='';
+$q_option3='';
+$q_option4='';
+                      
+                 if(explode("_",$ans_str_1)[1]==1){ $q_option1=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==2){ $q_option2=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==3){ $q_option3=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==4){ $q_option4=explode("_",$ans_str_1)[0]; }
+
+                 if(explode("_",$ans_str_2)[1]==1){ $q_option1=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==2){ $q_option2=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==3){ $q_option3=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==4){ $q_option4=explode("_",$ans_str_2)[0]; }
+                      
+              
+           }
+           if(sizeof($_POST[$x])==5){
+
+            $q_option1='';
+$q_option2='';
+$q_option3='';
+$q_option4='';
 
 
-            echo $check; 
-        }
-        */
-        echo "<br>";
+                     $ans_str_1=$_POST[$x][2];
+                     $ans_str_2=$_POST[$x][3];
+                     $ans_str_3=$_POST[$x][4];
+                 
+                 if(explode("_",$ans_str_1)[1]==1){ $q_option1=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==2){ $q_option2=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==3){ $q_option3=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==4){ $q_option4=explode("_",$ans_str_1)[0]; }
+
+                 if(explode("_",$ans_str_2)[1]==1){ $q_option1=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==2){ $q_option2=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==3){ $q_option3=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==4){ $q_option4=explode("_",$ans_str_2)[0]; }
+
+                 if(explode("_",$ans_str_3)[1]==1){ $q_option1=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==2){ $q_option2=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==3){ $q_option3=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==4){ $q_option4=explode("_",$ans_str_3)[0]; }
+           }
+          
+           if(sizeof($_POST[$x])==6){
+
+            $q_option1='';
+$q_option2='';
+$q_option3='';
+$q_option4='';
+
+                     
+
+                      $ans_str_2=$_POST[$x][3];
+                      $ans_str_3=$_POST[$x][4];
+                      $ans_str_4=$_POST[$x][5];
+
+
+                 if(explode("_",$ans_str_1)[1]==1){ $q_option1=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==2){ $q_option2=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==3){ $q_option3=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==4){ $q_option4=explode("_",$ans_str_1)[0]; }
+
+                 if(explode("_",$ans_str_2)[1]==1){ $q_option1=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==2){ $q_option2=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==3){ $q_option3=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==4){ $q_option4=explode("_",$ans_str_2)[0]; }
+
+                 if(explode("_",$ans_str_3)[1]==1){ $q_option1=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==2){ $q_option2=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==3){ $q_option3=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==4){ $q_option4=explode("_",$ans_str_3)[0]; }
+
+                  if(explode("_",$ans_str_4)[1]==1){ $q_option1=explode("_",$ans_str_4)[0]; }
+                 if(explode("_",$ans_str_4)[1]==2){ $q_option2=explode("_",$ans_str_4)[0]; }
+                 if(explode("_",$ans_str_4)[1]==3){ $q_option3=explode("_",$ans_str_4)[0]; }
+                 if(explode("_",$ans_str_4)[1]==4){ $q_option4=explode("_",$ans_str_4)[0]; }
+           }
+
+
+             //print_r($_POST[$x]);
+             
+              //if($_POST[$x][2]){$q_option1=$_POST[$x][2]; }else{$q_option1='NULL';}
+              //if($_POST[$x][3]){$q_option2=$_POST[$x][3]; }else{$q_option2='NULL';}
+              //if($_POST[$x][4]){$q_option3=$_POST[$x][4]; }else{$q_option3='NULL';}
+              //if($_POST[$x][5]){$q_option4=$_POST[$x][5]; }else{$q_option4='NULL';}
+
+
+              $body='"questionanswerinfo":{
+              "question_position":"'.$q_position.'",
+              "question_answer_title":"'.$q_title.'",
+              "question_option_1":"'.$q_option1.'",
+              "question_option_2":"'.$q_option2.'",
+              "question_option_3":"'.$q_option3.'",
+              "question_option_4":"'.$q_option4.'",
+              "question_option_new":"CT"
+              }';
+
+             // echo $body;
+            
+ $questionDatas= CurlApiSystem::QuestionSubmit($q_position, $q_title, $q_option1, $q_option2, $q_option3, $q_option4, $participate_mobile, $disclose_name, $campaign_id, $token_datas);
+
+             /*
+                foreach($_POST[$x] as $check) {
+                      echo $check; 
+                   }
+              */
+
+
+        //echo "<br>";
        }
-       $x++;
+      
+     }
+ $x++;
      }
 
-
+  //dd(11);
 
 /*
       $main=$request->all()['ids'];
@@ -850,72 +996,25 @@ elseif ($q_option_select=='question_option_4') {
 
 */
 
-
-         $tokenValues = $this->getToken();
-         $token_data = json_decode($tokenValues);
-         $token_datas=$token_data->token;
-
-
-      
-
-
-          $data_multi = json_encode(
-            [
- 
-              "userinfo"=>[
-                "participate_mobile"=>$request->participate_mobile
-              ],
-              "campaigninfo"=>[
-                "disclose_name"=>$request->is_disclose,
-                "campaign_id"=>$request->campaign_id,
-                // "campaign_participate_longitude"=>34432432,
-                // "campaign_participate_latitude"=>34432432
-              ],
-              "questionanswerinfo"=>[
-                "question_position"=>$request->question_position,
-                "question_answer_title"=>$request->question_answer_title,
-                "question_option_1"=>$request->question_option_1,
-                "question_option_2"=>$request->question_option_2,
-                "question_option_3"=>$request->question_option_3,
-                "question_option_4"=>$request->question_option_4,
-
-                "question_option_new"=>null
-              ]
-             ]
-            );
-
-      dd(12);
-
-
-          $submit_question_multi= CurlApiSystem::getRequestApi('participateQuestionAnswerStore', $data_multi, $token_datas);
-
-            
-      
-          // dd($response_sendAns);
-
-          $participate_mbl=$request->participate_mobile;
-
-
-
         ///// end submit/////////////////////////////////////////////////////////
+//dd($questionDatas);
 
 
-         $questionDataJson = $request->questionDataJson;
-        
-         $questionData = json_decode($request->questionDataJson);
-         $countArray = $request->countArray;
-          $counter = $request->counter;
-          if($counter>= $countArray){
-            $questionData = '';
             $message = "Completed";
 
 
-            return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl'));
-          }
+          $data['message']=$message;
+          $data['headerActive']='surveyActive';
 
-         return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','response_sendAns','participate_mbl'));
+
+          return view('frontend.pages.about_us', $data);
 
       }
+
+
+
+
+
 
 
     public function resubmitQuestionAnswerStore(Request $request){
@@ -1077,99 +1176,172 @@ if ($request->question_optn) {
 
     public function VisitorQuestionAnswerStore(Request $request){
       
-       $questionArray = (session::get('question_array'))? session::get('question_array') : [];
-       //dd($questionArray);
 
-       $newData = [
-                "question_position"=>$request->question_position,
-                "question_answer_title"=>$request->question_answer_title,
-                "question_option_1"=>$request->question_option_1,
-                "question_option_2"=>$request->question_option_2,
-                "question_option_3"=>$request->question_option_3,
-                "question_option_4"=>$request->question_option_4,
-                "question_option_new"=>null,
-                "campaign_id"=>$request->campaign_id,
-       ];
+        $tokenValues = $this->getToken();
+        $token_data = json_decode($tokenValues);
+        $token_datas=$token_data->token;
 
 
-       array_push( $questionArray, $newData );
-       session::put('question_array', $questionArray );
-
-       //session::put('question_array', '' );
-
-
-
-       
-
-//****************************************************
-
-         $tokenValues = $this->getToken();
-
-         $token_data = json_decode($tokenValues);
-         $token_datas=$token_data->token;
-
-        
-        ////  Start submit
-
-
-          $data = json_encode(
-            [
-
-              "accessinfo"=>[
-                "imei_no"=>"532334",
-                "token"=>$token_datas
-              ],
-
-              "campaigninfo"=>[
-                "campaign_id"=>$request->campaign_id
-              ],
-              "questionanswerinfo"=>json_encode($questionArray)
-             ]
-            );
-
-            $curl = curl_init();
-//dd($data);
-            curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/anonymousQuestionAnswerStore",
-              CURLOPT_RETURNTRANSFER => true,
-              CURLOPT_ENCODING => "",
-              CURLOPT_MAXREDIRS => 10,
-              CURLOPT_TIMEOUT => 0,
-              CURLOPT_FOLLOWLOCATION => true,
-              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-              CURLOPT_CUSTOMREQUEST => "POST",
-              CURLOPT_POSTFIELDS =>$data,
-              CURLOPT_HTTPHEADER => array(
-                  "Content-Type: application/json",
-                  "Authorization: Bearer ".$token_datas
-                  ),
-              ));
-            $response = curl_exec($curl);
-
-            curl_close($curl);
-          $response_sendAns = json_decode($response);
-
-           //dd($response_sendAns);
-           //dd($data);
+        $campaign_id=$request->campaign_id;
 
 
 
 
-        ///// end submit/////////////////////////////////////////////////////////
+      $count=$_POST['count'];
+        $q_option1='';
+        $q_option2='';
+        $q_option3='';
+        $q_option4='';
+
+      $x=1;
+      while($x <= $count) {
+      if(!empty($_POST[$x])) {
+
+      
+         if(sizeof($_POST[$x])>2){
+          
+             $q_position=$_POST[$x][0];
+             $q_title=$_POST[$x][1];
+             $ans_str=$_POST[$x][2];
 
 
-         $questionDataJson = $request->questionDataJson;
-        
-         $questionData = json_decode($request->questionDataJson);
-         $countArray = $request->countArray;
-          $counter = $request->counter;
-          if($counter>= $countArray){
-            $questionData = '';
+              if(sizeof($_POST[$x])==3){
+                      $ans_str_1=$_POST[$x][2];
+
+                      $q_option1='';
+$q_option2='';
+$q_option3='';
+$q_option4='';
+
+                 if(explode("_",$ans_str_1)[1]==1){ $q_option1=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==2){ $q_option2=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==3){ $q_option3=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==4){ $q_option4=explode("_",$ans_str_1)[0]; }
+           }
+
+                       
+           if(sizeof($_POST[$x])==4){
+                      $ans_str_1=$_POST[$x][2];
+                      $ans_str_2=$_POST[$x][3];
+
+                     
+$q_option1='';
+$q_option2='';
+$q_option3='';
+$q_option4='';
+                      
+                 if(explode("_",$ans_str_1)[1]==1){ $q_option1=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==2){ $q_option2=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==3){ $q_option3=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==4){ $q_option4=explode("_",$ans_str_1)[0]; }
+
+                 if(explode("_",$ans_str_2)[1]==1){ $q_option1=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==2){ $q_option2=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==3){ $q_option3=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==4){ $q_option4=explode("_",$ans_str_2)[0]; }
+                      
+              
+           }
+           if(sizeof($_POST[$x])==5){
+
+            $q_option1='';
+$q_option2='';
+$q_option3='';
+$q_option4='';
+
+
+                     $ans_str_1=$_POST[$x][2];
+                     $ans_str_2=$_POST[$x][3];
+                     $ans_str_3=$_POST[$x][4];
+                 
+                 if(explode("_",$ans_str_1)[1]==1){ $q_option1=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==2){ $q_option2=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==3){ $q_option3=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==4){ $q_option4=explode("_",$ans_str_1)[0]; }
+
+                 if(explode("_",$ans_str_2)[1]==1){ $q_option1=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==2){ $q_option2=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==3){ $q_option3=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==4){ $q_option4=explode("_",$ans_str_2)[0]; }
+
+                 if(explode("_",$ans_str_3)[1]==1){ $q_option1=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==2){ $q_option2=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==3){ $q_option3=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==4){ $q_option4=explode("_",$ans_str_3)[0]; }
+           }
+          
+           if(sizeof($_POST[$x])==6){
+
+            $q_option1='';
+$q_option2='';
+$q_option3='';
+$q_option4='';
+
+                     
+
+                      $ans_str_2=$_POST[$x][3];
+                      $ans_str_3=$_POST[$x][4];
+                      $ans_str_4=$_POST[$x][5];
+
+
+                 if(explode("_",$ans_str_1)[1]==1){ $q_option1=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==2){ $q_option2=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==3){ $q_option3=explode("_",$ans_str_1)[0]; }
+                 if(explode("_",$ans_str_1)[1]==4){ $q_option4=explode("_",$ans_str_1)[0]; }
+
+                 if(explode("_",$ans_str_2)[1]==1){ $q_option1=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==2){ $q_option2=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==3){ $q_option3=explode("_",$ans_str_2)[0]; }
+                 if(explode("_",$ans_str_2)[1]==4){ $q_option4=explode("_",$ans_str_2)[0]; }
+
+                 if(explode("_",$ans_str_3)[1]==1){ $q_option1=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==2){ $q_option2=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==3){ $q_option3=explode("_",$ans_str_3)[0]; }
+                 if(explode("_",$ans_str_3)[1]==4){ $q_option4=explode("_",$ans_str_3)[0]; }
+
+                  if(explode("_",$ans_str_4)[1]==1){ $q_option1=explode("_",$ans_str_4)[0]; }
+                 if(explode("_",$ans_str_4)[1]==2){ $q_option2=explode("_",$ans_str_4)[0]; }
+                 if(explode("_",$ans_str_4)[1]==3){ $q_option3=explode("_",$ans_str_4)[0]; }
+                 if(explode("_",$ans_str_4)[1]==4){ $q_option4=explode("_",$ans_str_4)[0]; }
+           }
+
+
+
+
+              $body='"questionanswerinfo":{
+              "question_position":"'.$q_position.'",
+              "question_answer_title":"'.$q_title.'",
+              "question_option_1":"'.$q_option1.'",
+              "question_option_2":"'.$q_option2.'",
+              "question_option_3":"'.$q_option3.'",
+              "question_option_4":"'.$q_option4.'",
+              "question_option_new":"CT"
+              }';
+
+             // echo $body;
+            
+ $questionDatas= CurlApiSystem::VisitorQuestionSubmit($q_position, $q_title, $q_option1, $q_option2, $q_option3, $q_option4, $campaign_id, $token_datas);
+
+
+       }
+      
+     }
+ $x++;
+     }
+
+
+
+
             $message = "Completed";
-            return view('frontend.pages.visitorSurvey',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns'));
-          }
 
-         return view('frontend.pages.visitorSurvey',compact('questionData','questionDataJson','countArray','counter','response_sendAns'));
+
+          $data['message']=$message;
+          $data['headerActive']='surveyActive';
+          $data['campaign_id']=$campaign_id;
+
+//dd(12);
+          return view('frontend.pages.visitorSurvey', $data);
+
 
       }
 
