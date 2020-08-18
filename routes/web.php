@@ -99,8 +99,9 @@ Route::get('/otp/verification', array('as' => 'OTP Verification', 'desc'=>'view 
 
 Route::get('final/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage'));
 
+Route::get('all/category', array('as' => 'All Category', 'uses' => 'HomeController@survey_category'));
 #Forgot password OTP Confirmation
 Route::get('/otp/verifications', array('as' => 'OTP Verification', 'desc'=>'view & detail', 'uses' => 'FirebaseController@OTPVerification_pass'));
 
-Route::get('finals/redirect/page-', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage_pass'));
+Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage_pass'));
 

@@ -98,28 +98,13 @@
   firebase.analytics();
 </script>
 
-<!-- <script>
-  // Your web app's Firebase configuration
-  var firebaseConfig = {
-    apiKey: "AIzaSyAPniJASS0GdNERrlUh6pXG4_IjHhaEmsI",
-    authDomain: "surveylancer-a1d09.firebaseapp.com",
-    databaseURL: "https://surveylancer-a1d09.firebaseio.com",
-    projectId: "surveylancer-a1d09",
-    storageBucket: "surveylancer-a1d09.appspot.com",
-    messagingSenderId: "986341320373",
-    appId: "1:986341320373:web:f831ce1db11db3619580fc"
-  };
-  // Initialize Firebase
-  firebase.initializeApp(firebaseConfig);
-</script> -->
-
 
 
 
 <script>
 
     // var site_url = $('.site_url').val();
-    var site_url = "<?php echo 'http://localhost:8000/' ?>";
+    var site_url = "<?php echo 'http://surveylancer.com/' ?>";
     var number;
     window.onload=function () {
         render();
@@ -150,15 +135,15 @@
             window.confirmationResult=confirmationResult;
             coderesult=confirmationResult;
             console.log(coderesult);
-            alert("Message sent successfully");
-            /*$('.message-box').html('<div class="alert alert-success alert-dismissible">\n' +
+            // alert("Message sent successfully");
+            $('.message-box').html('<div class="alert alert-success alert-dismissible">\n' +
                                 '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +
-                                '<strong>Success! </strong> Message sent successfully.</div>');*/
+                                '<strong>Success! </strong> Message sent successfully.</div>');
 
         }).catch(function (error) {
-            alert(error.message);
-            /*$('.message-box').html('<div class="alert alert-danger alert-dismissible">\n' +
-                                '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +error.message+ '</div>');*/
+            // alert(error.message);
+            $('.message-box').html('<div class="alert alert-danger alert-dismissible">\n' +
+                                '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +error.message+ '</div>');
         });
 
 
@@ -169,16 +154,16 @@
         var code=document.getElementById('verificationCode').value;
         coderesult.confirm(code).then(function (result) {
             // alert("Successfully registered");
-            /*$('.message-box').html('<div class="alert alert-success alert-dismissible">\n' +
+            $('.message-box').html('<div class="alert alert-success alert-dismissible">\n' +
                                 '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +
-                                '<strong>Success! </strong> Successfully registered.</div>');*/
+                                '<strong>Success! </strong> Successfully registered.</div>');
             var user=result.user;
             console.log(user);
             window.location.href = site_url+"/finals/redirect/page-"+number;
         }).catch(function (error) {
-            alert(error.message);
-             /*$('.message-box').html('<div class="alert alert-danger alert-dismissible">\n' +
-                                '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +error.message+ '</div>');*/
+            // alert(error.message);
+             $('.message-box').html('<div class="alert alert-danger alert-dismissible">\n' +
+                                '<a href="location.reload();" class="close" data-dismiss="alert" aria-label="close">&times;</a>\n' +error.message+ '</div>');
         });
     }
 

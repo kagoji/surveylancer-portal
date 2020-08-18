@@ -290,6 +290,7 @@ $click_status=0;
         </div>
       </div>
     </div>
+
     <div class="row justify-content-center">
       <!-- {{$mbl=Session::get('user_mobile')}} -->
       <!-- {{$typ=$user_role=Session::get('user_role')}} -->
