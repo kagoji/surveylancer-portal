@@ -9,46 +9,44 @@
     $user_role=Session::get('user_role');
 
 
-$now=date('Y-m-d H:i:s');
-  if(isset($_REQUEST['publisher_id'])){
+    $now=date('Y-m-d H:i:s');
+    if(isset($_REQUEST['publisher_id'])){
 
-      $publisher_id=$_REQUEST['publisher_id'];
-
-  }else{
-
-      $publisher_id=101;
-      
-  }
-
-$_SESSION['publisher_id']=$publisher_id;
-
-$click_id=$publisher_id."_".click_id(10);
-$campaign_id=1;
-$publisher_msisdn=55;
-$click_status=0;
-
-
-    $trafic_data['publisher_id']=$publisher_id;
-    $trafic_data['click_id']=$click_id;
-    $trafic_data['publisher_campaign_id'] = $campaign_id;
-    $trafic_data['click_date']=$now;
-    $trafic_data['click_status']=$click_status;
-    $trafic_data['publisher_msisdn']=$publisher_msisdn;
-    $trafic_data['created_at']=$now;
-    $trafic_data['updated_at']=$now;
-
-    //$trafic_data_insert = \DB::table('trafic_tbl')->insert($trafic_data);
+        $publisher_id=$_REQUEST['publisher_id'];
 
 
 
-    function click_id($length) {
-      $key = '';
-      $keys = array_merge(range(0, 9),range('a', 'z'),range(0, 9),range('A','Z'));
-      for ($i = 0; $i < $length; $i++) {
-          $key .= $keys[array_rand($keys)];
-      }
-    return $key;
-  }
+        $_SESSION['publisher_id']=$publisher_id;
+
+        $click_id=$publisher_id."_".click_id(10);
+        $campaign_id=1;
+        $publisher_msisdn=55;
+        $click_status=0;
+
+
+        $trafic_data['publisher_id']=$publisher_id;
+        $trafic_data['click_id']=$click_id;
+        $trafic_data['publisher_campaign_id'] = $campaign_id;
+        $trafic_data['click_date']=$now;
+        $trafic_data['click_status']=$click_status;
+        $trafic_data['publisher_msisdn']=$publisher_msisdn;
+        $trafic_data['created_at']=$now;
+        $trafic_data['updated_at']=$now;
+
+        //$trafic_data_insert = \DB::table('trafic_tbl')->insert($trafic_data);
+
+
+
+        function click_id($length) {
+          $key = '';
+          $keys = array_merge(range(0, 9),range('a', 'z'),range(0, 9),range('A','Z'));
+          
+          for ($i = 0; $i < $length; $i++) {
+              $key .= $keys[array_rand($keys)];
+          }
+            return $key;
+        }
+    }
 @endphp
 
  
@@ -64,7 +62,7 @@ $click_status=0;
         </a>
       </div>
       <div class="col-sm-6 col-12">
-        <a href="{{route('surveyer_signUp')}}" class="regfreeLanBtn regBtnGlob">
+        <a href='/otp/verification' class="regfreeLanBtn regBtnGlob">
           <div class="shapeLt"></div>
           <div class="shapeRt"></div>
           <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer

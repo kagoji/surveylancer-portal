@@ -39,13 +39,13 @@ $user_role=Session::get('user_role');
             <div class="container text-left surveyCatagory secMarginBottom">
               <div class="row">
 
-                @if(isset($result_toDo))
+                @if($result_toDo!=null)
                 @foreach($result_toDo as $data)
 
                 <div class="col-sm-4">
 
                   @if(Session::get('hasLogin')== 'Yes')
-                  <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->campaign_category}}">
+                  <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->id}}">
 
 
                     @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))

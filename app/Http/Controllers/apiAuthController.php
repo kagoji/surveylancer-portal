@@ -761,9 +761,11 @@ dd($api_result);
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
+                $surveyer_mobile=$request->surveyer_mobile;
                 $participate_mobile=$request->participate_mobile;
                 $disclose_name=$request->is_disclose;
                 $campaign_id=$request->campaign_id;
+
 
 
 
@@ -907,7 +909,7 @@ $q_option4='';
 
              // echo $body;
             
- $questionDatas= CurlApiSystem::QuestionSubmit($q_position, $q_title, $q_option1, $q_option2, $q_option3, $q_option4, $participate_mobile, $disclose_name, $campaign_id, $token_datas);
+ $questionDatas= CurlApiSystem::QuestionSubmit($q_position, $q_title, $q_option1, $q_option2, $q_option3, $q_option4, $participate_mobile, $disclose_name, $campaign_id, $token_datas, $surveyer_mobile);
 
              /*
                 foreach($_POST[$x] as $check) {
@@ -1014,10 +1016,6 @@ elseif ($q_option_select=='question_option_4') {
           return view('frontend.pages.about_us', $data);
 
       }
-
-
-
-
 
 
 

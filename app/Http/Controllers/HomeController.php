@@ -218,6 +218,7 @@ private function getToken(){
 
           $questionData=$questionDatas->all_question;
           $data['questionData']=$questionDatas->all_question;
+          $data['campaign_detail']=$questionDatas->select_campaign;
 
 
 
@@ -1129,13 +1130,16 @@ if ($user_role=='participate') {
             $result_ParticipateInfo=$data_getCamp_->campaign_participate_info;
             $data['result_ParticipateInfo'] = $result_ParticipateInfo;
 
+if ($result_ParticipateInfo!="There are no participate campaign info") {
+  # code...
 
           $is_visited=[]; 
             foreach ($result_ParticipateInfo as $key) {
                 array_push( $is_visited, $key->campaign_id);
               }
+
               $data['is_visited'] = $is_visited;
-    
+ }   
 
 
 

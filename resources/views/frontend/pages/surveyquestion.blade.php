@@ -32,6 +32,8 @@
               
               {{ csrf_field() }}
 
+
+<input hidden name="surveyer_mobile" value="{{Session::get('user_mobile')}}" type="text"> 
 <input hidden name="participate_mobile" value="{{$participate_mbl}}" type="text"> 
 <input hidden name="is_disclose" value="{{$is_disclose}}" type="text"> 
 <input hidden name="campaign_id" value="{{$campaign_id}}" type="text"> 
@@ -94,10 +96,17 @@
                               <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_3}}_3" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_3}}" />
                               <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_3}}">{{ $Questionary->question_option_3}}</label>
                             </div>
+@php
+if(isset($Questionary->question_option_4)){
+@endphp
+
                             <div class="answer-option-cell">
                               <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_4}}_4" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_4}}" />
                               <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_4}}">{{ $Questionary->question_option_4}}</label>
                             </div>
+@php
+}
+@endphp
                           </div>
                         </div>
                       </fieldset>
@@ -149,11 +158,18 @@
                               <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_3}}_3" id="{{ $Questionary->question_position}}617913915_7160658933" aria-labelledby="617913915_7160658933_label" type="radio" role="radio" class="radio-button-input " aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658933_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}617913915_7160658933"><span class="radio-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_3}}</span></label></div>
                             </div>
                           </div>
+@php
+if(isset($Questionary->question_option_4)){
+@endphp
+
                           <div class="answer-option-colanswer-option-col-2">
                             <div class="answer-option-cell">
                               <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_4}}_4" id="{{ $Questionary->question_position}}617913915_7160658934" aria-labelledby="617913915_7160658934_label" type="radio" role="radio" class="radio-button-input " aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658934_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}617913915_7160658934"><span class="radio-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_4}}</span></label></div>
                             </div>
                           </div>
+@php
+}
+@endphp
                         </div>
                       </fieldset>
                     </div>

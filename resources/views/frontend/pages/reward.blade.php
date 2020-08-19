@@ -73,9 +73,8 @@
                                                     $mbl=Session::get('user_mobile');
                                                     $gift_id=$data->gift_id;
                                                     $typ=$user_role=Session::get('user_role');
-                                                    if(Session::get('user_mobile')){
-                                                        if($rewards_point>$gift_point){
-                                                    }
+                                                    if($data_Level){
+                                                    if(Session::get('user_mobile') && ($rewards_point>=$gift_point)){
                                                     @endphp
 
                                                     <a href='{{url("giftClaim/$mbl/$gift_id/$typ")}}' class="claim" type="button" class="btn btn-primary">Claim</a>
@@ -89,7 +88,12 @@
 
                                                     @php
                                                     }
+                                                }else{
                                                     @endphp
+                                                    <a href="#" class="claim" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Claim</a>
+                                                    @php
+                                                } @endphp
+                                                
                                                 </div>
                                             </div>
 
@@ -127,8 +131,7 @@
                                                         $gift_id=$data->gift_name;
                                                         $typ=$user_role=Session::get('user_role');
                                                         if(Session::get('user_mobile')){
-                                                            if($rewards_point>$gift_point){
-                                                        }
+                                                           // if($rewards_point>$gift_point){ }
                                                         @endphp
 
                                                         <a class="claim" type="button" class="btn btn-primary">Received</a>
