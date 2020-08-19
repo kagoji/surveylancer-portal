@@ -338,6 +338,7 @@ $participate_mbl=$mbl;
           $data['is_disclose']=$is_disclose;
 
         $data['page_title'] = $this->page_title;
+          $data['campaign_detail']=$questionDatas->select_campaign;
         
         //dd($data);
 
@@ -478,6 +479,7 @@ if ($user_role=='surveyer') {
 
           $questionDatas= CurlApiSystem::getRequestApi('getSurveyerInfo', $dataSurveyer, $token_datas);
           $data['profileData']=$questionDatas->surveyerinfo;
+          $data['profile_complete_percent']=$questionDatas->profile_complete_percent;
 
 
       ///////////////////TO DO(nije participate add kore)---History
@@ -499,7 +501,7 @@ if ($user_role=='surveyer') {
 
 ///////////////////Participate Profile Section//////////////////
 
-if ($user_role=='participate') {
+if ($user_role=='participate' || $user_role=='requester') {
   //dd(21);
 
 
@@ -515,6 +517,7 @@ if ($user_role=='participate') {
 
           $profile_participate_Datas= CurlApiSystem::getRequestApi('getParticipateInfo', $dataParticipate, $token_datas);
           $data['profileData']=$profile_participate_Datas->participateinfo;
+          $data['profile_complete_percent']=$profile_participate_Datas->profile_complete_percent;
 
       }
 

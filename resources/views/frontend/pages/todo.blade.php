@@ -1,5 +1,5 @@
 @extends('frontend.layouts.TodoApp')
-@section('title', 'Benefits of Online Paid Surveys')
+@section('title', 'How to Earn')
 @section('content')
 <!-- Page Content -->
 
@@ -8,16 +8,38 @@
     <div class="row">
       <div class="col-12">
         <div class="todoSingleItem">
-          <h3 class="todoTitle">WORK YOUR OWN HOURS</h3>
-          <p class="todoPara">There are no fixed hours, no time clock to punch. You just log on when you are ready and start when you please. You can do the work in the morning, evening, middle of the night, whenever! It’s all up to you. You are your own boss.</p>
+          <!-- <h3 class="todoTitle">WORK YOUR OWN HOURS</h3> -->
+          <p class="todoPara">It is very easy to work in Survey Lancer and earn points to get gifts. You just have to follow the below steps. You can open an account from anywhere you want. You just need a Mobile/Tab/Laptop or Desktop with internet connection.</p>
+        </div>
+        <div class="todoSingleItem">
+          <h3 class="todoTitle">Sign Up</h3>
+          <p class="todoPara">In Home Page you will find a Login button on top right corner. Press the login button. If you already don’t have an account click Signup and select “Freelancer” while filling up the signup form.</p>
+        </div>
+        <div class="todoSingleItem">
+          <h3 class="todoTitle">Log In</h3>
+          <p class="todoPara">If you already have an account or you just signed up, please login with your necessary information and enjoy the world of Survey Lancer.</p>
+        </div>
+        <div class="todoSingleItem">
+          <h3 class="todoTitle">Browsing the Categories</h3>
+          <p class="todoPara">Click “Survey” Menu. You will find the survey categories. Open any category you want to. You will find the list of running surveys. However you can find the categories in Home Page too.</p>
+        </div>
+        <div class="todoSingleItem">
+          <h3 class="todoTitle">Attend Survey</h3>
+          <p class="todoPara">Click on a survey you want to attend. Complete the survey by submitting all the answers. You will get the point accordingly. Your point will be stored and be added with the earlier points.</p>
+        </div>
+        <div class="todoSingleItem">
+          <h3 class="todoTitle">Get Gifts</h3>
+          <p class="todoPara">Gifts are based on points you earn. You can claim a gift you have enough points to have it. If you don’t have enough point, please be patience and attend more surveys to earn more point to get your expected gift!</p>
+        </div>
+        <div style="text-align: center;" class="todoSingleItem">
+          <p class="todoPara">&nbsp;</p>
+          <p class="todoPara">&nbsp;</p>
+          <h3 class="todoTitle">Benefits of Online Earnings</h3>
+          <p class="todoPara">&nbsp;</p>
         </div>
         <div class="todoSingleItem">
           <h3 class="todoTitle">WORK FROM ANYWHERE</h3>
           <p class="todoPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at the beach, at a restaurant, a bar, anywhere.</p>
-        </div>
-        <div class="todoSingleItem">
-          <h3 class="todoTitle">EASY AND FAST MONEY</h3>
-          <p class="todoPara">Generally, they pay the equivalent of $5 to $75 or more for per survey. Today’s anyone can make $500 to $1000 a month or more. While it won’t make you rich it will definitely help out, and it’s easy money.</p>
         </div>
         <div class="todoSingleItem">
           <h3 class="todoTitle">FIND OUT MORE ADVANTAGES</h3>

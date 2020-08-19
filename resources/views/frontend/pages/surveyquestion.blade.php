@@ -38,14 +38,18 @@
 <input hidden name="is_disclose" value="{{$is_disclose}}" type="text"> 
 <input hidden name="campaign_id" value="{{$campaign_id}}" type="text"> 
 
-
+@php
+$s = $campaign_detail->campaign_name;
+$arr1 = explode(' ',trim($s));
+ $arr1[0]."\n";
+@endphp
             <div class="qutionBodyContent">
               <div class="topSecSurv">
                 <div class="sliderText">
-                  <h5>Food <span class="float-right rightText"> 500000 </span> </h5>
-                  <h3>Best Street Food</h3>
-                  <p>Duration: 2020-04-19 <span>to</span> 2021-04-19</p>
-                  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptate, aperiam ab molestiae ullam dignissimos iure libero commodi corporis saepe ipsum. ipsum dolor, sit amet consectetur adipisicing elit. Rerum accusantium culpa quos sunt consequuntur nemo ut consequatur laboriosam pariatur sed. Porro debitis fugiat ab animi consectetur mollitia quibusdam voluptatum, quia quis ratione ad cumque maiores.</p>
+                  <h5>{{$arr1[0]."\n"}} <!-- <span class="float-right rightText"> {{$campaign_detail->campaign_points}} </span> --> </h5>
+                  <h3>{{ $campaign_detail->campaign_name }}</h3>
+                  <p>Duration: {{ $campaign_detail->campaign_start_date}} <span>to</span> {{ $campaign_detail->campaign_end_date}}</p>
+                  <p>{{$campaign_detail->campaign_description}}</p>
                 </div>
               </div>
 

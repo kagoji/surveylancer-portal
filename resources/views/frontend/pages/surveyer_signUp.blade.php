@@ -75,7 +75,7 @@
                 <div class="inputField">
                   <label class="inputTitle">Type</label>
 
-                  <select name="surveyer_type" id="seeAnotherFieldGroup" class="form-control border-info fas" required="">
+                  <select name="surveyer_type" id="seeAnotherFieldGroup" class="form-control border-info fas" >
                     <option value="0">Select Survey type</option>
                     <option value="no">Freelancer</option>
                     <option value="yes">Surveyer</option>
@@ -84,15 +84,23 @@
               </div>
             </div>
 
-
-
-
                   @php
                   $mobile=str_replace("+88","","$mobile");
                   $mobile=base64_decode($mobile);
                   @endphp
+
+            <div class="form-group row justify-content-center px-3 loginForm">
+              <div class="col-11 px-0">
+                <!-- value="123456" -->
+                <div class="inputField">
+                  <label class="inputTitle">Mobile</label>
+
+                  <input name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="01987654325" readonly>
+                </div>
+              </div>
+            </div>
                   
-                  <input hidden name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mobile}}" readonly="">
+                  
 
             <!-- Password Input -->
             <div class="form-group row justify-content-center px-3 loginForm">
@@ -101,7 +109,7 @@
                 <div class="inputField">
                   <label class="inputTitle">Name</label>
 
-                  <input name="surveyer_name" type="text" placeholder="&#xf2bd;" class="form-control border-info placeicon fas" required="">
+                  <input name="surveyer_name" type="text" placeholder="&#xf2bd;" class="form-control border-info placeicon fas" >
                 </div>
               </div>
             </div>
@@ -112,7 +120,7 @@
                 <div class="inputField">
                   <label class="inputTitle">Email</label>
 
-                  <input name="surveyer_email" type="text" placeholder="&#xf674;" class="form-control border-info fas" required="">
+                  <input name="surveyer_email" type="text" placeholder="&#xf674;" class="form-control border-info fas" >
                 </div>
               </div>
             </div>
@@ -125,31 +133,32 @@
                   <div class="inputField">
                     <label class="inputTitle">Age</label>
 
-                    <select name="surveyer_age" id="cars" class="form-control border-info fas" required="">
-                      <option value="0">Select Age</option>
-                      <option value="18-25">18-25</option>
-                      <option value="26-40">26-40</option>
-                      <option value="40+">40+</option>
+                    <select name="surveyer_age" id="cars" class="form-control border-info fas" >
+                      <option value="">&nbsp;Please Select a Type</option>
+                      <option value="0-18">0-18</option>
+                      <option value="19-25">19-25</option>
+                      <option value="26-35">26-35</option>
+                      <option value="36-50">36-50</option>
+                      <option value="50-100">50-100</option>
                     </select>
 
                   </div>
                 </div>
               </div>
-              <div class="form-group row justify-content-center px-3 loginForm">
+              <!-- <div class="form-group row justify-content-center px-3 loginForm">
                 <div class="col-11 px-0">
-                  <!-- value="123456" -->
                   <div class="inputField">
                     <label class="inputTitle">Date</label>
-                    <input name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" required="">
+                    <input name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" >
                   </div>
                 </div>
-              </div>
+              </div> -->
               <div class="form-group row justify-content-center px-3 loginForm">
                 <div class="col-11 px-0">
                   <div class="inputField">
                     <label class="inputTitle">District</label>
 
-                    <select name="surveyer_district" id="cars" class="form-control border-info fas" required="">
+                    <select name="surveyer_district" id="cars" class="form-control border-info fas" >
                       <option value="">Select District</option>
                       <option value="Bagerhat">Bagerhat</option>
                       <option value="Barguna">Barguna</option>
@@ -228,7 +237,7 @@
                   <div class="inputField">
                     <label class="inputTitle">Postalcode</label>
 
-                    <input name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" required="">
+                    <input name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" >
                   </div>
                 </div>
               </div>
@@ -239,7 +248,7 @@
                   <div class="inputField">
                     <label class="inputTitle">Address</label>
 
-                    <input name="surveyer_address" type="text" class="form-control border-info placeicon fas" required="">
+                    <input name="surveyer_address" type="text" class="form-control border-info placeicon fas" >
                   </div>
                 </div>
               </div>
@@ -250,7 +259,7 @@
                   <div class="inputField">
                     <label class="inputTitle">NID</label>
 
-                    <input name="surveyer_nid" type="text" class="form-control border-info fas" required="">
+                    <input name="surveyer_nid" type="text" class="form-control border-info fas" >
                   </div>
                 </div>
               </div>
@@ -261,7 +270,7 @@
                   <div class="inputField">
                     <label class="inputTitle">Gender</label>
 
-                    <select name="surveyer_gender" id="cars" class="form-control border-info fas" required="">
+                    <select name="surveyer_gender" id="cars" class="form-control border-info fas" >
                       <option value="0">Select Your Gender</option>
                       <option value="Male">Male</option>
                       <option value="Female">Female</option>
@@ -277,11 +286,13 @@
                   <div class="inputField">
                     <label class="inputTitle">Religion</label>
 
-                    <select name="surveyer_religion" id="cars" class="form-control border-info fas" required="">
-                      <option value="0">select your Religion</option>
-                      <option value="Islam">Islam</option>
-                      <option value="Hindu">Hindu</option>
-                      <option value="Others">Others</option>
+                    <select name="surveyer_religion" id="cars" class="form-control border-info fas" >
+                      <option value="">&nbsp;Please Select Your Religion</option>
+                      <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="islam">Islam</option>
+                      <option {{(old('participate_religion')== "christianity") ? "selected" :''}} value="christianity">Christianity</option>
+                      <option {{(old('participate_religion')== "hinduism") ? "selected" :''}} value="hinduism">Hinduism</option>
+                      <option {{(old('participate_religion')== "buddhism") ? "selected" :''}} value="buddhism">Buddhism</option>
+
                     </select>
                   </div>
                 </div>
@@ -293,11 +304,13 @@
                   <div class="inputField">
                     <label class="inputTitle">Occupation</label>
 
-                    <select name="surveyer_occupation" id="cars" class="form-control border-info fas" required="">
-                      <option value="0">Select your Occupation</option>
-                      <option value="Student">Student</option>
-                      <option value="Work">Service Holder</option>
-                      <option value="Business">Business</option>
+                    <select name="surveyer_occupation" id="cars" class="form-control border-info fas" >
+                      <option value="">&nbsp;Please Select Your Occupation</option>
+                      <option value="student">Student</option>
+                      <option value="teacher">Teacher</option>
+                      <option value="business">Business</option>
+                      <option value="govt-service">Govt. Service</option>
+                      <option value="private-service">Private Service</option>
                     </select>
                   </div>
                 </div>
@@ -309,7 +322,7 @@
                   <div class="inputField">
                     <label class="inputTitle">Zone</label>
 
-                    <input name="surveyer_zone" type="text" class="form-control border-info placeicon fas" required="">
+                    <input name="surveyer_zone" type="text" class="form-control border-info placeicon fas" >
                   </div>
                 </div>
               </div>
@@ -324,9 +337,9 @@
                 <!-- value="123456" -->
                 <div class="inputField mb-0">
                   <label class="inputTitle">Password</label>
-                  <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> -->
+                  <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" > -->
 
-                  <input id="myInput" type="password" class="form-control" name="password" required="">
+                  <input id="myInput" type="password" class="form-control" name="password" >
                   <span style="color: #ffffff;margin-right: 15px;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
                 </div>
               </div>
@@ -344,7 +357,7 @@
 
             <!-- <div class="form-group row justify-content-center px-3">
                     <div class="col-11 px-0">
-                      <input name="password" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas" required=""> 
+                      <input name="password" type="password" placeholder="&#xf06e; &nbsp; &#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;&#9679;" class="form-control border-info fas" > 
                     </div>
                 </div>  -->
             <!-- CheckBox Forgot Password-->

@@ -6,53 +6,38 @@
 @php
 
 if(Session::get('user_role')=='surveyer'){
-$profile_image=$profileData->surveyer_profile_image;
-$profile_name=$profileData->surveyer_name;
-$profile_mobile=$profileData->surveyer_mobile;
-$profile_gender=$profileData->participate_gender;
-$profile_age=$profileData->participate_age;
-$profile_religion=$profileData->participate_religion;
-$profile_occupation=$profileData->participate_occupation;
-$profile_email=$profileData->surveyer_email;
-$profile_district=$profileData->surveyer_district;
-$profile_nid=$profileData->surveyer_nid;
-$profile_post_code=$profileData->surveyer_post_code;
-$profile_address=$profileData->surveyer_address;
-$profile_zone=$profileData->surveyer_zone;
+        $profile_image=$profileData->surveyer_profile_image;
+        $profile_name=$profileData->surveyer_name;
+        $profile_mobile=$profileData->surveyer_mobile;
+        $profile_gender=$profileData->participate_gender;
+        $profile_age=$profileData->participate_age;
+        $profile_religion=$profileData->participate_religion;
+        $profile_occupation=$profileData->participate_occupation;
+        $profile_email=$profileData->surveyer_email;
+        $profile_district=$profileData->surveyer_district;
+        $profile_nid=$profileData->surveyer_nid;
+        $profile_post_code=$profileData->surveyer_post_code;
+        $profile_address=$profileData->surveyer_address;
+        $profile_zone=$profileData->surveyer_zone;
 
 }
 if(Session::get('user_role')=='participate'){
-$profile_image=$profileData->participate_profile_image;
-$profile_name=$profileData->participate_name;
-$profile_mobile=$profileData->participate_mobile;
-$profile_gender=$profileData->participate_gender;
-$profile_age=$profileData->participate_age;
-$profile_religion=$profileData->participate_religion;
-$profile_occupation=$profileData->participate_occupation;
-$profile_email=$profileData->participate_email;
-$profile_district=$profileData->participate_district;
-$profile_nid=$profileData->participate_nid;
-$profile_post_code=$profileData->participate_post_code;
-$profile_address=$profileData->participate_address;
-$profile_zone=$profileData->participate_zone;
+        $profile_image=$profileData->participate_profile_image;
+        $profile_name=$profileData->participate_name;
+        $profile_mobile=$profileData->participate_mobile;
+        $profile_gender=$profileData->participate_gender;
+        $profile_age=$profileData->participate_age;
+        $profile_religion=$profileData->participate_religion;
+        $profile_occupation=$profileData->participate_occupation;
+        $profile_email=$profileData->participate_email;
+        $profile_district=$profileData->participate_district;
+        $profile_nid=$profileData->participate_nid;
+        $profile_post_code=$profileData->participate_post_code;
+        $profile_address=$profileData->participate_address;
+        $profile_zone=$profileData->participate_zone;
 }
 
 
-if($profile_image) $point1=7;else{$point1=0;}
-if($profile_name) $point2=10;else{$point2=0;}
-if($profile_mobile) $point3=10;else{$point3=0;}
-if($profile_gender) $point4=7;else{$point4=0;}
-if($profile_age) $point5=7;else{$point5=0;}
-if($profile_religion) $point6=7;else{$point6=0;}
-if($profile_occupation) $point7=7;else{$point7=0;}
-if($profile_email) $point8=10;else{$point8=0;}
-if($profile_district) $point9=7;else{$point9=0;}
-if($profile_nid) $point10=7;else{$point10=0;}
-if($profile_post_code) $point11=7;else{$point11=0;}
-if($profile_address) $point12=7;else{$point12=0;}
-if($profile_zone) $point13=7;else{$point13=0;}
-
-$totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$point9+$point10+$point11+$point12+$point13;
 @endphp
 
 
@@ -82,6 +67,16 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
 <!-- ////////////MODAL////////////// -->
 
 
+
+@if (\Session::has('success'))
+    <div class="alert alert-success">
+        <ul>
+            <li>{!! \Session::get('success') !!}</li>
+        </ul>
+    </div>
+@endif
+
+
 <!-- class="profileMainContent" -->
 <div class="rewardsContent profileContent">
     <div class="container">
@@ -90,7 +85,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                 <div class="progileInfo">
                     <div class="profileImg">
 
-                        <form class="form-horizontal" role="form" method="POST" action="{{ url('profileImageUpdate') }}" enctype="multipart/form-data">
+                        <form class="form-horizontal" role="form" method="POST" action="" >
                             {{ csrf_field() }}
                             <div class="imgBox">
                                 @if($profile_image)
@@ -101,42 +96,23 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                 @endif
                                 <label for="uploadImg" class="uploadImg">
                                     <i id="file" class="fa fa-camera"></i>
-                                    <!-- <input type="file" id="uploadImg" name="surveyer_image"> -->
 
 
-                           <div id="hide"></div>
-                                    <input type="file" name="surveyer_image" required=""></input>
-                                    <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
-                                    <script type="text/javascript">
-                                        var wrapper = $('<div/>').css({
-                                            height: 0,
-                                            width: 0,
-                                            'overflow': 'hidden'
-                                        });
-                                        var fileInput = $(':file').wrap(wrapper);
+                                    <input type="hidden" name="mobile" id="mobile" value="{{Session::get('user_mobile')}}">
+                                    <input type="file" name="user_image" id="user_image" required="" >
 
-                                        fileInput.change(function() {
-                                            $this = $(this);
-                                            $('#hide').text($this.val());
-                                        })
-
-                                        $('#file').click(function() {
-                                            fileInput.click();
-                                        }).show();
-                                    </script>
-
-
-
-                                </label>
-
-                                <input type="hidden" name="surveyer_mobile" value="{{Session::get('user_mobile')}}">
-                                <input type="hidden" name="surveyer_type" value="{{Session::get('user_role')}}">
+                                <!-- <input type="hidden" name="mobile" value="{{Session::get('user_mobile')}}"> -->
 
 
                             </div>
                             <!-- <br>  </p> -->
                             <div class="picsaveBtn text-center">
-                                <button type="submit" name="" class="btn">Save Photo</button>
+
+<button class="btn btn-teal btn-block" style="margin-top:6px" type="button"  id="submit"  onClick="myFunctionImage()">
+    Customer Save <i class="fa fa-arrow-circle-right"></i>
+</button>
+
+                                <!-- <button type="submit" name="" class="btn">Save Photo</button> -->
                             </div>
 
 
@@ -146,9 +122,9 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                     <p class="phone">{{ $profile_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                         <div class="progress">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: @php echo $totalPoint @endphp%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                            <div class="progress-bar bg-info" role="progressbar" style="width: @php echo $profile_complete_percent @endphp%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
-                        <p class="proComplete">Profile Complete @php echo $totalPoint @endphp %</p>
+                        <p class="proComplete">Profile Complete @php echo $profile_complete_percent @endphp %</p>
                         <div class="userInfoTab">
                             <ul class="nav nav-pills" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
@@ -167,9 +143,9 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> History</a>
                                 </li>
-                                <li class="nav-item" role="presentation">
+                                <!-- <li class="nav-item" role="presentation">
                                     <a class="nav-link" id="pills-notification-tab" data-toggle="pill" href="#pills-notification" role="tab" aria-controls="pills-contact" aria-selected="false"><i class="fas fa-bell"></i> Notification</a>
-                                </li>
+                                </li> -->
                             </ul>
                         </div>
                 </div>
@@ -292,7 +268,17 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Age
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}">
+                                                                        <!-- <input class="userInput" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}"> -->
+                <select style="height: 50px;" name="surveyer_age" id="cars" class="userInput form-control border-info placeicon fas" required="">
+
+                    <option value="{{ $profile_age }}">{{ $profile_age }}</option>
+                    <option value="">&nbsp;Please Select a Type</option>
+                    <option value="0-18">0-18</option>
+                    <option value="19-25">19-25</option>
+                    <option value="26-35">26-35</option>
+                    <option value="36-50">36-50</option>
+                    <option value="50-100">50-100</option>
+                </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -302,7 +288,18 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Religion
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}">
+                                                                        <!-- <input class="userInput" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}"> -->
+
+                    <select style="height: 50px;" name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon fas" required="">
+                    <option value="{{ $profile_religion }}">{{ $profile_religion }}</option>
+                          <option value="">&nbsp;Please Select Your Religion</option>
+                          <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="islam">Islam</option>
+                          <option {{(old('participate_religion')== "christianity") ? "selected" :''}} value="christianity">Christianity</option>
+                          <option {{(old('participate_religion')== "hinduism") ? "selected" :''}} value="hinduism">Hinduism</option>
+                          <option {{(old('participate_religion')== "buddhism") ? "selected" :''}} value="buddhism">Buddhism</option>
+
+                    </select>
+
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -313,7 +310,16 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Job
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}">
+                                                                        <!-- <input class="userInput" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}"> -->
+                    <select style="height: 50px;" name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon fas" required="">
+                      <option value="{{ $profile_occupation }}">{{ $profile_occupation }}</option>
+                      <option value="">&nbsp;Please Select Your Occupation</option>
+                      <option value="student">Student</option>
+                      <option value="teacher">Teacher</option>
+                      <option value="business">Business</option>
+                      <option value="govt-service">Govt. Service</option>
+                      <option value="private-service">Private Service</option>
+                    </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -680,6 +686,57 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
             //  $(".myModal").modal();
         });
     });
+</script>
+
+
+
+
+
+<script>
+ 
+    
+    function myFunctionImage() {
+            
+
+            var upload_image_name = document.getElementById("user_image").files[0].name;
+            var mobile = document.getElementById("mobile").value;
+        
+            
+              
+            if(upload_image_name.slice(-4)!= '.jpg') {
+                // $('#error_desc').html("<p style='color:#FF0000; font-size:12px'>upload image format is not valid</p>");
+            // modal.style.display = "block";
+            alert('image error');
+                }else{
+               
+                         var form_data = new FormData();
+                   
+                               form_data.append("user_image", document.getElementById('user_image').files[0]);
+                               form_data.append("mobile", mobile);
+                              
+                            
+                               
+                                // $('#error_desc').html('<img src="icon/loader.gif" alt="" width="24" height="24">');
+                               //alert('uploading');
+                               $.ajax({
+                               url: "http://cms.surveylancer.com/api/v2/webUserImageUpload",
+                               method:"POST",
+                               data: form_data,
+                               contentType: false,
+                               cache: false,
+                               processData: false,
+                               success:function(data)
+                                            {
+                                                // $('#error_desc').html(data);
+                                                alert('Success');
+                                            }
+                                      });
+            window.location.reload();
+                    
+                 }
+          }
+            
+    
 </script>
 
 

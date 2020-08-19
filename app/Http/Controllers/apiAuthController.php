@@ -194,7 +194,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
         }
 
 
-        return redirect("profile");
+        return redirect('profile')->with('success', 'Successfully login');
             // return \Redirect::route('surveyprofile_form/', ['surveyer_mobile'=>$mobile]);
        }
        elseif(property_exists($loginVal,'errors')){
@@ -292,7 +292,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                     // Session::put('user_mobile',$signUpData->surveyer_mobile);
                     // Session::put('email',$signUpData->surveyer_email);
                   Session::flash('success_msg','Invalid Sign Up');
-                  return redirect('surveyer_login');
+                  return redirect('surveyer_login')->with('success', 'Successfully Signup. Please login to continue');
               }
 
               if(property_exists($response_signup,'errors')){
@@ -323,7 +323,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                   "publisher_id" =>Session::get('publisher_id'),
                )));
 
-dd($data_participate_registration);
+//dd($data_participate_registration);
 
 
                 $curl = curl_init();
@@ -359,7 +359,7 @@ dd($data_participate_registration);
                 //     Session::put('user_mobile',$signUpData->participate_mobile);
                 //     Session::put('email',$signUpData->participate_email);
                 Session::flash('success_msg','Sign up successful');
-                  return redirect("surveyer_login");
+                  return redirect('surveyer_login')->with('success', 'Successfully Signup. Please login to continue');
               }
 
               if(property_exists($response_participate_signup,'errors')){
@@ -925,95 +925,16 @@ $q_option4='';
  $x++;
      }
 
-  //dd(11);
-
-/*
-      $main=$request->all()['ids'];
-      // dd(sizeof($main));
-      dd($main);
-      $x=0;
-      while($x <= sizeof($main)-1) {
-
-           $str=array_values($main)[$x];
-
-            $q_position = explode("#|#",$str)[0];
-            $q_title = explode("#|#",$str)[1];
-            $q_option_select = explode("#|#",$str)[2];
-            $q_option = explode("#|#",$str)[3];
 
 
-
- $q_option1="null"; $q_option2="null"; $q_option3="null"; $q_option4="null";
-
-
-if ($q_option_select=='question_option_1') {
-  $q_option1=$q_option;
-}
-elseif ($q_option_select=='question_option_2') {
-  $q_option2=$q_option;
-}
-elseif ($q_option_select=='question_option_3') {
-  $q_option3=$q_option;
-}
-elseif ($q_option_select=='question_option_4') {
-  $q_option4=$q_option;
-}
-
-
-             $body='"questionanswerinfo":{
-              "question_position":"'.$q_position.'",
-              "question_answer_title":"'.$q_title.'",
-              "question_option_1":"'.$q_option1.'",
-              "question_option_2":"'.$q_option2.'",
-              "question_option_3":"'.$q_option3.'",
-              "question_option_4":"'.$q_option4.'",
-              "question_option_new":"CT"
-              }';
-
-              echo $body;
-           $x++;
-          } 
-*/
-
-/*
-      for ($i=0; $i <sizeof($main); $i++) { 
-              //dd($_POST['ids'][0]);
-
-             //dd($main);
-             //dd(array_values($main)[0]);
-         
-
-
-
-
-            $body='"questionanswerinfo":{
-              "question_position":"'.$q_position.'",
-              "question_answer_title":"'.$q_title.'",
-              "question_option_1":"'.$q_option.'",
-              "question_option_2":"'.$q_option.'",
-              "question_option_3":"'.$q_option.'",
-              "question_option_4":"'.$q_option.'",
-              "question_option_new":"CT"
-              }';
-
-           //dd($i);
-              return $i;
-      }
-
-*/
-
-        ///// end submit/////////////////////////////////////////////////////////
-//dd($questionDatas);
-
-
-            $message = "Completed";
+          $message = "Completed";
 
 
           $data['message']=$message;
           $data['headerActive']='surveyActive';
 
 
-          return view('frontend.pages.about_us', $data);
+          return redirect('survey/Telecom#SurveyCategoryWrap')->with('success', 'Successfully submited your opinion.');
 
       }
 
@@ -1351,9 +1272,9 @@ $q_option4='';
 
 //****************************************************
 
-                  $tokenValues = $this->getToken();
-         $token_data = json_decode($tokenValues);
-         $token_datas=$token_data->token;
+        $tokenValues = $this->getToken();
+        $token_data = json_decode($tokenValues);
+        $token_datas=$token_data->token;
 
         ////  Start submit
 

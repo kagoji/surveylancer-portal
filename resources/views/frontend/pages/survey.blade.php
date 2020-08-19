@@ -8,7 +8,13 @@ $camp_id_ano=0;
 $mbl=Session::get('user_mobile');
 $user_role=Session::get('user_role');
 @endphp
-
+@if (\Session::has('success'))
+    <div class="alert alert-success">
+        <ul>
+            <li>{!! \Session::get('success') !!}</li>
+        </ul>
+    </div>
+@endif
 
 @if(Session::get('user_role')=='surveyer')
 <div class="container text-center ourFeatures secMarginBottom">

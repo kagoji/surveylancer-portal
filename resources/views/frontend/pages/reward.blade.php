@@ -182,7 +182,15 @@
             <!-- Modal body -->
             <div class="modal-body">
                 <!--  -->
-                Sorry Not enough points.
+                <p style="text-align: center;">
+                @php
+                    if(Session::get('hasLogin')== 'Yes'){
+                        echo "Sorry Not enough points.";
+                    }else{
+                        echo "Please Login to purchase your gift.";
+                    }
+                @endphp
+            </p>
             </div>
 
             <!-- Modal footer -->
