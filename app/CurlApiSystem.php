@@ -189,7 +189,7 @@ class CurlApiSystem extends Model
     }
 
 
-    public static function VisitorQuestionSubmit($q_position,$q_title,$q_option1,$q_option2,$q_option3,$q_option4,$campaign_id){
+    public static function VisitorQuestionSubmit($q_position,$q_title,$q_option1,$q_option2,$q_option3,$q_option4,$campaign_id, $token){
 
 
         $campaign_id=base64_decode($campaign_id);
