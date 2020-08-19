@@ -2622,6 +2622,7 @@
 
   .topSecSurv .sliderText p {
     margin-bottom: 30px;
+    text-align: justify;
   }
 
   .topSecSurv .sliderText p span {}
@@ -2779,6 +2780,24 @@
     padding: 100px 0;
   }
 
+  html.auto-scroll .question-row.overlay {
+    opacity: 0.2;
+  }
+
+  html.auto-scroll .question-row {
+    margin-bottom: 180px;
+  }
+
+  .TOdoAppPage .bannerWrap .bannerInner {
+    height: 250px;
+    min-height: 250px;
+    padding-top: 33px;
+  }
+
+  .questionAnswerStoreWrap .container {
+    max-width: 930px;
+  }
+
   .questionAnswerStoreWrap input[type=checkbox],
   .questionAnswerStoreWrap input[type=radio] {
     display: none;
@@ -2887,19 +2906,19 @@
   }
 
   .todoWrap {
-    background: #fff;
     padding: 80px 0 50px;
   }
 
   .todoSingleItem {
     margin-bottom: 70px;
   }
+
   .todoSingleItem h3 {
     font-size: 32px;
     font-weight: 500;
     font-family: 'Cuprum', sans-serif;
     margin: 0 0 15px;
-    color: #3c4858;
+    color: #CE367F;
   }
 
   .todoSingleItem h4 {

@@ -1,4 +1,4 @@
-@extends('frontend.layouts.CommonApp')
+@extends('frontend.layouts.TodoApp')
 @section('title', 'Benefits of Online Paid Surveys')
 @section('content')
 <!-- Page Content -->

@@ -1,3 +1,61 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js">
+</script>
+<script type="text/javascript" src="https://code.highcharts.com/highcharts.js"></script>
+
+<div class="containerna" style="width: 400px; height: 350px; margin: 0 auto"></div>
+<script  type="text/javascript"  language="JavaScript">
+  $(document).ready(function() {
+    var chart = {
+      plotBackgroundColor: null,
+      plotBorderWidth: 0,
+      plotShadow: false
+    };
+    var title = {
+      text: 'Browser<br>shares',
+      align: 'center',
+      verticalAlign: 'middle',
+      y: 50
+    };
+    var tooltip = {
+      pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+    };
+    var plotOptions = {
+      pie: {
+        dataLabels: {
+          enabled: true,
+          distance: -50,
+
+          style: {
+            fontWeight: 'bold',
+            color: 'white',
+            textShadow: '0px 1px 2px black'
+          }
+        },
+        startAngle: -90,
+        endAngle: 90,
+        center: ['50%', '75%']
+      }
+    };
+    var series = [{
+      type: 'pie',
+      name: 'Browser share',
+      innerSize: '50%',
+      data: [
+        ['55', 55],
+        ['25', 25],
+        ['20', 20],
+      ]
+    }];
+
+    var json = {};
+    json.chart = chart;
+    json.title = title;
+    json.tooltip = tooltip;
+    json.series = series;
+    json.plotOptions = plotOptions;
+    $('.containerna').highcharts(json);
+  });
+</script>
 <div class="container">
   @php
   if($role=='12') {
@@ -107,12 +165,16 @@ value04===@php echo number_format($count_option4*100/$total)." "; @endphp % -->
 
     <h6 style="color: #00b386;">&nbsp;Peoples Vote:</h6><br>
 
-    <h6> &nbsp;
+    <!-- <h6> &nbsp;
       <span style="background-color: #ffffff;margin: 5px;padding:5px;">A: <span style="color: #FFB925;">@php echo number_format($count_option1*100/$total)." "; @endphp %</span></span>
       <span style="background-color: #ffffff;margin: 5px;padding:5px;">B: <span style="color: #FFB925;">@php echo number_format($count_option2*100/$total)." "; @endphp %</span></span>
       <span style="background-color: #ffffff;margin: 5px;padding:5px;">C: <span style="color: #FFB925;">@php echo number_format($count_option3*100/$total)." "; @endphp %</span></span>
       <span style="background-color: #ffffff;margin: 5px;padding:5px;">D: <span style="color: #FFB925;">@php echo number_format($count_option4*100/$total)." "; @endphp %</span></span>
-    </h6>
+    </h6> -->
+
+
+
+
     <!-- Rana Vai end:: -->
   </div>
   <br>
