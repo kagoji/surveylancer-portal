@@ -2796,7 +2796,7 @@
 
   .questionAnswerStoreWrap .container {
     max-width: 930px;
-  }
+  } 
 
   .questionAnswerStoreWrap input[type=checkbox],
   .questionAnswerStoreWrap input[type=radio] {
