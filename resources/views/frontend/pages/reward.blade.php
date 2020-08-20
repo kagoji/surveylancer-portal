@@ -135,18 +135,22 @@
                                                            // if($rewards_point>$gift_point){ }
                                                         @endphp
 
-                                                        @if(($gift_status == '1'))
-                                                            <a class="claim" type="button" class="btn btn-primary">Received</a>
-                                                        @else
-                                                            <a class="claim" type="button" class="btn btn-primary">Pending</a>
-                                                        @endif
+                                                            @if(($gift_status == '1'))
+                                                                <a class="claim" type="button" class="btn btn-primary">Received</a>
+                                                            @else
+                                                                <a class="claim" type="button" class="btn btn-primary">Pending</a>
+                                                            @endif
 
                                                         @php
 
                                                         }else{
 
                                                         @endphp
-                                                        <a href="#">Received</a>
+                                                            @if(($gift_status == '1'))
+                                                                <a href="#">Received</a>
+                                                            @else
+                                                                <a href="#">Pending</a>
+                                                            @endif
 
                                                         @php
                                                         }
