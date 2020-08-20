@@ -127,16 +127,15 @@
                                                         <p class="text-center">{{ $data->gift_name }}</p>
                                                         <p class="text-center"> <span class="rightText"> {{ $gift_point=$data->participate_paid_points }} </span></p>
                                                         @php
-                                                        var_dump($data);
                                                         $mbl=Session::get('user_mobile');
                                                         $gift_id=$data->gift_name;
-                                                        $gift_status=isset($data->gift_status) ? $data->gift_status : '';
+                                                        $earn_paid_status=isset($data->earn_paid_status) ? $data->earn_paid_status : '';
                                                         $typ=$user_role=Session::get('user_role');
                                                         if(Session::get('user_mobile')){
                                                            // if($rewards_point>$gift_point){ }
                                                         @endphp
 
-                                                            @if(($gift_status == '1'))
+                                                            @if(($earn_paid_status == 1))
                                                                 <a class="claim" type="button" class="btn btn-primary">Received</a>
                                                             @else
                                                                 <a class="claim" type="button" class="btn btn-primary">Pending</a>
@@ -147,7 +146,7 @@
                                                         }else{
 
                                                         @endphp
-                                                            @if(($gift_status == '1'))
+                                                            @if(($earn_paid_status == '1'))
                                                                 <a href="#">Received</a>
                                                             @else
                                                                 <a href="#">Pending</a>
