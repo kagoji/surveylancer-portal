@@ -38,8 +38,21 @@ $profile_zone=$profileData->participate_zone;
 }
 
 
+if($profile_image) $point1=7;else{$point1=0;}
+if($profile_name) $point2=10;else{$point2=0;}
+if($profile_mobile) $point3=10;else{$point3=0;}
+if($profile_gender) $point4=7;else{$point4=0;}
+if($profile_age) $point5=7;else{$point5=0;}
+if($profile_religion) $point6=7;else{$point6=0;}
+if($profile_occupation) $point7=7;else{$point7=0;}
+if($profile_email) $point8=10;else{$point8=0;}
+if($profile_district) $point9=7;else{$point9=0;}
+if($profile_nid) $point10=7;else{$point10=0;}
+if($profile_post_code) $point11=7;else{$point11=0;}
+if($profile_address) $point12=7;else{$point12=0;}
+if($profile_zone) $point13=7;else{$point13=0;}
 
-$totalPoint
+$totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$point9+$point10+$point11+$point12+$point13;
 @endphp
 
 
@@ -134,9 +147,9 @@ $totalPoint
                     <p class="phone">{{ $profile_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                         <div class="progress">
-                            <div class="progress-bar bg-info" role="progressbar" style="width:  {{$profile_complete_percent}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                            <div class="progress-bar bg-info" role="progressbar" style="width: @php echo $totalPoint @endphp%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
-                        <p class="proComplete">Profile Complete: {{$profile_complete_percent}} %</p>
+                        <p class="proComplete">Profile Complete @php echo $totalPoint @endphp %</p>
                         <div class="userInfoTab">
                             <ul class="nav nav-pills" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
@@ -155,9 +168,9 @@ $totalPoint
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> History</a>
                                 </li>
-                                <li class="nav-item" role="presentation">
+                                <!-- <li class="nav-item" role="presentation">
                                     <a class="nav-link" id="pills-notification-tab" data-toggle="pill" href="#pills-notification" role="tab" aria-controls="pills-contact" aria-selected="false"><i class="fas fa-bell"></i> Notification</a>
-                                </li>
+                                </li> -->
                             </ul>
                         </div>
                 </div>
