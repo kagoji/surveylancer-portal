@@ -129,19 +129,28 @@
                                                         @php
                                                         $mbl=Session::get('user_mobile');
                                                         $gift_id=$data->gift_name;
+                                                        $earn_paid_status=isset($data->earn_paid_status) ? $data->earn_paid_status : '';
                                                         $typ=$user_role=Session::get('user_role');
                                                         if(Session::get('user_mobile')){
                                                            // if($rewards_point>$gift_point){ }
                                                         @endphp
 
-                                                        <a class="claim" type="button" class="btn btn-primary">Received</a>
+                                                            @if(($earn_paid_status == 1))
+                                                                <a class="claim" type="button" class="btn btn-primary">Received</a>
+                                                            @else
+                                                                <a class="claim" type="button" class="btn btn-primary">Pending</a>
+                                                            @endif
 
                                                         @php
 
                                                         }else{
 
                                                         @endphp
-                                                        <a href="#">Received</a>
+                                                            @if(($earn_paid_status == '1'))
+                                                                <a href="#">Received</a>
+                                                            @else
+                                                                <a href="#">Pending</a>
+                                                            @endif
 
                                                         @php
                                                         }

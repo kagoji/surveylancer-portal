@@ -181,7 +181,9 @@ $campaign_id_maz=$campaign_id;
                   <div class="sliderItem">
                     <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
                     <div class="sliderText">
-                      <h5><span>{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->campaign_target_user }} </span> </h5>
+                      <h5><span>{{ $data->category_name }}</span> 
+                        <!-- <span class="float-right rightText"> {{ $data->campaign_target_user }} </span>  -->
+                      </h5>
                       <h4>{{ $data->campaign_title }}</h4>
                       <p>Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</p>
                     </div>
