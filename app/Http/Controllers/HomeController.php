@@ -123,6 +123,8 @@ private function getToken(){
 
           $data['questionData']=isset($questionDatas->all_question)? $questionDatas->all_question : '';
 
+          $data['campaign_detail']=isset($questionDatas->select_campaign)? $questionDatas->select_campaign : '';
+
           
 
 
@@ -555,6 +557,7 @@ if ($user_role=='participate' || $user_role=='requester') {
 
 
         $data['headerActive']='profileActive';
+       // dd($data);
         return view('frontend.pages.profile', $data);
 
     }

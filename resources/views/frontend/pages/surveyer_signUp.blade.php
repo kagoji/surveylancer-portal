@@ -75,7 +75,7 @@
                 <div class="inputField">
                   <label class="inputTitle">Type</label>
 
-                  <select name="surveyer_type" id="seeAnotherFieldGroup" class="form-control border-info fas" >
+                  <select name="surveyer_type" id="seeAnotherFieldGroup" class="form-control border-info fas" required>
                     <option value="0">Select Survey type</option>
                     <option value="no">Freelancer</option>
                     <option value="yes">Surveyer</option>
@@ -85,8 +85,9 @@
             </div>
 
                   @php
-                  $mobile=str_replace("+88","","$mobile");
-                  $mobile=base64_decode($mobile);
+                    $mobile=str_replace("+88","","$mobile");
+                    $mobile=base64_decode($mobile);
+                    $mobile=substr($mobile, -11);
                   @endphp
 
             <div class="form-group row justify-content-center px-3 loginForm">
@@ -95,7 +96,7 @@
                 <div class="inputField">
                   <label class="inputTitle">Mobile</label>
 
-                  <input name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="01987654325" readonly>
+                  <input name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mobile}}" readonly>
                 </div>
               </div>
             </div>
@@ -145,14 +146,9 @@
                   </div>
                 </div>
               </div>
-              <!-- <div class="form-group row justify-content-center px-3 loginForm">
-                <div class="col-11 px-0">
-                  <div class="inputField">
-                    <label class="inputTitle">Date</label>
-                    <input name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" >
-                  </div>
-                </div>
-              </div> -->
+
+                    <input hidden name="surveyer_join_date" type="date" placeholder="&#xf073; &nbsp; Join Date" class="form-control border-info placeicon fas" >
+                 
               <div class="form-group row justify-content-center px-3 loginForm">
                 <div class="col-11 px-0">
                   <div class="inputField">
