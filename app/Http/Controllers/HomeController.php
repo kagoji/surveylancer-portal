@@ -553,7 +553,7 @@ if ($user_role=='participate' || $user_role=='requester') {
               ]);
 
             $PushHistory= CurlApiSystem::getRequestApi('getPushHistory', $data_participateLancerHistory, $token_datas);
-            $data['PushHistory_all_content']=$PushHistory->push_history_info->data;
+            $data['PushHistory_all_content']=isset($PushHistory->push_history_info->data)? $PushHistory->push_history_info->data :'';
 
 
         $data['headerActive']='profileActive';
@@ -1391,7 +1391,7 @@ if (!empty($result_ParticipateInfo)) {
               $data_gift_history=null;
               $data['data_gift_history']=null;
             }else{
-              $data['data_gift_history']=$data_response_gift_histry->gift_history_info->data;
+              $data['data_gift_history']=isset($data_response_gift_histry->gift_history_info->data)? $data_response_gift_histry->gift_history_info->data : '';
 
             }
 
