@@ -127,6 +127,7 @@
                                                         <p class="text-center">{{ $data->gift_name }}</p>
                                                         <p class="text-center"> <span class="rightText"> {{ $gift_point=$data->participate_paid_points }} </span></p>
                                                         @php
+                                                        var_dump($data);
                                                         $mbl=Session::get('user_mobile');
                                                         $gift_id=$data->gift_name;
                                                         $gift_status=isset($data->gift_status) ? $data->gift_status : '';
