@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="TOdoAppPage">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,10 +35,10 @@
                 <div class="col-12">
                     <div class="bannerContent">
                         <h1 class="bannerTitle">@yield('title')</h1>
-                        <ul class="breadcrumb">
+                        <!-- <ul class="breadcrumb">
                             <li><a href="#">Home</a></li>
                             <li><a href="#">@yield('title')</a></li>
-                        </ul>
+                        </ul> -->
                     </div>
                 </div>
             </div>

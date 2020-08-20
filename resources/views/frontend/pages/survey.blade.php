@@ -158,12 +158,12 @@ $user_role=Session::get('user_role');
               $campaign_id=$data->campaign_id;
               $campaign_id=base64_encode('maz_'.$campaign_id);
 
+$campaign_id_maz=$campaign_id;
 
               //if (!in_array($data->campaign_id, $is_visited))
               // {
 
             @endphp
-
             <div class="col-md-4 col-sm-6 col-12 catItem">
               
               @if(Session::get('hasLogin')== 'Yes')
@@ -275,12 +275,26 @@ $user_role=Session::get('user_role');
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"></script>
 <!-- <script src="hide-show-fields-form.js"></script> -->
 
+              @if(Session::get('hasLogin')== 'Yes')
+                  <script>
+                    $(document).ready(function() {
+                      $('.mobile_verify').on('click', function() {
+                        window.location.href = '<?php echo e(url("question/$campaign_id_maz/1")); ?>'; //  j route e pathaba
+                      });
+                    });
+                  </script>
+              
 
-<script>
-  $(document).ready(function() {
-    $('.mobile_verify').on('click', function() {
-      window.location.href = '<?php echo e(url("anonymous/$camp_id_ano/1/$mbl")); ?>'; //  j route e pathaba
-    });
-  });
-</script>
+              @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
+                <script>
+                  $(document).ready(function() {
+                    $('.mobile_verify').on('click', function() {
+                      window.location.href = '<?php echo e(url("visitor/$campaign_id_maz")); ?>'; //  j route e pathaba
+                    });
+                  });
+                </script>
+
+              @endif
+
+
 @endsection

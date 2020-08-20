@@ -39,7 +39,7 @@
         </div>
         <div class="todoSingleItem">
           <h3 class="todoTitle">WORK FROM ANYWHERE</h3>
-          <p class="todoPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at the beach, at a restaurant, a bar, anywhere.</p>
+          <p class="todoPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at the beach, at a restaurant, anywhere.</p>
         </div>
         <div class="todoSingleItem">
           <h3 class="todoTitle">FIND OUT MORE ADVANTAGES</h3>

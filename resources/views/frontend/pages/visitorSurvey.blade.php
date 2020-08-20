@@ -223,7 +223,7 @@ if(isset($Questionary->question_option_4)){
                       <h3 class="screenreader-only">Question Title</h3>
                       <fieldset class=" question-fieldset" data-radio-button-group>
                         <legend class="question-legend">
-                          <h4 id="question-title-617913915" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">{{ $Questionary->question_title }}</span></h4>
+                          <h4 id="question-title-617913915" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span></h4>
                         </legend>
                         <div class="question-body clearfix notranslate ">
                           <div class="answer-option-colanswer-option-col-2">

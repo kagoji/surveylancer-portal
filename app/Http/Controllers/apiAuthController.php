@@ -534,9 +534,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
               curl_close($curl);
               // dd($response);
               $result_participate_signup = json_decode($response_participate_registration);
-              //dd($result_participate_signup);
-
-            
+              //dd($result_participate_signup);            
           }
 
 
