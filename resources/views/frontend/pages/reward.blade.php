@@ -129,7 +129,7 @@
                                                         @php
                                                         $mbl=Session::get('user_mobile');
                                                         $gift_id=$data->gift_name;
-                                                        $gift_status=$data->gift_status;
+                                                        $gift_status=isset($data->gift_status) ? $data->gift_status : '';
                                                         $typ=$user_role=Session::get('user_role');
                                                         if(Session::get('user_mobile')){
                                                            // if($rewards_point>$gift_point){ }
