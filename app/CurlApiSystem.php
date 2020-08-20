@@ -189,7 +189,7 @@ class CurlApiSystem extends Model
     }
 
 
-    public static function VisitorQuestionSubmit($q_position,$q_title,$q_option1,$q_option2,$q_option3,$q_option4,$campaign_id){
+    public static function VisitorQuestionSubmit($q_position,$q_title,$q_option1,$q_option2,$q_option3,$q_option4,$campaign_id, $token_datas){
 
 
         $campaign_id=base64_decode($campaign_id);
@@ -222,10 +222,13 @@ class CurlApiSystem extends Model
        session::put('question_array', $questionArray );
 
 
-
        ////////////Anonymous Submit
-                 $data_anonymous = json_encode(
+          $data_anonymous = json_encode(
             [
+              "accessinfo"=>[
+                "imei_no"=>532334,
+                "token"=>$token_datas
+              ],
               "campaigninfo"=>[
                 "campaign_id"=>$campaign_id,
               ],
@@ -233,38 +236,40 @@ class CurlApiSystem extends Model
                 "question_position"=>$q_position,
                 "question_answer_title"=>$q_title,
                 "question_option_1"=>$q_option1,
-                "question_option_2"=>$q_option2,
-                "question_option_3"=>$q_option3,
-                "question_option_4"=>$q_option4,
+                "question_option_2"=>null,
+                "question_option_3"=>null,
+                "question_option_4"=>null,
 
                 "question_option_new"=>null
               ]
              ]
             );
 
-//dd($data_multi);
+         //    dd($data_anonymous);
+
           $curl = curl_init();
-
-                curl_setopt_array($curl, array(
-                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/anonymousQuestionAnswerStore",
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => "",
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => "POST",
-                CURLOPT_POSTFIELDS =>$data_anonymous,
-                CURLOPT_HTTPHEADER => array(
+//dd($data);
+            curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/anonymousQuestionAnswerStore",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_anonymous,
+              CURLOPT_HTTPHEADER => array(
                   "Content-Type: application/json",
-                "Authorization: Bearer ".$token
+                  "Authorization: Bearer ".$token_datas
                   ),
-                ));
+              ));
+            $response = curl_exec($curl);
 
-              $response = curl_exec($curl);
-              curl_close($curl);
+            curl_close($curl);
             
              $submit_anonymous=json_decode($response);
+             //dd($response);
 
     }
 }

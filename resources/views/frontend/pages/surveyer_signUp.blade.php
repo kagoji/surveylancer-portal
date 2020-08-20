@@ -85,8 +85,8 @@
             </div>
 
                   @php
-                  $mobile=str_replace("+88","","$mobile");
-                  $mobile=base64_decode($mobile);
+                    $mobile=str_replace("+88","","$mobile");
+                    $mobile=base64_decode($mobile);
                   @endphp
 
             <div class="form-group row justify-content-center px-3 loginForm">
@@ -95,7 +95,7 @@
                 <div class="inputField">
                   <label class="inputTitle">Mobile</label>
 
-                  <input name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="01987654325" readonly>
+                  <input name="surveyer_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mobile}}" readonly>
                 </div>
               </div>
             </div>

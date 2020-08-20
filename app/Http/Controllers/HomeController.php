@@ -122,6 +122,7 @@ private function getToken(){
           $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
 
           $data['questionData']=$questionDatas->all_question;
+          $data['campaign_detail']=$questionDatas->select_campaign;
 
           
 
@@ -555,6 +556,7 @@ if ($user_role=='participate' || $user_role=='requester') {
 
 
         $data['headerActive']='profileActive';
+       // dd($data);
         return view('frontend.pages.profile', $data);
 
     }
