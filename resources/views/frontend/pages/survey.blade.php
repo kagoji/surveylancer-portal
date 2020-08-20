@@ -66,9 +66,7 @@ $user_role=Session::get('user_role');
                         <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
 
                         <div class="sliderText">
-                          <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> 
-                            <!-- <span class="float-right rightText"> {{ $data->surveyer_prize_amount }} </span>  -->
-                          </h5>
+                          <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->surveyer_prize_amount }} </span> </h5>
                           <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
                           <p style="color: #666666;"> Date: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }} <br>Duration: {{ $data->campaign_num_of_days}}<br>Task's Pending:
 
@@ -183,7 +181,9 @@ $user_role=Session::get('user_role');
                   <div class="sliderItem">
                     <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
                     <div class="sliderText">
-                      <h5><span>{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->campaign_target_user }} </span> </h5>
+                      <h5><span>{{ $data->category_name }}</span> 
+                        <!-- <span class="float-right rightText"> {{ $data->campaign_target_user }} </span>  -->
+                      </h5>
                       <h4>{{ $data->campaign_title }}</h4>
                       <p>Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</p>
                     </div>
