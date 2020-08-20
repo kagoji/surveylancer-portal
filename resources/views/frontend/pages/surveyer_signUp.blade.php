@@ -382,6 +382,11 @@
                 </div>
               </div>
             </div>
+            <div class="form-group row justify-content-center px-3">
+              <div class="col-4 px-0">
+                <a href="/" style="color: #CE367F;background-color: #cccccc;" class="btn form-control">HOME</a>
+              </div>
+            </div>
           </form>
 
         </div>
