@@ -129,12 +129,17 @@
                                                         @php
                                                         $mbl=Session::get('user_mobile');
                                                         $gift_id=$data->gift_name;
+                                                        $gift_status=$data->gift_status;
                                                         $typ=$user_role=Session::get('user_role');
                                                         if(Session::get('user_mobile')){
                                                            // if($rewards_point>$gift_point){ }
                                                         @endphp
 
-                                                        <a class="claim" type="button" class="btn btn-primary">Received</a>
+                                                        @if(($gift_status == '1'))
+                                                            <a class="claim" type="button" class="btn btn-primary">Received</a>
+                                                        @else
+                                                            <a class="claim" type="button" class="btn btn-primary">Pending</a>
+                                                        @endif
 
                                                         @php
 
