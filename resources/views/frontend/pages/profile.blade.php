@@ -262,7 +262,14 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Gender
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}">
+                                                                        <!-- <input class="userInput" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}"> -->
+                    <select style="height: 50px;" name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon fas" >
+                      <option value="{{ $profile_gender }}">{{ $profile_gender }}</option>
+                      <option value="0">Select Your Gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Others">Others</option>
+                    </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -293,7 +300,16 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Age
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}">
+                                                                        <!-- <input class="userInput" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}"> -->
+                    <select style="height: 50px;" name="surveyer_age" id="cars" class="userInput form-control border-info placeicon fas" >
+                      <option value="{{ $profile_age }}">{{ $profile_age }}</option>
+                      <option value="">&nbsp;Please Select a Type</option>
+                      <option value="0-18">0-18</option>
+                      <option value="19-25">19-25</option>
+                      <option value="26-35">26-35</option>
+                      <option value="36-50">36-50</option>
+                      <option value="50-100">50-100</option>
+                    </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -303,7 +319,17 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Religion
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}">
+                                                                        <!-- <input class="userInput" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}"> -->
+                <select style="height: 50px;" name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon fas" >
+
+                      <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="{{ $profile_religion }}">{{ $profile_religion }}</option>
+                      <option value="">&nbsp;Please Select Your Religion</option>
+                      <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="islam">Islam</option>
+                      <option {{(old('participate_religion')== "christianity") ? "selected" :''}} value="christianity">Christianity</option>
+                      <option {{(old('participate_religion')== "hinduism") ? "selected" :''}} value="hinduism">Hinduism</option>
+                      <option {{(old('participate_religion')== "buddhism") ? "selected" :''}} value="buddhism">Buddhism</option>
+
+                </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -314,7 +340,19 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Job
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}">
+                                                                        <!-- <input class="userInput" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}"> -->
+
+                    <select style="height: 50px;" name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon fas" >
+                      <option value="{{ $profile_occupation }}">{{ $profile_occupation }}</option>
+                      <option value="">&nbsp;Please Select Your Occupation</option>
+                      <option value="student">Student</option>
+                      <option value="teacher">Teacher</option>
+                      <option value="business">Business</option>
+                      <option value="govt-service">Govt. Service</option>
+                      <option value="private-service">Private Service</option>
+                    </select>
+
+
                                                                     </div>
                                                                 </div>
                                                             </div>
