@@ -121,7 +121,7 @@ private function getToken(){
 
           $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
 
-          $data['questionData']=$questionDatas->all_question;
+          $data['questionData']=isset($questionDatas->all_question)? $questionDatas->all_question : '';
 
           
 
@@ -172,7 +172,7 @@ private function getToken(){
                 curl_close($curl);
                 $questionDatas = json_decode($response_ques);
 
-                $questionData=$questionDatas->all_question;
+                $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
                 //dd($questionData);
                 $countArray = count($questionData);
                 
@@ -216,9 +216,9 @@ private function getToken(){
 
           $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
 
-          $questionData=$questionDatas->all_question;
-          $data['questionData']=$questionDatas->all_question;
-          $data['campaign_detail']=$questionDatas->select_campaign;
+          $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
+          $data['questionData']=isset($questionDatas->all_question)? $questionDatas->all_question : '';
+          $data['campaign_detail']=isset($questionDatas->select_campaign)? $questionDatas->select_campaign : '';
 
 
 
@@ -282,7 +282,7 @@ $participate_mbl=$mbl;
                 curl_close($curl);
                 $questionDatas = json_decode($response_ques);
 
-                $questionData=$questionDatas->all_question;
+                $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
                 //dd($questionData);
                 $countArray = count($questionData);
                 
@@ -321,8 +321,8 @@ $participate_mbl=$mbl;
              )));
 
           $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
-          $questionData=$questionDatas->all_question;
-          $data['questionData']=$questionDatas->all_question;
+          $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
+          $data['questionData']=isset($questionDatas->all_question)? $questionDatas->all_question : '';
 
 
 
@@ -338,7 +338,7 @@ $participate_mbl=$mbl;
           $data['is_disclose']=$is_disclose;
 
         $data['page_title'] = $this->page_title;
-          $data['campaign_detail']=$questionDatas->select_campaign;
+          $data['campaign_detail']=isset($questionDatas->select_campaign)? $questionDatas->select_campaign : '';
         
         //dd($data);
 
@@ -387,7 +387,7 @@ $participate_mbl=$mbl;
                 curl_close($curl);
                 $questionDatas = json_decode($response_ques);
 
-                $questionData=$questionDatas->all_question;
+                $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
                 //dd($questionData);
                 $countArray = count($questionData);
                 
@@ -440,7 +440,7 @@ $participate_mbl=$mbl;
         curl_close($curl);
         $questionDatas = json_decode($response);
 
-        $questionData=$questionDatas->all_question;
+        $questionData=isset($questionDatas->all_question)?  $questionDatas->all_question : '';
         // dd($questionData->all_question);
         return view('frontend.pages.surveyquestion',compact('questionData'));
 
@@ -478,8 +478,8 @@ if ($user_role=='surveyer') {
               ]);
 
           $questionDatas= CurlApiSystem::getRequestApi('getSurveyerInfo', $dataSurveyer, $token_datas);
-          $data['profileData']=$questionDatas->surveyerinfo;
-          $data['profile_complete_percent']=$questionDatas->profile_complete_percent;
+          $data['profileData']=isset($questionDatas->surveyerinfo)? $questionDatas->surveyerinfo : '';
+          $data['profile_complete_percent']=isset($questionDatas->profile_complete_percent)? $questionDatas->profile_complete_percent : '';
 
 
       ///////////////////TO DO(nije participate add kore)---History
@@ -516,8 +516,8 @@ if ($user_role=='participate' || $user_role=='requester') {
             ]);
 
           $profile_participate_Datas= CurlApiSystem::getRequestApi('getParticipateInfo', $dataParticipate, $token_datas);
-          $data['profileData']=$profile_participate_Datas->participateinfo;
-          $data['profile_complete_percent']=$profile_participate_Datas->profile_complete_percent;
+          $data['profileData']=isset($profile_participate_Datas->participateinfo)? $profile_participate_Datas->participateinfo : '';
+          $data['profile_complete_percent']=isset($profile_participate_Datas->profile_complete_percent)? $profile_participate_Datas->profile_complete_percent : '';
 
       }
 
@@ -537,7 +537,7 @@ if ($user_role=='participate' || $user_role=='requester') {
 
 
             $LancerHistory= CurlApiSystem::getRequestApi('getCampaignParticipateInfo', $data_participateLancerHistory, $token_datas);
-            $data['LancerHistory_all_content']=$LancerHistory->campaign_participate_info;
+            $data['LancerHistory_all_content']=isset($LancerHistory->campaign_participate_info)? $LancerHistory->campaign_participate_info : '';
 
 
       ///////////////////TO Lancer(Participate)-----History
@@ -614,8 +614,8 @@ if ($user_role=='participate' || $user_role=='requester') {
 
                 $LancerHistory_detail = json_decode($response);
 
-                $LancerHistory_details=$LancerHistory_detail->question_answer_info;
-                $LancerHistory_det=$LancerHistory_detail->campaign_info;
+                $LancerHistory_details=isset($LancerHistory_detail->question_answer_info)? $LancerHistory_detail->question_answer_info : '';
+                $LancerHistory_det=isset($LancerHistory_detail->campaign_info)? $LancerHistory_detail->campaign_info : '';
                 //dd($LancerHistory_det);
                 //$role=12;
 
@@ -668,8 +668,8 @@ if ($user_role=='participate' || $user_role=='requester') {
 
                 $LancerHistory_detail = json_decode($response);
 
-                $result_numberOfQuestions=$LancerHistory_detail->numberOfQuestions;
-                $result_all_content=$LancerHistory_detail->all_content;
+                $result_numberOfQuestions=isset($LancerHistory_detail->numberOfQuestions)? $LancerHistory_detail->numberOfQuestions : '';
+                $result_all_content=isset($LancerHistory_detail->all_content)? $LancerHistory_detail->all_content : '';
                 $role=11;
                 //dd($L_details);
 
@@ -722,7 +722,7 @@ if ($user_role=='participate' || $user_role=='requester') {
             
             $datas = json_decode($response);
 
-            $datas2=$datas->categoryinfo;
+            $datas2=isset($datas->categoryinfo)? $datas->categoryinfo : '';
             //dd($datas2);
 
 /////////////SLIDER START
@@ -755,7 +755,7 @@ if ($user_role=='participate' || $user_role=='requester') {
             
             $datas_slider = json_decode($response_slider);
 
-            $result_slider=$datas_slider->campaign_info;
+            $result_slider=isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '';
             //dd($result_slider);
 
 /////////////SLIDER END
@@ -792,7 +792,7 @@ if ($user_role=='participate' || $user_role=='requester') {
             
             $datas_news = json_decode($response_news);
 
-            $result_news=$datas_news->news_info;
+            $result_news=isset($datas_news->news_info)? $datas_news->news_info : '';
             //dd($result_news);
             $headerActive='homeActive';
 
@@ -1068,7 +1068,7 @@ if ($user_role=='participate' || $user_role=='requester') {
          /////////////Category Count START
             
          $datas = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
-         $catrgories = $datas->categoryinfo;
+         $catrgories = isset($datas->categoryinfo)? $datas->categoryinfo : '';
          $data['categories']= $catrgories;
       
 ///////////// Category Count END
@@ -1083,7 +1083,7 @@ if ($user_role=='participate' || $user_role=='requester') {
           )));
 
           $data_Telecom_= CurlApiSystem::getRequestApi('getCategoryCampaignInfo', $data_Telec, $token_datas);
-          $data['categoryContents']=$data_Telecom_->campaign_info;
+          $data['categoryContents']=isset($data_Telecom_->campaign_info)? $data_Telecom_->campaign_info : '';
           
         }else{
             $data_Telec = json_encode(array(
@@ -1092,7 +1092,7 @@ if ($user_role=='participate' || $user_role=='requester') {
             )));
 
             $data_Telecom_= CurlApiSystem::getRequestApi('getCategoryCampaignInfo', $data_Telec, $token_datas);
-            $data['categoryContents']=$data_Telecom_->campaign_info;
+            $data['categoryContents']=isset($data_Telecom_->campaign_info)? $data_Telecom_->campaign_info : '';
         }
            // Category END
 
@@ -1130,10 +1130,11 @@ if ($user_role=='participate' || $user_role=='requester') {
             )));
             
             $data_getCamp_ = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCamp, $token_datas);
-            $result_ParticipateInfo=$data_getCamp_->campaign_participate_info;
+            $result_ParticipateInfo=isset($data_getCamp_->campaign_participate_info)? $data_getCamp_->campaign_participate_info :'';
             $data['result_ParticipateInfo'] = $result_ParticipateInfo;
 
-if ($result_ParticipateInfo!="There are no participate campaign info") {
+// if ($result_ParticipateInfo!="There are no participate campaign info") {
+if (!empty($result_ParticipateInfo)) {
   # code...
 
           $is_visited=[]; 
@@ -1158,7 +1159,7 @@ if ($result_ParticipateInfo!="There are no participate campaign info") {
            )));
 
           $datas_slider= CurlApiSystem::getRequestApi('getCampaignDetails', $data_slider, $token_datas);
-          $data['result_slider']=$datas_slider->campaign_info;
+          $data['result_slider']=isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '';
 
 /////////////SLIDER END
 
@@ -1199,7 +1200,7 @@ if ($result_ParticipateInfo!="There are no participate campaign info") {
           ]);
 
           $datas_news= CurlApiSystem::getRequestApi('getNewsInfo', $data_news, $token_datas);
-          $data['result_news']=$datas_news->news_info;
+          $data['result_news']=isset($datas_news->news_info)?  $datas_news->news_info : '';
 
         $data['headerActive']='newsActive';
         $data['page_title'] = $this->page_title;
@@ -1330,7 +1331,7 @@ if ($result_ParticipateInfo!="There are no participate campaign info") {
               $data['data_Level']=null;
             }else{
               
-              $data['data_Level']=$data_Tele->participate_info;
+              $data['data_Level']=isset($data_Tele->participate_info)? $data_Tele->participate_info : '';
 
             }
 
@@ -1345,7 +1346,7 @@ if ($result_ParticipateInfo!="There are no participate campaign info") {
             ]);
 
           $data_res= CurlApiSystem::getRequestApi('getGiftInfo', $data_getGiftInfo, $token_datas);
-          $data['data_result_gift']=$data_res->gift_info;
+          $data['data_result_gift']=isset($data_res->gift_info)? $data_res->gift_info : '';
 
 
     /////////////Gift History////////////////////
@@ -1450,7 +1451,7 @@ if ($result_ParticipateInfo!="There are no participate campaign info") {
             //dd($response);
             $data_q = json_decode($response);
 
-            $data_ques=$data_q->all_question;
+            $data_ques=isset($data_q->all_question)? $data_q->all_question : '';
          
 
         $data['page_title'] = $this->page_title;
@@ -1476,7 +1477,7 @@ if ($result_ParticipateInfo!="There are no participate campaign info") {
 
 
           $datas_news= CurlApiSystem::getRequestApi('getNewsInfo', $data_news, $token_datas);
-          $result_news=$datas_news->news_info;
+          $result_news=isset($datas_news->news_info)? $datas_news->news_info :'';
           $data['result_news']=$result_news;
           $data['headerActive']='newsActive'; 
           $data['id']=$id; 
@@ -1610,7 +1611,7 @@ if ($result_ParticipateInfo!="There are no participate campaign info") {
             
             $data_category = json_decode($response);
 
-            $data_category=$data_category->categoryinfo;
+            $data_category=isset($data_category->categoryinfo)? $data_category->categoryinfo : '';
 
             #Category End
 
@@ -1658,7 +1659,7 @@ if ($result_ParticipateInfo!="There are no participate campaign info") {
               curl_close($curl);
             
             $data_campaign = json_decode($response);
-            $data_campaign=$data_campaign->campaign_info;
+            $data_campaign=isset($data_campaign->campaign_info)? $data_campaign->campaign_info : '';
         
            # Campaign Category END
 

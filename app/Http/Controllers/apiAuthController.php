@@ -540,7 +540,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
           }
 
 
-        return redirect("profile");
+        return redirect("profile")->with('message','Profile updated successfully.');
       }
 
 
@@ -747,7 +747,7 @@ dd($api_result);
             //dd($response);
             $data_q = json_decode($response);
 
-            $data_ques=$data_q->all_question;
+            $data_ques=isset($data_q->all_question)? $data_q->all_question : '';
          
             // return view('frontend.pages.surveyquestion',compact('data_ques'));
            
