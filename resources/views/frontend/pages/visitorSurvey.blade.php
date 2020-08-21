@@ -69,16 +69,18 @@
       <div class="modal-body">
 
         <h5 style="text-align: center;"><b>Dear User</b></h3>
-          <p style="text-align: center;">You have to sign up for exciting gifts & offers.</p>
+          <p style="text-align: center;">You have to login for exciting gifts & offers.</p>
 
-          <h5 style="text-align: center;">
-            <a href='/otp/verification' type="button" style="background-color: #CE367F;color: #ffffff;height: 40px;width: 200px;" class="btn ">Sign Up</a>
-          </h5>
+          <p style="text-align: center;">
+            <a href="{{route('surveyer_login')}}" type="button" style="color: #ffffff;height: 40px;width: 200px;background-color: green;" class="btn "><b>Sign In</b></a>
+          </p>
 
           <br>
-          <p style="text-align: center;">
-            Already have an account?<br><a href="{{route('surveyer_login')}}" type="button" style="color: #ffffff;height: 40px;width: 200px;background-color: green;" class="btn "><b>Sign In</b></a>
-          </p>
+
+          <h5 style="text-align: center;">
+            <span style="font-size: 14px;">Don't have an account?</span><br>
+            <a href='/otp/verification' type="button" style="background-color: #CE367F;color: #ffffff;height: 40px;width: 200px;" class="btn ">Sign Up</a>
+          </h5>
 
       </div>
       <div class="modal-footer">
@@ -97,7 +99,7 @@
                       $('#myModal').modal('show');
                     }); 
                 </script>
-
+<br>
                 <h5 style="text-align: center;color: #CE367F">You have to sign up for exciting gift offer.</h5>
 
 

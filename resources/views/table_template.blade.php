@@ -114,7 +114,7 @@ value04===@php echo number_format($count_option4*100/$total)." "; @endphp % -->
       <span style="background-color: #ffffff;margin: 5px;padding:5px;">C: <span style="color: #FFB925;">@php echo number_format($count_option3*100/$total)." "; @endphp %</span></span>
       <span style="background-color: #ffffff;margin: 5px;padding:5px;">D: <span style="color: #FFB925;">@php echo number_format($count_option4*100/$total)." "; @endphp %</span></span>
     </h6>
-
+&nbsp;
 
 
 

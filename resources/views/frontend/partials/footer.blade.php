@@ -35,28 +35,28 @@
       <div class="col-lg-3 col-xs-12 links">
         <h4 class="mt-lg-0 mt-sm-3">Service</h4><br>
         <ul class="m-0 p-0">
-          <li> <a href="#">Freelancer</a></li>
-          <li> <a href="#">Clients</a></li>
-          <li> <a href="#">Employee</a></li>
-          <li> <a href="#">Business Boost</a></li>
+          <li> <a href="{{route('surveyer_login')}}">Freelancer</a></li>
+          <li> <a href="{{route('surveyer_login')}}">Clients</a></li>
+          <li> <a href="{{route('surveyer_login')}}">Employee</a></li>
+          <li> <a href="{{route('surveyer_login')}}">Business Boost</a></li>
         </ul>
       </div>
       <div class="col-lg-3 col-xs-12 links">
         <h4 class="mt-lg-0 mt-sm-3">Community</h4><br>
         <ul class="m-0 p-0">
-          <li> <a href="#">Our Product</a></li>
-          <li> <a href="#">Documentation</a></li>
-          <li> <a href="#">Cmpany</a></li>
-          <li> <a href="#">What we do?</a></li>
+          <li> <a href="/survey/Telecom#SurveyCategoryWrap">Our Product</a></li>
+          <li> <a href="{{route('todo')}}">Documentation</a></li>
+          <li> <a href="{{route('about_us')}}">Cmpany</a></li>
+          <li> <a href="{{route('about_us')}}">What we do?</a></li>
         </ul>
       </div>
       <div class="col-lg-3 col-xs-12 links">
         <h4 class="mt-lg-0 mt-sm-3">Quick Links</h4><br>
         <ul class="m-0 p-0">
-          <li> <a href="{{route('home')}}">Home</a></li>
+          <li> <a href="/">Home</a></li>
           <li> <a href="{{route('about_us')}}">About us</a></li>
-          <li> <a href="#">Case Study</a></li>
-          <li> <a href="#">FAQ</a></li>
+          <li> <a href="{{route('todo')}}">Case Study</a></li>
+          <li> <a href="{{route('todo')}}">FAQ</a></li>
         </ul>
       </div>
     </div>

@@ -130,6 +130,7 @@ for($i=0;$i<4;$i++){
     <div class="SurveyResultSlider row">
 
     @foreach($result_news as $data)
+      @if($data->id != $ids)
       <div class="col-12">
         <a style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
           <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
@@ -144,6 +145,7 @@ for($i=0;$i<4;$i++){
           </div>
         </a>
       </div>
+      @endif
     @endforeach
                               
 
