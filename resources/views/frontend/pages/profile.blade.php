@@ -311,7 +311,19 @@ $profile_zone=$profileData->participate_zone;
                                                                         Blood
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value="">
+                                                                        <!-- <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value=""> -->
+        <select style="height: 50px;" name="surveyer_blood" id="cars" class="userInput form-control border-info placeicon fas" >
+
+      <option value="">Select Your Blood</option>
+      <option {{ ($profile_gender == 'AB+')?'selected' :''}} value="AB+">AB+</option>
+      <option {{ ($profile_gender == 'AB-')?'selected' :''}} value="AB-">AB-</option>
+      <option {{ ($profile_gender == 'O+')?'selected' :''}} value="O+">O+</option>
+      <option {{ ($profile_gender == 'O-')?'selected' :''}} value="Male">O-</option>
+      <option {{ ($profile_gender == 'A+')?'selected' :''}} value="A+">A+</option>
+      <option {{ ($profile_gender == 'B+')?'selected' :''}} value="B+">B+</option>
+      <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
+      <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
+                                                                      </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
