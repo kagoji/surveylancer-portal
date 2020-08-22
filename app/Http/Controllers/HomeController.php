@@ -1560,7 +1560,7 @@ if (!empty($result_ParticipateInfo)) {
               $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
               return redirect('reward')->with('success', $successmessage);
 
-          }elseif(property_exists($result_giftClaim,'errors'))
+          }elseif(property_exists($result_giftClaim,'errors')){
     
               $errormessage = isset($result_giftClaim->errors->errorMessage)? $result_giftClaim->errors->errorMessage : '';
               return redirect('reward')->with('errormessage', $errormessage);
