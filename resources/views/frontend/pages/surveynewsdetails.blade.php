@@ -38,7 +38,7 @@ $ids=$id;
 <div class="container text-left ourFeatures secMarginBottom">
   <div class="row">
       <div class="col-sm-12">
-        <br>
+        <br> 
         <h2 style="">People's Vote</h2>
       </div>
   </div>
