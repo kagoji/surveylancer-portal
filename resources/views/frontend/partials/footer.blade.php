@@ -28,7 +28,7 @@
     <div class="row">
       <div class="col-lg-3 col-xs-12 about-company">
 
-        <h4 class="mt-lg-0 mt-sm-3">About</h4><br>
+        <h4 class="mt-lg-0 mt-sm-3">About </h4><br>
         <p style="text-align: justify;text-justify: inter-word;" class="pr-5 text-white-50">Survey Lancer is a survey and data science company that helps marketers to connect with their customers by letting them know about their customer's needs, wants and demands.</p>
         <!-- <p><a href="#"><i class="fa fa-facebook-square mr-1"></i></a><a href="#"><i class="fa fa-linkedin-square"></i></a></p> -->
       </div>

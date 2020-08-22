@@ -506,7 +506,7 @@
 
 
   .innerDiv .BestsecSubTitle {
-    color: #FFB925;
+    /* color: #FFB925; */
     margin-bottom: 0;
   }
 
@@ -2966,298 +2966,352 @@
     width: 350px;
     transition: all 0.5s;
     box-shadow: none;
-  } 
+  }
 
   .newsDetailsMainConten .WantToShareYourOpinion:hover {
     box-shadow: 0px 20px 50px 0px rgb(255 174 0 / 30%);
     transform: translateY(-2px);
   }
 
-    .newwssPageTop {}
+  .newwssPageTop {}
 
-    .newwssPageTop .secMarginBottom {
-      margin-bottom: 50px;
-    }
+  .newwssPageTop .secMarginBottom {
+    margin-bottom: 50px;
+  }
 
-    .newwssPageTop .secMarginBottom .nTopBody {
-      padding: 35px 20px 20px;
-    }
+  .newwssPageTop .secMarginBottom .nTopBody {
+    padding: 35px 20px 20px;
+  }
 
-    .newwssPageTop .secMarginBottom .nTopBody h5 {
-      text-transform: capitalize;
-    }
+  .newwssPageTop .secMarginBottom .nTopBody h5 {
+    text-transform: capitalize;
+  }
 
-    .newwssPageTop .secMarginBottom .nTopBody h1 {
-      color: #CE367F;
-      font-size: 30px;
-    }
+  .newwssPageTop .secMarginBottom .nTopBody h1 {
+    color: #CE367F;
+    font-size: 30px;
+  }
 
-    .todoSingleItem .pageTile {
+  .todoSingleItem .pageTile {
     font-size: 44px;
     text-align: center;
     margin-bottom: 30px;
     color: #CE367F;
-}
+  }
 
-    /*=============================================================================
+  .errorPageWrap {
+    background: #fff;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .errorPageWrap .mainBodyContent {}
+
+  .errorPageWrap .mainBodyContent .errorImg {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto 20px;
+  }
+
+  .errorPageWrap .mainBodyContent .errorImg img {}
+
+  .errorPageWrap .mainBodyContent p {
+    margin-bottom: 25px;
+  }
+
+  .errorPageWrap .mainBodyContent p a {
+    color: #999;
+    font-size: 20px;
+    text-decoration: none;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  .errorPageWrap .mainBodyContent p a.goBack {
+    width: 150px;
+    color: #fff;
+    font-size: 16px;
+    height: 54px;
+    line-height: 54px;
+    padding: 0;
+    border-radius: 27px;
+    background: #CE367F !important;
+    border: none !important;
+    transition: all 0.5s;
+    box-shadow: none !important;
+  }
+
+  .errorPageWrap .mainBodyContent p a.goBack:hover {
+    box-shadow: 0px 15px 50px 0px rgb(154 19 84 / 0.4) !important;
+  }
+
+  .alert a.close {
+    top: 50%;
+    transform: translateY(-50%);
+    right: 20px;
+}
+  /*=============================================================================
                                       custom end
   =============================================================================*/
 
 
-    @media (max-width: 1650px) {
-      .bannerTitle {
-        font-size: 36px;
-        line-height: 48px;
-      }
+  @media (max-width: 1650px) {
+    .bannerTitle {
+      font-size: 36px;
+      line-height: 48px;
+    }
+  }
+
+  @media (max-width: 1550px) {
+    .surveyMapWrap:before {
+      width: 70%;
     }
 
-    @media (max-width: 1550px) {
-      .surveyMapWrap:before {
-        width: 70%;
-      }
+    .overlayWrap:after {
+      bottom: calc(-50vh + 50px);
+    }
+  }
 
-      .overlayWrap:after {
-        bottom: calc(-50vh + 50px);
-      }
+  @media (max-width: 767px) {
+
+    .carousel-item .carousel-cap .btn {
+      width: 170px;
     }
 
-    @media (max-width: 767px) {
-
-      .carousel-item .carousel-cap .btn {
-        width: 170px;
-      }
-
-      .carousel-item .carousel-cap small {
-        color: #FFB925 !important;
-      }
-
-      .carousel-item {
-        min-height: 320px;
-        height: auto;
-      }
-
-      .regClientWrap .regBtnGlob {
-        font-size: 22px;
-      }
-
-      .regClientWrap .regBtnGlob.regclientBtn {
-        margin-bottom: 20px;
-      }
-
-      .regClientWrap .regBtnGlob.regclientBtn img {
-        max-width: 40px;
-      }
-
-      .regClientWrap .regBtnGlob.regfreeLanBtn img {
-        max-width: 35px;
-      }
-
-      .innerDiv {
-        padding: 10px 0 0;
-      }
-
-      .BestsecTitle {
-        font-size: 30px;
-        line-height: 36px;
-      }
-
-      .ourFeatures_2 h4 {
-        margin-bottom: 40px;
-      }
-
-      .SurVsecTitle {
-        font-size: 36px;
-        line-height: 50px;
-        margin-bottom: 30px;
-      }
-
-      .SurveyCategoryWrap {
-        padding: 40px 0 0;
-        margin-bottom: 100px;
-      }
-
-      .SurOPRA {
-        font-size: 18px;
-        line-height: 30px;
-        font-weight: 400;
-      }
-
-      .SurveyCategoryItemSlider {
-        padding: 0 20px;
-      }
-
-      .ourFeatures {
-        margin-bottom: 50px;
-      }
-
-      .ourFeatures .historyTabContent h1 {
-        font-size: 30px;
-        margin-bottom: 20px;
-      }
-
-      .ourFeatures .historyTabContent h5 {
-        font-size: 18px;
-        margin-bottom: 50px;
-        font-weight: 400;
-      }
-
-      .bannerWrap .bannerInner .bannerContent {
-        padding: 60px 0;
-      }
-
-      .bnMapImg {
-        margin-left: 0;
-        margin-bottom: 0;
-        margin-right: 0;
-      }
-
-      .surveyMapWrap:before {
-        width: 100%;
-        border-radius: 0;
-      }
-
-      .surveyMapWrap {
-        padding: 30px 0;
-        margin-bottom: 30px;
-      }
-
-      .mst,
-      .coll2Action .mst {
-        font-size: 26px;
-        line-height: 34px;
-        margin-bottom: 30px;
-      }
-
-      .secMarginBottom {
-        margin-bottom: 30px;
-      }
-
-      .call2ActionWrap {
-        margin-bottom: 30px;
-      }
-
-      .coll2Action {
-        margin-bottom: 50px;
-      }
-
-      .rorevMb {
-        flex-direction: column-reverse;
-      }
-
-      .clientLogo {
-        margin-bottom: 30px;
-      }
-
-      .questionAnswerStore .form-horizontal {
-        padding: 30px 0px;
-      }
-
-      .ourFeatures.questionAnswerStore {
-        margin-bottom: 0;
-      }
-
-      .questionAnswerBody {
-        height: 80vh;
-      }
-
-      .questionAnswerBody .overlayWrap {
-        display: none;
-      }
-
-      .questionAnswerStoreWrap {
-        padding: 50px 0;
-      }
-
-      .qutionBodyContent {
-        margin-bottom: 50px;
-      }
-
-      .bannerWrap .bannerInner {
-        height: 250px;
-        min-height: 250px;
-      }
-
-      .historyTabContent {
-        padding: 50px 0 0;
-      }
-
-      .historyInfoContent .sliderItem img {
-        margin-bottom: 10px;
-      }
-
-      .SurveyCategoryItemSlider .slick-arrow {
-        width: 35px;
-        height: 35px;
-      }
-
-      .SurveyCategoryItemSlider .slick-arrow:before {
-        font-size: 24px;
-      }
-
-      .SurveyCategoryItems {
-        margin-bottom: 0;
-      }
-
-      .catRow {
-        margin: 0 -15px;
-      }
-
-      .catItem {
-        padding: 0 15px;
-      }
-
-      .num1SurSite {
-        padding: 30px 20px;
-      }
-
-      .num1SurSite .comma {
-        top: -10px;
-        right: 10px;
-      }
-
-      .num1SurSite .comma img {
-        max-width: 60px;
-        width: 100%;
-      }
-
-      .num1SurSite h4 {
-        font-size: 30px;
-        line-height: 40px;
-      }
-
-      .ourMissionWrap .sliderItem {
-        margin-bottom: 30px;
-      }
-
-      .ourTeamWrap {
-        padding: 50px 0;
-        margin-bottom: 50px;
-      }
-
-      .picsaveBtn .btn {
-        margin-bottom: 0;
-      }
-
-      .picsaveBtn {
-        margin-bottom: 10px;
-      }
-
-      .profileBodyContent .userTabMainContent .historyTabContent {
-        padding: 0;
-      }
-
-      .rewardsContent {
-        margin-bottom: 100px;
-      }
-
-      .loginImg {
-        border-radius: 0;
-      }
-
-      .loginFormContent {
-        border-radius: 0;
-        padding: 50px 0;
-      }
-
+    .carousel-item .carousel-cap small {
+      color: #FFB925 !important;
     }
+
+    .carousel-item {
+      min-height: 320px;
+      height: auto;
+    }
+
+    .regClientWrap .regBtnGlob {
+      font-size: 22px;
+    }
+
+    .regClientWrap .regBtnGlob.regclientBtn {
+      margin-bottom: 20px;
+    }
+
+    .regClientWrap .regBtnGlob.regclientBtn img {
+      max-width: 40px;
+    }
+
+    .regClientWrap .regBtnGlob.regfreeLanBtn img {
+      max-width: 35px;
+    }
+
+    .innerDiv {
+      padding: 10px 0 0;
+    }
+
+    .BestsecTitle {
+      font-size: 30px;
+      line-height: 36px;
+    }
+
+    .ourFeatures_2 h4 {
+      margin-bottom: 40px;
+    }
+
+    .SurVsecTitle {
+      font-size: 36px;
+      line-height: 50px;
+      margin-bottom: 30px;
+    }
+
+    .SurveyCategoryWrap {
+      padding: 40px 0 0;
+      margin-bottom: 100px;
+    }
+
+    .SurOPRA {
+      font-size: 18px;
+      line-height: 30px;
+      font-weight: 400;
+    }
+
+    .SurveyCategoryItemSlider {
+      padding: 0 20px;
+    }
+
+    .ourFeatures {
+      margin-bottom: 50px;
+    }
+
+    .ourFeatures .historyTabContent h1 {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .ourFeatures .historyTabContent h5 {
+      font-size: 18px;
+      margin-bottom: 50px;
+      font-weight: 400;
+    }
+
+    .bannerWrap .bannerInner .bannerContent {
+      padding: 60px 0;
+    }
+
+    .bnMapImg {
+      margin-left: 0;
+      margin-bottom: 0;
+      margin-right: 0;
+    }
+
+    .surveyMapWrap:before {
+      width: 100%;
+      border-radius: 0;
+    }
+
+    .surveyMapWrap {
+      padding: 30px 0;
+      margin-bottom: 30px;
+    }
+
+    .mst,
+    .coll2Action .mst {
+      font-size: 26px;
+      line-height: 34px;
+      margin-bottom: 30px;
+    }
+
+    .secMarginBottom {
+      margin-bottom: 30px;
+    }
+
+    .call2ActionWrap {
+      margin-bottom: 30px;
+    }
+
+    .coll2Action {
+      margin-bottom: 50px;
+    }
+
+    .rorevMb {
+      flex-direction: column-reverse;
+    }
+
+    .clientLogo {
+      margin-bottom: 30px;
+    }
+
+    .questionAnswerStore .form-horizontal {
+      padding: 30px 0px;
+    }
+
+    .ourFeatures.questionAnswerStore {
+      margin-bottom: 0;
+    }
+
+    .questionAnswerBody {
+      height: 80vh;
+    }
+
+    .questionAnswerBody .overlayWrap {
+      display: none;
+    }
+
+    .questionAnswerStoreWrap {
+      padding: 50px 0;
+    }
+
+    .qutionBodyContent {
+      margin-bottom: 50px;
+    }
+
+    .bannerWrap .bannerInner {
+      height: 250px;
+      min-height: 250px;
+    }
+
+    .historyTabContent {
+      padding: 50px 0 0;
+    }
+
+    .historyInfoContent .sliderItem img {
+      margin-bottom: 10px;
+    }
+
+    .SurveyCategoryItemSlider .slick-arrow {
+      width: 35px;
+      height: 35px;
+    }
+
+    .SurveyCategoryItemSlider .slick-arrow:before {
+      font-size: 24px;
+    }
+
+    .SurveyCategoryItems {
+      margin-bottom: 0;
+    }
+
+    .catRow {
+      margin: 0 -15px;
+    }
+
+    .catItem {
+      padding: 0 15px;
+    }
+
+    .num1SurSite {
+      padding: 30px 20px;
+    }
+
+    .num1SurSite .comma {
+      top: -10px;
+      right: 10px;
+    }
+
+    .num1SurSite .comma img {
+      max-width: 60px;
+      width: 100%;
+    }
+
+    .num1SurSite h4 {
+      font-size: 30px;
+      line-height: 40px;
+    }
+
+    .ourMissionWrap .sliderItem {
+      margin-bottom: 30px;
+    }
+
+    .ourTeamWrap {
+      padding: 50px 0;
+      margin-bottom: 50px;
+    }
+
+    .picsaveBtn .btn {
+      margin-bottom: 0;
+    }
+
+    .picsaveBtn {
+      margin-bottom: 10px;
+    }
+
+    .profileBodyContent .userTabMainContent .historyTabContent {
+      padding: 0;
+    }
+
+    .rewardsContent {
+      margin-bottom: 100px;
+    }
+
+    .loginImg {
+      border-radius: 0;
+    }
+
+    .loginFormContent {
+      border-radius: 0;
+      padding: 50px 0;
+    }
+
+  }
 </style>
