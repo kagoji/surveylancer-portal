@@ -1566,7 +1566,17 @@ if (!empty($result_ParticipateInfo)) {
                 curl_close($curl);
 
               $result_giftClaim = json_decode($response_gift);
-//dd($result_giftClaim);
+
+              if(property_exists($result_giftClaim,'success')){
+
+                  $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
+                  return redirect('reward')->with('success', $successmessage);
+
+              }elseif(property_exists($result_giftClaim,'errors'))
+        
+                  $errormessage = isset($result_giftClaim->errors->errorMessage)? $result_giftClaim->errors->errorMessage : '';
+                  return redirect('reward')->with('errormessage', $errormessage);
+              }
 
         return redirect("reward");
       }

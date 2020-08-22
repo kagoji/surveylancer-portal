@@ -292,13 +292,15 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                     // Session::put('user_mobile',$signUpData->surveyer_mobile);
                     // Session::put('email',$signUpData->surveyer_email);
                   Session::flash('success_msg','Invalid Sign Up');
-                  return redirect('surveyer_login')->with('success', 'Successfully Signup. Please login to continue');
+                  $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
+                  return redirect('surveyer_login')->with('success', $successmessage);
               }
 
               if(property_exists($response_signup,'errors')){
         
                   Session::flash('conf_msg','Invalid Sign Up');
-                  return redirect('surveyer_signUp');
+                  $errormessage = isset($response_signup->errors->errorMessage)? $response_signup->errors->errorMessage : 'Something wrong';
+                  return redirect('surveyer_signUp')->with('errormessage', $errormessage);
               }
           }
         
