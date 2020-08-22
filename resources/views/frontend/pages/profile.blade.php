@@ -128,7 +128,7 @@ $profile_zone=$profileData->participate_zone;
                                 <img src="{{ $profile_image }}" alt="img">
                                 @endif
                                 @if(!$profile_image)
-                                <img src="{{asset('frontend/image/plain-white-background.jpg')}}" alt="img">
+                                <img src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
                                 @endif
                                 <label for="uploadImg" class="uploadImg">
                                     <i id="file" class="fa fa-camera"></i>
@@ -148,8 +148,8 @@ $profile_zone=$profileData->participate_zone;
 
                                         fileInput.change(function() {
                                             $this = $(this);
-                                            var last = this.split("/").pop();
-                                            $('#hide').text($last.val());
+                                            // var last = this.split("/").pop();
+                                            $('#hide').text($this.val());
                                         })
 
                                         $('#file').click(function() {
@@ -293,14 +293,14 @@ $profile_zone=$profileData->participate_zone;
                                                                         Gender
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}"> -->
-                    <select style="height: 50px;" name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon fas" >
-                      <option value="{{ $profile_gender }}">{{ $profile_gender }}</option>
-                      <option value="">Select Your Gender</option>
-                      <option value="Male">Male</option>
-                      <option value="Female">Female</option>
-                      <option value="Others">Others</option>
-                    </select>
+                                                                        <select style="height: 50px;" name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon fas" >
+
+                                                                          <option value="">Select Your Gender</option>
+                                                                          <option {{ ($profile_gender == 'Male')?'selected' :''}} value="Male">Male</option>
+                                                                          <option {{ ($profile_gender == 'Female')?'selected' :''}} value="Female">Female</option>
+                                                                          <option {{ ($profile_gender == 'Others')?'selected' :''}} value="Others">Others</option>
+
+                                                                        </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -331,16 +331,14 @@ $profile_zone=$profileData->participate_zone;
                                                                         Age
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}"> -->
-                    <select style="height: 50px;" name="surveyer_age" id="cars" class="userInput form-control border-info placeicon fas" >
-                      <option value="{{ $profile_age }}">{{ $profile_age }}</option>
-                      <option value="">&nbsp;Please Select a Type</option>
-                      <option value="0-18">0-18</option>
-                      <option value="19-25">19-25</option>
-                      <option value="26-35">26-35</option>
-                      <option value="36-50">36-50</option>
-                      <option value="50-100">50-100</option>
-                    </select>
+                                                                        <select style="height: 50px;" name="surveyer_age" id="cars" class="userInput form-control border-info placeicon fas" >
+                                                                          <option value="">&nbsp;Please Select a Type</option>
+                                                                          <option {{ ($profile_age == '0-18')?'selected' :''}} value="0-18">0-18</option>
+                                                                          <option {{ ($profile_age == '19-25')?'selected' :''}} value="19-25">19-25</option>
+                                                                          <option {{ ($profile_age == '26-35')?'selected' :''}} value="26-35">26-35</option>
+                                                                          <option {{ ($profile_age == '36-50')?'selected' :''}} value="36-50">36-50</option>
+                                                                          <option {{ ($profile_age == '50-100')?'selected' :''}} value="50-100">50-100</option>
+                                                                        </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -350,17 +348,18 @@ $profile_zone=$profileData->participate_zone;
                                                                         Religion
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}"> -->
-                <select style="height: 50px;" name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon fas" >
+                                                                        <select style="height: 50px;" name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon fas" >
 
-                      <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="{{ $profile_religion }}">{{ ucfirst($profile_religion) }}</option>
-                      <option value="">&nbsp;Please Select Your Religion</option>
-                      <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="islam">Islam</option>
-                      <option {{(old('participate_religion')== "christianity") ? "selected" :''}} value="christianity">Christianity</option>
-                      <option {{(old('participate_religion')== "hinduism") ? "selected" :''}} value="hinduism">Hinduism</option>
-                      <option {{(old('participate_religion')== "buddhism") ? "selected" :''}} value="buddhism">Buddhism</option>
+                                                                            <option value="">&nbsp;Please Select Your Religion</option>
 
-                </select>
+                                                                            <option {{ ($profile_religion == 'islam')?'selected' :''}} value="islam">Islam</option>
+
+                                                                            <option {{ ($profile_religion == 'christianity')?'selected' :''}} value="christianity">Christianity</option>
+
+                                                                            <option {{ ($profile_religion == 'Hinduism')?'selected' :''}} value="Hinduism">Hinduism</option>
+                                                                            <option {{ ($profile_religion == 'buddhism')?'selected' :''}} value="buddhism">Buddhism</option>
+
+                                                                        </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -371,17 +370,18 @@ $profile_zone=$profileData->participate_zone;
                                                                         Job
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}"> -->
 
-                    <select style="height: 50px;" name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon fas" >
-                      <option value="{{ $profile_occupation }}">{{ ucfirst($profile_occupation) }}</option>
-                      <option value="">&nbsp;Please Select Your Occupation</option>
-                      <option value="student">Student</option>
-                      <option value="teacher">Teacher</option>
-                      <option value="business">Business</option>
-                      <option value="govt-service">Govt. Service</option>
-                      <option value="private-service">Private Service</option>
-                    </select>
+                                                                        <select style="height: 50px;" name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon fas" >
+                                                                          <option value="{{ $profile_occupation }}">{{ ucfirst($profile_occupation) }}</option>
+                                                                          <option value="">&nbsp;Please Select Your Occupation</option>
+
+                                                                          <option {{ ($profile_occupation == 'student')?'selected' :''}} value="student">Student</option>
+                                                                          <option {{ ($profile_occupation == 'teacher')?'selected' :''}} value="teacher">Teacher</option>
+                                                                          <option {{ ($profile_occupation == 'business')?'selected' :''}} value="business">Business</option>
+                                                                          <option {{ ($profile_occupation == 'govt-service')?'selected' :''}} value="govt-service">Govt-service</option>
+                                                                          <option {{ ($profile_occupation == 'private-service')?'selected' :''}} value="private-service">Private-service</option>
+
+                                                                        </select>
 
 
                                                                     </div>
@@ -450,6 +450,9 @@ $profile_zone=$profileData->participate_zone;
                                                                     </div>
                                                                     <div class="userInputField">
                                                                         <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}">
+
+                                                                        <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"> {{$profile_address }}</textarea>
+
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -542,7 +545,8 @@ $profile_zone=$profileData->participate_zone;
                                                                         Family details
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="">
+                                                                        <!-- <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value=""> -->
+                                                                        <textarea  class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value=""  rows="3"></textarea>
                                                                     </div>
                                                                 </div>
                                                             </div>

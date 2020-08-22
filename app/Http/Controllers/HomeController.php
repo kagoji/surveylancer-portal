@@ -202,7 +202,12 @@ private function getToken(){
         //dd($camp_id,$is_disclose);
 
         $camp_id=base64_decode($id);
-        $camp_id= (explode("_",$camp_id)[1]);
+        $camp_id=  isset( (explode("_",$camp_id)[1]) );
+        
+        if(!$camp_id){
+        //dd(12);
+        return redirect()->route('home');
+        }
         //dd($camp_id);
 
          $tokenValues = $this->getToken();
@@ -307,12 +312,21 @@ $participate_mbl=$mbl;
 
         //dd($camp_id,$is_disclose);
 
+        if ($is_disclose!=1 && $is_disclose!=0) {
+          $is_disclose=0;
+        }
+
         $camp_id=base64_decode($camp_id);
-        $camp_id= (explode("_",$camp_id)[1]);
+        $camp_id= isset( (explode("_",$camp_id)[1]) );
+        
+        if(!$camp_id){
+        //dd(12);
+        return redirect()->route('home');
+        }
+
         //dd($camp_id);
 
          $tokenValues = $this->getToken();
-
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
@@ -1362,32 +1376,9 @@ if ($user_role=='participate' || $user_role=='requester') {
               ]
             ]);
 
-
-            $curl = curl_init();
-
-              curl_setopt_array($curl, array(
-                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateGiftHistory",
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => "",
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => "POST",
-                CURLOPT_POSTFIELDS =>$data_gift_histry,
-                CURLOPT_HTTPHEADER => array(
-                  "Content-Type: application/json",
-                  "Authorization: Bearer ".$token_datas
-                  ),
-                ));
-                
-
-            $response_gift_histry = curl_exec($curl);
-
-            curl_close($curl);
+          $data_response_gift_histry= CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_gift_histry, $token_datas);
 
             
-            $data_response_gift_histry = json_decode($response_gift_histry);
 
             if(property_exists($data_response_gift_histry,'errors')){
               $data_gift_history=null;
