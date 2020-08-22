@@ -370,8 +370,15 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                 //   return redirect('surveyer_login')->with('success', 'Successfully Signup. Please login to continue');
 
                 if(property_exists($response_participate_signup,'success')){
+
                   $successmessage = isset($response_participate_signup->success->successMessage)? $response_participate_signup->success->successMessage : 'Successfully Signup. Please login to continue';
                   return redirect('surveyer_login')->with('success', $successmessage);
+
+                }elseif(property_exists($response_participate_signup,'errors')){
+        
+                  $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
+                  return redirect('surveyer_signUp')->with('errormessage', $errormessage);
+                  
                 }
 
               }
@@ -430,8 +437,15 @@ for ($i=0; $i <count($sessionData) ; $i++) {
 
              // dd($response_passwordChange);
 
-
               if(property_exists($response_passwordChange,'success')){
+                $successmessage = isset($response_passwordChange->success->successMessage)? $response_passwordChange->success->successMessage : '';
+                return redirect('forgotpassword')->with('success', $successmessage);
+              }elseif(property_exists($result_giftClaim,'errors')){
+                  $errormessage = isset($response_passwordChange->errors->errorMessage)? $response_passwordChange->errors->errorMessage : '';
+                  return redirect('forgotpassword')->with('errormessage', $errormessage);
+              }
+
+              /*if(property_exists($response_passwordChange,'success')){
                 
                   Session::flash('conf_msg_success','Password change successfully.');
                   return redirect('forgotpassword');
@@ -441,7 +455,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
         
                   Session::flash('conf_msg','Invalid Mobile Number.');
                   return redirect('forgotpassword');
-              }
+              }*/
       
 
 
