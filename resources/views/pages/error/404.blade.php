@@ -25,7 +25,7 @@
         <p style="color: white;font-size: 25px"><b>Sorry, something went wrong.</b></p>
     </div>
     <div class="row m-0 p-0">
-        <p style="color: white;font-size: 16px">The link you followed may be broken, or the page may have been removed.</p>
+        <!-- <p style="color: white;font-size: 16px">The link you followed may be broken, or the page may have been removed.</p> -->
     </div>
     <div class="row m-0 p-0" style="color: white; align-content: center;">
         <a href="{{url('/')}}" style="text-decoration: none;background: white;border-radius: 5px; text-align: center;"><button type="button" class="btn btn-outline-danger">Surveylancer Home</button></a>
