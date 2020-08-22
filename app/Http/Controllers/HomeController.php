@@ -557,6 +557,7 @@ if ($user_role=='participate' || $user_role=='requester') {
 
 
         $data['headerActive']='profileActive';
+
        // dd($data);
         return view('frontend.pages.profile', $data);
 
@@ -1224,7 +1225,10 @@ if (!empty($result_ParticipateInfo)) {
      * Profile Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
+
+
     public function profile_index()
+    #Testing---function
     {
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.profile' , $data);
@@ -1403,6 +1407,8 @@ if (!empty($result_ParticipateInfo)) {
 
         // return view('frontend.pages.reward' , compact('data_result_gift','data_Level','data_Tele','data_gift_history','data'));
     }
+
+
     /**
      * SurveyDetails_ Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
@@ -1525,9 +1531,9 @@ if (!empty($result_ParticipateInfo)) {
 
     public function giftClaim($mbl,$gift_id,$typ){
       
-//dd(12);
+        //dd(12);
+        
          $tokenValues = $this->getToken();
-
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
@@ -1542,43 +1548,26 @@ if (!empty($result_ParticipateInfo)) {
               "earn_paid_description" => 'hello'
            )));
 
-//dd($data_q);
-                $curl = curl_init();
 
-                curl_setopt_array($curl, array(
-                  CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getParticipateGiftClaim",
-                  CURLOPT_RETURNTRANSFER => true,
-                  CURLOPT_ENCODING => "",
-                  CURLOPT_MAXREDIRS => 10,
-                  CURLOPT_TIMEOUT => 0,
-                  CURLOPT_FOLLOWLOCATION => true,
-                  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                  CURLOPT_CUSTOMREQUEST => "POST",
-                CURLOPT_POSTFIELDS =>$data_q,
-                CURLOPT_HTTPHEADER => array(
-                  "Content-Type: application/json",
-                  "Authorization: Bearer ".$token_datas
-                  ),
-                ));
+          $result_giftClaim= CurlApiSystem::getRequestApi('getParticipateGiftClaim', $data_q, $token_datas);
+          //$data['toDoHistory_all_content']=isset($toDoHistory->all_content)? $toDoHistory->all_content :'';
 
-                $response_gift = curl_exec($curl);
 
-                curl_close($curl);
+          $result_giftClaim = json_decode($response_gift);
 
-              $result_giftClaim = json_decode($response_gift);
+          if(property_exists($result_giftClaim,'success')){
 
-              if(property_exists($result_giftClaim,'success')){
+              $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
+              return redirect('reward')->with('success', $successmessage);
 
-                  $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
-                  return redirect('reward')->with('success', $successmessage);
+          }elseif(property_exists($result_giftClaim,'errors'))
+    
+              $errormessage = isset($result_giftClaim->errors->errorMessage)? $result_giftClaim->errors->errorMessage : '';
+              return redirect('reward')->with('errormessage', $errormessage);
+          }
 
-              }elseif(property_exists($result_giftClaim,'errors'))
-        
-                  $errormessage = isset($result_giftClaim->errors->errorMessage)? $result_giftClaim->errors->errorMessage : '';
-                  return redirect('reward')->with('errormessage', $errormessage);
-              }
 
-        return redirect("reward");
+        // return redirect("reward")->with('success', 'Successfully purchase');;
       }
 
 
