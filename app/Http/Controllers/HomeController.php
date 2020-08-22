@@ -1553,7 +1553,7 @@ if (!empty($result_ParticipateInfo)) {
           //$data['toDoHistory_all_content']=isset($toDoHistory->all_content)? $toDoHistory->all_content :'';
 
 
-          $result_giftClaim = json_decode($response_gift);
+          // $result_giftClaim = json_decode($response_gift);
 
           if(property_exists($result_giftClaim,'success')){
 
