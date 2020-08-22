@@ -2966,7 +2966,7 @@
     width: 350px;
     transition: all 0.5s;
     box-shadow: none;
-  }
+  } 
 
   .newsDetailsMainConten .WantToShareYourOpinion:hover {
     box-shadow: 0px 20px 50px 0px rgb(255 174 0 / 30%);
