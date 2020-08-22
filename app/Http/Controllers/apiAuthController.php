@@ -291,15 +291,21 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                     // Session::put('name',$signUpData->surveyer_name);
                     // Session::put('user_mobile',$signUpData->surveyer_mobile);
                     // Session::put('email',$signUpData->surveyer_email);
-                  Session::flash('success_msg','Invalid Sign Up');
+                  // Session::flash('success_msg','Invalid Sign Up');
+                  // $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
+                  // return redirect('surveyer_login')->with('success', $successmessage);
+                  
+                if(property_exists($response_signup,'success')){
                   $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
                   return redirect('surveyer_login')->with('success', $successmessage);
+                }
+
               }
 
               if(property_exists($response_signup,'errors')){
         
-                  Session::flash('conf_msg','Invalid Sign Up');
-                  $errormessage = isset($response_signup->errors->errorMessage)? $response_signup->errors->errorMessage : 'Something wrong';
+                  // Session::flash('conf_msg','Invalid Sign Up');
+                  $errormessage = isset($response_signup->errors->errorMessage)? $response_signup->errors->errorMessage : 'Invalid Sign Up';
                   return redirect('surveyer_signUp')->with('errormessage', $errormessage);
               }
           }
@@ -360,16 +366,21 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                 //     Session::put('name',$signUpData->participate_name);
                 //     Session::put('user_mobile',$signUpData->participate_mobile);
                 //     Session::put('email',$signUpData->participate_email);
-                Session::flash('success_msg','Sign up successful');
-                  return redirect('surveyer_login')->with('success', 'Successfully Signup. Please login to continue');
+                // Session::flash('success_msg','Sign up successful');
+                //   return redirect('surveyer_login')->with('success', 'Successfully Signup. Please login to continue');
+
+                if(property_exists($response_participate_signup,'success')){
+                  $successmessage = isset($response_participate_signup->success->successMessage)? $response_participate_signup->success->successMessage : 'Successfully Signup. Please login to continue';
+                  return redirect('surveyer_login')->with('success', $successmessage);
+                }
+
               }
 
               if(property_exists($response_participate_signup,'errors')){
         
-                  Session::flash('conf_msg','Invalid Sign Up');
-                  return redirect('surveyer_signUp');
+                  $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
+                  return redirect('surveyer_signUp')->with('errormessage', $errormessage);
               }
-
           }
 
       }

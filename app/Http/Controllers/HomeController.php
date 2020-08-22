@@ -1552,9 +1552,6 @@ if (!empty($result_ParticipateInfo)) {
           $result_giftClaim= CurlApiSystem::getRequestApi('getParticipateGiftClaim', $data_q, $token_datas);
           //$data['toDoHistory_all_content']=isset($toDoHistory->all_content)? $toDoHistory->all_content :'';
 
-
-          // $result_giftClaim = json_decode($response_gift);
-
           if(property_exists($result_giftClaim,'success')){
 
               $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
@@ -1566,8 +1563,6 @@ if (!empty($result_ParticipateInfo)) {
               return redirect('reward')->with('errormessage', $errormessage);
           }
 
-
-        // return redirect("reward")->with('success', 'Successfully purchase');;
       }
 
 
