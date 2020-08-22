@@ -33,8 +33,7 @@
         </div>
         <div style="text-align: center;" class="todoSingleItem">
           <p class="todoPara">&nbsp;</p>
-          <p class="todoPara">&nbsp;</p>
-          <h3 class="todoTitle">Benefits of Online Earnings</h3>
+          <h1 class="pageTile">Benefits of Online Earnings</h1>
           <p class="todoPara">&nbsp;</p>
         </div>
         <div class="todoSingleItem">

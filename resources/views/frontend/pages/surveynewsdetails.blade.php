@@ -9,35 +9,33 @@ $ids=$id;
 @foreach($result_news as $newses)
 
 @if($newses->id==$ids)
-<div style="margin-top: -50px;position: relative;border-radius: 8px;" class="container text-left ourFeatures secMarginBottom bg-white">
-  <div class="row">
-      <div class="col-sm-8">
-        <br>
-        <h5 style="margin-left: 20px;">{{$newses->news_type}}</h5>
-        <h1 style="color: #CE367F;margin-left: 20px;">{{$newses->news_title}}</h1>
-        <br><br>
-      </div>
-      <div class="col-sm-4">
-        <div class="text-right">
-          <br><br>
-          <!-- <h4><span>Survey Points&nbsp;&nbsp;</span> <span style="color: #CE367F;" class="float-right surveydetails_coin"> 400&nbsp;&nbsp;</span> </h4> -->
+
+<div class="newwssPageTop">
+
+  <div style="margin-top: -50px;position: relative;border-radius: 8px;" class="container text-left ourFeatures secMarginBottom bg-white">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="nTopBody">
+        <h5>{{$newses->news_type}}</h5>
+        <h1>{{$newses->news_title}}</h1>
         </div>
       </div>
+    </div>
   </div>
 </div>
 
 
 
-<div style="margin-top: -60px;" class="container text-right">
+<!-- <div style="margin-top: -60px;" class="container text-right">
   <div class="row">
       <div class="col-sm-12">
       <i style="color: #666666" class="fa fa-calendar" aria-hidden="true"></i>&nbsp;News Date: {{$newses->news_date}}</i>
       </div>
   </div>
-</div>
+</div> -->
 
 <!-- <br>
-<div style="" class="container text-left ourFeatures secMarginBottom">
+<div class="container text-left ourFeatures secMarginBottom">
   <div class="row">
       <div class="col-sm-12">
         <br>
@@ -73,23 +71,24 @@ $ids=$id;
   </div>
 </div> -->
 
-<br>
-<div style="" class="container text-left ourFeatures secMarginBottom">
-  <div class="row">
+<div class="newsDetailsMainConten">
+
+  <div class="container text-left ourFeatures secMarginBottom">
+    <div class="row">
       <div class="col-sm-12">
+        <h4 class="newsDetailsTitle">About The Survey <span class="float-right newsDate"><i class="fas fa-calendar-alt"></i> News Date: {{$newses->news_date}}</span> </h4>
+        <p class="newsDetailsPara">{{$newses->news_details}}</p>
         <br>
-        <h4 style="">About The Survey</h4>
-        <p style="color: #666666;">{{$newses->news_details}}</p>
-        <br>
-        
+
       </div>
       <div class="col-sm-12 text-center">
         <br>
-        <a href="{{route('survey')}}" style="background-color: #ffae00; border:2px solid #FFB925;color: #000000;padding: 20px;width: 300px;" type="button" class="btn btn-lg">Want&nbsp;To&nbsp;Share&nbsp;Your&nbsp;Opinion!</a>
+        <a href="{{route('survey')}}"  class="btn btn-lg WantToShareYourOpinion">Want To Share Your Opinion!</a>
         <br>
       </div>
-      
+    </div>
   </div>
+
 </div>
 
 <br>
@@ -129,7 +128,7 @@ for($i=0;$i<4;$i++){
   <div class="SurveyResultSliderWrap">
     <div class="SurveyResultSlider row">
 
-    @foreach($result_news as $data)
+      @foreach($result_news as $data)
       @if($data->id != $ids)
       <div class="col-12">
         <a style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
@@ -140,14 +139,14 @@ for($i=0;$i<4;$i++){
             <div class="sliderText" style="padding: 0 0px;">
               <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
               <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{$data->news_title}}</b></h2>
-              <p style="margin-top: -3px;">{{str_limit($data->news_details, 80)}}</p>
+              <p style="margin-top: -3px;">{{$data->news_details}}</p>
             </div>
           </div>
         </a>
       </div>
       @endif
-    @endforeach
-                              
+      @endforeach
+
 
     </div>
   </div>
