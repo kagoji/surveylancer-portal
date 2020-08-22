@@ -38,21 +38,6 @@ $profile_zone=$profileData->participate_zone;
 }
 
 
-if($profile_image) $point1=7;else{$point1=0;}
-if($profile_name) $point2=10;else{$point2=0;}
-if($profile_mobile) $point3=10;else{$point3=0;}
-if($profile_gender) $point4=7;else{$point4=0;}
-if($profile_age) $point5=7;else{$point5=0;}
-if($profile_religion) $point6=7;else{$point6=0;}
-if($profile_occupation) $point7=7;else{$point7=0;}
-if($profile_email) $point8=10;else{$point8=0;}
-if($profile_district) $point9=7;else{$point9=0;}
-if($profile_nid) $point10=7;else{$point10=0;}
-if($profile_post_code) $point11=7;else{$point11=0;}
-if($profile_address) $point12=7;else{$point12=0;}
-if($profile_zone) $point13=7;else{$point13=0;}
-
-$totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$point9+$point10+$point11+$point12+$point13;
 @endphp
 
 
@@ -193,9 +178,9 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                     <p class="phone">{{ $profile_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                         <div class="progress">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: @php echo $totalPoint @endphp%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                            <div class="progress-bar bg-info" role="progressbar" style="width: {{$profile_complete_percent}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
-                        <p class="proComplete">Profile Complete @php echo $totalPoint @endphp %</p>
+                        <p class="proComplete">Profile Complete {{$profile_complete_percent}} %</p>
                         <div class="userInfoTab">
                             <ul class="nav nav-pills" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
@@ -298,7 +283,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                     </div>
                                                                     <!-- aita nicher class form-control userInput -->
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ $profile_name }}">
+                                                                        <input class="userInput" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst($profile_name) }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -311,7 +296,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         <!-- <input class="userInput" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}"> -->
                     <select style="height: 50px;" name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon fas" >
                       <option value="{{ $profile_gender }}">{{ $profile_gender }}</option>
-                      <option value="0">Select Your Gender</option>
+                      <option value="">Select Your Gender</option>
                       <option value="Male">Male</option>
                       <option value="Female">Female</option>
                       <option value="Others">Others</option>
@@ -326,17 +311,17 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Blood
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value="AB+">
+                                                                        <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                             <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
-                                                                        Nation
+                                                                        District
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_nation" type="text" class="form-control border-info placeicon fas" value="Bangladesh">
+                                                                        <input class="userInput" name="surveyer_nation" type="text" class="form-control border-info placeicon fas" value="{{$profile_district}}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -368,7 +353,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         <!-- <input class="userInput" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}"> -->
                 <select style="height: 50px;" name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon fas" >
 
-                      <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="{{ $profile_religion }}">{{ $profile_religion }}</option>
+                      <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="{{ $profile_religion }}">{{ ucfirst($profile_religion) }}</option>
                       <option value="">&nbsp;Please Select Your Religion</option>
                       <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="islam">Islam</option>
                       <option {{(old('participate_religion')== "christianity") ? "selected" :''}} value="christianity">Christianity</option>
@@ -389,7 +374,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         <!-- <input class="userInput" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}"> -->
 
                     <select style="height: 50px;" name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon fas" >
-                      <option value="{{ $profile_occupation }}">{{ $profile_occupation }}</option>
+                      <option value="{{ $profile_occupation }}">{{ ucfirst($profile_occupation) }}</option>
                       <option value="">&nbsp;Please Select Your Occupation</option>
                       <option value="student">Student</option>
                       <option value="teacher">Teacher</option>
@@ -488,7 +473,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         School
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="Dhanmondi School">
+                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -498,7 +483,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         College
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="Dhanmondi College">
+                                                                        <input class="userInput" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -508,7 +493,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         University
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="Dhaka University">
+                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -522,7 +507,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Company Name
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="Survey Lancer">
+                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="">
 
                                                                     </div>
                                                                 </div>
@@ -533,7 +518,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Designation
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="Surveyer">
+                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -547,7 +532,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Family Member
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="5">
+                                                                        <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -557,7 +542,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Family details
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="none">
+                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>

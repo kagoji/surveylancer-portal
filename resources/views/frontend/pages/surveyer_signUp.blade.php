@@ -110,7 +110,7 @@
                 <div class="inputField">
                   <label class="inputTitle">Name</label>
 
-                  <input name="surveyer_name" type="text" placeholder="&#xf2bd;" class="form-control border-info placeicon fas" >
+                  <input name="surveyer_name" type="text" placeholder="&#xf2bd;" class="form-control border-info placeicon fas" required>
                 </div>
               </div>
             </div>
@@ -267,7 +267,7 @@
                     <label class="inputTitle">Gender</label>
 
                     <select name="surveyer_gender" id="cars" class="form-control border-info fas" >
-                      <option value="0">Select Your Gender</option>
+                      <option value="">Select Your Gender</option>
                       <option value="Male">Male</option>
                       <option value="Female">Female</option>
                       <option value="Others">Others</option>
@@ -335,7 +335,7 @@
                   <label class="inputTitle">Password</label>
                   <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" > -->
 
-                  <input id="myInput" type="password" class="form-control" name="password" >
+                  <input required id="myInput" type="password" class="form-control" name="password" >
                   <span style="color: #ffffff;margin-right: 15px;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
                 </div>
               </div>

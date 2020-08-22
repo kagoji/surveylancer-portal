@@ -46,7 +46,7 @@
               @endif
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-              <li class="nav-item"> <a href="{{route('surveyer_login')}}" class="nav-lin">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
+              <!-- <li class="nav-item"> <a href="{{route('surveyer_login')}}" class="nav-lin">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li> -->
               <!-- <span class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}"></span> -->
               @endif
 
