@@ -124,9 +124,20 @@
             </div>
 
                   @php
-                    $mobile=str_replace("+88","","$mobile");
-                    $mobile=base64_decode($mobile);
-                    $mobile=substr($mobile, -11);
+                        $mobile=str_replace("+88","","$mobile");
+                        $mobile=base64_decode($mobile);
+                        
+                        $str_count=strlen($mobile);
+
+                    if($str_count==14){
+
+                          $mobile=substr($mobile, -11);
+
+                    }else{
+
+                          header("Location: http://surveylancer.com/");
+                          exit();
+                    }
                   @endphp
 
             <div class="form-group row justify-content-center px-3 loginForm">
