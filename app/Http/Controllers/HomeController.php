@@ -1196,6 +1196,16 @@ if ($user_role=='participate' || $user_role=='requester') {
         //  dd($data);
         return view('frontend.pages.todo', $data);
     }
+
+        public function index_404(Request $request)
+    {
+
+
+        $data['headerActive']='todoActive';
+        $data['page_title'] = $this->page_title;
+        //  dd($data);
+        return view('frontend.pages.404', $data);
+    }
     /**
      * News Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
