@@ -1137,10 +1137,8 @@ if ($user_role=='participate' || $user_role=='requester') {
             $result_ParticipateInfo=isset($data_getCamp_->campaign_participate_info)? $data_getCamp_->campaign_participate_info :'';
             $data['result_ParticipateInfo'] = $result_ParticipateInfo;
 
-// if ($result_ParticipateInfo!="There are no participate campaign info") {
-if (!empty($result_ParticipateInfo)) {
-  # code...
 
+ if ($result_ParticipateInfo!="There are no participate campaign info") {
           $is_visited=[]; 
             foreach ($result_ParticipateInfo as $key) {
                 array_push( $is_visited, $key->campaign_id);
@@ -1552,22 +1550,14 @@ if (!empty($result_ParticipateInfo)) {
           $result_giftClaim= CurlApiSystem::getRequestApi('getParticipateGiftClaim', $data_q, $token_datas);
           //$data['toDoHistory_all_content']=isset($toDoHistory->all_content)? $toDoHistory->all_content :'';
 
-
-          // $result_giftClaim = json_decode($response_gift);
-
           if(property_exists($result_giftClaim,'success')){
-
-              $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
-              return redirect('reward')->with('success', $successmessage);
-
+            $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
+            return redirect('reward')->with('success', $successmessage);
           }elseif(property_exists($result_giftClaim,'errors')){
-    
               $errormessage = isset($result_giftClaim->errors->errorMessage)? $result_giftClaim->errors->errorMessage : '';
               return redirect('reward')->with('errormessage', $errormessage);
           }
 
-
-        // return redirect("reward")->with('success', 'Successfully purchase');;
       }
 
 
