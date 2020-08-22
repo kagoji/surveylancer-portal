@@ -11,6 +11,10 @@
     }
 </style>
 
+
+<div class="rewardsContent">
+    <div class="container">
+
         <div class="row">
             <div class="col-12">
                 @if($errors->count() > 0 )
@@ -49,8 +53,6 @@
             </div>
         </div>
 
-<div class="rewardsContent">
-    <div class="container">
         <div class="row">
             <div class="col-lg-4 col-md-12 col-sm-12 col-12">
                 <div class="rewardsInfo">
