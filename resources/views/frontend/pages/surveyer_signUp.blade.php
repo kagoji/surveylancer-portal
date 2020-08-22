@@ -294,7 +294,8 @@
                   <div class="inputField">
                     <label class="inputTitle">Address</label>
 
-                    <input name="surveyer_address" type="text" class="form-control border-info placeicon fas" >
+                    <!-- <input name="surveyer_address" type="text" class="form-control border-info placeicon fas" > -->
+                    <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"></textarea>
                   </div>
                 </div>
               </div>
@@ -362,16 +363,15 @@
                 </div>
               </div>
 
-              <div class="form-group row justify-content-center px-3 loginForm">
+              <!-- <div class="form-group row justify-content-center px-3 loginForm">
                 <div class="col-11 px-0">
-                  <!-- value="123456" -->
                   <div class="inputField">
                     <label class="inputTitle">Zone</label>
 
                     <input name="surveyer_zone" type="text" class="form-control border-info placeicon fas" >
                   </div>
                 </div>
-              </div>
+              </div> -->
 
               <!-- Password Input -->
             </div>

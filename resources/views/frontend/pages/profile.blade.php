@@ -446,7 +446,79 @@ $profile_zone=$profileData->participate_zone;
                                                                         District
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_district" type="text" class="form-control border-info placeicon fas" value="{{ $profile_district }}">
+            <!-- <input class="userInput" name="surveyer_district" type="text" class="form-control border-info placeicon fas" value="{{ $profile_district }}"> -->
+
+
+                                                                        <select name="surveyer_district" id="cars" class="form-control border-info fas" >
+                                                                            <option value="">Select District</option>
+                                                                            <option {{ ($profile_occupation == 'Bagerhat')?'selected' :''}} value="Bagerhat">Bagerhat</option>
+                                                                            <option {{ ($profile_occupation == 'Barguna')?'selected' :''}} value="Barguna">Barguna</option>
+                                                                            <option {{ ($profile_occupation == 'Barishal')?'selected' :''}} value="Barishal">Barishal</option>
+                                                                            <option {{ ($profile_occupation == 'Bandarban')?'selected' :''}} value="Bandarban">Bandarban</option>
+                                                                            <option {{ ($profile_occupation == 'Bhola')?'selected' :''}} value="Bhola">Bhola</option>
+                                                                            <option {{ ($profile_occupation == 'Bogura')?'selected' :''}} value="Bogura">Bogura</option>
+                                                                            <option {{ ($profile_occupation == 'Brahmanbaria')?'selected' :''}} value="Brahmanbaria">Brahmanbaria</option>
+                                                                            <option {{ ($profile_occupation == 'Chuadanga')?'selected' :''}} value="Chuadanga">Chuadanga</option>
+                                                                            <option {{ ($profile_occupation == 'Chandpur')?'selected' :''}} value="Chandpur">Chandpur</option>
+                                                                            <option {{ ($profile_occupation == 'Chattogram')?'selected' :''}} value="Chattogram">Chattogram</option>
+                                                                            <option {{ ($profile_occupation == 'Cumilla')?'selected' :''}} value="Cumilla">Cumilla</option>
+                                                                            <option {{ ($profile_occupation == 'Coxsbazar')?'selected' :''}} value="Coxsbazar">Coxsbazar</option>
+                                                                            <option {{ ($profile_occupation == 'Chapainawabganj')?'selected' :''}} value="Chapainawabganj">Chapainawabganj</option>
+                                                                            <option {{ ($profile_occupation == 'Dhaka')?'selected' :'Dhaka'}} value="Dhaka"></option>
+                                                                            <option {{ ($profile_occupation == 'Dinajpur')?'selected' :'Dinajpur'}} value="Dinajpur"></option>
+                                                                            <option {{ ($profile_occupation == 'Faridpur')?'selected' :'Faridpur'}} value="Faridpur"></option>
+                                                                            <option {{ ($profile_occupation == 'Feni')?'selected' :'Feni'}} value="Feni"></option>
+                                                                            <option {{ ($profile_occupation == 'Gazipur')?'selected' :'Gazipur'}} value="Gazipur"></option>
+                                                                            <option {{ ($profile_occupation == 'Gaibandha')?'selected' :'Gaibandha'}} value="Gaibandha"></option>
+                                                                            <option {{ ($profile_occupation == 'Gopalganj')?'selected' :'Gopalganj'}} value="Gopalganj"></option>
+                                                                            <option {{ ($profile_occupation == 'Habiganj')?'selected' :'Habiganj'}} value="Habiganj"></option>
+                                                                            <option {{ ($profile_occupation == 'Jamalpur')?'selected' :'Jamalpur'}} value="Jamalpur"></option>
+                                                                            <option {{ ($profile_occupation == 'Joypurhat')?'selected' :'Joypurhat'}} value="Joypurhat"></option>
+                                                                            <option {{ ($profile_occupation == 'Jhalokati')?'selected' :'Jhalokati'}} value="Jhalokati"></option>
+                                                                            <option {{ ($profile_occupation == 'Jashore')?'selected' :'Jashore'}} value="Jashore"></option>
+                                                                            <option {{ ($profile_occupation == 'Jhenaidah')?'selected' :'Jhenaidah'}} value="Jhenaidah"></option>
+                                                                            <option {{ ($profile_occupation == 'Khulna')?'selected' :'Khulna'}} value="Khulna"></option>
+                                                                            <option {{ ($profile_occupation == 'Kushtia')?'selected' :'Kushtia'}} value="Kushtia"></option>
+                                                                            <option {{ ($profile_occupation == 'Kishoreganj')?'selected' :'Kishoreganj'}} value="Kishoreganj"></option>
+                                                                            <option {{ ($profile_occupation == 'Kurigram')?'selected' :'Kurigram'}} value="Kurigram"></option>
+                                                                            <option {{ ($profile_occupation == 'Khagrachhari')?'selected' :'Khagrachhari'}} value="Khagrachhari"></option>
+                                                                            <option {{ ($profile_occupation == 'Lakshmipur')?'selected' :'Lakshmipur'}} value="Lakshmipur"></option>
+                                                                            <option {{ ($profile_occupation == 'Lalmonirhat')?'selected' :'Lalmonirhat'}} value="Lalmonirhat"></option>
+                                                                            <option {{ ($profile_occupation == 'Madaripur')?'selected' :'Madaripur'}} value="Madaripur"></option>
+                                                                            <option {{ ($profile_occupation == 'Manikganj')?'selected' :'Manikganj'}} value="Manikganj"></option>
+                                                                            <option {{ ($profile_occupation == 'Munshiganj')?'selected' :'Munshiganj'}} value="Munshiganj"></option>
+                                                                            <option {{ ($profile_occupation == 'Mymensingh')?'selected' :'Mymensingh'}} value="Mymensingh"></option>
+                                                                            <option {{ ($profile_occupation == 'Moulvibazar')?'selected' :'Moulvibazar'}} value="Moulvibazar"></option>
+                                                                            <option {{ ($profile_occupation == 'Magura')?'selected' :'Magura'}} value="Magura"></option>
+                                                                            <option {{ ($profile_occupation == 'Meherpur')?'selected' :'Meherpur'}} value="Meherpur"></option>
+                                                                            <option {{ ($profile_occupation == 'Narail')?'selected' :'Narail'}} value="Narail"></option>
+                                                                            <option {{ ($profile_occupation == 'Narayanganj')?'selected' :'Narayanganj'}} value="Narayanganj"></option>
+                                                                            <option {{ ($profile_occupation == 'Naogaon')?'selected' :'Naogaon'}} value="Naogaon"></option>
+                                                                            <option {{ ($profile_occupation == 'Natore')?'selected' :'Natore'}} value="Natore"></option>
+                                                                            <option {{ ($profile_occupation == 'Narsingdi')?'selected' :'Narsingdi'}} value="Narsingdi"></option>
+                                                                            <option {{ ($profile_occupation == 'Netrokona')?'selected' :'Netrokona'}} value="Netrokona"></option>
+                                                                            <option {{ ($profile_occupation == 'Nilphamari')?'selected' :'Nilphamari'}} value="Nilphamari"></option>
+                                                                            <option {{ ($profile_occupation == 'Noakhali')?'selected' :'Noakhali'}} value="Noakhali"></option>
+                                                                            <option {{ ($profile_occupation == 'Panchagarh')?'selected' :'Panchagarh'}} value="Panchagarh"></option>
+                                                                            <option {{ ($profile_occupation == 'Pabna')?'selected' :'Pabna'}} value="Pabna"></option>
+                                                                            <option {{ ($profile_occupation == 'Patuakhali')?'selected' :'Patuakhali'}} value="Patuakhali"></option>
+                                                                            <option {{ ($profile_occupation == 'Pirojpur')?'selected' :'Pirojpur'}} value="Pirojpur"></option>
+                                                                            <option {{ ($profile_occupation == 'Rajbari')?'selected' :'Rajbari'}} value="Rajbari"></option>
+                                                                            <option {{ ($profile_occupation == 'Rajshahi')?'selected' :'Rajshahi'}} value="Rajshahi"></option>
+                                                                            <option {{ ($profile_occupation == 'Rangpur')?'selected' :'Rangpur'}} value="Rangpur"></option>
+                                                                            <option {{ ($profile_occupation == 'Rangamati')?'selected' :'Rangamati'}} value="Rangamati"></option>
+                                                                            <option {{ ($profile_occupation == 'Sirajgonj')?'selected' :'Sirajgonj'}} value="Sirajgonj"></option>
+                                                                            <option {{ ($profile_occupation == 'Shariatpur')?'selected' :'Shariatpur'}} value="Shariatpur"></option>
+                                                                            <option {{ ($profile_occupation == 'Sherpur')?'selected' :'Sherpur'}} value="Sherpur"></option>
+                                                                            <option {{ ($profile_occupation == 'Sunamganj')?'selected' :'Sunamganj'}} value="Sunamganj"></option>
+                                                                            <option {{ ($profile_occupation == 'Sylhet')?'selected' :'Sylhet'}} value="Sylhet"></option>
+                                                                            <option {{ ($profile_occupation == 'Satkhira')?'selected' :'Satkhira'}} value="Satkhira"></option>
+                                                                            <option {{ ($profile_occupation == 'Tangail')?'selected' :'Tangail'}} value="Tangail"></option>
+                                                                            <option {{ ($profile_occupation == 'Thakurgaon')?'selected' :'Thakurgaon'}} value="Thakurgaon"></option>
+
+                                                                                </select>
+
+
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -466,7 +538,7 @@ $profile_zone=$profileData->participate_zone;
                                                                         Address
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}">
+                                                                        <!-- <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}"> -->
 
                                                                         <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"> {{$profile_address }}</textarea>
 
