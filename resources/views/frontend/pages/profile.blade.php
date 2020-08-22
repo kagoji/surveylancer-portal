@@ -120,12 +120,13 @@ $profile_zone=$profileData->participate_zone;
             <div class="col-md-4 col-sm-12 col-12">
                 <div class="progileInfo">
                     <div class="profileImg">
+                    <!-- <img class="img-fluid" id="image_preview_postal_img_large" src="https://via.placeholder.com/1920x1200.png" alt="preview image" style="max-height: 150px;"> -->
 
                         <form class="form-horizontal" role="form" method="POST" action="http://cms.surveylancer.com/api/v2/webUserImageUpload" enctype="multipart/form-data">
                             {{ csrf_field() }}
                             <div class="imgBox">
                                 @if($profile_image)
-                                <img src="{{ $profile_image }}" alt="img">
+                                <img id="image_preview_postal_img_large" src="{{ $profile_image }}" alt="img">
                                 @endif
                                 @if(!$profile_image)
                                 <img src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
@@ -135,8 +136,12 @@ $profile_zone=$profileData->participate_zone;
                                     <!-- <input type="file" id="uploadImg" name="surveyer_image"> -->
 
 
+
+
+
+
                            <div id="hide"></div>
-                                    <input type="file" name="user_image" required=""></input>
+                                    <input id="postal_img_large" type="file" name="user_image" required=""></input>
                                     <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
                                     <script type="text/javascript">
                                         var wrapper = $('<div/>').css({
@@ -148,8 +153,8 @@ $profile_zone=$profileData->participate_zone;
 
                                         fileInput.change(function() {
                                             $this = $(this);
-                                            // var last = this.split("/").pop();
-                                            $('#hide').text($this.val());
+                                            var last = this.split("/").pop();
+                                            $('#hide').text($last.val());
                                         })
 
                                         $('#file').click(function() {
@@ -768,5 +773,15 @@ $profile_zone=$profileData->participate_zone;
     });
 </script>
 
+<script type="text/javascript">
+    $('#postal_img_large').change(function () {
+            let reader = new FileReader();
+            reader.onload = (e) => {
+                $('#image_preview_postal_img_large').attr('src', e.target.result);
+            }
+            reader.readAsDataURL(this.files[0]);
+
+        });
+</script>
 
 @endsection

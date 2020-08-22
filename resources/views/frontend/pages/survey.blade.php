@@ -8,13 +8,13 @@ $camp_id_ano=0;
 $mbl=Session::get('user_mobile');
 $user_role=Session::get('user_role');
 @endphp
-@if (\Session::has('success'))
+<!-- @if (\Session::has('success'))
     <div class="alert alert-success">
         <ul>
             <li>{!! \Session::get('success') !!}</li>
         </ul>
     </div>
-@endif
+@endif -->
 
 @if(Session::get('user_role')=='surveyer')
 <div class="container text-center ourFeatures secMarginBottom">
@@ -112,6 +112,45 @@ $user_role=Session::get('user_role');
   </div>
   <div class="SurveyCategoryItems">
     <div class="container">
+
+      <div class="row">
+          <div class="col-12">
+              @if($errors->count() > 0 )
+                  <div class="alert alert-danger">
+                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                      <h6>The following errors have occurred:</h6>
+                      <ul>
+                          @foreach( $errors->all() as $message )
+                              <li>{{ $message }}</li>
+                          @endforeach
+                      </ul>
+                  </div>
+              @endif
+
+              @if(Session::has('message'))
+                  <div class="alert alert-success" role="alert">
+                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                      {{ Session::get('message') }}
+                  </div>
+              @endif
+              
+              @if(Session::has('success'))
+                  <div class="alert alert-success" role="alert">
+                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                      {{ Session::get('success') }}
+                  </div>
+              @endif
+
+              @if(Session::has('errormessage'))
+                  <div class="alert alert-danger" role="alert">
+                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                      {{ Session::get('errormessage') }}
+                  </div>
+              @endif
+
+          </div>
+      </div>
+    
       <div class="row">
         <div class="col-12">
           <div class="SurveyCategoryItemSlider">

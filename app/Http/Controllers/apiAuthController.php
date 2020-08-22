@@ -106,7 +106,6 @@ class apiAuthController extends Controller
        // dd($user);
 
 
-
        $user_role=$loginVal->logininfo->user_role;
 
         // Auth::login($user);
@@ -194,17 +193,29 @@ for ($i=0; $i <count($sessionData) ; $i++) {
         }
 
 
-        return redirect('profile')->with('success', 'Successfully login');
+        //return redirect('profile')->with('success', 'Successfully login');
             // return \Redirect::route('surveyprofile_form/', ['surveyer_mobile'=>$mobile]);
        }
-       elseif(property_exists($loginVal,'errors')){
+       // elseif(property_exists($loginVal,'errors')){
     
-        Session::flash('conf_msg','Invalid login');
-        return redirect('surveyer_login');
-       }
-       else{
-        return 'Unauthorized';
-       }
+       //  Session::flash('conf_msg','Invalid login');
+       //  return redirect('surveyer_login');
+       // }
+       // else{
+       //  return 'Unauthorized';
+       // }
+
+             ////////Start: Success or failure message show
+        
+        if(property_exists($loginVal,'success')){
+            $successmessage = isset($loginVal->success->successMessage)? $loginVal->success->successMessage : '';
+            return redirect('profile')->with('success', $successmessage);
+          }elseif(property_exists($loginVal,'errors')){
+              $errormessage = isset($loginVal->errors->errorMessage)? $loginVal->errors->errorMessage : '';
+              return redirect('surveyer_login')->with('errormessage', $errormessage);
+          }
+
+      ////////End: Success or failure message show
 
     }
 
@@ -237,7 +248,6 @@ for ($i=0; $i <count($sessionData) ; $i++) {
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
-          //dd($user_type,$mobile,$password);
           if ($request->surveyer_type=='yes') {
               $data = json_encode(array(
                   "userinfo"  =>  array(   
@@ -280,38 +290,23 @@ for ($i=0; $i <count($sessionData) ; $i++) {
               $response = curl_exec($curl);
 
               curl_close($curl);
-              // dd($response);
               $response_signup = json_decode($response);
-
-              if(property_exists($response_signup,'surveyerinfo')){
-
-                
-                $signUpData = $response_signup->surveyerinfo; 
-                    Session::put('hasLogin','Yes');
-                    // Session::put('name',$signUpData->surveyer_name);
-                    // Session::put('user_mobile',$signUpData->surveyer_mobile);
-                    // Session::put('email',$signUpData->surveyer_email);
-                  // Session::flash('success_msg','Invalid Sign Up');
-                  // $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
-                  // return redirect('surveyer_login')->with('success', $successmessage);
 
                 if(property_exists($response_signup,'success')){
                   $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
                   return redirect('surveyer_login')->with('success', $successmessage);
                 }
 
-              }
 
               if(property_exists($response_signup,'errors')){
         
                   // Session::flash('conf_msg','Invalid Sign Up');
                   $errormessage = isset($response_signup->errors->errorMessage)? $response_signup->errors->errorMessage : 'Invalid Sign Up';
-                  return redirect('surveyer_signUp')->with('errormessage', $errormessage);
+                  return redirect('surveyer_login')->with('errormessage', $errormessage);
               }
           }
         
           if ($request->surveyer_type=='no') {
-            //dd(456);
                 $data_participate_registration = json_encode(array(
                   "userinfo"  =>  array(   
                   "participate_name" => $request->surveyer_name, 
@@ -330,8 +325,6 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                   "password" => $request->password,
                   "publisher_id" =>Session::get('publisher_id'),
                )));
-
-//dd($data_participate_registration);
 
 
                 $curl = curl_init();
@@ -355,26 +348,21 @@ for ($i=0; $i <count($sessionData) ; $i++) {
               $response_participate_registration = curl_exec($curl);
 
               curl_close($curl);
-              // dd($response);
               $response_participate_signup = json_decode($response_participate_registration);
 
-              if(property_exists($response_participate_signup,'participateinfo')){
-
-                
-                // $signUpData = $response_signup->participateinfo; 
-                //     Session::put('hasLogin','Yes');
-                //     Session::put('name',$signUpData->participate_name);
-                //     Session::put('user_mobile',$signUpData->participate_mobile);
-                //     Session::put('email',$signUpData->participate_email);
-                // Session::flash('success_msg','Sign up successful');
-                //   return redirect('surveyer_login')->with('success', 'Successfully Signup. Please login to continue');
-
                 if(property_exists($response_participate_signup,'success')){
+
                   $successmessage = isset($response_participate_signup->success->successMessage)? $response_participate_signup->success->successMessage : 'Successfully Signup. Please login to continue';
                   return redirect('surveyer_login')->with('success', $successmessage);
+
+                }elseif(property_exists($response_participate_signup,'errors')){
+        
+                  $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
+                  return redirect('surveyer_signUp')->with('errormessage', $errormessage);
+                  
                 }
 
-              }
+             // }
 
               if(property_exists($response_participate_signup,'errors')){
         
@@ -430,8 +418,15 @@ for ($i=0; $i <count($sessionData) ; $i++) {
 
              // dd($response_passwordChange);
 
-
               if(property_exists($response_passwordChange,'success')){
+                $successmessage = isset($response_passwordChange->success->successMessage)? $response_passwordChange->success->successMessage : '';
+                return redirect('forgotpassword')->with('success', $successmessage);
+              }elseif(property_exists($result_giftClaim,'errors')){
+                  $errormessage = isset($response_passwordChange->errors->errorMessage)? $response_passwordChange->errors->errorMessage : '';
+                  return redirect('forgotpassword')->with('errormessage', $errormessage);
+              }
+
+              /*if(property_exists($response_passwordChange,'success')){
                 
                   Session::flash('conf_msg_success','Password change successfully.');
                   return redirect('forgotpassword');
@@ -441,7 +436,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
         
                   Session::flash('conf_msg','Invalid Mobile Number.');
                   return redirect('forgotpassword');
-              }
+              }*/
       
 
 
