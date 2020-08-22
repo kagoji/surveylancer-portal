@@ -1552,10 +1552,17 @@ if ($user_role=='participate' || $user_role=='requester') {
           $result_giftClaim= CurlApiSystem::getRequestApi('getParticipateGiftClaim', $data_q, $token_datas);
           //$data['toDoHistory_all_content']=isset($toDoHistory->all_content)? $toDoHistory->all_content :'';
 
+          if(property_exists($result_giftClaim,'success')){
 
-//dd($result_giftClaim->errors->errorMessage);
+              $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
+              return redirect('reward')->with('success', $successmessage);
 
-        return redirect("reward")->with('success', 'Successfully purchase');;
+          }elseif(property_exists($result_giftClaim,'errors')){
+    
+              $errormessage = isset($result_giftClaim->errors->errorMessage)? $result_giftClaim->errors->errorMessage : '';
+              return redirect('reward')->with('errormessage', $errormessage);
+          }
+
       }
 
 
