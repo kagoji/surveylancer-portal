@@ -1137,8 +1137,8 @@ if ($user_role=='participate' || $user_role=='requester') {
             $result_ParticipateInfo=isset($data_getCamp_->campaign_participate_info)? $data_getCamp_->campaign_participate_info :'';
             $data['result_ParticipateInfo'] = $result_ParticipateInfo;
 
-// if ($result_ParticipateInfo!="There are no participate campaign info") {
-if (!empty($result_ParticipateInfo)) {
+if ($result_ParticipateInfo!="There are no participate campaign info") {
+// if (!empty($result_ParticipateInfo)) {
   # code...
 
           $is_visited=[]; 

@@ -294,7 +294,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                   // Session::flash('success_msg','Invalid Sign Up');
                   // $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
                   // return redirect('surveyer_login')->with('success', $successmessage);
-                  
+
                 if(property_exists($response_signup,'success')){
                   $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
                   return redirect('surveyer_login')->with('success', $successmessage);
@@ -1107,6 +1107,12 @@ if ($request->question_optn) {
 
       }
 
+
+    public function VisitorQuestionAnswerPage(){
+
+      return redirect("survey");
+
+    }
 
     public function VisitorQuestionAnswerStore(Request $request){
       
