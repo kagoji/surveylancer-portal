@@ -1139,7 +1139,7 @@ if ($user_role=='participate' || $user_role=='requester') {
 
  if ($result_ParticipateInfo!="There are no participate campaign info") {
 //if (!empty($result_ParticipateInfo)) {
-
+  # code...
 
           $is_visited=[]; 
             foreach ($result_ParticipateInfo as $key) {
@@ -1170,7 +1170,7 @@ if ($user_role=='participate' || $user_role=='requester') {
 
         $data['headerActive']='surveyActive';
         $data['page_title'] = $this->page_title;
-         // dd($data);
+        //  dd($data);
         return view('frontend.pages.survey', $data);
     }
 
@@ -1552,17 +1552,10 @@ if ($user_role=='participate' || $user_role=='requester') {
           $result_giftClaim= CurlApiSystem::getRequestApi('getParticipateGiftClaim', $data_q, $token_datas);
           //$data['toDoHistory_all_content']=isset($toDoHistory->all_content)? $toDoHistory->all_content :'';
 
-          if(property_exists($result_giftClaim,'success')){
 
-              $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
-              return redirect('reward')->with('success', $successmessage);
+//dd($result_giftClaim->errors->errorMessage);
 
-          }elseif(property_exists($result_giftClaim,'errors')){
-    
-              $errormessage = isset($result_giftClaim->errors->errorMessage)? $result_giftClaim->errors->errorMessage : '';
-              return redirect('reward')->with('errormessage', $errormessage);
-          }
-
+        return redirect("reward")->with('success', 'Successfully purchase');;
       }
 
 
