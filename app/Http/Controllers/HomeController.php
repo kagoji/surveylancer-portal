@@ -203,13 +203,8 @@ private function getToken(){
 
         $camp_id=base64_decode($id);
         $camp_id= (explode("_",$camp_id)[1]);
-        // $camp_id_check=  isset( (explode("_",$camp_id)[0]) );
         
-        // if($camp_id_check=='maz'){
-        // //dd(12);
-        // return redirect()->route('home');
-        // }
-        //dd($camp_id);
+       
 
          $tokenValues = $this->getToken();
          $token_data = json_decode($tokenValues);
