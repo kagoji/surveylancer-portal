@@ -135,77 +135,58 @@ class apiAuthController extends Controller
           $token_datas=$token_data->token;
 
         ////  Start submit
-for ($i=0; $i <count($sessionData) ; $i++) { 
-
-          $data_a = json_encode(
-            [
-              "userinfo"=>[
-                "participate_mobile"=>$mobile
-              ],
-              "campaigninfo"=>[
-                "disclose_name"=>0,
-                "campaign_id"=>$sessionData[$i]['campaign_id'],
-                // "campaign_participate_longitude"=>null,
-                // "campaign_participate_latitude"=>null
-              ],
-              "questionanswerinfo"=>[
-                "question_position"=>$sessionData[$i]['question_position'],
-                "question_answer_title"=>$sessionData[$i]['question_answer_title'],
-                "question_option_1"=>$sessionData[$i]['question_option_1'],
-                "question_option_2"=>$sessionData[$i]['question_option_2'],
-                "question_option_3"=>$sessionData[$i]['question_option_3'],
-                "question_option_4"=>$sessionData[$i]['question_option_4'],
-
-                "question_option_new"=>null
-              ]
-            ]);
-          //dd($data_a);
-            $curl = curl_init();
         
-              curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
-              CURLOPT_RETURNTRANSFER => true,
-              CURLOPT_ENCODING => "",
-              CURLOPT_MAXREDIRS => 10,
-              CURLOPT_TIMEOUT => 0,
-              CURLOPT_FOLLOWLOCATION => true,
-              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-              CURLOPT_CUSTOMREQUEST => "POST",
-              CURLOPT_POSTFIELDS =>$data_a,
-              CURLOPT_HTTPHEADER => array(
-                  "Content-Type: application/json",
-                  "Authorization: Bearer ".$token_datas
-                  ),
-              ));
-              
-            $response_login = curl_exec($curl);
+        for ($i=0; $i <count($sessionData) ; $i++) { 
 
+            $data_a = json_encode(
+              [
+                "userinfo"=>[
+                  "participate_mobile"=>$mobile
+                ],
+                "campaigninfo"=>[
+                  "disclose_name"=>0,
+                  "campaign_id"=>$sessionData[$i]['campaign_id'],
+                  // "campaign_participate_longitude"=>null,
+                  // "campaign_participate_latitude"=>null
+                ],
+                "questionanswerinfo"=>[
+                  "question_position"=>$sessionData[$i]['question_position'],
+                  "question_answer_title"=>$sessionData[$i]['question_answer_title'],
+                  "question_option_1"=>$sessionData[$i]['question_option_1'],
+                  "question_option_2"=>$sessionData[$i]['question_option_2'],
+                  "question_option_3"=>$sessionData[$i]['question_option_3'],
+                  "question_option_4"=>$sessionData[$i]['question_option_4'],
 
-            curl_close($curl);
-//dd($response_login);
+                  "question_option_new"=>null
+                ]
+              ]);
 
-      }
-      //dd($response_login);
+            $questionDatas= CurlApiSystem::getRequestApi('participateQuestionAnswerStore', $data_a, $token_datas);
 
-
+        }
 
             session::put('question_array', '');
+
+            ////////Start: Success or failure message show
+        
+            if(property_exists($questionDatas,'success')){
+                $successmessage = isset($questionDatas->success->successMessage)? $questionDatas->success->successMessage : '';
+                return redirect('survey')->with('success', $successmessage);
+          
+              }elseif(property_exists($questionDatas,'errors')){
+                  $errormessage = isset($questionDatas->errors->errorMessage)? $questionDatas->errors->errorMessage : '';
+                return redirect('survey')->with('errormessage', $errormessage);
+          }
+
+        ////////End: Success or failure message show
+
+
         }
 
 
-        //return redirect('profile')->with('success', 'Successfully login');
-            // return \Redirect::route('surveyprofile_form/', ['surveyer_mobile'=>$mobile]);
        }
-       // elseif(property_exists($loginVal,'errors')){
-    
-       //  Session::flash('conf_msg','Invalid login');
-       //  return redirect('surveyer_login');
-       // }
-       // else{
-       //  return 'Unauthorized';
-       // }
 
-             ////////Start: Success or failure message show
+        ////////Start: Success or failure message show
         
         if(property_exists($loginVal,'success')){
             $successmessage = isset($loginVal->success->successMessage)? $loginVal->success->successMessage : '';
@@ -215,7 +196,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
               return redirect('surveyer_login')->with('errormessage', $errormessage);
           }
 
-      ////////End: Success or failure message show
+        ////////End: Success or failure message show
 
     }
 
