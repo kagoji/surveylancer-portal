@@ -302,7 +302,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
         
                   // Session::flash('conf_msg','Invalid Sign Up');
                   $errormessage = isset($response_signup->errors->errorMessage)? $response_signup->errors->errorMessage : 'Invalid Sign Up';
-                  return redirect('surveyer_login')->with('errormessage', $errormessage);
+                  return redirect()->back()->with('errormessage', $errormessage);
               }
           }
         
@@ -358,11 +358,9 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                 }elseif(property_exists($response_participate_signup,'errors')){
         
                   $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
-                  return redirect('surveyer_signUp')->with('errormessage', $errormessage);
+                  return redirect()->back()->with('errormessage', $errormessage);
                   
                 }
-
-             // }
 
               if(property_exists($response_participate_signup,'errors')){
         
