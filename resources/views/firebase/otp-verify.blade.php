@@ -50,7 +50,7 @@
                         <label><strong>Mobile Number<span class="symbol required-sign">*</span></strong></label>
                         <input type="text" id="number" class="form-control" placeholder="+880********" value="+880">
                         <div id="recaptcha-container"></div><br>
-                        <button style="background-color: #5cb85c;color: #ffffff;" type="button" onclick="phoneAuth();" class="btn btn-block common_background btn-lg">SendCode</button>
+                        <button style="background-color: #5cb85c;color: #ffffff;" type="button" onclick="phoneAuth();" class="btn btn-block common_background btn-lg">Send&nbsp;Code</button>
                     </form>
 
                 </div><br>
@@ -58,7 +58,7 @@
                 <div class="col-md-12">
 
                     <form>
-                        <label><strong>Please Give The Correct OTP<span class="symbol required-sign">*</span></strong></label>
+                        <label><strong>Please Provide The Correct OTP<span class="symbol required-sign">*</span></strong></label>
                         <input type="text" id="verificationCode" class="form-control" placeholder="Enter verification code"><br>
                         <button style="background-color: #5cb85c;color: #ffffff;" type="button" onclick="codeverify();"  class="btn btn-block common_background btn-lg">Verify code</button>
                     </form>

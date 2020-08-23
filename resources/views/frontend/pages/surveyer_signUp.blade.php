@@ -294,8 +294,8 @@
                   <div class="inputField">
                     <label class="inputTitle">Address</label>
 
-                    <!-- <input name="surveyer_address" type="text" class="form-control border-info placeicon fas" > -->
-                    <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"></textarea>
+                    <input name="surveyer_address" type="text" class="form-control border-info placeicon fas" >
+                    <!-- <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"></textarea> -->
                   </div>
                 </div>
               </div>
