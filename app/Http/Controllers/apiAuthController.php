@@ -471,7 +471,6 @@ for ($i=0; $i <count($sessionData) ; $i++) {
                   "surveyer_zone" => $request->surveyer_zone, 
                )));
 
-//dd($data);
                 $curl = curl_init();
 
                   curl_setopt_array($curl, array(
@@ -494,9 +493,7 @@ for ($i=0; $i <count($sessionData) ; $i++) {
 
                 curl_close($curl);
 
-              // dd($response);
               $result_response_surv_profile = json_decode($response_surv_profile);
-              //dd($data_surv);
 
           }
         
