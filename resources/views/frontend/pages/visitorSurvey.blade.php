@@ -19,41 +19,40 @@
 
 
       $now=date('Y-m-d H:i:s');
-      $data['click_date']=$date;
+      $date=date('Y-m-d');
 
       if(isset($_REQUEST['publisher_id'])){
 
         $publisher_id=$_REQUEST['publisher_id'];
+        
+        $_SESSION['publisher_id']=$publisher_id;
+
+        $click_id=$publisher_id."_".rand(000000001,999999999);
+        $publisher_msisdn='';
+        $click_status=1;
 
 
-      $_SESSION['publisher_id']=$publisher_id;
+        $trafic_data['publisher_id']=$publisher_id;
+        $trafic_data['click_id']=$click_id;
+        $trafic_data['publisher_campaign_id'] = $camp_id;
+        $trafic_data['click_date']=$date;
+        $trafic_data['click_status']=$click_status;
+        $trafic_data['publisher_msisdn']=$publisher_msisdn;
+        $trafic_data['created_at']=$now;
+        $trafic_data['updated_at']=$now;
 
-      $click_id=$publisher_id."_".rand(000000001,999999999);
-      $publisher_msisdn='';
-      $click_status=1;
-
-
-      $trafic_data['publisher_id']=$publisher_id;
-      $trafic_data['click_id']=$click_id;
-      $trafic_data['publisher_campaign_id'] = $camp_id;
-      $trafic_data['click_date']=$date;
-      $trafic_data['click_status']=$click_status;
-      $trafic_data['publisher_msisdn']=$publisher_msisdn;
-      $trafic_data['created_at']=$now;
-      $trafic_data['updated_at']=$now;
-
-      $trafic_data_insert = \DB::table('trafic_tbl')->insert($trafic_data);
+        $trafic_data_insert = \DB::table('trafic_tbl')->insert($trafic_data);
 
 
-      function click_id_function($length) {
-          $key = '';
-          $keys = array_merge(range(0, 9),range('a', 'z'),range(0, 9),range('A','Z'));
-          for ($i = 0; $i < $length; $i++) {
-              $key .= $keys[array_rand($keys)];
-          }
-        return $key;
-      }
-  }
+        function click_id_function($length) {
+            $key = '';
+            $keys = array_merge(range(0, 9),range('a', 'z'),range(0, 9),range('A','Z'));
+            for ($i = 0; $i < $length; $i++) {
+                $key .= $keys[array_rand($keys)];
+            }
+          return $key;
+        }
+    }
 
 @endphp
 
