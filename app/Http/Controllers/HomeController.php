@@ -239,6 +239,7 @@ private function getToken(){
           $message = "NotCompleted";
 
           $data['message']=$message;
+          $data['camp_id']=$camp_id;
         
         //dd($data);
 
