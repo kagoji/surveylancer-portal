@@ -2919,6 +2919,7 @@
     font-family: 'Cuprum', sans-serif;
     margin: 0 0 15px;
     color: #CE367F;
+    text-transform: uppercase;
   }
 
   .todoSingleItem h4 {

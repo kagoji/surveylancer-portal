@@ -158,7 +158,9 @@
                                         </div>
                                         <div class="rewardItemWrap">
                                             <div class="row">
+                                                
                                                 @if($data_gift_history != null && count($data_gift_history) > 0)
+
                                                 @foreach($data_gift_history as $data)
 
                                                 <div class="col-lg-4 col-md-6 col-sm-6 col-12">
@@ -201,7 +203,7 @@
                                                 </div>
 
                                                 @endforeach
-                                                @elseif($data_gift_history)
+                                                @elseif(!$data_gift_history)
                                                 <div class="col-12">
                                                     <p class="mb-5 note">You have no gift history Claim Now.</p>
                                                 </div>

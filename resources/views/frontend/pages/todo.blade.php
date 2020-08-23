@@ -68,7 +68,7 @@
         </div>
         <div class="todoSingleItem">
           <h3 class="todoTitle">Get Gifts</h3>
-          <p class="todoPara">Gifts are based on points you earn. You can claim a gift you have enough points to have it. If you don’t have enough point, please be patience and attend more surveys to earn more point to get your expected gift!</p>
+          <p class="todoPara">Gifts are based on points you earn. You can claim a gift if you have enough points to have it. Please go to "Reward" menu to claim gifts. You can see how much points you have earned from this menu. If you don’t have enough points, please be patience and attend more surveys to earn more point to get your expected gift!</p>
         </div>
         <div style="text-align: center;" class="todoSingleItem">
           <p class="todoPara">&nbsp;</p>
