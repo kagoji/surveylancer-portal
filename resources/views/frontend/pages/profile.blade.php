@@ -317,31 +317,22 @@ $profile_zone=$profileData->participate_zone;
                                                                     </div>
                                                                     <div class="userInputField">
                                                                         <!-- <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value=""> -->
-        <select style="height: 50px;" name="surveyer_blood" id="cars" class="userInput form-control border-info placeicon fas" >
+                                                                        <select style="height: 50px;" name="surveyer_blood" id="cars" class="userInput form-control border-info placeicon fas" >
 
-      <option value="">Select Your Blood</option>
-      <option {{ ($profile_gender == 'AB+')?'selected' :''}} value="AB+">AB+</option>
-      <option {{ ($profile_gender == 'AB-')?'selected' :''}} value="AB-">AB-</option>
-      <option {{ ($profile_gender == 'O+')?'selected' :''}} value="O+">O+</option>
-      <option {{ ($profile_gender == 'O-')?'selected' :''}} value="Male">O-</option>
-      <option {{ ($profile_gender == 'A+')?'selected' :''}} value="A+">A+</option>
-      <option {{ ($profile_gender == 'B+')?'selected' :''}} value="B+">B+</option>
-      <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
-      <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
-                                                                      </select>
+                                                                          <option value="">Select Your Blood</option>
+                                                                          <option {{ ($profile_gender == 'AB+')?'selected' :''}} value="AB+">AB+</option>
+                                                                          <option {{ ($profile_gender == 'AB-')?'selected' :''}} value="AB-">AB-</option>
+                                                                          <option {{ ($profile_gender == 'O+')?'selected' :''}} value="O+">O+</option>
+                                                                          <option {{ ($profile_gender == 'O-')?'selected' :''}} value="Male">O-</option>
+                                                                          <option {{ ($profile_gender == 'A+')?'selected' :''}} value="A+">A+</option>
+                                                                          <option {{ ($profile_gender == 'B+')?'selected' :''}} value="B+">B+</option>
+                                                                          <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
+                                                                          <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
+                                                                        </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-12 col-sm-12 col-12">
-                                                                <div class="formInfo d-flex align-items-center">
-                                                                    <div class="inputLabel">
-                                                                        District
-                                                                    </div>
-                                                                    <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_nation" type="text" class="form-control border-info placeicon fas" value="{{$profile_district}}">
-                                                                    </div>
-                                                                </div>
-                                                            </div>
+
                                                             <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
@@ -446,77 +437,18 @@ $profile_zone=$profileData->participate_zone;
                                                                         District
                                                                     </div>
                                                                     <div class="userInputField">
-            <!-- <input class="userInput" name="surveyer_district" type="text" class="form-control border-info placeicon fas" value="{{ $profile_district }}"> -->
 
 
-    <select name="surveyer_district" id="cars" class="form-control border-info fas" >
-        <option value="">Select District</option>
-        <option {{ ($profile_district == 'Bagerhat')?'selected' :''}} value="Bagerhat">Bagerhat</option>
-        <option {{ ($profile_district == 'Barguna')?'selected' :''}} value="Barguna">Barguna</option>
-        <option {{ ($profile_district == 'Barishal')?'selected' :''}} value="Barishal">Barishal</option>
-        <option {{ ($profile_district == 'Bandarban')?'selected' :''}} value="Bandarban">Bandarban</option>
-        <option {{ ($profile_district == 'Bhola')?'selected' :''}} value="Bhola">Bhola</option>
-        <option {{ ($profile_district == 'Bogura')?'selected' :''}} value="Bogura">Bogura</option>
-        <option {{ ($profile_district == 'Brahmanbaria')?'selected' :''}} value="Brahmanbaria">Brahmanbaria</option>
-        <option {{ ($profile_district == 'Chuadanga')?'selected' :''}} value="Chuadanga">Chuadanga</option>
-        <option {{ ($profile_district == 'Chandpur')?'selected' :''}} value="Chandpur">Chandpur</option>
-        <option {{ ($profile_district == 'Chattogram')?'selected' :''}} value="Chattogram">Chattogram</option>
-        <option {{ ($profile_district == 'Cumilla')?'selected' :''}} value="Cumilla">Cumilla</option>
-        <option {{ ($profile_district == 'Coxsbazar')?'selected' :''}} value="Coxsbazar">Coxsbazar</option>
-        <option {{ ($profile_district == 'Chapainawabganj')?'selected' :''}} value="Chapainawabganj">Chapainawabganj</option>
-        <option {{ ($profile_district == 'Dhaka')?'selected' :'Dhaka'}} value="Dhaka">Dhaka</option>
-        <option {{ ($profile_district == 'Dinajpur')?'selected' :'Dinajpur'}} value="Dinajpur">Dinajpur</option>
-        <option {{ ($profile_district == 'Faridpur')?'selected' :'Faridpur'}} value="Faridpur">Faridpur</option>
-        <option {{ ($profile_district == 'Feni')?'selected' :'Feni'}} value="Feni">Feni</option>
-        <option {{ ($profile_district == 'Gazipur')?'selected' :'Gazipur'}} value="Gazipur">Gazipur</option>
-        <option {{ ($profile_district == 'Gaibandha')?'selected' :'Gaibandha'}} value="Gaibandha">Gaibandha</option>
-        <option {{ ($profile_district == 'Gopalganj')?'selected' :'Gopalganj'}} value="Gopalganj">Gopalganj</option>
-        <option {{ ($profile_district == 'Habiganj')?'selected' :'Habiganj'}} value="Habiganj">Habiganj</option>
-        <option {{ ($profile_district == 'Jamalpur')?'selected' :'Jamalpur'}} value="Jamalpur">Jamalpur</option>
-        <option {{ ($profile_district == 'Joypurhat')?'selected' :'Joypurhat'}} value="Joypurhat">Joypurhat</option>
-        <option {{ ($profile_district == 'Jhalokati')?'selected' :'Jhalokati'}} value="Jhalokati">Jhalokati</option>
-        <option {{ ($profile_district == 'Jashore')?'selected' :'Jashore'}} value="Jashore">Jashore</option>
-        <option {{ ($profile_district == 'Jhenaidah')?'selected' :'Jhenaidah'}} value="Jhenaidah">Jhenaidah</option>
-        <option {{ ($profile_district == 'Khulna')?'selected' :'Khulna'}} value="Khulna">Khulna</option>
-        <option {{ ($profile_district == 'Kushtia')?'selected' :'Kushtia'}} value="Kushtia">Kushtia</option>
-        <option {{ ($profile_district == 'Kishoreganj')?'selected' :'Kishoreganj'}} value="Kishoreganj">Kishoreganj</option>
-        <option {{ ($profile_district == 'Kurigram')?'selected' :'Kurigram'}} value="Kurigram">Kurigram</option>
-        <option {{ ($profile_district == 'Khagrachhari')?'selected' :'Khagrachhari'}} value="Khagrachhari">Khagrachhari</option>
-        <option {{ ($profile_district == 'Lakshmipur')?'selected' :'Lakshmipur'}} value="Lakshmipur">Lakshmipur</option>
-        <option {{ ($profile_district == 'Lalmonirhat')?'selected' :'Lalmonirhat'}} value="Lalmonirhat">Lalmonirhat</option>
-        <option {{ ($profile_district == 'Madaripur')?'selected' :'Madaripur'}} value="Madaripur">Madaripur</option>
-        <option {{ ($profile_district == 'Manikganj')?'selected' :'Manikganj'}} value="Manikganj">Manikganj</option>
-        <option {{ ($profile_district == 'Munshiganj')?'selected' :'Munshiganj'}} value="Munshiganj">Munshiganj</option>
-        <option {{ ($profile_district == 'Mymensingh')?'selected' :'Mymensingh'}} value="Mymensingh">Mymensingh</option>
-        <option {{ ($profile_district == 'Moulvibazar')?'selected' :'Moulvibazar'}} value="Moulvibazar">Moulvibazar</option>
-        <option {{ ($profile_district == 'Magura')?'selected' :'Magura'}} value="Magura">Magura</option>
-        <option {{ ($profile_district == 'Meherpur')?'selected' :'Meherpur'}} value="Meherpur">Meherpur</option>
-        <option {{ ($profile_district == 'Narail')?'selected' :'Narail'}} value="Narail">Narail</option>
-        <option {{ ($profile_district == 'Narayanganj')?'selected' :'Narayanganj'}} value="Narayanganj">Narayanganj</option>
-        <option {{ ($profile_district == 'Naogaon')?'selected' :'Naogaon'}} value="Naogaon">Naogaon</option>
-        <option {{ ($profile_district == 'Natore')?'selected' :'Natore'}} value="Natore">Natore</option>
-        <option {{ ($profile_district == 'Narsingdi')?'selected' :'Narsingdi'}} value="Narsingdi">Narsingdi</option>
-        <option {{ ($profile_district == 'Netrokona')?'selected' :'Netrokona'}} value="Netrokona">Netrokona</option>
-        <option {{ ($profile_district == 'Nilphamari')?'selected' :'Nilphamari'}} value="Nilphamari">Nilphamari</option>
-        <option {{ ($profile_district == 'Noakhali')?'selected' :'Noakhali'}} value="Noakhali">Noakhali</option>
-        <option {{ ($profile_district == 'Panchagarh')?'selected' :'Panchagarh'}} value="Panchagarh">Panchagarh</option>
-        <option {{ ($profile_district == 'Pabna')?'selected' :'Pabna'}} value="Pabna">Pabna</option>
-        <option {{ ($profile_district == 'Patuakhali')?'selected' :'Patuakhali'}} value="Patuakhali">Patuakhali</option>
-        <option {{ ($profile_district == 'Pirojpur')?'selected' :'Pirojpur'}} value="Pirojpur">Pirojpur</option>
-        <option {{ ($profile_district == 'Rajbari')?'selected' :'Rajbari'}} value="Rajbari">Rajbari</option>
-        <option {{ ($profile_district == 'Rajshahi')?'selected' :'Rajshahi'}} value="Rajshahi">Rajshahi</option>
-        <option {{ ($profile_district == 'Rangpur')?'selected' :'Rangpur'}} value="Rangpur">Rangpur</option>
-        <option {{ ($profile_district == 'Rangamati')?'selected' :'Rangamati'}} value="Rangamati">Rangamati</option>
-        <option {{ ($profile_district == 'Sirajgonj')?'selected' :'Sirajgonj'}} value="Sirajgonj">Sirajgonj</option>
-        <option {{ ($profile_district == 'Shariatpur')?'selected' :'Shariatpur'}} value="Shariatpur">Shariatpur</option>
-        <option {{ ($profile_district == 'Sherpur')?'selected' :'Sherpur'}} value="Sherpur">Sherpur</option>
-        <option {{ ($profile_district == 'Sunamganj')?'selected' :'Sunamganj'}} value="Sunamganj">Sunamganj</option>
-        <option {{ ($profile_district == 'Sylhet')?'selected' :'Sylhet'}} value="Sylhet">Sylhet</option>
-        <option {{ ($profile_district == 'Satkhira')?'selected' :'Satkhira'}} value="Satkhira">Satkhira</option>
-        <option {{ ($profile_district == 'Tangail')?'selected' :'Tangail'}} value="Tangail">Tangail</option>
-        <option {{ ($profile_district == 'Thakurgaon')?'selected' :'Thakurgaon'}} value="Thakurgaon">Thakurgaon</option>
+                                                                    <select name="surveyer_district" id="cars" class="form-control border-info fas" >
+                                                                        <option value="">Select District</option>
 
-            </select>
+                                                                        @if(!empty($all_district))
+                                                                        @foreach($all_district as $key =>$list)
+                                                                            <option {{ ($profile_district == $$list)?'selected' :''}} value="{{$list}}">{{$list}}</option>
+                                                                        @endforeach
+                                                                        @endif
+                                                                       
+                                                                    </select>
 
 
                                                                     </div>
