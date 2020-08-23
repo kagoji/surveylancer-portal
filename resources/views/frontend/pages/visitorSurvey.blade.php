@@ -21,10 +21,9 @@
       $now=date('Y-m-d H:i:s');
       $date=date('Y-m-d');
 
-      if(isset($_GET['publisher_id'])){
+      if(isset($_REQUEST['publisher_id'])){
 
-        $publisher_id=$_GET['publisher_id'];
-        
+        $publisher_id=$_REQUEST['publisher_id'];
         $_SESSION['publisher_id']=$publisher_id;
 
         $click_id=$publisher_id."_".rand(000000001,999999999);
@@ -67,7 +66,7 @@
       </div>
       <div class="modal-body">
 
-        <h5 style="text-align: center;"><b>Dear User {{$_GET['publisher_id']}}tt</b></h3>
+        <h5 style="text-align: center;"><b>Dear User</b></h3>
           <p style="text-align: center;">You have to login for exciting gifts & offers.</p>
 
           <p style="text-align: center;">
