@@ -1398,6 +1398,7 @@ if ($user_role=='participate' || $user_role=='requester') {
 
       
 
+//dd($data);
         $data['headerActive']='rewardActive';
 
         return view('frontend.pages.reward' , $data);

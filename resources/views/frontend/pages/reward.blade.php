@@ -158,7 +158,7 @@
                                         </div>
                                         <div class="rewardItemWrap">
                                             <div class="row">
-                                                @if(!$data_gift_history)
+                                                @if($data_gift_history != null && count($data_gift_history) > 0)
                                                 @foreach($data_gift_history as $data)
 
                                                 <div class="col-lg-4 col-md-6 col-sm-6 col-12">
