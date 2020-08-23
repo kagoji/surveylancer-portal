@@ -203,7 +203,7 @@
                                                 @endforeach
                                                 @elseif(!$data_gift_history)
                                                 <div class="col-12">
-                                                    <p class="mb-5 note">You have no gift history Claim Now.</p>
+                                                    <p class="mb-5 note">You have no gift history.</p>
                                                 </div>
                                                 @endif
                                             </div>
