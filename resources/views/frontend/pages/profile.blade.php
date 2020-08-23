@@ -443,7 +443,7 @@ $profile_zone=$profileData->participate_zone;
 
                                                                         @if(!empty($all_district))
                                                                         @foreach($all_district as $key =>$list)
-                                                                            <option {{ ($profile_district == $$list)?'selected' :''}} value="{{$list}}">{{$list}}</option>
+                                                                            <option {{ ($profile_district == $list)?'selected' :''}} value="{{$list}}">{{$list}}</option>
                                                                         @endforeach
                                                                         @endif
                                                                        
