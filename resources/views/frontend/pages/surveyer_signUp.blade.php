@@ -206,7 +206,13 @@
 
                     <select name="surveyer_district" id="cars" class="form-control border-info fas" >
                       <option value="">Select District</option>
-                      <option value="Bagerhat">Bagerhat</option>
+
+                      @if(!empty($all_district))
+                      @foreach($all_district as $key =>$list)
+                          <option value="{{$list}}">{{$list}}</option>
+                      @endforeach
+                      @endif
+                      <!-- <option value="Bagerhat">Bagerhat</option>
                       <option value="Barguna">Barguna</option>
                       <option value="Barishal">Barishal</option>
                       <option value="Bandarban">Bandarban</option>
@@ -269,7 +275,7 @@
                       <option value="Sylhet">Sylhet</option>
                       <option value="Satkhira">Satkhira</option>
                       <option value="Tangail">Tangail</option>
-                      <option value="Thakurgaon">Thakurgaon</option>
+                      <option value="Thakurgaon">Thakurgaon</option> -->
 
                     </select>
 
