@@ -19,23 +19,24 @@
 
 
       $now=date('Y-m-d H:i:s');
+      $data['click_date']=$date;
 
-        if(isset($_REQUEST['publisher_id'])){
+      if(isset($_REQUEST['publisher_id'])){
 
-            $publisher_id=$_REQUEST['publisher_id'];
+        $publisher_id=$_REQUEST['publisher_id'];
 
 
       $_SESSION['publisher_id']=$publisher_id;
 
       $click_id=$publisher_id."_".rand(000000001,999999999);
-      $publisher_msisdn=55;
-      $click_status=0;
+      $publisher_msisdn='';
+      $click_status=1;
 
 
       $trafic_data['publisher_id']=$publisher_id;
       $trafic_data['click_id']=$click_id;
       $trafic_data['publisher_campaign_id'] = $camp_id;
-      $trafic_data['click_date']=$now;
+      $trafic_data['click_date']=$date;
       $trafic_data['click_status']=$click_status;
       $trafic_data['publisher_msisdn']=$publisher_msisdn;
       $trafic_data['created_at']=$now;
