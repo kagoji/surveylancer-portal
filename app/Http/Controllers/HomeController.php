@@ -202,12 +202,13 @@ private function getToken(){
         //dd($camp_id,$is_disclose);
 
         $camp_id=base64_decode($id);
-        $camp_id=  isset( (explode("_",$camp_id)[1]) );
+        $camp_id= (explode("_",$camp_id)[1]);
+        // $camp_id_check=  isset( (explode("_",$camp_id)[0]) );
         
-        if(!$camp_id){
-        //dd(12);
-        return redirect()->route('home');
-        }
+        // if($camp_id_check=='maz'){
+        // //dd(12);
+        // return redirect()->route('home');
+        // }
         //dd($camp_id);
 
          $tokenValues = $this->getToken();
@@ -317,12 +318,14 @@ $participate_mbl=$mbl;
         }
 
         $camp_id=base64_decode($camp_id);
-        $camp_id= isset( (explode("_",$camp_id)[1]) );
+         $camp_id= (explode("_",$camp_id)[1]);
+
+        // $camp_id= isset( (explode("_",$camp_id)[1]) );
         
-        if(!$camp_id){
-        //dd(12);
-        return redirect()->route('home');
-        }
+        // if(!$camp_id){
+        // //dd(12);
+        // return redirect()->route('home');
+        // }
 
         //dd($camp_id);
 
