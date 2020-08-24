@@ -1205,16 +1205,29 @@
     padding: 10px 0;
     display: block;
     font-weight: 600;
-    font-size: 16px;
+    font-size: 14px;
     color: #fff;
     text-align: center;
     text-decoration: none;
     letter-spacing: 1px;
     transition: all 0.5s;
+    margin: 0;
   }
 
   .rewardItemWrap .rewardItem .claim:hover {
     background: #b72068;
+  }
+
+  .rewardItemWrap .rewardItem .claim .sItem span:nth-child(1) {
+    width: 60px;
+  }
+
+  .rewardItemWrap .rewardItem .claim .sItem span:nth-child(2) {
+    width: 20px;
+  }
+
+  .rewardItemWrap .rewardItem .claim .sItem span:nth-child(3) {
+    width: 90px;
   }
 
   /*  ==========================       rewardsContent       =====================  */
@@ -1356,12 +1369,20 @@
     margin-bottom: 50px;
     background-color: #fff;
     border-radius: 15px;
-    padding: 30px;
+    padding: 25px 20px;
   }
 
-  .historyTabContent .userTabInfo .infoTab .nav {}
+  .historyTabContent .userTabInfo .infoTab .nav {
+    justify-content: center;
+  }
 
-  .historyTabContent .userTabInfo .infoTab .nav .nav-item {}
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item {
+    margin-right: 50px;
+  }
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item:last-child {
+    margin-right: 0;
+  }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link {
     background-color: transparent;
@@ -1370,14 +1391,14 @@
     font-size: 18px;
     font-weight: 500;
     padding: 0;
-    margin-right: 50px;
+    margin-right: 0;
   }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item {}
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item p {
     transition: all 0.5s;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
   }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active {
@@ -1387,15 +1408,15 @@
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active .item p {}
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon {
-    width: 70px;
-    height: 70px;
+    width: 60px;
+    height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1px solid #363062;
     border-radius: 50%;
     margin: 0 auto;
-    font-size: 24px;
+    font-size: 20px;
     transition: all 0.5s;
   }
 
@@ -1406,7 +1427,11 @@
     border-color: #fbe8ec;
   }
 
-  .historyInfoContent {}
+  .whiteoverlay {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+  }
 
   .historyInfoContent .tab-content {
     box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
@@ -1416,7 +1441,7 @@
   }
 
   .historyInfoContent .tab-content .formInfo {
-    margin-bottom: 70px;
+    margin-bottom: 30px;
   }
 
   .historyInfoContent .tab-content .formInfo .inputLabel {
@@ -1435,9 +1460,10 @@
     padding: 15px 30px;
     border: none;
     font-weight: 600;
-    font-size: 20px;
+    font-size: 18px;
     border-radius: 6px;
     width: 100%;
+    height: 54px;
   }
 
   .historyInfoContent .tab-content .formInfo .userInput:focus {
@@ -2099,7 +2125,7 @@
   }
 
   @media (max-height: 320px) {
-    div#navLinks ul.navbar-nav.ml-auto {
+    #navLinks ul.navbar-nav.ml-auto {
       max-height: 230px;
       overflow-x: hidden;
       overflow-y: scroll;
@@ -2736,12 +2762,14 @@
     cursor: pointer;
   }
 
+
   .overlayWrap {
     position: -webkit-sticky;
     position: sticky;
     top: calc(50vh - 220px);
     z-index: 1;
   }
+
 
   .overlayWrap:before {
     position: absolute;
@@ -3057,6 +3085,140 @@
 
   .note {
     font-size: 20px;
+  }
+
+  #pills-history .historyInfoContent .tab-content,
+  #pills-rewards .historyInfoContent .tab-content {
+    height: 639px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    position: relative;
+    -ms-scroll-chaining: none;
+    overscroll-behavior: contain;
+  }
+
+
+  .historyInfoContent .tab-content::-webkit-scrollbar-track {
+    box-shadow: none;
+    -webkit-box-shadow: none;
+    background-color: transparent;
+  }
+
+  .historyInfoContent .tab-content::-webkit-scrollbar {
+    width: 10px;
+    background-color: transparent;
+  }
+
+  .historyInfoContent .tab-content::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: #FFF;
+    background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
+  }
+
+  #pills-history .historyInfoContent:before,
+  #pills-rewards .historyInfoContent:before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 30px;
+    top: 0;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+    border-radius: 15px 15px 0 0;
+  }
+
+  #pills-history .historyInfoContent:after,
+  #pills-rewards .historyInfoContent:after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 30px;
+    bottom: 0;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+    border-radius: 0 0 15px 15px;
+  }
+
+
+  .rewardsContent .rewardsBodyContent {
+    overflow-x: hidden;
+    overflow-y: scroll;
+    height: 691px;
+    position: relative;
+    -ms-scroll-chaining: none;
+    overscroll-behavior: contain;
+  }
+
+  .rewardsContent .rewardsBodyContent::-webkit-scrollbar-track {
+    box-shadow: none;
+    -webkit-box-shadow: none;
+    background-color: transparent;
+  }
+
+  .rewardsContent .rewardsBodyContent::-webkit-scrollbar {
+    width: 10px;
+    background-color: transparent;
+  }
+
+  .rewardsContent .rewardsBodyContent::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: #FFF;
+    background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
+  }
+
+  .rewardsOuter {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+  }
+
+
+  .rewardsOuter:before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 30px;
+    top: 0;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+    border-radius: 15px 15px 0 0;
+  }
+
+  .rewardsOuter:after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 30px;
+    bottom: 0;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+    border-radius: 0 0 15px 15px;
+  }
+
+  span.sItem {
+    display: block;
+  }
+
+  span.sItem span {
+    display: inline-block;
+  }
+
+  span.sItem span:nth-child(1) {
+    width: 150px;
+    text-align: right;
+  }
+
+  span.sItem span:nth-child(2) {
+    width: 20px;
+  }
+
+  span.sItem span:nth-child(3) {
+    width: 70px;
+    text-align: right;
   }
 
   /*=============================================================================

@@ -243,16 +243,6 @@ $profile_zone=$profileData->participate_zone;
                                                         </a>
                                                     </li>
                                                     <li class="nav-item" role="presentation">
-                                                        <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pillsontact" role="tab" aria-controls="pills-contact" aria-selected="false">
-                                                            <div class="item">
-                                                                <p>Education</p>
-                                                                <div class="icon">
-                                                                    <i class="fas fa-graduation-cap"></i>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </li>
-                                                    <li class="nav-item" role="presentation">
                                                         <a class="nav-link" id="pills-work-tab" data-toggle="pill" href="#pillswork" role="tab" aria-controls="pills-contact" aria-selected="false">
                                                             <div class="item">
                                                                 <p>Work</p>
@@ -268,6 +258,16 @@ $profile_zone=$profileData->participate_zone;
                                                                 <p>Family</p>
                                                                 <div class="icon">
                                                                     <i class="fas fa-users"></i>
+                                                                </div>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                    <li class="nav-item" role="presentation">
+                                                        <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pillsontact" role="tab" aria-controls="pills-contact" aria-selected="false">
+                                                            <div class="item">
+                                                                <p>Education</p>
+                                                                <div class="icon">
+                                                                    <i class="fas fa-graduation-cap"></i>
                                                                 </div>
                                                             </div>
                                                         </a>
@@ -298,7 +298,7 @@ $profile_zone=$profileData->participate_zone;
                                                                         Gender
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <select style="height: 50px;" name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon fas" >
+                                                                        <select name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon" >
 
                                                                           <option value="">Select Your Gender</option>
                                                                           <option {{ ($profile_gender == 'Male')?'selected' :''}} value="Male">Male</option>
@@ -317,7 +317,7 @@ $profile_zone=$profileData->participate_zone;
                                                                     </div>
                                                                     <div class="userInputField">
                                                                         <!-- <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value=""> -->
-                                                                        <select style="height: 50px;" name="surveyer_blood" id="cars" class="userInput form-control border-info placeicon fas" >
+                                                                        <select name="surveyer_blood" id="cars" class="userInput form-control border-info placeicon" >
 
                                                                           <option value="">Select Your Blood</option>
                                                                           <option {{ ($profile_gender == 'AB+')?'selected' :''}} value="AB+">AB+</option>
@@ -339,7 +339,7 @@ $profile_zone=$profileData->participate_zone;
                                                                         Age
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <select style="height: 50px;" name="surveyer_age" id="cars" class="userInput form-control border-info placeicon fas" >
+                                                                        <select name="surveyer_age" id="cars" class="userInput form-control border-info placeicon" >
                                                                           <option value="">&nbsp;Please Select a Type</option>
                                                                           <option {{ ($profile_age == '0-18')?'selected' :''}} value="0-18">0-18</option>
                                                                           <option {{ ($profile_age == '19-25')?'selected' :''}} value="19-25">19-25</option>
@@ -356,7 +356,7 @@ $profile_zone=$profileData->participate_zone;
                                                                         Religion
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <select style="height: 50px;" name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon fas" >
+                                                                        <select name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon" >
 
                                                                             <option value="">&nbsp;Please Select Your Religion</option>
 
@@ -379,7 +379,7 @@ $profile_zone=$profileData->participate_zone;
                                                                     </div>
                                                                     <div class="userInputField">
 
-                                                                        <select style="height: 50px;" name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon fas" >
+                                                                        <select name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
                                                                           <option value="{{ $profile_occupation }}">{{ ucfirst($profile_occupation) }}</option>
                                                                           <option value="">&nbsp;Please Select Your Occupation</option>
 
@@ -439,7 +439,7 @@ $profile_zone=$profileData->participate_zone;
                                                                     <div class="userInputField">
 
 
-                                                                    <select name="surveyer_district" id="cars" class="form-control border-info fas" >
+                                                                    <select name="surveyer_district" id="cars" class="form-control userInput border-info" >
                                                                         <option value="">Select District</option>
 
                                                                         @if(!empty($all_district))
@@ -583,7 +583,7 @@ $profile_zone=$profileData->participate_zone;
                                 </form>
                             </div>
                             <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab">
-                                <div class="historyInfoContent">
+                                <div class="historyInfoContent whiteoverlay">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                             @php
@@ -626,7 +626,7 @@ $profile_zone=$profileData->participate_zone;
                             </div>
 
                             <div class="tab-pane fade" id="pills-rewards" role="tabpanel" aria-labelledby="pills-history-tab">
-                                <div class="historyInfoContent">
+                                <div class="historyInfoContent whiteoverlay">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                             @php
