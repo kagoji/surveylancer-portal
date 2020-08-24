@@ -1,4 +1,4 @@
-@extends('frontend.layouts.CommonApp')
+@extends('frontend.layouts.SurveyApp1')
 @section('title', 'Survey')
 @section('content')
 <!-- Page Content -->
@@ -138,7 +138,6 @@ $user_role=Session::get('user_role');
   <div class="container text-center ourFeatures secMarginBottom">
     <div class="historyTabContent">
       <div class="userTabInfo">
-        <br>
         <h1 class="SurVsecTitle" style="color: #CE367F;">Choose a Survey Category</h1>
         <br>
         <h5 class="SurOPRA" style="color: #666666;">We value your own area of choice. Explore the various categories of survey and choose the survey that matches with your interest.</h5>
