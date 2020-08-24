@@ -1152,14 +1152,14 @@ if ($user_role=='participate' || $user_role=='requester') {
             $data['result_ParticipateInfo'] = $result_ParticipateInfo;
 
 
- if ($result_ParticipateInfo!="There are no participate campaign info") {
+        if ($result_ParticipateInfo!="There are no participate campaign info") {
           $is_visited=[]; 
             foreach ($result_ParticipateInfo as $key) {
                 array_push( $is_visited, $key->campaign_id);
               }
 
               $data['is_visited'] = $is_visited;
- }   
+        }   
 
 
 
@@ -1183,6 +1183,10 @@ if ($user_role=='participate' || $user_role=='requester') {
         $data['headerActive']='surveyActive';
         $data['page_title'] = $this->page_title;
         //  dd($data);
+        $data['length']=count($data);
+
+        //dd($data);
+
         return view('frontend.pages.survey', $data);
     }
 

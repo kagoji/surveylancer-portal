@@ -231,11 +231,8 @@ $user_role=Session::get('user_role');
               $campaign_id=$data->campaign_id;
               $campaign_id=base64_encode('maz_'.$campaign_id);
 
-$campaign_id_maz=$campaign_id;
-
-              //if (!in_array($data->campaign_id, $is_visited))
-              // {
-
+              $campaign_id_maz=$campaign_id;
+            
             @endphp
             <div class="col-md-4 col-sm-6 col-12 catItem">
               
@@ -246,7 +243,18 @@ $campaign_id_maz=$campaign_id;
 
               @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
                 
-                <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+                    @if ($length==10)
+                        @if(in_array($data->campaign_id, $is_visited))
+                        
+                        <a class="surCatSingleItem complete" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+
+                        @endif
+                    @elseif ($length!=10)
+                    
+                    <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+
+                    @endif
+
 
               @endif
 
@@ -272,9 +280,6 @@ $campaign_id_maz=$campaign_id;
                 <label>Survey As Anonymous</label>
                 @endif
             </div>
-            @php
-            //}
-            @endphp
 
             @endforeach
             @endif
