@@ -25,59 +25,13 @@ $ids=$id;
 </div>
 
 
-
-<!-- <div style="margin-top: -60px;" class="container text-right">
-  <div class="row">
-      <div class="col-sm-12">
-      <i style="color: #666666" class="fa fa-calendar" aria-hidden="true"></i>&nbsp;News Date: {{$newses->news_date}}</i>
-      </div>
-  </div>
-</div> -->
-
-<!-- <br>
-<div class="container text-left ourFeatures secMarginBottom">
-  <div class="row">
-      <div class="col-sm-12">
-        <br> 
-        <h2 style="">People's Vote</h2>
-      </div>
-  </div>
-  <br>
-  <div class="row">
-      <div class="col-sm-3">
-        <div style="width: 99%;height: 135px;border-radius: 10px;" class="bg-white text-center">
-          <br><br>
-        <h2 style="">Tea: <strong style="color: #FFB925;">40%</strong></h2>
-        </div>
-      </div>
-      <div class="col-sm-3">
-        <div style="width: 99%;height: 135px;border-radius: 10px;" class="bg-white text-center">
-          <br><br>
-        <h2 style="">Coffee: <strong style="color: #FFB925;">10%</strong></h2>
-        </div>
-      </div>
-      <div class="col-sm-3">
-        <div style="width: 99%;height: 135px;border-radius: 10px;" class="bg-white text-center">
-          <br><br>
-        <h2 style="">Coke: <strong style="color: #FFB925;">30%</strong></h2>
-        </div>
-      </div>
-      <div class="col-sm-3">
-        <div style="width: 99%;height: 135px;border-radius: 10px;" class="bg-white text-center">
-          <br><br>
-        <h2 style="">Sour: <strong style="color: #FFB925;">20%</strong></h2>
-        </div>
-      </div>
-  </div>
-</div> -->
-
 <div class="newsDetailsMainConten">
 
   <div class="container text-left ourFeatures secMarginBottom">
     <div class="row">
       <div class="col-sm-12">
         <h4 class="newsDetailsTitle">About The Survey <span class="float-right newsDate"><i class="fas fa-calendar-alt"></i> News Date: {{$newses->news_date}}</span> </h4>
-        <p class="newsDetailsPara">{{$newses->news_details}}</p>
+        <p class="newsDetailsPara">{!! $newses->news_details !!}</p>
         <br>
 
       </div>
@@ -92,32 +46,7 @@ $ids=$id;
 </div>
 
 <br>
-<!-- <div class="container-fluid seeTrending">
-  <h6 class=" text-center">SURVEY NEWS</h6>
-  <h3 class=" text-center" style="color: #CE367F;"><strong>Most Tendering Survey News</strong></h3>
-  <br>
-  <div class="SurveyResultSliderWrap">
-    <div class="SurveyResultSlider row">
-@php
-for($i=0;$i<4;$i++){
-@endphp
-      <div class="col-12">
-        <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
-          <img src="{{asset('frontend/image/mesi.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
 
-          <div class="sliderText" style="padding: 0 0px;">
-            <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: 0px;">JUNE 16, 2020</h6>
-            <h4 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;color: #000000;">Gender in Recruitment Messaging</h4>
-            <p style="color: #000000;">Amidst declining response rates, low-cost methods to decrease reduce …</p>
-          </div>
-        </div>
-      </div>
-@php
-}
-@endphp
-
-    </div>
-  </div> -->
 @endif
 @endforeach
 
@@ -138,7 +67,7 @@ for($i=0;$i<4;$i++){
 
             <div class="sliderText" style="padding: 0 0px;">
               <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
-              <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{$data->news_title}}</b></h2>
+              <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{str_limit($data->news_title, 20)}}</b></h2>
               <!-- <p style="margin-top: -3px;">{{str_limit($data->news_details, 80)}}</p> -->
             </div>
           </div>

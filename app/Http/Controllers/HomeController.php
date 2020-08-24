@@ -239,6 +239,7 @@ private function getToken(){
           $message = "NotCompleted";
 
           $data['message']=$message;
+          $data['camp_id']=$camp_id;
         
         //dd($data);
 
@@ -569,7 +570,8 @@ if ($user_role=='participate' || $user_role=='requester') {
 
 
         $data['headerActive']='profileActive';
-
+        
+        $data['all_district']=\App\Common::AllDistrict();
        // dd($data);
         return view('frontend.pages.profile', $data);
 
@@ -1398,6 +1400,7 @@ if ($user_role=='participate' || $user_role=='requester') {
 
       
 
+//dd($data);
         $data['headerActive']='rewardActive';
 
         return view('frontend.pages.reward' , $data);
@@ -1510,9 +1513,10 @@ if ($user_role=='participate' || $user_role=='requester') {
     {
 
         $data['page_title'] = $this->page_title;
+        $all_district=\App\Common::AllDistrict();
         // return view('frontend.pages.surveyer_signUp' , $data);
         
-        return view('frontend.pages.surveyer_signUp' , compact('mobile','data'));
+        return view('frontend.pages.surveyer_signUp' , compact('mobile','data', 'all_district'));
     }
     /**
      * surveyer_login Page
