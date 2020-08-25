@@ -2171,10 +2171,6 @@
       margin-bottom: 15px;
     }
 
-    #mainNavbar {
-      background: rgb(34, 31, 31);
-    }
-
     .footerContactBox {
       height: auto;
       margin: -110px 0 50px;
@@ -2843,6 +2839,11 @@
     position: relative;
     padding-left: 35px;
     margin-bottom: 15px;
+    width: 100%;
+  }
+
+  .questionAnswerStoreWrap .checkbox-button-label .checkbox-button-display {
+    display: none;
   }
 
   .questionAnswerStoreWrap input[type=checkbox]+label:before,
@@ -2872,6 +2873,8 @@
 
   .questionAnswerStoreWrap input[type=checkbox]+label:before {
     border-radius: 5px;
+    top: 3px;
+    transform: translateY(0);
   }
 
   .questionAnswerStoreWrap input[type=checkbox]:checked+label:before {
@@ -2917,6 +2920,7 @@
     min-width: auto;
     line-height: initial;
     border-radius: 5px;
+    outline: none;
   }
 
   .questionAnswerStoreWrap .survey-page {
