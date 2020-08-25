@@ -474,6 +474,10 @@
     width: 100px;
   }
 
+  .mmainNavBar .navbar-nav .loginBtn button span {
+    font-size: 12px;
+  }
+
   .controlarPoint {}
 
   .controlarPoint .carousel-control-prev {
@@ -506,9 +510,10 @@
   }
 
   .SurVsecTitle {
-    font-size: 60px;
-    line-height: 72px;
+    font-size: 44px;
+    line-height: 70px;
     color: #CE367F;
+    font-weight: 600;
     font-family: 'Rubik', sans-serif;
   }
 
@@ -3024,6 +3029,7 @@
     color: #3c4858;
     /* font-family: 'ABeeZee', sans-serif; */
     margin: 0 0 30px;
+    line-height: 28px;
   }
 
   .newsDetailsMainConten .newsDetailsTitle {
@@ -3362,8 +3368,8 @@
     }
 
     .SurVsecTitle {
-      font-size: 36px;
-      line-height: 50px;
+      font-size: 30px;
+      line-height: 40px;
       margin-bottom: 30px;
     }
 
@@ -3392,7 +3398,7 @@
     }
 
     .ourFeatures .historyTabContent h5 {
-      font-size: 18px;
+      font-size: 16px;
       margin-bottom: 50px;
       font-weight: 400;
     }
@@ -3579,11 +3585,53 @@
       display: none;
     }
 
+    .SurveyApp .SurveyCategoryWrap.todoTopContent {
+      padding-top: 0;
+      margin-bottom: 0;
+    }
+
+    .todoSingleItem h3 {
+      font-size: 22px;
+    }
+
+    .singleItem {
+      margin-bottom: 30px;
+    }
+
+    .viewBtn {
+      padding-top: 20px;
+      position: static;
+      top: 0;
+      transform: translateY(0);
+    }
+
+    .viewBtn .btn {
+      margin-bottom: 0;
+    }
+
+    .historyInfoContent .tab-content .formInfo.historyItem .historyContent h6 {
+      margin-bottom: 10px;
+    }
+
+    #pills-history .historyInfoContent .tab-content,
+    #pills-rewards .historyInfoContent .tab-content {
+      height: initial;
+    }
+
+    .mmainNavBar .navbar-nav {
+      align-items: flex-start;
+      padding-left: 50px;
+    }
+
   }
 
   @media (max-width:380px) {
     .carousel-item .carousel-cap .btn {
       margin-bottom: 20px;
+    }
+
+    .regClientWrap .regBtnGlob {
+      font-size: 16px;
     }
   }
 </style>
