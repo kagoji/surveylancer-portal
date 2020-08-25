@@ -31,7 +31,7 @@
 @endphp
 
 
-{{Session::get('publisher_id')}}
+
 <div class="signInBody">
   <div class="container">
 
