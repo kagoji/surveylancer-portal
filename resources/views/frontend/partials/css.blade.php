@@ -3604,14 +3604,23 @@
       top: 0;
       transform: translateY(0);
     }
+
     .viewBtn .btn {
       margin-bottom: 0;
     }
+
     .historyInfoContent .tab-content .formInfo.historyItem .historyContent h6 {
       margin-bottom: 10px;
     }
-    #pills-history .historyInfoContent .tab-content, #pills-rewards .historyInfoContent .tab-content {
+
+    #pills-history .historyInfoContent .tab-content,
+    #pills-rewards .historyInfoContent .tab-content {
       height: initial;
+    }
+
+    .mmainNavBar .navbar-nav {
+      align-items: flex-start;
+      padding-left: 50px;
     }
 
   }
