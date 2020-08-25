@@ -79,9 +79,17 @@
                     <!-- {{Session::get('user_mobile')}} -->
                     <p class="rewardPoints text-center">Reward Points: 0</p>
 
-                    <p class="surveyAttended text-center">Survey Attended: 0
-                        <br>Total Earn: 0
-                        <br>Purchase Gift: 0</p>
+                    <p class="surveyAttended text-center">
+                        <span class="sItem">
+                            <span>Survey Attended</span> <span>:</span> <span>0</span>
+                        </span>
+                        <span class="sItem">
+                            <span>Total Earn</span> <span>:</span> <span>0</span>
+                        </span>
+                        <span class="sItem">
+                            <span>Purchase Gift</span> <span>:</span> <span>0</span>
+                        </span>
+                    </p>
                     @endif
 
                     <div class="userInfoTab">
