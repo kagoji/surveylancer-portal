@@ -116,6 +116,7 @@ $arr1 = explode(' ',trim($s));
                           <div class="question-body clearfix notranslate ">
                             <div class="answer-option-colanswer-option-col-2">
 
+                          <input hidden type="text" name="count" value="{{$Questionary->question_position}}">
 
 
                               <div class="answer-option-cell">
