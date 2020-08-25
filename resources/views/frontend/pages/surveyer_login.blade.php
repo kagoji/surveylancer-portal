@@ -24,6 +24,14 @@
   
 </style>
 
+@php
+
+     \Session::put('pre_login_url',\URL::previous());
+
+@endphp
+
+
+
 <div class="signInBody">
   <div class="container">
 
