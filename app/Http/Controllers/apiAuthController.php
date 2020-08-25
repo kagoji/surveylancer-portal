@@ -167,16 +167,19 @@ class apiAuthController extends Controller
 
             session::put('question_array', '');
 
+
+
+
             ////////Start: Success or failure message show
         
             if(property_exists($questionDatas,'success')){
                 $successmessage = isset($questionDatas->success->successMessage)? $questionDatas->success->successMessage : '';
                 return redirect('survey')->with('success', $successmessage);
           
-              }elseif(property_exists($questionDatas,'errors')){
+            }elseif(property_exists($questionDatas,'errors')){
                   $errormessage = isset($questionDatas->errors->errorMessage)? $questionDatas->errors->errorMessage : '';
                 return redirect('survey')->with('errormessage', $errormessage);
-          }
+            }
 
         ////////End: Success or failure message show
 
@@ -187,10 +190,21 @@ class apiAuthController extends Controller
        }
 
         ////////Start: Success or failure message show
-        
+
         if(property_exists($loginVal,'success')){
             $successmessage = isset($loginVal->success->successMessage)? $loginVal->success->successMessage : '';
-            return redirect('profile')->with('success', $successmessage);
+            //return redirect('profile')->with('success', $successmessage);
+
+            if ( \Session::has('pre_login_url') ){
+
+                $url = \Session::get('pre_login_url');
+                \Session::forget('pre_login_url');
+                //dd($url);
+                
+                return \Redirect::to($url)->with('success', $successmessage);
+            }
+
+
           }elseif(property_exists($loginVal,'errors')){
               $errormessage = isset($loginVal->errors->errorMessage)? $loginVal->errors->errorMessage : '';
               return redirect('surveyer_login')->with('errormessage', $errormessage);
@@ -214,6 +228,8 @@ class apiAuthController extends Controller
             Session::put('requester_id','');
 
 
+            \Session::forget('pre_login_url');
+         
          return redirect('home');
     }
 
@@ -275,7 +291,15 @@ class apiAuthController extends Controller
 
                 if(property_exists($response_signup,'success')){
                   $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
-                  return redirect('surveyer_login')->with('success', $successmessage);
+
+                  
+                    Session::put('hasLogin','Yes');
+                    Session::put('id',$response_signup->surveyerinfo->id);
+                    Session::put('name',$response_signup->surveyerinfo->surveyer_name);
+                    Session::put('user_role','surveyer');
+                    Session::put('user_mobile',$response_signup->surveyerinfo->surveyer_mobile);
+
+                  return redirect('profile')->with('success', $successmessage);
                 }
 
 
@@ -334,7 +358,25 @@ class apiAuthController extends Controller
                 if(property_exists($response_participate_signup,'success')){
 
                   $successmessage = isset($response_participate_signup->success->successMessage)? $response_participate_signup->success->successMessage : 'Successfully Signup. Please login to continue';
-                  return redirect('surveyer_login')->with('success', $successmessage);
+
+
+                    Session::put('hasLogin','Yes');
+                    Session::put('id',$response_participate_signup->participateinfo->id);
+                    Session::put('name',$response_participate_signup->participateinfo->participate_name);
+                    Session::put('user_role','participate');
+                    Session::put('user_mobile',$response_participate_signup->participateinfo->participate_mobile);
+
+                    if ( \Session::has('pre_login_url') ){
+
+                        $url = \Session::get('pre_login_url');
+                        \Session::forget('pre_login_url');
+                        
+                        return \Redirect::to($url)->with('success', $successmessage);
+                    }
+
+
+
+                  //return redirect('surveyer_login')->with('success', $successmessage);
 
                 }elseif(property_exists($response_participate_signup,'errors')){
         

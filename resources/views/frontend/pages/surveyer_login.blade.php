@@ -24,6 +24,14 @@
   
 </style>
 
+@php
+
+     \Session::put('pre_login_url',\URL::previous());
+
+@endphp
+
+
+{{Session::get('publisher_id')}}
 <div class="signInBody">
   <div class="container">
 
