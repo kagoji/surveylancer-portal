@@ -6,13 +6,11 @@
 
   <div class="todoTopContent SurveyCategoryWrap pb-0" id="SurveyCategoryWrap">
     <!-- Page Content -->
-    <div class="container text-center ourFeatures secMarginBottom mb-0">
+    <div class="container text-center ourFeatures secMarginBottom">
       <div class="historyTabContent">
         <div class="userTabInfo">
           <br>
-          <h1 class="SurVsecTitle" style="color: #CE367F; 
-    font-size: 44px; 
-    font-weight: 600;">Recent Survey News</h1>
+          <h1 class="SurVsecTitle">Recent Survey News</h1>
           <h5 class="SurOPRA" style="color: #666666;">It is very easy to work in Survey Lancer and earn points to get gifts. You just have to follow the below steps. You can open an account from anywhere you want. You just need a Mobile/Tab/Laptop or Desktop with internet connection.</h5>
         </div>
       </div>
@@ -63,8 +61,6 @@
     <div class="row">
       <div class="col-12">
         <div class="todoSingleItem">
-        </div>
-        <div class="todoSingleItem">
           <h3 class="todoTitle">Sign Up</h3>
           <p class="todoPara">In Home Page you will find a Login button on top right corner. Press the login button. If you already don’t have an account click Signup and select “Freelancer” while filling up the signup form.</p>
         </div>
@@ -85,9 +81,7 @@
           <p class="todoPara">Gifts are based on points you earn. You can claim a gift if you have enough points to have it. Please go to "Reward" menu to claim gifts. You can see how much points you have earned from this menu. If you don’t have enough points, please be patience and attend more surveys to earn more point to get your expected gift!</p>
         </div>
         <div style="text-align: center;" class="todoSingleItem">
-          <p class="todoPara">&nbsp;</p>
-          <h1 class="pageTile">Benefits of Online Earnings</h1>
-          <p class="todoPara">&nbsp;</p>
+          <h1 class="SurVsecTitle">Benefits of Online Earnings</h1>
         </div>
         <div class="todoSingleItem">
           <h3 class="todoTitle">WORK FROM ANYWHERE</h3>

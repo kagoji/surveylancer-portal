@@ -592,7 +592,7 @@ $profile_zone=$profileData->participate_zone;
                                             @endphp
 
                                             @foreach($toDoHistory_all_content as $datas[0])
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
@@ -634,7 +634,7 @@ $profile_zone=$profileData->participate_zone;
                                             @endphp
 
                                             @foreach($LancerHistory_all_content as $data[0])
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
@@ -694,7 +694,7 @@ $profile_zone=$profileData->participate_zone;
                                             @foreach($PushHistory_all_content as $data[0])
 
 
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
