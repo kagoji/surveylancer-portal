@@ -24,7 +24,7 @@ $date=date('Y-m-d');
 if(isset($_REQUEST['publisher_id'])){
 
 $publisher_id=$_REQUEST['publisher_id'];
-$_SESSION['publisher_id']=$_REQUEST['publisher_id'];
+        session(['publisher_id' => $publisher_id]);
 
 $click_id=$publisher_id."_".rand(000000001,999999999);
 $publisher_msisdn='';
@@ -180,6 +180,10 @@ for ($i = 0; $i < $length; $i++) { $key .=$keys[array_rand($keys)]; } return $ke
                           <legend class="question-legend">
                             <h4 id="question-title-1046553673" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">. </span></span><span class="user-generated notranslate"> {{ $Questionary->question_title }}</span></h4>
                           </legend>
+
+
+                          <input hidden type="text" name="count" value="{{$Questionary->question_position}}">
+                          
                           <div class="question-body clearfix notranslate ">
                             <div class="answer-option-colanswer-option-col-2">
 
