@@ -19,7 +19,8 @@
   /*   ====================================        surveyCatagory            ==================================   */
   body {
     background: #F8F2F3;
-    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+    font-family: 'Nunito', 'solaimanlipinormal', sans-serif; 
+    /* font-family: 'Rubik', 'solaimanlipinormal', sans-serif; */
     font-size: 16px;
     line-height: 24px;
   }
@@ -99,7 +100,7 @@
 
   .sliderSingleItemInner .sliderItem .sliderText .catName {
     color: #CE367F;
-    font-weight: 600;
+    font-weight: 400;
     font-size: 16px;
     line-height: 22px;
   }
@@ -521,7 +522,8 @@
   .SurveyCategoryItemSlider .slick-arrow:before {
     font-family: "Flaticon";
     color: #ce367f;
-    font-size: 35px;
+    font-size: 25px;
+    font-weight: 700;
   }
 
   .SurveyCategoryItemSlider .slick-arrow.slick-disabled {
@@ -564,7 +566,7 @@
     font-size: 20px;
     text-align: center;
     padding: 10px 5px;
-    border-radius: 12px;
+    border-radius: 8px;
     cursor: pointer;
   }
 
@@ -606,17 +608,16 @@
   }
 
   .surCatSingleItem .sliderItem .sliderText h4 {
-
+    margin-bottom: 5px;
     font-size: 20px;
     color: #212121;
     font-weight: 700;
   }
 
   .surCatSingleItem .sliderItem .sliderText p {
-
     font-size: 16px;
     color: #7A7A7A;
-    font-weight: 700;
+    font-weight: 400;
   }
 
 
@@ -2810,10 +2811,17 @@
 
   html.auto-scroll .question-row.overlay {
     opacity: 0.2;
+    box-shadow: none;
+    transform: scale(1);
   }
 
   html.auto-scroll .question-row {
-    margin-bottom: 180px;
+    margin: 50px 0;
+    padding: 60px 30px 40px;
+    box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2);
+    border-radius: 20px;
+    transform: scale(1.05);
+    transition: all 0.5s;
   }
 
   .TOdoAppPage .bannerWrap .bannerInner {
@@ -2873,7 +2881,7 @@
   }
 
   .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix {
-    margin: 0 !important;
+    margin: 100px 0 0 !important;
   }
 
   .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix .btn {
@@ -2916,7 +2924,7 @@
     font-weight: 100;
     color: #5a5863;
     margin-bottom: 15px;
-    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+    font-family: 'Rubik', 'solaimanlipinormal', sans-serif; 
   }
 
   .questionAnswerStoreWrap .survey-page h4,
@@ -2925,7 +2933,7 @@
     font-weight: 100;
     color: #5a5863;
     margin-bottom: 15px;
-    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+    font-family: 'Rubik', 'solaimanlipinormal', sans-serif; 
   }
 
   .questionAnswerHTML .bannerWrap .bannerInner {
@@ -2942,20 +2950,19 @@
   }
 
   .todoSingleItem h3 {
-    font-size: 32px;
+    font-size: 26px;
     font-weight: 500;
-    font-family: 'Cuprum', sans-serif;
+    /* font-family: 'Cuprum', sans-serif; */
     margin: 0 0 15px;
     color: #CE367F;
     text-transform: uppercase;
   }
 
   .todoSingleItem h4 {
-    font-size: 27px;
+    font-size: 22px;
     font-weight: 500;
-    font-family: 'Cuprum', sans-serif;
+    /* font-family: 'Cuprum', sans-serif; */
     margin: 0 0 15px;
-    color: #3c4858;
     color: #3c4858;
   }
 
@@ -2963,7 +2970,7 @@
     font-size: 18px;
     font-weight: 400;
     color: #3c4858;
-    font-family: 'ABeeZee', sans-serif;
+    /* font-family: 'ABeeZee', sans-serif; */
     margin: 0 0 30px;
   }
 
@@ -3024,8 +3031,15 @@
   .todoSingleItem .pageTile {
     font-size: 44px;
     text-align: center;
-    margin-bottom: 30px;
+    /* margin-bottom: 30px; */
     color: #CE367F;
+    font-weight: 600;
+
+    /* font-size: 60px;
+    line-height: 72px;
+    color: #CE367F; */
+
+    font-family: 'Rubik', sans-serif;
   }
 
   .errorPageWrap {
@@ -3222,9 +3236,11 @@
   }
 
   .SurveyApp .SurveyCategoryWrap {
-    padding: 0 0 80px;
+    padding: 50px 0 80px;
   }
-
+  #SurveyCategoryWrap .container.text-center.ourFeatures.secMarginBottom {
+    margin-bottom: 80px;
+}
   /*=============================================================================
                                       custom end
   =============================================================================*/

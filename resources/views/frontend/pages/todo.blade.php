@@ -1,54 +1,68 @@
-@extends('frontend.layouts.TodoApp')
+@extends('frontend.layouts.SurveyApp1')
 @section('title', 'How to Earn')
 @section('content')
 <!-- Page Content -->
 
-<div class="todoWrap">
+
+  <div class="todoTopContent SurveyCategoryWrap pb-0" id="SurveyCategoryWrap">
+    <!-- Page Content -->
+    <div class="container text-center ourFeatures secMarginBottom mb-0">
+      <div class="historyTabContent">
+        <div class="userTabInfo">
+          <br>
+          <h1 class="SurVsecTitle" style="color: #CE367F; 
+    font-size: 44px; 
+    font-weight: 600;">Recent Survey News</h1>
+          <h5 class="SurOPRA" style="color: #666666;">It is very easy to work in Survey Lancer and earn points to get gifts. You just have to follow the below steps. You can open an account from anywhere you want. You just need a Mobile/Tab/Laptop or Desktop with internet connection.</h5>
+        </div>
+      </div>
+    </div>
+
+  </div>
+<div class="todoWrap pt-0">
   <div class="container">
 
     <div class="row">
-        <div class="col-12">
-            @if($errors->count() > 0 )
-                <div class="alert alert-danger">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    <h6>The following errors have occurred:</h6>
-                    <ul>
-                        @foreach( $errors->all() as $message )
-                            <li>{{ $message }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            @if(Session::has('message'))
-                <div class="alert alert-success" role="alert">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    {{ Session::get('message') }}
-                </div>
-            @endif
-            
-            @if(Session::has('success'))
-                <div class="alert alert-success" role="alert">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    {{ Session::get('success') }}
-                </div>
-            @endif
-
-            @if(Session::has('errormessage'))
-                <div class="alert alert-danger" role="alert">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    {{ Session::get('errormessage') }}
-                </div>
-            @endif
-
+      <div class="col-12">
+        @if($errors->count() > 0 )
+        <div class="alert alert-danger">
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          <h6>The following errors have occurred:</h6>
+          <ul>
+            @foreach( $errors->all() as $message )
+            <li>{{ $message }}</li>
+            @endforeach
+          </ul>
         </div>
+        @endif
+
+        @if(Session::has('message'))
+        <div class="alert alert-success" role="alert">
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          {{ Session::get('message') }}
+        </div>
+        @endif
+
+        @if(Session::has('success'))
+        <div class="alert alert-success" role="alert">
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          {{ Session::get('success') }}
+        </div>
+        @endif
+
+        @if(Session::has('errormessage'))
+        <div class="alert alert-danger" role="alert">
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          {{ Session::get('errormessage') }}
+        </div>
+        @endif
+
+      </div>
     </div>
-        
+
     <div class="row">
       <div class="col-12">
         <div class="todoSingleItem">
-          <!-- <h3 class="todoTitle">WORK YOUR OWN HOURS</h3> -->
-          <p class="todoPara">It is very easy to work in Survey Lancer and earn points to get gifts. You just have to follow the below steps. You can open an account from anywhere you want. You just need a Mobile/Tab/Laptop or Desktop with internet connection.</p>
         </div>
         <div class="todoSingleItem">
           <h3 class="todoTitle">Sign Up</h3>
