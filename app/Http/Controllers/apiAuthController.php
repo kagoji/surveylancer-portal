@@ -226,6 +226,7 @@ class apiAuthController extends Controller
             Session::put('user_role','');
             Session::put('surveyer_id','');
             Session::put('requester_id','');
+            Session::put('publisher_id','');
 
 
             \Session::forget('pre_login_url');
@@ -241,7 +242,6 @@ class apiAuthController extends Controller
       
 
          $tokenValues = $this->getToken();
-
          $token_data = json_decode($tokenValues);
          $token_datas=$token_data->token;
 
@@ -289,10 +289,10 @@ class apiAuthController extends Controller
               curl_close($curl);
               $response_signup = json_decode($response);
 
-                if(property_exists($response_signup,'success')){
+                if(isset($response_participate_signup->success)) {
                   $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
 
-                  
+
                     Session::put('hasLogin','Yes');
                     Session::put('id',$response_signup->surveyerinfo->id);
                     Session::put('name',$response_signup->surveyerinfo->surveyer_name);
@@ -303,7 +303,7 @@ class apiAuthController extends Controller
                 }
 
 
-              if(property_exists($response_signup,'errors')){
+                if(isset($response_participate_signup->errors)){
         
                   // Session::flash('conf_msg','Invalid Sign Up');
                   $errormessage = isset($response_signup->errors->errorMessage)? $response_signup->errors->errorMessage : 'Invalid Sign Up';
@@ -331,6 +331,8 @@ class apiAuthController extends Controller
                   "publisher_id" =>Session::get('publisher_id'),
                )));
 
+//dd($data_participate_registration);
+
 
                 $curl = curl_init();
 
@@ -353,12 +355,12 @@ class apiAuthController extends Controller
               $response_participate_registration = curl_exec($curl);
 
               curl_close($curl);
+ 
               $response_participate_signup = json_decode($response_participate_registration);
 
-                if(property_exists($response_participate_signup,'success')){
+                if(isset($response_participate_signup->success)) {
 
                   $successmessage = isset($response_participate_signup->success->successMessage)? $response_participate_signup->success->successMessage : 'Successfully Signup. Please login to continue';
-
 
                     Session::put('hasLogin','Yes');
                     Session::put('id',$response_participate_signup->participateinfo->id);
@@ -370,26 +372,25 @@ class apiAuthController extends Controller
 
                         $url = \Session::get('pre_login_url');
                         \Session::forget('pre_login_url');
-                        
                         return \Redirect::to($url)->with('success', $successmessage);
                     }
 
 
 
-                  //return redirect('surveyer_login')->with('success', $successmessage);
+                  return redirect('profile')->with('success', $successmessage);
 
-                }elseif(property_exists($response_participate_signup,'errors')){
+                }elseif(isset($response_participate_signup->errors)) {
         
                   $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
                   return redirect()->back()->with('errormessage', $errormessage);
                   
                 }
 
-              if(property_exists($response_participate_signup,'errors')){
+              // if(property_exists($response_participate_signup,'errors')){
         
-                  $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
-                  return redirect('surveyer_signUp')->with('errormessage', $errormessage);
-              }
+              //     $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
+              //     return redirect('surveyer_signUp')->with('errormessage', $errormessage);
+              // }
           }
 
       }

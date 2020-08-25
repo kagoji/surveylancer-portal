@@ -30,8 +30,6 @@
 
 @endphp
 
-
-
 <div class="signInBody">
   <div class="container">
 

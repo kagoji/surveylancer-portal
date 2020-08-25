@@ -24,7 +24,7 @@
       if(isset($_REQUEST['publisher_id'])){
 
         $publisher_id=$_REQUEST['publisher_id'];
-        $_SESSION['publisher_id']=$_REQUEST['publisher_id'];
+        session(['publisher_id' => $publisher_id]);
 
         $click_id=$publisher_id."_".rand(000000001,999999999);
         $publisher_msisdn='';
@@ -57,10 +57,13 @@
 
 
 <div id="myModal" class="modal fade" role="dialog">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog">
     <!-- Modal content-->
     <div class="modal-content">
+      <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <!-- <h4 class="modal-title">Modal Header</h4> -->
+      </div>
       <div class="modal-body">
 
         <h5 style="text-align: center;"><b>Dear User</b></h3>
@@ -73,8 +76,8 @@
           <br>
 
           <h5 style="text-align: center;">
-            <span style="font-size: 14px; display: block;">Don't have an account?</span><br>
-            <a href='/otp/verification' type="button" style="background-color: #CE367F;color: #ffffff;height: 40px;width: 200px;" class="btn ">Sign Up</a>
+            <span style="font-size: 14px;">Don't have an account?</span><br>
+            <a href="{{route('surveyer_signUp')}}" type="button" style="background-color: #CE367F;color: #ffffff;height: 40px;width: 200px;" class="btn ">Sign Up</a>
           </h5>
 
       </div>
@@ -95,7 +98,7 @@
                     }); 
                 </script>
 <br>
-                <h5 style="text-align: center;color: #CE367F; margin-bottom: 150px;" >You have to sign up for exciting gift offer.</h5>
+                <h5 style="text-align: center;color: #CE367F">You have to sign up for exciting gift offer.</h5>
 
 
 @elseif($message=='NotCompleted')
