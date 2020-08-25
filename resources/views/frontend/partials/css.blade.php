@@ -464,16 +464,6 @@
     display: block;
     position: relative;
   }
-  .mmainNavBar .navbar-nav .nav-item .nav-lin:before {
-    position: absolute;
-    content: "⇒";
-    top: 50%;
-    left: -10px;
-    transform: translateY(-50%);
-}
-  .mmainNavBar .navbar-nav .nav-item .nav-lin.loginBtn:before {
-    display: none;
-  }
 
   .mmainNavBar .navbar-nav .loginBtn {
     display: block;
@@ -3571,10 +3561,22 @@
       border-radius: 62px;
       font-size: 20px;
     }
-    
+
     .mmainNavBar .navbar-nav .loginBtn button span {
       font-size: 16px;
       font-weight: 600;
+    }
+
+    .mmainNavBar .navbar-nav .nav-item .nav-lin:before {
+      position: absolute;
+      content: "⇒";
+      top: 50%;
+      left: -10px;
+      transform: translateY(-50%);
+    }
+
+    .mmainNavBar .navbar-nav .nav-item .nav-lin.loginBtn:before {
+      display: none;
     }
 
   }
