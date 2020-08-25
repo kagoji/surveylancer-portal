@@ -206,9 +206,10 @@ for ($i = 0; $i < $length; $i++) { $key .=$keys[array_rand($keys)]; } return $ke
                               }
                               @endphp
 
-                              <div class="answer-option-cell">
+                              <!-- <div class="answer-option-cell">
                                 <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}1046553673_10800231745" name="1046553673[]" type="checkbox" class="checkbox-button-input " value="10800231745" data-other-answer /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}1046553673_10800231745"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">Other (please specify)</span></label></div><input id="1046553673_other" name="1046553673_other" type="text" class="text other-answer-text" size="50" aria-label="Other (please specify)" data-other-text />
-                              </div>
+                              </div> -->
+
                             </div>
                           </div>
                         </fieldset>

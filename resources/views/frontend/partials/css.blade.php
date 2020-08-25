@@ -19,7 +19,7 @@
   /*   ====================================        surveyCatagory            ==================================   */
   body {
     background: #F8F2F3;
-    font-family: 'Nunito', 'solaimanlipinormal', sans-serif; 
+    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
     /* font-family: 'Rubik', 'solaimanlipinormal', sans-serif; */
     font-size: 16px;
     line-height: 24px;
@@ -395,6 +395,53 @@
 
   .mainHeader #mainNavbar .navbar-brand {}
 
+  .mainHeader #mainNavbar .navbar-toggler {
+    box-shadow: none;
+    outline: none;
+    border: none;
+    width: 30px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    position: relative;
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler span.bar {
+    width: 100%;
+    display: inline-block;
+    height: 2px;
+    background: #fff;
+    position: absolute;
+    right: 0;
+    transition: all 0.5s;
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler span.bar:nth-child(1) {
+    top: 0;
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler span.bar:nth-child(3) {
+    top: 100%;
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler[aria-expanded="true"] span.bar:nth-child(1),
+  .mainHeader #mainNavbar .navbar-toggler[aria-expanded="true"] span.bar:nth-child(3) {
+    top: 50%;
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler[aria-expanded="true"] span.bar:nth-child(1) {
+    transform: rotate(45deg);
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler[aria-expanded="true"] span.bar:nth-child(3) {
+    transform: rotate(-45deg);
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler[aria-expanded="true"] span.bar:nth-child(2) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
   .mainHeader #mainNavbar .navbar-brand img {
     max-width: 220px;
     width: 100%;
@@ -415,6 +462,17 @@
     font-size: 12px;
     font-weight: 400;
     display: block;
+    position: relative;
+  }
+  .mmainNavBar .navbar-nav .nav-item .nav-lin:before {
+    position: absolute;
+    content: "⇒";
+    top: 50%;
+    left: -10px;
+    transform: translateY(-50%);
+}
+  .mmainNavBar .navbar-nav .nav-item .nav-lin.loginBtn:before {
+    display: none;
   }
 
   .mmainNavBar .navbar-nav .loginBtn {
@@ -2928,7 +2986,7 @@
     font-weight: 100;
     color: #5a5863;
     margin-bottom: 15px;
-    font-family: 'Rubik', 'solaimanlipinormal', sans-serif; 
+    font-family: 'Rubik', 'solaimanlipinormal', sans-serif;
   }
 
   .questionAnswerStoreWrap .survey-page h4,
@@ -2937,7 +2995,7 @@
     font-weight: 100;
     color: #5a5863;
     margin-bottom: 15px;
-    font-family: 'Rubik', 'solaimanlipinormal', sans-serif; 
+    font-family: 'Rubik', 'solaimanlipinormal', sans-serif;
   }
 
   .questionAnswerHTML .bannerWrap .bannerInner {
@@ -3242,9 +3300,11 @@
   .SurveyApp .SurveyCategoryWrap {
     padding: 50px 0 80px;
   }
+
   #SurveyCategoryWrap .container.text-center.ourFeatures.secMarginBottom {
     margin-bottom: 80px;
-}
+  }
+
   /*=============================================================================
                                       custom end
   =============================================================================*/
@@ -3278,7 +3338,7 @@
     }
 
     .carousel-item {
-      min-height: 320px;
+      min-height: 350px;
       height: auto;
     }
 
@@ -3505,5 +3565,23 @@
       padding: 50px 0;
     }
 
+    .mmainNavBar .navbar-nav .loginBtn button {
+      width: 250px;
+      height: 50px;
+      border-radius: 62px;
+      font-size: 20px;
+    }
+    
+    .mmainNavBar .navbar-nav .loginBtn button span {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+  }
+
+  @media (max-width:380px) {
+    .carousel-item .carousel-cap .btn {
+      margin-bottom: 20px;
+    }
   }
 </style>
