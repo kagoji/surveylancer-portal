@@ -42,6 +42,22 @@
 
 <script>
     $(document).ready(function() {
+
+
+        function scrollTopFixed(htOp) {
+            var windowTop = $(window).scrollTop();
+            if (windowTop > 0) {
+                htOp.addClass('fixedMenu');
+            } else {
+                htOp.removeClass('fixedMenu');
+            }
+        }
+        var htOp = $('.mainHeader');
+        scrollTopFixed(htOp);
+        $(window).scroll(function() {
+            scrollTopFixed(htOp);
+        })
+
         function SurveyResultSlider() {
             $('.SurveyResultSlider').slick({
                 dots: false,
