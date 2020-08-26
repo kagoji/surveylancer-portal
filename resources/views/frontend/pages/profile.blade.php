@@ -313,13 +313,13 @@ $profile_zone=$profileData->participate_zone;
                                                             <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
-                                                                        Blood
+                                                                        Blood Group
                                                                     </div>
                                                                     <div class="userInputField">
                                                                         <!-- <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value=""> -->
                                                                         <select name="surveyer_blood" id="cars" class="userInput form-control border-info placeicon" >
 
-                                                                          <option value="">Select Your Blood</option>
+                                                                          <option value="">Select Your Blood Group</option>
                                                                           <option {{ ($profile_gender == 'AB+')?'selected' :''}} value="AB+">AB+</option>
                                                                           <option {{ ($profile_gender == 'AB-')?'selected' :''}} value="AB-">AB-</option>
                                                                           <option {{ ($profile_gender == 'O+')?'selected' :''}} value="O+">O+</option>
@@ -375,13 +375,13 @@ $profile_zone=$profileData->participate_zone;
                                                             <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
-                                                                        Job
+                                                                    Occupation
                                                                     </div>
                                                                     <div class="userInputField">
 
                                                                         <select name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
-                                                                          <option value="{{ $profile_occupation }}">{{ ucfirst($profile_occupation) }}</option>
-                                                                          <option value="">&nbsp;Please Select Your Occupation</option>
+                                                                            <option value="">&nbsp;Please Select Your Occupation</option>
+                                                                          <!-- <option value="{{ $profile_occupation }}">{{ ucfirst($profile_occupation) }}</option> -->
 
                                                                           <option {{ ($profile_occupation == 'student')?'selected' :''}} value="student">Student</option>
                                                                           <option {{ ($profile_occupation == 'teacher')?'selected' :''}} value="teacher">Teacher</option>
