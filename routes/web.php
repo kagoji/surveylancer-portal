@@ -86,6 +86,8 @@ Route::get('/giftClaim/{mbl}/{gift_id}/{typ}','HomeController@giftClaim');
 
 Route::post('/show-detailse','HomeController@show_detailse');
 
+Route::post('emailAdd','HomeController@emailAdd_function');
+
 Auth::routes();
 
 // <!-- Route::get('/home', 'HomeController@index')->name('home');

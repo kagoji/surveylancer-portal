@@ -15,9 +15,10 @@
         <p>Pranthapoth<br>Dhaka-1205</p>
       </div>
       <div class="col-sm-5">
-        <form class="form-horizontal" role="form" method="POST" action="{{ url('/emailAdd') }}">
+        <form class="form-horizontal" role="form" method="POST" action="{{ url('emailAdd') }}">
+          {{ csrf_field() }}
           <div class="input-group">
-            <input type="text" class="form-control" placeholder="Email Address">
+            <input type="text" class="form-control" placeholder="Email Address" name="email">
 
             <div class="input-group-append">
               <button class="btn" type="submit">SUBSCRIBE NOW</button>
