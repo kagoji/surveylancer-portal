@@ -291,6 +291,8 @@ class apiAuthController extends Controller
               curl_close($curl);
               $response_signup = json_decode($response);
 
+               \Session::forget('publisher_id');
+
                 if(isset($response_participate_signup->success)) {
                   $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
 
@@ -359,6 +361,8 @@ class apiAuthController extends Controller
               curl_close($curl);
  
               $response_participate_signup = json_decode($response_participate_registration);
+
+               \Session::forget('publisher_id');
 
                 if(isset($response_participate_signup->success)) {
 
