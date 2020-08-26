@@ -28,6 +28,18 @@
               <li class="nav-item"> <a href="/survey/Telecom#SurveyCategoryWrap" class="nav-lin"><span class="{{ $headerActive=='surveyActive' ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
               <!-- Survey Page End -->
+
+              <script>
+                $('.menus_itm a[href^="/survey/Telecom#"], .menus_itm a[href^="#"]').on('click', function (event) {
+                var target = $(this.getAttribute('href'));
+                if (target.length) {
+                    event.preventDefault();
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - 76
+                    }, 2000);
+                }
+            });
+              </script>
    
 
               <li class="nav-item"> <a href="{{route('news')}}" class="nav-lin"><span class="{{ $headerActive=='newsActive' ? 'menus_itm_highlight' : ''  }}">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>

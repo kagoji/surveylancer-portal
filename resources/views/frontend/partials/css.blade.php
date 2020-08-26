@@ -17,12 +17,21 @@
 <link rel="stylesheet" href="{{asset('frontend/css/flat-icon/flaticon.css')}}">
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: mandatory;
+    scroll-snap-points-y: repeat(100vh);
+    scroll-snap-type: y mandatory;
+  }
+
   body {
     background: #F8F2F3;
     font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
     /* font-family: 'Rubik', 'solaimanlipinormal', sans-serif; */
     font-size: 16px;
     line-height: 24px;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
   }
 
   a:hover {
@@ -3325,6 +3334,7 @@
   .surCatSingleItem.complete .surImg .comIcon {
     display: flex;
   }
+
   .surImg .comIcon .comIconInner {
     text-align: center;
     color: #36ce95;
@@ -3337,6 +3347,12 @@
   }
 
   .surImg .comIcon .comIconInner p {}
+
+  .modal-content button.close {
+    z-index: 1;
+    outline: none;
+    box-shadow: none;
+  }
 
   /*=============================================================================
                                       custom end
