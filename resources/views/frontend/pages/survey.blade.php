@@ -117,6 +117,8 @@ $user_role=Session::get('user_role');
                 </div>
 
                 @endforeach
+                @else
+                    <p>No task assigned.</p>
                 @endif
 
               </div>
