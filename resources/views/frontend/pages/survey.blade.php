@@ -9,7 +9,18 @@ $mbl=Session::get('user_mobile');
 $user_role=Session::get('user_role');
 @endphp
 
-<br>
+
+
+<style>
+  .secMarginBottom.ourFeatures {
+    margin-bottom: 0;
+  }
+
+  .SurveyApp .secMarginBottom.ourFeatures+.SurveyCategoryWrap {
+    padding-top: 100px;
+  }
+</style>
+
 <div class="container">
 
   <div class="row">
@@ -118,7 +129,7 @@ $user_role=Session::get('user_role');
 
                 @endforeach
                 @else
-                    <p>No task assigned.</p>
+                <p>No task assigned.</p>
                 @endif
 
               </div>
@@ -134,7 +145,8 @@ $user_role=Session::get('user_role');
 
 
 <!-- Survey Category  -->
-<div class="SurveyCategoryWrap" id="SurveyCategoryWrap">
+<div class="" id="SurveyCategoryWrap"> &nbsp; </div>
+<div class="SurveyCategoryWrap">
 
   <!-- Page Content -->
   <div class="container text-center ourFeatures secMarginBottom">
@@ -239,20 +251,20 @@ $user_role=Session::get('user_role');
 
               @if(Session::get('hasLogin')== 'Yes')
 
-                    @if(in_array($data->campaign_id, $is_visited))
+              @if(in_array($data->campaign_id, $is_visited))
 
-                      <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
-                  @else
+              <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
+                @else
 
-                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+                <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
 
                   @endif
 
-              @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
+                  @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
 
-                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
 
-              @endif
+                    @endif
 
                     <!-- <a class="surCatSingleItem" href='#'> -->
                     <div class="sliderItem">

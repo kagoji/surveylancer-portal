@@ -1,6 +1,6 @@
 <!-- style -->
-<link rel="stylesheet" href="{{asset('frontend/scroll/scroll.css')}}">
-<link rel="stylesheet" href="{{asset('frontend/scroll/scroll1.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/scroll/scroll_top.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/scroll/scroll_top_1.css')}}">
 <link href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' rel='stylesheet'>
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/tiny-slider.css">
@@ -3416,9 +3416,14 @@
       padding: 10px 0 0;
     }
 
+    .innerDiv .BestsecSubTitle {
+      text-align: center;
+    }
+
     .BestsecTitle {
       font-size: 30px;
       line-height: 36px;
+      text-align: center;
     }
 
     .ourFeatures_2 h4 {
@@ -3498,6 +3503,25 @@
 
     .coll2Action {
       margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .coll2Action .mstt,
+    .mstt {
+      text-align: center !important;
+    }
+
+    .mst,
+    .coll2Action .mst {
+      text-align: center;
+    }
+
+    .coll2Action .callPara {
+      text-align: center;
+    }
+
+    .surveyNwesSliderWrap .mst {
+      margin: 0;
     }
 
     .rorevMb {
@@ -3691,6 +3715,19 @@
 
     .historyTabContent .userTabInfo .infoTab .nav .nav-item {
       margin-right: 0;
+    }
+
+    .ourFeatureItem {
+      text-align: center;
+    }
+
+    .ourFeatureItem .icon:before {
+      right: 0;
+      margin: 0 auto;
+    }
+
+    .ourFeatureItem p {
+      text-align: center;
     }
 
   }
