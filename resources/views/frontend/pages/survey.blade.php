@@ -9,47 +9,47 @@ $mbl=Session::get('user_mobile');
 $user_role=Session::get('user_role');
 @endphp
 
-    <br>
-    <div class="container">
+<br>
+<div class="container">
 
-      <div class="row">
-          <div class="col-12">
-              @if($errors->count() > 0 )
-                  <div class="alert alert-danger">
-                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                      <h6>The following errors have occurred:</h6>
-                      <ul>
-                          @foreach( $errors->all() as $message )
-                              <li>{{ $message }}</li>
-                          @endforeach
-                      </ul>
-                  </div>
-              @endif
-
-              @if(Session::has('message'))
-                  <div class="alert alert-success" role="alert">
-                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                      {{ Session::get('message') }}
-                  </div>
-              @endif
-              
-              @if(Session::has('success'))
-                  <div class="alert alert-success" role="alert">
-                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                      {{ Session::get('success') }}
-                  </div>
-              @endif
-
-              @if(Session::has('errormessage'))
-                  <div class="alert alert-danger" role="alert">
-                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                      {{ Session::get('errormessage') }}
-                  </div>
-              @endif
-
-          </div>
+  <div class="row">
+    <div class="col-12">
+      @if($errors->count() > 0 )
+      <div class="alert alert-danger">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <h6>The following errors have occurred:</h6>
+        <ul>
+          @foreach( $errors->all() as $message )
+          <li>{{ $message }}</li>
+          @endforeach
+        </ul>
       </div>
+      @endif
+
+      @if(Session::has('message'))
+      <div class="alert alert-success" role="alert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        {{ Session::get('message') }}
+      </div>
+      @endif
+
+      @if(Session::has('success'))
+      <div class="alert alert-success" role="alert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        {{ Session::get('success') }}
+      </div>
+      @endif
+
+      @if(Session::has('errormessage'))
+      <div class="alert alert-danger" role="alert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        {{ Session::get('errormessage') }}
+      </div>
+      @endif
+
     </div>
+  </div>
+</div>
 
 @if(Session::get('user_role')=='surveyer')
 <div class="container text-center ourFeatures secMarginBottom">
@@ -147,43 +147,43 @@ $user_role=Session::get('user_role');
     <div class="container">
 
       <div class="row">
-          <div class="col-12">
-              @if($errors->count() > 0 )
-                  <div class="alert alert-danger">
-                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                      <h6>The following errors have occurred:</h6>
-                      <ul>
-                          @foreach( $errors->all() as $message )
-                              <li>{{ $message }}</li>
-                          @endforeach
-                      </ul>
-                  </div>
-              @endif
-
-              @if(Session::has('message'))
-                  <div class="alert alert-success" role="alert">
-                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                      {{ Session::get('message') }}
-                  </div>
-              @endif
-              
-              @if(Session::has('success'))
-                  <div class="alert alert-success" role="alert">
-                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                      {{ Session::get('success') }}
-                  </div>
-              @endif
-
-              @if(Session::has('errormessage'))
-                  <div class="alert alert-danger" role="alert">
-                      <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                      {{ Session::get('errormessage') }}
-                  </div>
-              @endif
-
+        <div class="col-12">
+          @if($errors->count() > 0 )
+          <div class="alert alert-danger">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+            <h6>The following errors have occurred:</h6>
+            <ul>
+              @foreach( $errors->all() as $message )
+              <li>{{ $message }}</li>
+              @endforeach
+            </ul>
           </div>
+          @endif
+
+          @if(Session::has('message'))
+          <div class="alert alert-success" role="alert">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+            {{ Session::get('message') }}
+          </div>
+          @endif
+
+          @if(Session::has('success'))
+          <div class="alert alert-success" role="alert">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+            {{ Session::get('success') }}
+          </div>
+          @endif
+
+          @if(Session::has('errormessage'))
+          <div class="alert alert-danger" role="alert">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+            {{ Session::get('errormessage') }}
+          </div>
+          @endif
+
+        </div>
       </div>
-    
+
       <div class="row">
         <div class="col-12">
           <div class="SurveyCategoryItemSlider">
@@ -223,61 +223,69 @@ $user_role=Session::get('user_role');
 
             @php
 
-              $camp_id=$data->campaign_id;
-              $is_disclose=$data->is_disclose;
+            $camp_id=$data->campaign_id;
+            $is_disclose=$data->is_disclose;
 
 
-              $campaign_id=$data->campaign_id;
-              $campaign_id=base64_encode('maz_'.$campaign_id);
+            $campaign_id=$data->campaign_id;
+            $campaign_id=base64_encode('maz_'.$campaign_id);
 
-              $campaign_id_maz=$campaign_id;
-            
+            $campaign_id_maz=$campaign_id;
+
             @endphp
             <div class="col-md-4 col-sm-6 col-12 catItem">
-              
+
               @if(Session::get('hasLogin')== 'Yes')
 
-              
-                <a style="text-decoration: none;color: #000000;" href='{{url("question/$campaign_id/0")}}'>
 
-              @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
-                
-                    @if ($length==10)
-                        @if(in_array($data->campaign_id, $is_visited))
-                        
-                        <a class="surCatSingleItem complete" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+              <a style="text-decoration: none;color: #000000;" href='{{url("question/$campaign_id/0")}}'>
 
-                        @endif
-                    @elseif ($length!=10)
-                    
-                    <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+                @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
+
+                @if ($length==10)
+                @if(in_array($data->campaign_id, $is_visited))
+
+                <a class="surCatSingleItem complete" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+
+                  @endif
+                  @elseif ($length!=10)
+
+                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
 
                     @endif
 
 
-              @endif
+                    @endif
 
-                  <!-- <a class="surCatSingleItem" href='#'> -->
-                  <div class="sliderItem">
-                    <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
-                    <div class="sliderText">
-                      <h5><span>{{ $data->category_name }}</span> 
-                        <!-- <span class="float-right rightText"> {{ $data->campaign_target_user }} </span>  -->
-                      </h5>
-                      <h4>{{ $data->campaign_title }}</h4>
-                      <p>Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</p>
+                    <!-- <a class="surCatSingleItem" href='#'> -->
+                    <div class="sliderItem">
+                      <div class="surImg">
+                        <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid" alt="Image">
+                        <div class="comIcon">
+                          <div class="comIconInner">
+                            <i class="fas fa-award"></i>
+                            <p>Completed</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="sliderText">
+                        <h5><span>{{ $data->category_name }}</span>
+                          <!-- <span class="float-right rightText"> {{ $data->campaign_target_user }} </span>  -->
+                        </h5>
+                        <h4>{{ $data->campaign_title }}</h4>
+                        <p>Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</p>
+                      </div>
                     </div>
-                  </div>
-                </a>
-                @if($data->is_disclose==1)
-                @php
-                $camp_id_ano=$data->campaign_id;
-                @endphp
+                  </a>
+                  @if($data->is_disclose==1)
+                  @php
+                  $camp_id_ano=$data->campaign_id;
+                  @endphp
 
-                <input type="checkbox" id="vehicle1" class="mobile_verify">
-                <!-- <label for="vehicle1">Survey As Anonymous</label> -->
-                <label>Survey As Anonymous</label>
-                @endif
+                  <input type="checkbox" id="vehicle1" class="mobile_verify">
+                  <!-- <label for="vehicle1">Survey As Anonymous</label> -->
+                  <label>Survey As Anonymous</label>
+                  @endif
             </div>
 
             @endforeach
@@ -354,26 +362,26 @@ $user_role=Session::get('user_role');
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"></script>
 <!-- <script src="hide-show-fields-form.js"></script> -->
 
-              @if(Session::get('hasLogin')== 'Yes')
-                  <script>
-                    $(document).ready(function() {
-                      $('.mobile_verify').on('click', function() {
-                        window.location.href = '<?php echo e(url("question/$campaign_id_maz/1")); ?>'; //  j route e pathaba
-                      });
-                    });
-                  </script>
-              
+@if(Session::get('hasLogin')== 'Yes')
+<script>
+  $(document).ready(function() {
+    $('.mobile_verify').on('click', function() {
+      window.location.href = '<?php echo e(url("question/$campaign_id_maz/1")); ?>'; //  j route e pathaba
+    });
+  });
+</script>
 
-              @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
-                <script>
-                  $(document).ready(function() {
-                    $('.mobile_verify').on('click', function() {
-                      window.location.href = '<?php echo e(url("visitor/$campaign_id_maz")); ?>'; //  j route e pathaba
-                    });
-                  });
-                </script>
 
-              @endif
+@elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
+<script>
+  $(document).ready(function() {
+    $('.mobile_verify').on('click', function() {
+      window.location.href = '<?php echo e(url("visitor/$campaign_id_maz")); ?>'; //  j route e pathaba
+    });
+  });
+</script>
+
+@endif
 
 
 @endsection

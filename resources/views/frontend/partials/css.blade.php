@@ -3301,6 +3301,43 @@
     margin-bottom: 80px;
   }
 
+  .surImg {
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .surImg img {}
+
+  .surImg .comIcon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgb(0 0 0 / 0.7);
+    align-items: center;
+    justify-content: center;
+    display: none;
+  }
+
+  .surCatSingleItem.complete .surImg .comIcon {
+    display: flex;
+  }
+  .surImg .comIcon .comIconInner {
+    text-align: center;
+    color: #36ce95;
+    padding: 20px;
+    font-size: 18px;
+  }
+
+  .surImg .comIcon .comIconInner i {
+    font-size: 28px;
+  }
+
+  .surImg .comIcon .comIconInner p {}
+
   /*=============================================================================
                                       custom end
   =============================================================================*/
