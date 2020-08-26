@@ -1159,6 +1159,8 @@ if ($user_role=='participate' || $user_role=='requester') {
               }
 
               $data['is_visited'] = $is_visited;
+        }else{
+          $data['is_visited'] = array("0");
         }   
 
 
