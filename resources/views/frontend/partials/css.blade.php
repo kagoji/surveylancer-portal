@@ -3304,7 +3304,7 @@
 
   span.sItem span:nth-child(3) {
     width: 70px;
-    text-align: right;
+    text-align: left;
   }
 
   .SurveyApp .SurveyCategoryWrap {
