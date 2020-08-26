@@ -10,7 +10,7 @@
       <div class="historyTabContent">
         <div class="userTabInfo">
           <br>
-          <h1 class="SurVsecTitle">Recent Survey News</h1>
+          <h1 class="SurVsecTitle">How to Earn</h1>
           <h5 class="SurOPRA" style="color: #666666;">It is very easy to work in Survey Lancer and earn points to get gifts. You just have to follow the below steps. You can open an account from anywhere you want. You just need a Mobile/Tab/Laptop or Desktop with internet connection.</h5>
         </div>
       </div>
