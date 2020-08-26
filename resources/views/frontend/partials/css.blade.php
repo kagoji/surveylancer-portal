@@ -391,10 +391,15 @@
 
   .mainHeader {
     background: #1F1C3A;
+    z-index: 1090;
     position: sticky;
     top: 0;
-    z-index: 1090;
   }
+
+  .mainHeader.fixedMenu {
+    position: sticky;
+    top: 0;
+  } 
 
   .mainHeader #mainNavbar {
     align-items: center;
@@ -3674,6 +3679,12 @@
     .mmainNavBar .navbar-nav {
       align-items: flex-start;
       padding-left: 50px;
+    }
+    .SurveyCategoryItemSliderItem p {
+      font-size: 16px;
+    }
+    .rewardsContent .rewardsBodyContent {
+      height: auto;
     }
 
   }

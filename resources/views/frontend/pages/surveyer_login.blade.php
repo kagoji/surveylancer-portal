@@ -21,12 +21,11 @@
     position: relative;
     z-index: 2;
   }
-  
 </style>
 
 @php
 
-     \Session::put('pre_login_url',\URL::previous());
+\Session::put('pre_login_url',\URL::previous());
 
 @endphp
 
@@ -34,43 +33,43 @@
   <div class="container">
 
     <div class="row">
-        <div class="col-12">
-            @if($errors->count() > 0 )
-                <div class="alert alert-danger">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    <h6>The following errors have occurred:</h6>
-                    <ul>
-                        @foreach( $errors->all() as $message )
-                            <li>{{ $message }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            @if(Session::has('message'))
-                <div class="alert alert-success" role="alert">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    {{ Session::get('message') }}
-                </div>
-            @endif
-            
-            @if(Session::has('success'))
-                <div class="alert alert-success" role="alert">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    {{ Session::get('success') }}
-                </div>
-            @endif
-
-            @if(Session::has('errormessage'))
-                <div class="alert alert-danger" role="alert">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    {{ Session::get('errormessage') }}
-                </div>
-            @endif
-
+      <div class="col-12">
+        @if($errors->count() > 0 )
+        <div class="alert alert-danger">
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          <h6>The following errors have occurred:</h6>
+          <ul>
+            @foreach( $errors->all() as $message )
+            <li>{{ $message }}</li>
+            @endforeach
+          </ul>
         </div>
+        @endif
+
+        @if(Session::has('message'))
+        <div class="alert alert-success" role="alert">
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          {{ Session::get('message') }}
+        </div>
+        @endif
+
+        @if(Session::has('success'))
+        <div class="alert alert-success" role="alert">
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          {{ Session::get('success') }}
+        </div>
+        @endif
+
+        @if(Session::has('errormessage'))
+        <div class="alert alert-danger" role="alert">
+          <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+          {{ Session::get('errormessage') }}
+        </div>
+        @endif
+
+      </div>
     </div>
-        
+
     <div class="row">
       <div class="col-sm-6 col-12 loginImg">
         <div class="mainContent">
@@ -162,8 +161,7 @@
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
-              <div class="col-4 px-0">
-                <a href="/" style="color: #CE367F;background-color: #cccccc;" class="btn form-control">HOME</a>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Go Back</b></a></span>
               </div>
             </div>
           </form>
