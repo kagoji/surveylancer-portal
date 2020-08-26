@@ -137,9 +137,6 @@ $profile_zone=$profileData->participate_zone;
 
 
 
-
-
-
                            <div id="hide"></div>
                                     <input id="postal_img_large" type="file" name="user_image" required=""></input>
                                     <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
