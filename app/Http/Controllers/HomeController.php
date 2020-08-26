@@ -840,7 +840,21 @@ if ($user_role=='participate' || $user_role=='requester') {
               ]
           ]);
 
-        dd($email_data);
+        $questionDatas= CurlApiSystem::getRequestApi('subscribeEmail', $email_data, $token_datas);
+
+        ////////Start: Success or failure message show
+        
+            if(property_exists($questionDatas,'success')){
+                $successmessage = isset($questionDatas->success->successMessage)? $questionDatas->success->successMessage : '';
+                return redirect('home')->with('success', $successmessage);
+          
+            }elseif(property_exists($questionDatas,'errors')){
+                  $errormessage = isset($questionDatas->errors->errorMessage)? $questionDatas->errors->errorMessage : '';
+                return redirect('home')->with('errormessage', $errormessage);
+            }
+
+        ////////End: Success or failure message show
+
 
 
 

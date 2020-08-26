@@ -399,7 +399,7 @@
   .mainHeader.fixedMenu {
     position: sticky;
     top: 0;
-  } 
+  }
 
   .mainHeader #mainNavbar {
     align-items: center;
@@ -3626,10 +3626,10 @@
       font-size: 20px;
     }
 
-    .mmainNavBar .navbar-nav .loginBtn button span {
+    /* .mmainNavBar .navbar-nav .loginBtn button span {
       font-size: 16px;
       font-weight: 600;
-    }
+    } */
 
     .mmainNavBar .navbar-nav .nav-item .nav-lin:before {
       position: absolute;
@@ -3680,11 +3680,17 @@
       align-items: flex-start;
       padding-left: 50px;
     }
+
     .SurveyCategoryItemSliderItem p {
       font-size: 16px;
     }
+
     .rewardsContent .rewardsBodyContent {
       height: auto;
+    }
+
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item {
+      margin-right: 0;
     }
 
   }
