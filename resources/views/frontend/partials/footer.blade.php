@@ -15,16 +15,18 @@
         <p>Pranthapoth<br>Dhaka-1205</p>
       </div>
       <div class="col-sm-5">
-        <div class="input-group">
-          <input type="text" class="form-control" placeholder="Email Address">
-          
-          <div class="input-group-append">
-            <button class="btn" type="submit">SUBSCRIBE NOW</button>
+        <form class="form-horizontal" role="form" method="POST" action="{{ url('/emailAdd') }}">
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Email Address">
+
+            <div class="input-group-append">
+              <button class="btn" type="submit">SUBSCRIBE NOW</button>
+            </div>
           </div>
-        </div>
+        </form>
       </div>
     </div>
- 
+
     <br><br><br>
     <div class="row">
       <div class="col-lg-3 col-xs-12 about-company">
