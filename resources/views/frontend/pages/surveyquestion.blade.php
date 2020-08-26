@@ -104,6 +104,7 @@ $arr1 = explode(' ',trim($s));
 
 
 
+
                   <div class="question-click-shield" tabindex="-1"></div>
                   <div class="question-row clearfix overlay" tabindex="-1">
                     <div data-question-type="multiple_choice_vertical_two_col" data-rq-question-type="multiple_choice_vertical_two_col" class="question-container">
@@ -113,28 +114,36 @@ $arr1 = explode(' ',trim($s));
                           <legend class="question-legend">
                             <h4 id="question-title-1046553673" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">. </span></span><span class="user-generated notranslate"> {{ $Questionary->question_title }}</span></h4>
                           </legend>
+
+
+                          <input hidden type="text" name="count" value="{{$Questionary->question_position}}">
+                          
+                                <!-- question_option_1{{$Questionary->id}} -->
+                                 <input hidden name="{{$Questionary->question_position}}[]" value="{{$Questionary->question_position}}" type="text"> 
+                                 <input hidden name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_title }}" type="text"> 
+                          
                           <div class="question-body clearfix notranslate ">
                             <div class="answer-option-colanswer-option-col-2">
 
-                          <input hidden type="text" name="count" value="{{$Questionary->question_position}}">
 
 
                               <div class="answer-option-cell">
-                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}1046553673_10800231749" name="1046553673[]" type="checkbox" class="checkbox-button-input " value="10800231749" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}1046553673_10800231749"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_1}}</span></label></div>
+                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}{{ $Questionary->question_option_1}}" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_1 }}_1" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}{{ $Questionary->question_option_1}}"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_1}}</span></label></div>
                               </div>
                               <div class="answer-option-cell">
-                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}1046553673_10800231750" name="1046553673[]" type="checkbox" class="checkbox-button-input " value="10800231750" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}1046553673_10800231750"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_2}}</span></label></div>
+                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}{{ $Questionary->question_option_2}}" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_2 }}_2" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}{{ $Questionary->question_option_2}}"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_2}}</span></label></div>
                               </div>
                               <div class="answer-option-cell">
-                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}1046553673_10800231753" name="1046553673[]" type="checkbox" class="checkbox-button-input " value="10800231753" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}1046553673_10800231753"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_3}}</span></label></div>
+                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}{{ $Questionary->question_option_3}}" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_3 }}_3" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}{{ $Questionary->question_option_3}}"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_3}}</span></label></div>
                               </div>
 
                               @php
                               if(isset($Questionary->question_option_4)){
                               @endphp
                               <div class="answer-option-cell">
-                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}1046553673_10800231751" name="1046553673[]" type="checkbox" class="checkbox-button-input " value="10800231751" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}1046553673_10800231751"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_4}}</span></label></div>
+                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}{{ $Questionary->question_option_4}}" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_4 }}_4" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}{{ $Questionary->question_option_4}}"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_4}}</span></label></div>
                               </div>
+
 
                               @php
                               }

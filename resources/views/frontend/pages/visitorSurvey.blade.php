@@ -184,6 +184,10 @@ for ($i = 0; $i < $length; $i++) { $key .=$keys[array_rand($keys)]; } return $ke
 
                           <input hidden type="text" name="count" value="{{$Questionary->question_position}}">
                           
+                                <!-- question_option_1{{$Questionary->id}} -->
+                                 <input hidden name="{{$Questionary->question_position}}[]" value="{{$Questionary->question_position}}" type="text"> 
+                                 <input hidden name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_title }}" type="text"> 
+                          
                           <div class="question-body clearfix notranslate ">
                             <div class="answer-option-colanswer-option-col-2">
 

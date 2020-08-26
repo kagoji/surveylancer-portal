@@ -191,6 +191,8 @@ class apiAuthController extends Controller
 
         ////////Start: Success or failure message show
 
+        session::put('question_array', '');
+
         if(property_exists($loginVal,'success')){
             $successmessage = isset($loginVal->success->successMessage)? $loginVal->success->successMessage : '';
             //return redirect('profile')->with('success', $successmessage);
@@ -887,6 +889,7 @@ $q_option4='';
 
                      
 
+                      $ans_str_1=$_POST[$x][2];
                       $ans_str_2=$_POST[$x][3];
                       $ans_str_3=$_POST[$x][4];
                       $ans_str_4=$_POST[$x][5];
@@ -1232,7 +1235,7 @@ $q_option3='';
 $q_option4='';
 
                      
-
+                      $ans_str_1=$_POST[$x][2];
                       $ans_str_2=$_POST[$x][3];
                       $ans_str_3=$_POST[$x][4];
                       $ans_str_4=$_POST[$x][5];

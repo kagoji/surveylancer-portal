@@ -237,25 +237,20 @@ $user_role=Session::get('user_role');
 
               @if(Session::get('hasLogin')== 'Yes')
 
+                    @if(in_array($data->campaign_id, $is_visited))
 
-              <a style="text-decoration: none;color: #000000;" href='{{url("question/$campaign_id/0")}}'>
+                      <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
+                  @else
 
-                @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
-
-                @if ($length==10)
-                @if(in_array($data->campaign_id, $is_visited))
-
-                <a class="surCatSingleItem complete" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
 
                   @endif
-                  @elseif ($length!=10)
 
-                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+              @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
 
-                    @endif
+                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
 
-
-                    @endif
+              @endif
 
                     <!-- <a class="surCatSingleItem" href='#'> -->
                     <div class="sliderItem">
