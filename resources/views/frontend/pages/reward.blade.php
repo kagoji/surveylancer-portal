@@ -15,7 +15,7 @@
 <div class="rewardsContent">
     <div class="container">
 
-        <div class="row">
+        <div id="mydivs" class="row">
             <div class="col-12">
                 @if($errors->count() > 0 )
                 <div class="alert alert-danger">
@@ -39,8 +39,7 @@
                 @if(Session::has('success'))
                 <div class="alert alert-success" role="alert">
                     <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    <!-- {{ Session::get('success') }} -->
-                    Congratulations! You have successfully claimed 10MB. 10 Points have been deducted from your account. Typically it requires 2 days to get the gift. Keep in touch.
+                    {{ Session::get('success') }}
                 </div>
                 @endif
 
