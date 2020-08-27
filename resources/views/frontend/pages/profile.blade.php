@@ -129,7 +129,7 @@ $profile_zone=$profileData->participate_zone;
                                 <img id="image_preview_postal_img_large" src="{{ $profile_image }}" alt="img">
                                 @endif
                                 @if(!$profile_image)
-                                <img src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
+                                <img id="image_preview_postal_img_large" src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
                                 @endif
                                 <label for="uploadImg" class="uploadImg">
                                     <i id="file" class="fa fa-camera"></i>
@@ -307,13 +307,12 @@ $profile_zone=$profileData->participate_zone;
                                                                 </div>
                                                             </div>
 
-                                                            <div class="col-md-12 col-sm-12 col-12">
+                                                            <<!-- div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
                                                                         Blood Group
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value=""> -->
                                                                         <select name="surveyer_blood" id="cars" class="userInput form-control border-info placeicon" >
 
                                                                           <option value="">Select Your Blood Group</option>
@@ -328,7 +327,7 @@ $profile_zone=$profileData->participate_zone;
                                                                         </select>
                                                                     </div>
                                                                 </div>
-                                                            </div>
+                                                            </div> -->
 
                                                             <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
@@ -363,6 +362,7 @@ $profile_zone=$profileData->participate_zone;
 
                                                                             <option {{ ($profile_religion == 'Hinduism')?'selected' :''}} value="Hinduism">Hinduism</option>
                                                                             <option {{ ($profile_religion == 'buddhism')?'selected' :''}} value="buddhism">Buddhism</option>
+                                                                            <option {{ ($profile_religion == 'others')?'selected' :''}} value="others">Others</option>
 
                                                                         </select>
                                                                     </div>

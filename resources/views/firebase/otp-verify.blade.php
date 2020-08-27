@@ -65,8 +65,7 @@
 
                 </div><br>
             <div class="form-group row justify-content-center px-3">
-              <div class="col-4 px-0">
-                <a href="/" style="color: #CE367F;background-color: #cccccc;" class="btn form-control">HOME</a>
+                <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Go Back</b></a></span>
               </div>
             </div>
 
