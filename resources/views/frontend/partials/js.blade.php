@@ -265,3 +265,10 @@
 
     });
 </script>
+
+
+    <script> 
+        setTimeout(function() {
+            $('#mydivs').hide('fast');
+        }, 10000);
+    </script>

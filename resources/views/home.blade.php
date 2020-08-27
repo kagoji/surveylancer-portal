@@ -49,10 +49,10 @@
     }
 @endphp
 
- 
-  <div class="container">
+ <div id="mydivs">
+     <div class="container">
 
-    <div class="row">
+    <div  class="row">
         <div class="col-12">
             @if($errors->count() > 0 )
                 <div class="alert alert-danger">
@@ -89,6 +89,7 @@
 
         </div>
     </div>
+  </div>
   </div>
 
 

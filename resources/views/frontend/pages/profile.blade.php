@@ -307,7 +307,7 @@ $profile_zone=$profileData->participate_zone;
                                                                 </div>
                                                             </div>
 
-                                                            <<!-- div class="col-md-12 col-sm-12 col-12">
+                                                            <!-- <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
                                                                         Blood Group
@@ -378,13 +378,56 @@ $profile_zone=$profileData->participate_zone;
 
                                                                         <select name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
                                                                             <option value="">&nbsp;Please Select Your Occupation</option>
-                                                                          <!-- <option value="{{ $profile_occupation }}">{{ ucfirst($profile_occupation) }}</option> -->
 
-                                                                          <option {{ ($profile_occupation == 'student')?'selected' :''}} value="student">Student</option>
-                                                                          <option {{ ($profile_occupation == 'teacher')?'selected' :''}} value="teacher">Teacher</option>
-                                                                          <option {{ ($profile_occupation == 'business')?'selected' :''}} value="business">Business</option>
-                                                                          <option {{ ($profile_occupation == 'govt-service')?'selected' :''}} value="govt-service">Govt-service</option>
-                                                                          <option {{ ($profile_occupation == 'private-service')?'selected' :''}} value="private-service">Private-service</option>
+                                                                                <option {{ ($profile_occupation == 'Accountant')?'selected' :''}}  value="Accountant">Accountant</option>
+                                                                                <option {{ ($profile_occupation == 'Actor')?'selected' :''}}  value="Actor">Actor</option>
+                                                                                <option {{ ($profile_occupation == 'Architect')?'selected' :''}}  value="Architect">Architect</option>
+                                                                                <option {{ ($profile_occupation == 'Artist')?'selected' :''}}  value="Artist">Artist</option>
+                                                                                <option {{ ($profile_occupation == 'Banker')?'selected' :''}}  value="Banker">Banker</option>
+                                                                                <option {{ ($profile_occupation == 'Beautician')?'selected' :''}}  value="Beautician">Beautician</option>
+                                                                                <option {{ ($profile_occupation == 'Broker')?'selected' :''}}  value="Broker">Broker</option>
+                                                                                <option {{ ($profile_occupation == 'Business')?'selected' :''}}  value="Business">Business</option>
+                                                                                <option {{ ($profile_occupation == 'Chef')?'selected' :''}}  value="Chef">Chef</option>
+                                                                                <option {{ ($profile_occupation == 'Copywriter')?'selected' :''}}  value="Copywriter">Copywriter</option>
+                                                                                <option {{ ($profile_occupation == 'Customer_Care_Officer')?'selected' :''}}  value="Customer_Care_Officer">Customer Care Officer</option>
+                                                                                <option {{ ($profile_occupation == 'Dancer')?'selected' :''}}  value="Dancer">Dancer</option>
+                                                                                <option {{ ($profile_occupation == 'Dentist')?'selected' :''}}  value="Dentist">Dentist</option>
+                                                                                <option {{ ($profile_occupation == 'Designer')?'selected' :''}}  value="Designer">Designer</option>
+                                                                                <option {{ ($profile_occupation == 'Director')?'selected' :''}}  value="Director">Director</option>
+                                                                                <option {{ ($profile_occupation == 'Doctor')?'selected' :''}}  value="Doctor">Doctor</option>
+                                                                                <option {{ ($profile_occupation == 'Engineer')?'selected' :''}}  value="Engineer">Engineer</option>
+                                                                                <option {{ ($profile_occupation == 'Event_Manager')?'selected' :''}}  value="Event_Manager">Event Manager</option>
+                                                                                <option {{ ($profile_occupation == 'Fashion_Designer')?'selected' :''}}  value="Fashion_Designer">Fashion Designer</option>
+                                                                                <option {{ ($profile_occupation == 'Freelancer')?'selected' :''}}  value="Freelancer">Freelancer</option>
+                                                                                <option {{ ($profile_occupation == 'Govt_Service')?'selected' :''}}  value="Govt_Service">Govt Service</option>
+                                                                                <option {{ ($profile_occupation == 'House_wife')?'selected' :''}}  value="House_wife">House wife</option>
+                                                                                <option {{ ($profile_occupation == 'Instructor')?'selected' :''}}  value="Instructor">Instructor</option>
+                                                                                <option {{ ($profile_occupation == 'IT_Specialist')?'selected' :''}}  value="IT_Specialist">IT Specialist</option>
+                                                                                <option {{ ($profile_occupation == 'Journalist')?'selected' :''}}  value="Journalist">Journalist</option>
+                                                                                <option {{ ($profile_occupation == 'Lawyer')?'selected' :''}}  value="Lawyer">Lawyer</option>
+                                                                                <option {{ ($profile_occupation == 'Librarian')?'selected' :''}}  value="Librarian">Librarian</option>
+                                                                                <option {{ ($profile_occupation == 'Mechanic')?'selected' :''}}  value="Mechanic">Mechanic</option>
+                                                                                <option {{ ($profile_occupation == 'Merchandiser')?'selected' :''}}  value="Merchandiser">Merchandiser</option>
+                                                                                <option {{ ($profile_occupation == 'Musician')?'selected' :''}}  value="Musician">Musician</option>
+                                                                                <option {{ ($profile_occupation == 'News_Presenter')?'selected' :''}}  value="News_Presenter">News Presenter</option>
+                                                                                <option {{ ($profile_occupation == 'NGO')?'selected' :''}}  value="NGO">NGO</option>
+                                                                                <option {{ ($profile_occupation == 'Nurse')?'selected' :''}}  value="Nurse">Nurse</option>
+                                                                                <option {{ ($profile_occupation == 'Pharmacist')?'selected' :''}}  value="Pharmacist">Pharmacist</option>
+                                                                                <option {{ ($profile_occupation == 'Photographer')?'selected' :''}}  value="Photographer">Photographer</option>
+                                                                                <option {{ ($profile_occupation == 'Plumber')?'selected' :''}}  value="Plumber">Plumber</option>
+                                                                                <option {{ ($profile_occupation == 'Radio_Jockey')?'selected' :''}}  value="Radio_Jockey">Radio Jockey</option>
+                                                                                <option {{ ($profile_occupation == 'Researcher')?'selected' :''}}  value="Researcher">Researcher</option>
+                                                                                <option {{ ($profile_occupation == 'Sailor')?'selected' :''}}  value="Sailor">Sailor</option>
+                                                                                <option {{ ($profile_occupation == 'Salesman')?'selected' :''}}  value="Salesman">Salesman</option>
+                                                                                <option {{ ($profile_occupation == 'Scientist')?'selected' :''}}  value="Scientist">Scientist</option>
+                                                                                <option {{ ($profile_occupation == 'Shopkeeper')?'selected' :''}}  value="Shopkeeper">Shopkeeper</option>
+                                                                                <option {{ ($profile_occupation == 'Sports_Person')?'selected' :''}}  value="Sports_Person">Sports Person</option>
+                                                                                <option {{ ($profile_occupation == 'student')?'selected' :''}}  value="student">Student</option>
+                                                                                <option {{ ($profile_occupation == 'Teacher')?'selected' :''}}  value="Teacher">Teacher</option>
+                                                                                <option {{ ($profile_occupation == 'Video_Jockey')?'selected' :''}}  value="Video_Jockey">Video Jockey</option>
+                                                                                <option {{ ($profile_occupation == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
+                                                                                <option {{ ($profile_occupation == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
+
 
                                                                         </select>
 

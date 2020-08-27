@@ -185,7 +185,7 @@
                     <label class="inputTitle">Age</label>
 
                     <select name="surveyer_age" id="cars" class="form-control border-info fas" >
-                      <option value="">&nbsp;Please Select a Type</option>
+                      <option value="">&nbsp;Select Age</option>
                       <option value="0-18">0-18</option>
                       <option value="19-25">19-25</option>
                       <option value="26-35">26-35</option>
@@ -260,7 +260,7 @@
                     <label class="inputTitle">Gender</label>
 
                     <select name="surveyer_gender" id="cars" class="form-control border-info fas" >
-                      <option value="">Select Your Gender</option>
+                      <option value="">Select Gender</option>
                       <option value="Male">Male</option>
                       <option value="Female">Female</option>
                       <option value="Others">Others</option>
@@ -276,7 +276,7 @@
                     <label class="inputTitle">Religion</label>
 
                     <select name="surveyer_religion" id="cars" class="form-control border-info fas" >
-                      <option value="">&nbsp;Please Select Your Religion</option>
+                      <option value="">&nbsp;Select Religion</option>
                       <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="islam">Islam</option>
                       <option {{(old('participate_religion')== "christianity") ? "selected" :''}} value="christianity">Christianity</option>
                       <option {{(old('participate_religion')== "hinduism") ? "selected" :''}} value="hinduism">Hinduism</option>
@@ -293,14 +293,61 @@
                   <div class="inputField">
                     <label class="inputTitle">Occupation</label>
 
-                    <select name="surveyer_occupation" id="cars" class="form-control border-info fas" >
-                      <option value="">&nbsp;Please Select Your Occupation</option>
-                      <option value="student">Student</option>
-                      <option value="teacher">Teacher</option>
-                      <option value="business">Business</option>
-                      <option value="govt-service">Govt. Service</option>
-                      <option value="private-service">Private Service</option>
-                    </select>
+                      <select name="surveyer_occupation" id="cars" class="form-control border-info fas" >
+                        <option value="">&nbsp;Select Occupation</option>
+                        <option value="Accountant">Accountant</option>
+                        <option value="Actor">Actor</option>
+                        <option value="Architect">Architect</option>
+                        <option value="Artist">Artist</option>
+                        <option value="Banker">Banker</option>
+                        <option value="Beautician">Beautician</option>
+                        <option value="Broker">Broker</option>
+                        <option value="Business">Business</option>
+                        <option value="Chef">Chef</option>
+                        <option value="Copywriter">Copywriter</option>
+                        <option value="Customer_Care_Officer">Customer Care Officer</option>
+                        <option value="Dancer">Dancer</option>
+                        <option value="Dentist">Dentist</option>
+                        <option value="Designer">Designer</option>
+                        <option value="Director">Director</option>
+                        <option value="Doctor">Doctor</option>
+                        <option value="Engineer">Engineer</option>
+                        <option value="Event_Manager">Event Manager</option>
+                        <option value="Fashion_Designer">Fashion Designer</option>
+                        <option value="Freelancer">Freelancer</option>
+                        <option value="Govt_Service">Govt. Service</option>
+                        <option value="House_wife">House wife</option>
+                        <option value="Instructor">Instructor</option>
+                        <option value="IT_Specialist">IT Specialist</option>
+                        <option value="Journalist">Journalist</option>
+                        <option value="Lawyer">Lawyer</option>
+                        <option value="Librarian">Librarian</option>
+                        <option value="Mechanic">Mechanic</option>
+                        <option value="Merchandiser">Merchandiser</option>
+                        <option value="Musician">Musician</option>
+                        <option value="News_Presenter">News Presenter</option>
+                        <option value="NGO">NGO</option>
+                        <option value="Nurse">Nurse</option>
+                        <option value="Pharmacist">Pharmacist</option>
+                        <option value="Photographer">Photographer</option>
+                        <option value="Plumber">Plumber</option>
+                        <option value="Radio_Jockey">Radio Jockey</option>
+                        <option value="Researcher">Researcher</option>
+                        <option value="Sailor">Sailor</option>
+                        <option value="Salesman">Salesman</option>
+                        <option value="Scientist">Scientist</option>
+                        <option value="Shopkeeper">Shopkeeper</option>
+                        <option value="Sports_Person">Sports Person</option>
+                        <option value="student">Student</option>
+                        <option value="Teacher">Teacher</option>
+                        <option value="Video_Jockey">Video Jockey</option>
+                        <option value="Writer">Writer</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="business">Business</option>
+                        <option value="govt-service">Govt. Service</option>
+                        <option value="private-service">Private Service</option>
+                      </select>
                   </div>
                 </div>
               </div>
