@@ -32,8 +32,8 @@ private function getToken(){
         ));
 
         $response = curl_exec($curl);
-
         curl_close($curl);
+        dd($response->token);
 
       return $response;
     }
