@@ -39,7 +39,7 @@
                 @if(Session::has('success'))
                 <div class="alert alert-success" role="alert">
                     <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                    {{ Session::get('success') }}
+                    <!-- {{ Session::get('success') }} -->
                     Congratulations! You have successfully claimed 10MB. 10 Points have been deducted from your account. Typically it requires 2 days to get the gift. Keep in touch.
                 </div>
                 @endif

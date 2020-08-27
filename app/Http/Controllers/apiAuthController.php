@@ -960,12 +960,12 @@ $q_option4='';
 
 
           $message = "Completed";
-
+          $data['questionDatas']=$questionDatas;
 
           $data['message']=$message;
           $data['headerActive']='surveyActive';
 
-
+dd($data);
           return redirect('survey/Telecom#SurveyCategoryWrap')->with('success', 'Successfully submited your opinion.');
 
       }

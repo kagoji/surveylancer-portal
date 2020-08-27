@@ -118,6 +118,7 @@ $user_role=Session::get('user_role');
     </div>
   </div>
   <div class="SurveyCategoryItems">
+    <div id="mydivs">
     <div class="container">
 
       <div class="row">
@@ -185,6 +186,7 @@ $user_role=Session::get('user_role');
       </div>
     </div>
   </div>
+  </div>
   <div class="SurveyCategoryItemsContent">
     <div class="SurveyCategoryItemContentSlider">
       <div class="SurveyCategoryItemContentSliderItem">
@@ -213,7 +215,7 @@ $user_role=Session::get('user_role');
 
               @if(in_array($data->campaign_id, $is_visited))
 
-              <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
+              <a class="surCatSingleItem complete" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
                 @else
 
                 <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
