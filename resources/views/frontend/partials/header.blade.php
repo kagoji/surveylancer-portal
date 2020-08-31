@@ -21,20 +21,20 @@
             <!-- {{$typ=$user_role=Session::get('user_role')}} -->
 
             <ul class="navbar-nav ml-auto menus_itm">
-              <li class="nav-item"> <a href="/" class="nav-lin"><span class="{{ $headerActive=='homeActive' ? 'menus_itm_highlight' : '' }}">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="/" class="nav-lin"><span class="{{ $headerActive=='homeActive' ? 'menus_itm_highlight' : '' }}"> <i class="flaticon-home"></i> HOME &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a> </li>
 
               <!-- Survey Page Start -->
 
-              <li class="nav-item"> <a href="/survey/Telecom#SurveyCategoryWrap" class="nav-lin"><span class="{{ $headerActive=='surveyActive' ? 'menus_itm_highlight' : '' }}">SURVEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="/survey/Telecom#SurveyCategoryWrap" class="nav-lin"><span class="{{ $headerActive=='surveyActive' ? 'menus_itm_highlight' : '' }}"> <i class="flaticon-question"></i> SURVEY &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a> </li>
 
               <!-- Survey Page End -->
    
 
-              <li class="nav-item"> <a href="{{route('news')}}" class="nav-lin"><span class="{{ $headerActive=='newsActive' ? 'menus_itm_highlight' : ''  }}">NEWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="{{route('news')}}" class="nav-lin"><span class="{{ $headerActive=='newsActive' ? 'menus_itm_highlight' : ''  }}"> <i class="flaticon-newspaper"></i> NEWS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a> </li>
 
-              <li class="nav-item"> <a href="{{route('todo')}}" class="nav-lin"><span class="{{ $headerActive=='todoActive' ? 'menus_itm_highlight' : ''  }}">HOW TO EARN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="{{route('todo')}}" class="nav-lin"><span class="{{ $headerActive=='todoActive' ? 'menus_itm_highlight' : ''  }}"> <i class="flaticon-money"></i> HOW TO EARN &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a> </li>
 
-              <li class="nav-item"> <a href="{{route('about_us')}}" class="nav-lin"><span class="{{ $headerActive=='about_usActive' ? 'menus_itm_highlight' : '' }}">ABOUT US&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="{{route('about_us')}}" class="nav-lin"><span class="{{ $headerActive=='about_usActive' ? 'menus_itm_highlight' : '' }}"> <i class="flaticon-information-button"></i> ABOUT US &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a> </li>
 
 
 
@@ -44,34 +44,33 @@
               <!-- {{$mbl=Session::get('user_mobile')}} -->
               <!-- {{$typ=$user_role=Session::get('user_role')}} -->
               <!-- {{$campaign_id=1}} -->
-              <li class="nav-item"> <a href="{{route('profile')}}" class="nav-lin"><span class="{{ $headerActive=='profileActive' ? 'menus_itm_highlight' : '' }}">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="{{route('profile')}}" class="nav-lin"><span class="{{ $headerActive=='profileActive' ? 'menus_itm_highlight' : '' }}"> <i class="flaticon-user"></i> PROFILE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a> </li>
               @endif
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-              <!-- <li class="nav-item"> <a href="{{route('surveyer_login')}}" class="nav-lin">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li> -->
+              <!-- <li class="nav-item"> <a href="{{route('surveyer_login')}}" class="nav-lin">PROFILE</a> </li> -->
               <!-- <span class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}"></span> -->
               @endif
 
 
-              <li class="nav-item"> <a href="{{route('reward')}}" class="nav-lin"><span class="{{ $headerActive=='rewardActive' ? 'menus_itm_highlight' : '' }}">REWARD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a></li>
+              <li class="nav-item"> <a href="{{route('reward')}}" class="nav-lin"><span class="{{ $headerActive=='rewardActive' ? 'menus_itm_highlight' : '' }}"> <i class="flaticon-ribbon"></i> REWARD &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a></li>
 
-              <li>&nbsp;</li>
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
               <li class="nav-item" > <a href="{{route('surveyer_login')}}" class="loginBtn nav-lin"><button type="button" class="btn btn-warning">
-                    <span style="font-size: 12px;" class="{{ $headerActive=='loginActive' ? 'menus_itm_highlight' : '' }}">LOG IN</span></button></a></li>
+                    <span style="font-size: 12px;" class="{{ $headerActive=='loginActive' ? 'menus_itm_highlight' : '' }}"> <i class="flaticon-enter"></i> LOG IN</span></button></a></li>
               @endif
 
               @if(Session::get('hasLogin')== 'Yes')
-              <li class="nav-item" > <a href="{{route('surveyer_logout')}}" class="loginBtn nav-lin"><button type="button" class="btn btn-warning"><span class="{{ $headerActive=='logoutActive' ? 'menus_itm_highlight' : '' }}">LOG OUT</span></button></a></li>
+              <li class="nav-item" > <a href="{{route('surveyer_logout')}}" class="loginBtn nav-lin"><button type="button" class="btn btn-warning"><span class="{{ $headerActive=='logoutActive' ? 'menus_itm_highlight' : '' }}"> <i class="flaticon-logout"></i> LOG OUT</span></button></a></li>
               @endif
 
 
 
-              <!-- <li class="nav-item menus_itm"> <a href="" class="nav-lin"><i class="fas fa-search"></i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
+              <!-- <li class="nav-item menus_itm"> <a href="" class="nav-lin"><i class="fas fa-search"></i></a> </li>
 
 
-              <li class="nav-item  menus_itm"> <a href="" class="nav-lin"><i class="fas fa-bars">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</i></a> </li> -->
+              <li class="nav-item  menus_itm"> <a href="" class="nav-lin"><i class="fas fa-bars"></i></a> </li> -->
             </ul>
           </div>
         </nav>
