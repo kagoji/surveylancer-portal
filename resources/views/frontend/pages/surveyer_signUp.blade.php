@@ -135,8 +135,8 @@
 
                     }else{
 
-                          header("Location: http://surveylancer.com/");
-                          exit();
+                          //header("Location: http://surveylancer.com/");
+                         // exit();
                     }
                   @endphp
 

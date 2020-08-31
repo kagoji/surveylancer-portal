@@ -118,10 +118,9 @@ $user_role=Session::get('user_role');
     </div>
   </div>
   <div class="SurveyCategoryItems">
-    <div id="mydivs">
     <div class="container">
 
-      <div class="row">
+      <div id="mydivs" class="row">
         <div class="col-12">
           @if($errors->count() > 0 )
           <div class="alert alert-danger">
@@ -183,7 +182,6 @@ $user_role=Session::get('user_role');
 
           </div>
         </div>
-      </div>
     </div>
   </div>
   </div>
