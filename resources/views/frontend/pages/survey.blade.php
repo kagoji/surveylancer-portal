@@ -211,12 +211,12 @@ $user_role=Session::get('user_role');
 
               @if(Session::get('hasLogin')== 'Yes')
 
-              @if(in_array($data->campaign_id, $is_visited))
+                  @if(in_array($data->campaign_id, $is_visited))
 
-              <a class="surCatSingleItem complete" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
-                @else
+                      <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
+                  @else
 
-                <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
 
                   @endif
 
