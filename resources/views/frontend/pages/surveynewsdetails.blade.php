@@ -44,43 +44,42 @@ $ids=$id;
   </div>
 
 </div>
-
 <br>
 
 @endif
 @endforeach
 
-<div class="container-fluid seeTrending">
-  <h6 class=" text-center">NEWS</h6>
-  <h3 class=" text-center" style="color: #CE367F;"><strong>See Trending Survey News!</strong></h3>
-  <br>
-  <div class="SurveyResultSliderWrap">
-    <div class="SurveyResultSlider row">
 
-      @foreach($result_news as $data)
-      @if($data->id != $ids)
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
-          <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
-            <h5 style="color: #CE367F;"><b>{{$data->author}}</b></h5>
-            <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
-            <div class="sliderText" style="padding: 0 0px;">
-              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
-              <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{str_limit($data->news_title, 20)}}</b></h2>
-              <!-- <p style="margin-top: -3px;">{{str_limit($data->news_details, 80)}}</p> -->
+
+<div class="surveyNwesSliderWrap">
+  <div class="container-fluid seeTrending">
+    <h6 class="text-center mstt">NEWS</h6>
+    <h3 class="text-center mst"><strong>See Trending Survey Result</strong></h3>
+    <br>
+    <div class="SurveyResultSliderWrap">
+      <div class="SurveyResultSlider row">
+        @foreach($result_news as $data)
+          @if($data->id != $ids)
+            <div class="col-12 sliderSingleItem">
+              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
+                <div class="sliderItem">
+                  <div class="sliderImg">
+                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  </div>
+                  <div class="sliderText">
+                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
+                  </div>
+                </div>
+              </a>
             </div>
-          </div>
-        </a>
+          @endif
+        @endforeach
       </div>
-      @endif
-      @endforeach
-
-
     </div>
   </div>
 </div>
-
 
 
 @endsection
