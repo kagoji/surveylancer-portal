@@ -479,6 +479,10 @@
     position: relative;
   }
 
+  .mmainNavBar .navbar-nav .nav-item .nav-lin span i {
+    display: none;
+  }
+
   .mmainNavBar .navbar-nav .loginBtn {
     display: block;
     padding: 0;
@@ -602,7 +606,7 @@
   }
 
   .SurveyCategoryItemSlider .slick-prev:before {
-    content: "\f100";
+    content: "\f101";
   }
 
   .SurveyCategoryItemSlider .slick-next {
@@ -610,7 +614,7 @@
   }
 
   .SurveyCategoryItemSlider .slick-next:before {
-    content: "\f101";
+    content: "\f100";
   }
 
   .SurveyCategoryItemSlider .slick-next {}
@@ -3359,6 +3363,38 @@
     box-shadow: none;
   }
 
+  .signUpTab {}
+
+  .signUpTab nav {}
+
+  .signUpTab nav .nav {
+    justify-content: center;
+    border: none;
+    margin-bottom: 20px;
+  }
+
+  .signUpTab nav .nav .nav-link {
+    border-radius: 10px;
+    margin: 0 10px;
+    padding: 10px 40px;
+    border: none;
+    color: #ce367f;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    background: #fff;
+    transition: all 0.5s;
+  }
+
+  .signUpTab nav .nav .nav-link.active {
+    background: #ffb925;
+  }
+  .loginForm .form-control + span.fa.fa-eye.toggle-password {
+    cursor: pointer;
+  }
+  .loginForm .form-control[type="text"] + span.fa.fa-eye.toggle-password:before {
+    content: "\f070";
+}
+
   /*=============================================================================
                                       custom end
   =============================================================================*/
@@ -3648,19 +3684,22 @@
       height: 50px;
       border-radius: 62px;
       font-size: 20px;
+      background: transparent !important;
+      color: #fff !important;
+      border: none !important;
+      padding: 8px;
+      outline: none !important;
+      box-shadow: none !important;
     }
 
-    /* .mmainNavBar .navbar-nav .loginBtn button span {
-      font-size: 16px;
-      font-weight: 600;
-    } */
+    .mmainNavBar .navbar-nav .nav-item .nav-lin span {
+      display: flex;
+      align-items: center;
+    }
 
-    .mmainNavBar .navbar-nav .nav-item .nav-lin:before {
-      position: absolute;
-      content: "⇒";
-      top: 50%;
-      left: -10px;
-      transform: translateY(-50%);
+    .mmainNavBar .navbar-nav .nav-item .nav-lin span i {
+      margin-right: 20px;
+      display: block;
     }
 
     .mmainNavBar .navbar-nav .nav-item .nav-lin.loginBtn:before {
@@ -3702,7 +3741,8 @@
 
     .mmainNavBar .navbar-nav {
       align-items: flex-start;
-      padding-left: 50px;
+      padding-left: 0px;
+      padding-top: 20px;
     }
 
     .SurveyCategoryItemSliderItem p {
@@ -3739,6 +3779,16 @@
 
     .regClientWrap .regBtnGlob {
       font-size: 16px;
+    }
+  }
+
+
+  @media (max-height: 420px) {
+
+    .mmainNavBar {
+      max-height: 220px;
+      overflow-x: hidden;
+      overflow-y: scroll;
     }
   }
 </style>

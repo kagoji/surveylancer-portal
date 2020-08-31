@@ -1,6 +1,6 @@
     /*
     Flaticon icon font: Flaticon
-    Creation date: 28/04/2020 05:31
+    Creation date: 31/08/2020 06:25
     */
 
     @font-face {
@@ -37,10 +37,26 @@
   font-smoothing: antialiased;
     }
 
-    .flaticon-back:before { content: "\f100"; }
-.flaticon-next:before { content: "\f101"; }
-.flaticon-close:before { content: "\f102"; }
+    .flaticon-next:before { content: "\f100"; }
+.flaticon-left-arrow:before { content: "\f101"; }
+.flaticon-logout:before { content: "\f102"; }
+.flaticon-home:before { content: "\f103"; }
+.flaticon-newspaper:before { content: "\f104"; }
+.flaticon-money:before { content: "\f105"; }
+.flaticon-user:before { content: "\f106"; }
+.flaticon-ribbon:before { content: "\f107"; }
+.flaticon-information-button:before { content: "\f108"; }
+.flaticon-question:before { content: "\f109"; }
+.flaticon-enter:before { content: "\f10a"; }
     
-    $font-Flaticon-back: "\f100";
-    $font-Flaticon-next: "\f101";
-    $font-Flaticon-close: "\f102";
+    $font-Flaticon-next: "\f100";
+    $font-Flaticon-left-arrow: "\f101";
+    $font-Flaticon-logout: "\f102";
+    $font-Flaticon-home: "\f103";
+    $font-Flaticon-newspaper: "\f104";
+    $font-Flaticon-money: "\f105";
+    $font-Flaticon-user: "\f106";
+    $font-Flaticon-ribbon: "\f107";
+    $font-Flaticon-information-button: "\f108";
+    $font-Flaticon-question: "\f109";
+    $font-Flaticon-enter: "\f10a";

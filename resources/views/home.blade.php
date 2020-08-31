@@ -379,7 +379,14 @@
 
           @if(Session::get('hasLogin')== 'Yes')
 
-            <a style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+                  @if(in_array($data->campaign_id, $is_visited))
+
+                      <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
+                  @else
+
+                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+
+                  @endif
 
           @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
@@ -387,9 +394,15 @@
           @endif
 
             <div class="sliderItem">
-              <div class="slideImgIn">
-                <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
-              </div>
+              <div class="surImg">
+                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid" alt="Image">
+                  <div class="comIcon">
+                    <div class="comIconInner">
+                      <i class="fas fa-award"></i>
+                      <p>Completed</p>
+                    </div>
+                  </div>
+                </div>
 
               <div class="sliderText">
                 <h4>{{$data->campaign_title}} <span class="float-right rightText"> {{$data->campaign_target_user}} </span></h4>

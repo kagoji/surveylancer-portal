@@ -703,6 +703,8 @@ if ($user_role=='participate' || $user_role=='requester') {
     public function home(Request $request)
     {
 
+
+         $surveyer_mobile=Session::get('user_mobile');
          $tokenValues = $this->getToken();
 
          $token_data = json_decode($tokenValues);
@@ -739,7 +741,7 @@ if ($user_role=='participate' || $user_role=='requester') {
             
             $datas = json_decode($response);
 
-            $datas2=isset($datas->categoryinfo)? $datas->categoryinfo : '';
+            $data['datas2']=isset($datas->categoryinfo)? $datas->categoryinfo : '';
             //dd($datas2);
 
 /////////////SLIDER START
@@ -772,14 +774,14 @@ if ($user_role=='participate' || $user_role=='requester') {
             
             $datas_slider = json_decode($response_slider);
 
-            $result_slider=isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '';
+            $data['result_slider']=isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '';
             //dd($result_slider);
 
 /////////////SLIDER END
 
 /////////////NEWS START
         
-        $data_news = json_encode([
+            $data_news = json_encode([
               "accessinfo"=>[
                 "imei_no"=>"532334",
                 "token"=>$token_datas
@@ -809,14 +811,41 @@ if ($user_role=='participate' || $user_role=='requester') {
             
             $datas_news = json_decode($response_news);
 
-            $result_news=isset($datas_news->news_info)? $datas_news->news_info : '';
+            $data['result_news']=isset($datas_news->news_info)? $datas_news->news_info : '';
             //dd($result_news);
-            $headerActive='homeActive';
+            $data['headerActive']='homeActive';
 
 ///////////// NEWS END
 
+            /////Campain List Start
+
+            $data_getCamp = json_encode(array(
+              "userinfo"  =>  array(   
+              "participate_mobile" => $surveyer_mobile,
+            )));
+            
+            $data_getCamp_ = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCamp, $token_datas);
+            $result_ParticipateInfo=isset($data_getCamp_->campaign_participate_info)? $data_getCamp_->campaign_participate_info :'';
+            $data['result_ParticipateInfo'] = $result_ParticipateInfo;
+
+
+        if ($result_ParticipateInfo!="There are no participate campaign info") {
+          $is_visited=[]; 
+            foreach ($result_ParticipateInfo as $key) {
+                array_push( $is_visited, $key->campaign_id);
+              }
+
+              $data['is_visited'] = $is_visited;
+        }else{
+          $data['is_visited'] = array("0");
+        }   
+
+
+
+//////Campain List End
+
         $data['page_title'] = $this->page_title;
-        return view('home', compact('datas2','data','result_slider','result_news','headerActive'));
+        return view('home', $data);
     }
     /**
      * Survey Page
@@ -927,7 +956,6 @@ if ($user_role=='participate' || $user_role=='requester') {
 
 
 /////Campain List Start
-        // TO-DO Category START
 
             $data_getCamp = json_encode(array(
               "userinfo"  =>  array(   
@@ -952,7 +980,6 @@ if ($user_role=='participate' || $user_role=='requester') {
 
 
 
-      // TO-DO Category END
 //////Campain List End
 
 

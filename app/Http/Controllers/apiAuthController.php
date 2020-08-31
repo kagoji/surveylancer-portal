@@ -965,7 +965,7 @@ $q_option4='';
           $data['message']=$message;
           $data['headerActive']='surveyActive';
 
-dd($data);
+//dd($data);
           return redirect('survey/Telecom#SurveyCategoryWrap')->with('success', 'Successfully submited your opinion.');
 
       }
