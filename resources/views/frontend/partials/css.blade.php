@@ -3363,6 +3363,38 @@
     box-shadow: none;
   }
 
+  .signUpTab {}
+
+  .signUpTab nav {}
+
+  .signUpTab nav .nav {
+    justify-content: center;
+    border: none;
+    margin-bottom: 20px;
+  }
+
+  .signUpTab nav .nav .nav-link {
+    border-radius: 10px;
+    margin: 0 10px;
+    padding: 10px 40px;
+    border: none;
+    color: #ce367f;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    background: #fff;
+    transition: all 0.5s;
+  }
+
+  .signUpTab nav .nav .nav-link.active {
+    background: #ffb925;
+  }
+  .loginForm .form-control + span.fa.fa-eye.toggle-password {
+    cursor: pointer;
+  }
+  .loginForm .form-control[type="text"] + span.fa.fa-eye.toggle-password:before {
+    content: "\f070";
+}
+
   /*=============================================================================
                                       custom end
   =============================================================================*/
