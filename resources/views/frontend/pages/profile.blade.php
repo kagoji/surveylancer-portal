@@ -336,7 +336,7 @@ $profile_zone=$profileData->participate_zone;
                                                                     </div>
                                                                     <div class="userInputField">
                                                                         <select name="surveyer_age" id="cars" class="userInput form-control border-info placeicon" >
-                                                                          <option value="">&nbsp;Please Select a Type</option>
+                                                                          <option value="">&nbsp;Select Age</option>
                                                                           <option {{ ($profile_age == '0-18')?'selected' :''}} value="0-18">0-18</option>
                                                                           <option {{ ($profile_age == '19-25')?'selected' :''}} value="19-25">19-25</option>
                                                                           <option {{ ($profile_age == '26-35')?'selected' :''}} value="26-35">26-35</option>
@@ -354,7 +354,7 @@ $profile_zone=$profileData->participate_zone;
                                                                     <div class="userInputField">
                                                                         <select name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon" >
 
-                                                                            <option value="">&nbsp;Please Select Your Religion</option>
+                                                                            <option value="">&nbsp;Select Your Religion</option>
 
                                                                             <option {{ ($profile_religion == 'islam')?'selected' :''}} value="islam">Islam</option>
 
@@ -377,7 +377,7 @@ $profile_zone=$profileData->participate_zone;
                                                                     <div class="userInputField">
 
                                                                         <select name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
-                                                                            <option value="">&nbsp;Please Select Your Occupation</option>
+                                                                            <option value="">&nbsp;Select Occupation</option>
 
                                                                                 <option {{ ($profile_occupation == 'Accountant')?'selected' :''}}  value="Accountant">Accountant</option>
                                                                                 <option {{ ($profile_occupation == 'Actor')?'selected' :''}}  value="Actor">Actor</option>

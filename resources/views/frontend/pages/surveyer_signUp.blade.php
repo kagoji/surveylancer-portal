@@ -93,7 +93,7 @@
             <nav>
               <div class="nav nav-tabs" id="nav-tab" role="tablist">
                 <a class="nav-link active" id="Freelancer-tab" data-toggle="tab" href="#Freelancer" role="tab" aria-controls="Freelancer" aria-selected="true">Freelancer</a>
-                <a class="nav-link" id="Surveyer-tab" data-toggle="tab" href="#Surveyer" role="tab" aria-controls="Surveyer" aria-selected="false">Surveyer</a>
+                <a class="nav-link" id="Surveyer-tab" data-toggle="tab" href="#Surveyer" role="tab" aria-controls="Surveyer" aria-selected="false">Surveyor</a>
               </div>
             </nav>
           </div>
