@@ -5,6 +5,45 @@
 
 
 <div style="background-color: #F8F2F3;" class="container shadow p-3 mb-5 rounded">
+
+  <div class="row">
+      <div class="col-12">
+          @if($errors->count() > 0 )
+              <div class="alert alert-danger">
+                  <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                  <h6>The following errors have occurred:</h6>
+                  <ul>
+                      @foreach( $errors->all() as $message )
+                          <li>{{ $message }}</li>
+                      @endforeach
+                  </ul>
+              </div>
+          @endif
+
+          @if(Session::has('message'))
+              <div class="alert alert-success" role="alert">
+                  <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                  {{ Session::get('message') }}
+              </div>
+          @endif
+          
+          @if(Session::has('success'))
+              <div class="alert alert-success" role="alert">
+                  <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                  {{ Session::get('success') }}
+              </div>
+          @endif
+
+          @if(Session::has('errormessage'))
+              <div class="alert alert-danger" role="alert">
+                  <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                  {{ Session::get('errormessage') }}
+              </div>
+          @endif
+
+      </div>
+  </div>
+        
   <div class="row">
 
 
@@ -51,11 +90,22 @@
                 </div> --> 
                             <!-- User Name Input -->
               <!-- value="123456" -->
-@php
-    $mobile=str_replace("+88","","$mobile");
-    $mobile=base64_decode($mobile);
-@endphp
 
+                  @php
+                        $mobile=str_replace("+88","","$mobile");
+                        $mobile=base64_decode($mobile);
+                        $str_count=strlen($mobile);
+
+                    if($str_count==14){
+
+                          $mobile=substr($mobile, -11);
+
+                    }else{
+
+                          header("Location: http://surveylancer.com/");
+                          exit();
+                    }
+                  @endphp
 
 
 

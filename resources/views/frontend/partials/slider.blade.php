@@ -20,13 +20,14 @@
                                 <!-- <h6 style="color: #cccccc;" class="">Which one would you prefer? Fuchka or Pasta?<br> Restaurant or Street Food? Share your thaughts.</h6> -->
                                 <br>
 
-                                @if(Session::get('hasLogin')== 'Yes')
-                                <a href='{{url("question/bWF6XzM=/0")}}' type="button" class="btn">Take This Survey</a>
+                                <!-- @if(Session::get('hasLogin')== 'Yes')
+                                        <a href='{{url("question/bWF6XzM=/0")}}' type="button" class="btn">Take This Survey</a>
 
                                 @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href="{{url('visitor/bWF6XzM=')}}" type="button" class="btn">Take This Survey</a>
-                                @endif
+                                        <a href="{{url('visitor/bWF6XzM=')}}" type="button" class="btn">Take This Survey</a>
+                                @endif -->
 
+                                <a href="/survey/Telecom#SurveyCategoryWrap" type="button" class="btn">Survey</a>
 
                                 @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
@@ -47,12 +48,14 @@
                                 <!-- <h6 style="color: #3a97e6;" class="">What's your opinion?</h6>
                                 <br> -->
 
-                                @if(Session::get('hasLogin')== 'Yes')
+                                <!-- @if(Session::get('hasLogin')== 'Yes')
                                 <a href='{{url("question/bWF6XzU=/0")}}' type="button" class="btn">Take This Survey</a>
 
                                 @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
                                 <a href="{{url('visitor/bWF6XzU=')}}" type="button" class="btn">Take This Survey</a>
-                                @endif
+                                @endif -->
+
+                                <a href="/survey/Lifestyle#SurveyCategoryWrap" type="button" class="btn">Survey</a>
 
                                 @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
@@ -73,12 +76,14 @@
                                 <!-- <h6 style="color: #555555;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                                 <br> -->
 
-                                @if(Session::get('hasLogin')== 'Yes')
+                                <!-- @if(Session::get('hasLogin')== 'Yes')
                                 <a href='{{url("question/bWF6XzU=/0")}}' type="button" class="btn">Take This Survey</a>
 
                                 @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
                                 <a href="{{url('visitor/bWF6XzU=')}}" type="button" class="btn">Take This Survey</a>
-                                @endif
+                                @endif -->
+
+                                <a href="/survey/Lifestyle#SurveyCategoryWrap" type="button" class="btn">Survey</a>
 
                                 @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 

@@ -24,6 +24,7 @@ Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@ano
 // Route::get('survey','HomeController@survey_index')->name('survey');
 
 Route::get('todo','HomeController@todo_index')->name('todo');
+Route::get('404','HomeController@index_404')->name('404');
 
 Route::get('survey','HomeController@survey_index_login')->name('survey');
 Route::get('survey/{category_name}','HomeController@survey_index_login');
@@ -54,6 +55,7 @@ Route::get('surveynewsdetails/{id}','HomeController@surveynewsdetails_index')->n
 Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
 
 Route::get('surveyer_signUp/{mobile?}','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
+Route::get('get-postal-code/{id}','ApiZipCondeController@getPostalCodeByDistrictId');
 
 Route::get('forgotpassword/{mobile?}','HomeController@forgotpassword')->name('forgotpassword');
 
@@ -73,6 +75,7 @@ Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQues
 
 Route::POST('/resubmitQuestionAnswerStore','apiAuthController@resubmitQuestionAnswerStore');
 
+Route::get('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerPage');
 Route::POST('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerStore');
 Route::POST('/AnonymousQuestionAnswerStore','apiAuthController@AnonymousQuestionAnswerStore');
 
@@ -83,6 +86,8 @@ Route::get('/giftClaim/{mbl}/{gift_id}/{typ}','HomeController@giftClaim');
 
 
 Route::post('/show-detailse','HomeController@show_detailse');
+
+Route::post('emailAdd','HomeController@emailAdd_function');
 
 Auth::routes();
 

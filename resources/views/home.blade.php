@@ -49,13 +49,55 @@
     }
 @endphp
 
- 
+ <div id="mydivs">
+     <div class="container">
+
+    <div  class="row">
+        <div class="col-12">
+            @if($errors->count() > 0 )
+                <div class="alert alert-danger">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    <h6>The following errors have occurred:</h6>
+                    <ul>
+                        @foreach( $errors->all() as $message )
+                            <li>{{ $message }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            @if(Session::has('message'))
+                <div class="alert alert-success" role="alert">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    {{ Session::get('message') }}
+                </div>
+            @endif
+            
+            @if(Session::has('success'))
+                <div class="alert alert-success" role="alert">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    {{ Session::get('success') }}
+                </div>
+            @endif
+
+            @if(Session::has('errormessage'))
+                <div class="alert alert-danger" role="alert">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    {{ Session::get('errormessage') }}
+                </div>
+            @endif
+
+        </div>
+    </div>
+  </div>
+  </div>
+
 
 <div class="regClientWrap">
   <div class="container text-center">
     <div class="row">
       <div class="col-sm-6 col-12">
-        <a href="#" class="regclientBtn regBtnGlob">
+        <a href="http://cms.surveylancer.com/login" class="regclientBtn regBtnGlob">
           <div class="shapeLt"></div>
           <div class="shapeRt"></div>
           <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client
@@ -133,7 +175,7 @@
 
 <br><br><br><br>
 <div class="container ourFeatures_2 secMarginBottom">
-  <h6 class="text-center mstt">Our Team</h6>
+  <h6 class="text-center mstt">OUR TEAM</h6>
   <h4 style="color: #666666;" class="text-center mst"><strong>We have a large number of dedicated members to have your survey done</strong></h4>
   <br> <br>
   <div class="row" style=" text-align: justify;text-justify: inter-word;text-align: center;">
@@ -283,7 +325,7 @@
     <div class="row">
       <div class="col-12">
         <div class="survayTop text-center">
-          <h6 class="mstt">SURVEY CATEGORIES</h6>
+          <h6 class="text-center mstt">SURVEY CATEGORIES</h6>
           <h3 style="color: #CE367F;" class="mst"><strong>ALL CATEGORIES</strong></h3>
         </div>
       </div>
@@ -320,8 +362,8 @@
 
 <div class="mostTrendingWrap">
   <div class="container-fluid mostTrending">
-    <h6 class=" text-center mstt">Survey List</h6>
-    <h3 class=" text-center mst" style="color: #CE367F;"><strong>Most Trending Survey</strong></h3>
+    <h6 class="text-center mstt">SURVEY LIST</h6>
+    <h3 class="text-center mst" style="color: #CE367F;"><strong>Most Trending Survey</strong></h3>
     <br>
     <div class="SurveyResultSliderWrap">
       <div class="SurveyResultSlider row">
@@ -337,7 +379,14 @@
 
           @if(Session::get('hasLogin')== 'Yes')
 
-            <a style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+                  @if(in_array($data->campaign_id, $is_visited))
+
+                      <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
+                  @else
+
+                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+
+                  @endif
 
           @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
@@ -345,9 +394,15 @@
           @endif
 
             <div class="sliderItem">
-              <div class="slideImgIn">
-                <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
-              </div>
+              <div class="surImg">
+                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid" alt="Image">
+                  <div class="comIcon">
+                    <div class="comIconInner">
+                      <i class="fas fa-award"></i>
+                      <p>Completed</p>
+                    </div>
+                  </div>
+                </div>
 
               <div class="sliderText">
                 <h4>{{$data->campaign_title}} <span class="float-right rightText"> {{$data->campaign_target_user}} </span></h4>
@@ -378,7 +433,7 @@
       <div class="col-sm-6 col-12">
         <div>
           <div class="coll2Action">
-            <p class="mstt" style="text-align: left;">OPEN FREELNCER ACCOUNT</p>
+            <h6 class="mstt" style="text-align: left;">OPEN FREELNCER ACCOUNT</h6>
             <h4 class="mst"><strong>Want to make money<br>while staying at home?</strong></h4>
 
             <p class="callPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at home, at a restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!
@@ -387,7 +442,7 @@
               <b>Want to earn today?</b>
             </p>
 
-            <a href="{{route('surveyer_signUp')}}">FREELANCER REGISTER</a>
+            <a href='/otp/verification'>FREELANCER REGISTER</a>
           </div>
 
         </div>
@@ -404,7 +459,7 @@
 
         <div class="coll2Action">
 
-          <p class="mstt">OPEN CLIENT ACCOUNT</p>
+          <h6 class="mstt">OPEN CLIENT ACCOUNT</h6>
           <h4 class="mst"><strong>Know your customer<br>Boost your business!</strong></h4>
 
           <p class="callPara">Grow your business with a Customer Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.
@@ -413,7 +468,7 @@
             <b>Know where to focus!</b>
           </p>
 
-          <a href="#">CLIENT REGISTER</a>
+          <a href="http://cms.surveylancer.com/login">CLIENT REGISTER</a>
 
         </div>
 
@@ -516,8 +571,8 @@
 
 <div class="surveyNwesSliderWrap">
   <div class="container-fluid seeTrending">
-    <h6 class=" text-center mstt">NEWS</h6>
-    <h3 class=" text-center mst"><strong>See Trending Survey Result</strong></h3>
+    <h6 class="text-center mstt">NEWS</h6>
+    <h3 class="text-center mst"><strong>See Trending Survey Result</strong></h3>
     <br>
     <div class="SurveyResultSliderWrap">
       <div class="SurveyResultSlider row">

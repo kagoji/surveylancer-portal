@@ -212,6 +212,20 @@ class Common extends Model
 
     }
 
+    public static function zipCode($district)
+    {
+            $service_array = array(
+                "dhaka" => array('khilkhet','dhanmondi'),
+                "mymenshing" => array('gafergaon','bhaluka') 
+            );
+            $service_array = array_filter($service_array, function ($service) {
+                return ($service);
+            });
+
+            $dataset = $service_array[$distic];
+
+        return $dataset;
+    }
 
     /**
      * Age Calculate.

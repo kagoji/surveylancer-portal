@@ -1,6 +1,6 @@
 <!-- <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script> -->
 <script type="text/javascript" src="{{asset('frontend/scroll/jquery.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('frontend/scroll/scroll.js')}}"></script>
+<script type="text/javascript" src="{{asset('frontend/scroll/scroll_top_1.js')}}"></script>
 <script type='text/javascript' src='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js'></script>
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
 <script>
@@ -42,6 +42,22 @@
 
 <script>
     $(document).ready(function() {
+
+
+        function scrollTopFixed(htOp) {
+            var windowTop = $(window).scrollTop();
+            if (windowTop > 0) {
+                htOp.addClass('fixedMenu');
+            } else {
+                htOp.removeClass('fixedMenu');
+            }
+        }
+        var htOp = $('.mainHeader');
+        scrollTopFixed(htOp);
+        $(window).scroll(function() {
+            scrollTopFixed(htOp);
+        })
+
         function SurveyResultSlider() {
             $('.SurveyResultSlider').slick({
                 dots: false,
@@ -249,3 +265,10 @@
 
     });
 </script>
+
+
+    <script> 
+        setTimeout(function() {
+            $('#mydivs').hide('fast');
+        }, 6000);
+    </script>

@@ -103,7 +103,7 @@
 <br><br><br><br>
 <div class="ourTeamWrap">
   <div class="container ourFeatures_2 secMarginBottom">
-    <h6 class="text-center ">Our Team</h6>
+    <h6 class="text-center mstt">OUR TEAM</h6>
     <h4 style="color: #666666;" class="text-center "><strong>We have a large number of dedicated members to have your survey done</strong></h4>
     <br> <br>
     <div class="row" style=" text-align: justify;text-justify: inter-word;text-align: center;">

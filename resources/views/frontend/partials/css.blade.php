@@ -1,6 +1,6 @@
 <!-- style -->
-<link rel="stylesheet" href="{{asset('frontend/scroll/scroll.css')}}">
-<link rel="stylesheet" href="{{asset('frontend/scroll/scroll1.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/scroll/scroll_top.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/scroll/scroll_top_1.css')}}">
 <link href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' rel='stylesheet'>
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/tiny-slider.css">
@@ -17,11 +17,21 @@
 <link rel="stylesheet" href="{{asset('frontend/css/flat-icon/flaticon.css')}}">
 <style>
   /*   ====================================        surveyCatagory            ==================================   */
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: mandatory;
+    scroll-snap-points-y: repeat(100vh);
+    scroll-snap-type: y mandatory;
+  }
+
   body {
     background: #F8F2F3;
     font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+    /* font-family: 'Rubik', 'solaimanlipinormal', sans-serif; */
     font-size: 16px;
     line-height: 24px;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
   }
 
   a:hover {
@@ -99,7 +109,7 @@
 
   .sliderSingleItemInner .sliderItem .sliderText .catName {
     color: #CE367F;
-    font-weight: 600;
+    font-weight: 400;
     font-size: 16px;
     line-height: 22px;
   }
@@ -381,9 +391,14 @@
 
   .mainHeader {
     background: #1F1C3A;
+    z-index: 1090;
     position: sticky;
     top: 0;
-    z-index: 1090;
+  }
+
+  .mainHeader.fixedMenu {
+    position: sticky;
+    top: 0;
   }
 
   .mainHeader #mainNavbar {
@@ -393,6 +408,53 @@
   }
 
   .mainHeader #mainNavbar .navbar-brand {}
+
+  .mainHeader #mainNavbar .navbar-toggler {
+    box-shadow: none;
+    outline: none;
+    border: none;
+    width: 30px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    position: relative;
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler span.bar {
+    width: 100%;
+    display: inline-block;
+    height: 2px;
+    background: #fff;
+    position: absolute;
+    right: 0;
+    transition: all 0.5s;
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler span.bar:nth-child(1) {
+    top: 0;
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler span.bar:nth-child(3) {
+    top: 100%;
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler[aria-expanded="true"] span.bar:nth-child(1),
+  .mainHeader #mainNavbar .navbar-toggler[aria-expanded="true"] span.bar:nth-child(3) {
+    top: 50%;
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler[aria-expanded="true"] span.bar:nth-child(1) {
+    transform: rotate(45deg);
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler[aria-expanded="true"] span.bar:nth-child(3) {
+    transform: rotate(-45deg);
+  }
+
+  .mainHeader #mainNavbar .navbar-toggler[aria-expanded="true"] span.bar:nth-child(2) {
+    opacity: 0;
+    visibility: hidden;
+  }
 
   .mainHeader #mainNavbar .navbar-brand img {
     max-width: 220px;
@@ -414,6 +476,11 @@
     font-size: 12px;
     font-weight: 400;
     display: block;
+    position: relative;
+  }
+
+  .mmainNavBar .navbar-nav .nav-item .nav-lin span i {
+    display: none;
   }
 
   .mmainNavBar .navbar-nav .loginBtn {
@@ -423,6 +490,10 @@
 
   .mmainNavBar .navbar-nav .loginBtn button {
     width: 100px;
+  }
+
+  .mmainNavBar .navbar-nav .loginBtn button span {
+    font-size: 12px;
   }
 
   .controlarPoint {}
@@ -457,9 +528,10 @@
   }
 
   .SurVsecTitle {
-    font-size: 60px;
-    line-height: 72px;
+    font-size: 44px;
+    line-height: 70px;
     color: #CE367F;
+    font-weight: 600;
     font-family: 'Rubik', sans-serif;
   }
 
@@ -506,7 +578,7 @@
 
 
   .innerDiv .BestsecSubTitle {
-    color: #FFB925;
+    /* color: #FFB925; */
     margin-bottom: 0;
   }
 
@@ -521,7 +593,8 @@
   .SurveyCategoryItemSlider .slick-arrow:before {
     font-family: "Flaticon";
     color: #ce367f;
-    font-size: 35px;
+    font-size: 25px;
+    font-weight: 700;
   }
 
   .SurveyCategoryItemSlider .slick-arrow.slick-disabled {
@@ -533,7 +606,7 @@
   }
 
   .SurveyCategoryItemSlider .slick-prev:before {
-    content: "\f100";
+    content: "\f101";
   }
 
   .SurveyCategoryItemSlider .slick-next {
@@ -541,7 +614,7 @@
   }
 
   .SurveyCategoryItemSlider .slick-next:before {
-    content: "\f101";
+    content: "\f100";
   }
 
   .SurveyCategoryItemSlider .slick-next {}
@@ -564,7 +637,7 @@
     font-size: 20px;
     text-align: center;
     padding: 10px 5px;
-    border-radius: 12px;
+    border-radius: 8px;
     cursor: pointer;
   }
 
@@ -606,17 +679,16 @@
   }
 
   .surCatSingleItem .sliderItem .sliderText h4 {
-
+    margin-bottom: 5px;
     font-size: 20px;
     color: #212121;
     font-weight: 700;
   }
 
   .surCatSingleItem .sliderItem .sliderText p {
-
     font-size: 16px;
     color: #7A7A7A;
-    font-weight: 700;
+    font-weight: 400;
   }
 
 
@@ -1205,16 +1277,29 @@
     padding: 10px 0;
     display: block;
     font-weight: 600;
-    font-size: 16px;
+    font-size: 14px;
     color: #fff;
     text-align: center;
     text-decoration: none;
     letter-spacing: 1px;
     transition: all 0.5s;
+    margin: 0;
   }
 
   .rewardItemWrap .rewardItem .claim:hover {
     background: #b72068;
+  }
+
+  .rewardItemWrap .rewardItem .claim .sItem span:nth-child(1) {
+    width: 60px;
+  }
+
+  .rewardItemWrap .rewardItem .claim .sItem span:nth-child(2) {
+    width: 20px;
+  }
+
+  .rewardItemWrap .rewardItem .claim .sItem span:nth-child(3) {
+    width: 90px;
   }
 
   /*  ==========================       rewardsContent       =====================  */
@@ -1356,12 +1441,20 @@
     margin-bottom: 50px;
     background-color: #fff;
     border-radius: 15px;
-    padding: 30px;
+    padding: 25px 20px;
   }
 
-  .historyTabContent .userTabInfo .infoTab .nav {}
+  .historyTabContent .userTabInfo .infoTab .nav {
+    justify-content: center;
+  }
 
-  .historyTabContent .userTabInfo .infoTab .nav .nav-item {}
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item {
+    margin-right: 50px;
+  }
+
+  .historyTabContent .userTabInfo .infoTab .nav .nav-item:last-child {
+    margin-right: 0;
+  }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link {
     background-color: transparent;
@@ -1370,14 +1463,14 @@
     font-size: 18px;
     font-weight: 500;
     padding: 0;
-    margin-right: 50px;
+    margin-right: 0;
   }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item {}
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item p {
     transition: all 0.5s;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
   }
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active {
@@ -1387,15 +1480,15 @@
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active .item p {}
 
   .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon {
-    width: 70px;
-    height: 70px;
+    width: 60px;
+    height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1px solid #363062;
     border-radius: 50%;
     margin: 0 auto;
-    font-size: 24px;
+    font-size: 20px;
     transition: all 0.5s;
   }
 
@@ -1406,7 +1499,11 @@
     border-color: #fbe8ec;
   }
 
-  .historyInfoContent {}
+  .whiteoverlay {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+  }
 
   .historyInfoContent .tab-content {
     box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
@@ -1416,7 +1513,7 @@
   }
 
   .historyInfoContent .tab-content .formInfo {
-    margin-bottom: 70px;
+    margin-bottom: 30px;
   }
 
   .historyInfoContent .tab-content .formInfo .inputLabel {
@@ -1435,9 +1532,10 @@
     padding: 15px 30px;
     border: none;
     font-weight: 600;
-    font-size: 20px;
+    font-size: 18px;
     border-radius: 6px;
     width: 100%;
+    height: 54px;
   }
 
   .historyInfoContent .tab-content .formInfo .userInput:focus {
@@ -2099,7 +2197,7 @@
   }
 
   @media (max-height: 320px) {
-    div#navLinks ul.navbar-nav.ml-auto {
+    #navLinks ul.navbar-nav.ml-auto {
       max-height: 230px;
       overflow-x: hidden;
       overflow-y: scroll;
@@ -2120,32 +2218,58 @@
 
     .profileBodyContent {
       padding-left: 0;
-      margin-top: 50px;
+      margin-top: 30px;
     }
 
     .historyTabContent .userTabInfo .infoTab {
-      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .rewardsContent {
+      padding: 30px 10px;
+    }
+
+    .historyTabContent .userTabInfo .infoTab {
+      padding: 15px 15px 5px;
     }
 
     .historyTabContent .userTabInfo .infoTab .nav .nav-item {
-      width: 50%;
+      -webkit-box-flex: 0;
+      -ms-flex: 0 0 20%;
+      flex: 0 0 20%;
+      max-width: 20%;
     }
 
     .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link {
-      margin: 30px 0;
+      margin: 10px 0 20px;
+      font-size: 14px;
+    }
+
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon {
+      width: 50px;
+      height: 50px;
     }
 
     .historyInfoContent .tab-content {
-      padding: 30px;
+      padding: 20px;
+    }
+
+    .historyInfoContent .tab-content .formInfo {
+      margin-bottom: 20px;
+    }
+
+    .historyInfoContent .tab-content .formInfo .inputLabel {
+      margin-right: 0;
+      margin-bottom: 5px;
+      width: 100%;
+    }
+    .historyInfoContent .tab-content .formInfo .userInput {
+      padding: 15px;
     }
 
     .historyInfoContent .tab-content .formInfo .inputLabel {
       margin-right: 0;
       margin-bottom: 15px;
-    }
-
-    #mainNavbar {
-      background: rgb(34, 31, 31);
     }
 
     .footerContactBox {
@@ -2736,12 +2860,14 @@
     cursor: pointer;
   }
 
+
   .overlayWrap {
     position: -webkit-sticky;
     position: sticky;
     top: calc(50vh - 220px);
     z-index: 1;
   }
+
 
   .overlayWrap:before {
     position: absolute;
@@ -2782,10 +2908,17 @@
 
   html.auto-scroll .question-row.overlay {
     opacity: 0.2;
+    box-shadow: none;
+    transform: scale(1);
   }
 
   html.auto-scroll .question-row {
-    margin-bottom: 180px;
+    margin: 50px 0;
+    padding: 60px 30px 40px;
+    box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2);
+    border-radius: 20px;
+    transform: scale(1.05);
+    transition: all 0.5s;
   }
 
   .TOdoAppPage .bannerWrap .bannerInner {
@@ -2807,6 +2940,11 @@
     position: relative;
     padding-left: 35px;
     margin-bottom: 15px;
+    width: 100%;
+  }
+
+  .questionAnswerStoreWrap .checkbox-button-label .checkbox-button-display {
+    display: none;
   }
 
   .questionAnswerStoreWrap input[type=checkbox]+label:before,
@@ -2836,6 +2974,8 @@
 
   .questionAnswerStoreWrap input[type=checkbox]+label:before {
     border-radius: 5px;
+    top: 3px;
+    transform: translateY(0);
   }
 
   .questionAnswerStoreWrap input[type=checkbox]:checked+label:before {
@@ -2845,7 +2985,7 @@
   }
 
   .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix {
-    margin: 0 !important;
+    margin: 100px 0 0 !important;
   }
 
   .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix .btn {
@@ -2881,6 +3021,7 @@
     min-width: auto;
     line-height: initial;
     border-radius: 5px;
+    outline: none;
   }
 
   .questionAnswerStoreWrap .survey-page {
@@ -2888,7 +3029,7 @@
     font-weight: 100;
     color: #5a5863;
     margin-bottom: 15px;
-    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+    font-family: 'Rubik', 'solaimanlipinormal', sans-serif;
   }
 
   .questionAnswerStoreWrap .survey-page h4,
@@ -2897,7 +3038,7 @@
     font-weight: 100;
     color: #5a5863;
     margin-bottom: 15px;
-    font-family: 'Nunito', 'solaimanlipinormal', sans-serif;
+    font-family: 'Rubik', 'solaimanlipinormal', sans-serif;
   }
 
   .questionAnswerHTML .bannerWrap .bannerInner {
@@ -2914,19 +3055,19 @@
   }
 
   .todoSingleItem h3 {
-    font-size: 32px;
+    font-size: 26px;
     font-weight: 500;
-    font-family: 'Cuprum', sans-serif;
+    /* font-family: 'Cuprum', sans-serif; */
     margin: 0 0 15px;
     color: #CE367F;
+    text-transform: uppercase;
   }
 
   .todoSingleItem h4 {
-    font-size: 27px;
+    font-size: 22px;
     font-weight: 500;
-    font-family: 'Cuprum', sans-serif;
+    /* font-family: 'Cuprum', sans-serif; */
     margin: 0 0 15px;
-    color: #3c4858;
     color: #3c4858;
   }
 
@@ -2934,12 +3075,360 @@
     font-size: 18px;
     font-weight: 400;
     color: #3c4858;
-    font-family: 'ABeeZee', sans-serif;
+    /* font-family: 'ABeeZee', sans-serif; */
     margin: 0 0 30px;
+    line-height: 28px;
+  }
+
+  .newsDetailsMainConten .newsDetailsTitle {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .newsDetailsMainConten .newsDetailsTitle .newsDate {
+    font-size: 16px;
+  }
+
+  .newsDetailsMainConten .newsDetailsTitle .newsDate i {
+    color: #a8a8a8;
+    margin-right: 5px;
+  }
+
+  .newsDetailsMainConten .newsDetailsPara {
+    text-align: justify;
+  }
+
+  .newsDetailsMainConten .WantToShareYourOpinion {
+    background-color: #ffae00;
+    border: 2px solid #FFB925;
+    color: #000000;
+    padding: 20px 30px;
+    width: 350px;
+    transition: all 0.5s;
+    box-shadow: none;
+  }
+
+  .newsDetailsMainConten .WantToShareYourOpinion:hover {
+    box-shadow: 0px 20px 50px 0px rgb(255 174 0 / 30%);
+    transform: translateY(-2px);
+  }
+
+  .newwssPageTop {}
+
+  .newwssPageTop .secMarginBottom {
+    margin-bottom: 50px;
+  }
+
+  .newwssPageTop .secMarginBottom .nTopBody {
+    padding: 35px 20px 20px;
+  }
+
+  .newwssPageTop .secMarginBottom .nTopBody h5 {
+    text-transform: capitalize;
+  }
+
+  .newwssPageTop .secMarginBottom .nTopBody h1 {
+    color: #CE367F;
+    font-size: 30px;
+  }
+
+  .todoSingleItem .pageTile {
+    font-size: 44px;
+    text-align: center;
+    /* margin-bottom: 30px; */
+    color: #CE367F;
+    font-weight: 600;
+
+    /* font-size: 60px;
+    line-height: 72px;
+    color: #CE367F; */
+
+    font-family: 'Rubik', sans-serif;
+  }
+
+  .errorPageWrap {
+    background: #fff;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .errorPageWrap .mainBodyContent {}
+
+  .errorPageWrap .mainBodyContent .errorImg {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto 20px;
+  }
+
+  .errorPageWrap .mainBodyContent .errorImg img {}
+
+  .errorPageWrap .mainBodyContent p {
+    margin-bottom: 25px;
+  }
+
+  .errorPageWrap .mainBodyContent p a {
+    color: #999;
+    font-size: 20px;
+    text-decoration: none;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  .errorPageWrap .mainBodyContent p a.goBack {
+    width: 150px;
+    color: #fff;
+    font-size: 16px;
+    height: 54px;
+    line-height: 54px;
+    padding: 0;
+    border-radius: 27px;
+    background: #CE367F !important;
+    border: none !important;
+    transition: all 0.5s;
+    box-shadow: none !important;
+  }
+
+  .errorPageWrap .mainBodyContent p a.goBack:hover {
+    box-shadow: 0px 15px 50px 0px rgb(154 19 84 / 0.4) !important;
+  }
+
+  .alert a.close {
+    top: 50%;
+    transform: translateY(-50%);
+    right: 20px;
+  }
+
+  .note {
+    font-size: 20px;
+  }
+
+  #pills-history .historyInfoContent .tab-content,
+  #pills-rewards .historyInfoContent .tab-content {
+    height: 639px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    position: relative;
+    -ms-scroll-chaining: none;
+    overscroll-behavior: contain;
+  }
+
+
+  .historyInfoContent .tab-content::-webkit-scrollbar-track {
+    box-shadow: none;
+    -webkit-box-shadow: none;
+    background-color: transparent;
+  }
+
+  .historyInfoContent .tab-content::-webkit-scrollbar {
+    width: 10px;
+    background-color: transparent;
+  }
+
+  .historyInfoContent .tab-content::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: #FFF;
+    background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
+  }
+
+  #pills-history .historyInfoContent:before,
+  #pills-rewards .historyInfoContent:before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 30px;
+    top: 0;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+    border-radius: 15px 15px 0 0;
+  }
+
+  #pills-history .historyInfoContent:after,
+  #pills-rewards .historyInfoContent:after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 30px;
+    bottom: 0;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+    border-radius: 0 0 15px 15px;
+  }
+
+
+  .rewardsContent .rewardsBodyContent {
+    overflow-x: hidden;
+    overflow-y: scroll;
+    height: 691px;
+    position: relative;
+    -ms-scroll-chaining: none;
+    overscroll-behavior: contain;
+  }
+
+  .rewardsContent .rewardsBodyContent::-webkit-scrollbar-track {
+    box-shadow: none;
+    -webkit-box-shadow: none;
+    background-color: transparent;
+  }
+
+  .rewardsContent .rewardsBodyContent::-webkit-scrollbar {
+    width: 10px;
+    background-color: transparent;
+  }
+
+  .rewardsContent .rewardsBodyContent::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: #FFF;
+    background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
+  }
+
+  .rewardsOuter {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+  }
+
+
+  .rewardsOuter:before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 30px;
+    top: 0;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+    border-radius: 15px 15px 0 0;
+  }
+
+  .rewardsOuter:after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 30px;
+    bottom: 0;
+    left: 0;
+    background: #fff;
+    z-index: 1;
+    border-radius: 0 0 15px 15px;
+  }
+
+  span.sItem {
+    display: block;
+  }
+
+  span.sItem span {
+    display: inline-block;
+  }
+
+  span.sItem span:nth-child(1) {
+    width: 150px;
+    text-align: right;
+  }
+
+  span.sItem span:nth-child(2) {
+    width: 20px;
+  }
+
+  span.sItem span:nth-child(3) {
+    width: 70px;
+    text-align: left;
+  }
+
+  .SurveyApp .SurveyCategoryWrap {
+    padding: 50px 0 80px;
+  }
+
+  #SurveyCategoryWrap .container.text-center.ourFeatures.secMarginBottom {
+    margin-bottom: 80px;
+  }
+
+  .surImg {
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .surImg img {}
+
+  .surImg .comIcon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgb(0 0 0 / 0.7);
+    align-items: center;
+    justify-content: center;
+    display: none;
+  }
+
+  .surCatSingleItem.complete .surImg .comIcon {
+    display: flex;
+  }
+
+  .surImg .comIcon .comIconInner {
+    text-align: center;
+    color: #36ce95;
+    padding: 20px;
+    font-size: 18px;
+  }
+
+  .surImg .comIcon .comIconInner i {
+    font-size: 28px;
+  }
+
+  .surImg .comIcon .comIconInner p {}
+
+  .modal-content button.close {
+    z-index: 1;
+    outline: none;
+    box-shadow: none;
+  }
+
+  .signUpTab {}
+
+  .signUpTab nav {}
+
+  .signUpTab nav .nav {
+    justify-content: center;
+    border: none;
+    margin-bottom: 20px;
+  }
+
+  .signUpTab nav .nav .nav-link {
+    border-radius: 10px;
+    margin: 0 10px;
+    padding: 10px 40px;
+    border: none;
+    color: #ce367f;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    background: #fff;
+    transition: all 0.5s;
+  }
+
+  .signUpTab nav .nav .nav-link.active {
+    background: #ffb925;
+  }
+
+  .loginForm .form-control+span.fa.fa-eye.toggle-password {
+    cursor: pointer;
+  }
+
+  .loginForm .form-control[type="text"]+span.fa.fa-eye.toggle-password:before {
+    content: "\f070";
   }
 
   /*=============================================================================
-                                      custom
+                                      custom end
   =============================================================================*/
 
 
@@ -2971,7 +3460,7 @@
     }
 
     .carousel-item {
-      min-height: 320px;
+      min-height: 350px;
       height: auto;
     }
 
@@ -2995,9 +3484,14 @@
       padding: 10px 0 0;
     }
 
+    .innerDiv .BestsecSubTitle {
+      text-align: center;
+    }
+
     .BestsecTitle {
       font-size: 30px;
       line-height: 36px;
+      text-align: center;
     }
 
     .ourFeatures_2 h4 {
@@ -3005,8 +3499,8 @@
     }
 
     .SurVsecTitle {
-      font-size: 36px;
-      line-height: 50px;
+      font-size: 30px;
+      line-height: 40px;
       margin-bottom: 30px;
     }
 
@@ -3035,7 +3529,7 @@
     }
 
     .ourFeatures .historyTabContent h5 {
-      font-size: 18px;
+      font-size: 16px;
       margin-bottom: 50px;
       font-weight: 400;
     }
@@ -3077,6 +3571,25 @@
 
     .coll2Action {
       margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .coll2Action .mstt,
+    .mstt {
+      text-align: center !important;
+    }
+
+    .mst,
+    .coll2Action .mst {
+      text-align: center;
+    }
+
+    .coll2Action .callPara {
+      text-align: center;
+    }
+
+    .surveyNwesSliderWrap .mst {
+      margin: 0;
     }
 
     .rorevMb {
@@ -3198,6 +3711,128 @@
       padding: 50px 0;
     }
 
+    .mmainNavBar .navbar-nav .loginBtn button {
+      width: 250px;
+      height: 50px;
+      border-radius: 62px;
+      font-size: 20px;
+      background: transparent !important;
+      color: #fff !important;
+      border: none !important;
+      padding: 8px;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    .mmainNavBar .navbar-nav .nav-item .nav-lin span {
+      display: flex;
+      align-items: center;
+    }
+
+    .mmainNavBar .navbar-nav .nav-item .nav-lin span i {
+      margin-right: 20px;
+      display: block;
+    }
+
+    .mmainNavBar .navbar-nav .nav-item .nav-lin.loginBtn:before {
+      display: none;
+    }
+
+    .SurveyApp .SurveyCategoryWrap.todoTopContent {
+      padding-top: 0;
+      margin-bottom: 0;
+    }
+
+    .todoSingleItem h3 {
+      font-size: 22px;
+    }
+
+    .singleItem {
+      margin-bottom: 30px;
+    }
+
+    .viewBtn {
+      padding-top: 20px;
+      position: static;
+      top: 0;
+      transform: translateY(0);
+    }
+
+    .viewBtn .btn {
+      margin-bottom: 0;
+    }
+
+    .historyInfoContent .tab-content .formInfo.historyItem .historyContent h6 {
+      margin-bottom: 10px;
+    }
+
+    #pills-history .historyInfoContent .tab-content,
+    #pills-rewards .historyInfoContent .tab-content {
+      height: initial;
+    }
+
+    .mmainNavBar .navbar-nav {
+      align-items: flex-start;
+      padding-left: 0px;
+      padding-top: 20px;
+    }
+
+    .SurveyCategoryItemSliderItem p {
+      font-size: 16px;
+    }
+
+    .rewardsContent .rewardsBodyContent {
+      height: auto;
+    }
+
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item {
+      margin-right: 0;
+    }
+
+    .ourFeatureItem {
+      text-align: center;
+    }
+
+    .ourFeatureItem .icon:before {
+      right: 0;
+      margin: 0 auto;
+    }
+
+    .ourFeatureItem p {
+      text-align: center;
+    }
+
+  }
+
+  @media (max-width:420px) {
+
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item {
+      -webkit-box-flex: 0;
+      -ms-flex: 0 0 33.333333%;
+      flex: 0 0 33.333333%;
+      max-width: 33.333333%;
+    }
+
+  }
+
+  @media (max-width:380px) {
+    .carousel-item .carousel-cap .btn {
+      margin-bottom: 20px;
+    }
+
+    .regClientWrap .regBtnGlob {
+      font-size: 16px;
+    }
+  }
+
+
+  @media (max-height: 420px) {
+
+    .mmainNavBar {
+      max-height: 220px;
+      overflow-x: hidden;
+      overflow-y: scroll;
+    }
   }
 
   .modal {

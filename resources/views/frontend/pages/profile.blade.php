@@ -38,47 +38,30 @@ $profile_zone=$profileData->participate_zone;
 }
 
 
-if($profile_image) $point1=7;else{$point1=0;}
-if($profile_name) $point2=10;else{$point2=0;}
-if($profile_mobile) $point3=10;else{$point3=0;}
-if($profile_gender) $point4=7;else{$point4=0;}
-if($profile_age) $point5=7;else{$point5=0;}
-if($profile_religion) $point6=7;else{$point6=0;}
-if($profile_occupation) $point7=7;else{$point7=0;}
-if($profile_email) $point8=10;else{$point8=0;}
-if($profile_district) $point9=7;else{$point9=0;}
-if($profile_nid) $point10=7;else{$point10=0;}
-if($profile_post_code) $point11=7;else{$point11=0;}
-if($profile_address) $point12=7;else{$point12=0;}
-if($profile_zone) $point13=7;else{$point13=0;}
-
-$totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$point9+$point10+$point11+$point12+$point13;
 @endphp
 
 
 <!-- ////////////MODAL////////////// -->
 
-<div class="modal fade myModal" id="myModal" role="dialog">
+  <div style="margin-top: 70px;" class="modal fade myModal" id="myModal" role="dialog">
     <div class="modal-dialog">
-
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div  class="modal-header align-items-center">
-
-<br><br><br><br>
-                <button type="button" class="close " data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">History Details</h4>
-            </div>
-            <div class="modal-body">
-                <div class="show_table"></div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-            </div>
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div style="background-color: #CE367F;color: #ffffff;" class="modal-header align-items-center">
+          <button type="button" class="close " data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">History Details</h4>
         </div>
-
+        <div class="modal-body">
+          <div class="show_table"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
     </div>
-</div>
+  </div>
 <!-- ////////////MODAL////////////// -->
 
 
@@ -137,23 +120,25 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
             <div class="col-md-4 col-sm-12 col-12">
                 <div class="progileInfo">
                     <div class="profileImg">
+                    <!-- <img class="img-fluid" id="image_preview_postal_img_large" src="https://via.placeholder.com/1920x1200.png" alt="preview image" style="max-height: 150px;"> -->
 
                         <form class="form-horizontal" role="form" method="POST" action="http://cms.surveylancer.com/api/v2/webUserImageUpload" enctype="multipart/form-data">
                             {{ csrf_field() }}
                             <div class="imgBox">
                                 @if($profile_image)
-                                <img src="{{ $profile_image }}" alt="img">
+                                <img id="image_preview_postal_img_large" src="{{ $profile_image }}" alt="img">
                                 @endif
                                 @if(!$profile_image)
-                                <img src="{{asset('frontend/image/plain-white-background.jpg')}}" alt="img">
+                                <img id="image_preview_postal_img_large" src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
                                 @endif
                                 <label for="uploadImg" class="uploadImg">
                                     <i id="file" class="fa fa-camera"></i>
                                     <!-- <input type="file" id="uploadImg" name="surveyer_image"> -->
 
 
+
                            <div id="hide"></div>
-                                    <input type="file" name="user_image" required=""></input>
+                                    <input id="postal_img_large" type="file" name="user_image" required=""></input>
                                     <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
                                     <script type="text/javascript">
                                         var wrapper = $('<div/>').css({
@@ -195,9 +180,9 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                     <p class="phone">{{ $profile_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                         <div class="progress">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: @php echo $totalPoint @endphp%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                            <div class="progress-bar bg-info" role="progressbar" style="width: {{$profile_complete_percent}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
-                        <p class="proComplete">Profile Complete @php echo $totalPoint @endphp %</p>
+                        <p class="proComplete">Profile Complete {{$profile_complete_percent}} %</p>
                         <div class="userInfoTab">
                             <ul class="nav nav-pills" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
@@ -255,16 +240,6 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                         </a>
                                                     </li>
                                                     <li class="nav-item" role="presentation">
-                                                        <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pillsontact" role="tab" aria-controls="pills-contact" aria-selected="false">
-                                                            <div class="item">
-                                                                <p>Education</p>
-                                                                <div class="icon">
-                                                                    <i class="fas fa-graduation-cap"></i>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </li>
-                                                    <li class="nav-item" role="presentation">
                                                         <a class="nav-link" id="pills-work-tab" data-toggle="pill" href="#pillswork" role="tab" aria-controls="pills-contact" aria-selected="false">
                                                             <div class="item">
                                                                 <p>Work</p>
@@ -280,6 +255,16 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                 <p>Family</p>
                                                                 <div class="icon">
                                                                     <i class="fas fa-users"></i>
+                                                                </div>
+                                                            </div>
+                                                        </a>
+                                                    </li>
+                                                    <li class="nav-item" role="presentation">
+                                                        <a class="nav-link" id="pills-contact-tab" data-toggle="pill" href="#pillsontact" role="tab" aria-controls="pills-contact" aria-selected="false">
+                                                            <div class="item">
+                                                                <p>Education</p>
+                                                                <div class="icon">
+                                                                    <i class="fas fa-graduation-cap"></i>
                                                                 </div>
                                                             </div>
                                                         </a>
@@ -300,7 +285,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                     </div>
                                                                     <!-- aita nicher class form-control userInput -->
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ $profile_name }}">
+                                                                        <input class="userInput" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst($profile_name) }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -310,54 +295,54 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Gender
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_gender" type="text" class="form-control border-info placeicon fas" value="{{ $profile_gender }}"> -->
-                    <select style="height: 50px;" name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon fas" >
-                      <option value="{{ $profile_gender }}">{{ $profile_gender }}</option>
-                      <option value="0">Select Your Gender</option>
-                      <option value="Male">Male</option>
-                      <option value="Female">Female</option>
-                      <option value="Others">Others</option>
-                    </select>
+                                                                        <select name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon" >
+
+                                                                          <option value="">Select Your Gender</option>
+                                                                          <option {{ ($profile_gender == 'Male')?'selected' :''}} value="Male">Male</option>
+                                                                          <option {{ ($profile_gender == 'Female')?'selected' :''}} value="Female">Female</option>
+                                                                          <option {{ ($profile_gender == 'Others')?'selected' :''}} value="Others">Others</option>
+
+                                                                        </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
 
-                                                            <div class="col-md-12 col-sm-12 col-12">
+                                                            <!-- <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
-                                                                        Blood
+                                                                        Blood Group
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_blood" type="text" class="form-control border-info placeicon fas" value="AB+">
+                                                                        <select name="surveyer_blood" id="cars" class="userInput form-control border-info placeicon" >
+
+                                                                          <option value="">Select Your Blood Group</option>
+                                                                          <option {{ ($profile_gender == 'AB+')?'selected' :''}} value="AB+">AB+</option>
+                                                                          <option {{ ($profile_gender == 'AB-')?'selected' :''}} value="AB-">AB-</option>
+                                                                          <option {{ ($profile_gender == 'O+')?'selected' :''}} value="O+">O+</option>
+                                                                          <option {{ ($profile_gender == 'O-')?'selected' :''}} value="Male">O-</option>
+                                                                          <option {{ ($profile_gender == 'A+')?'selected' :''}} value="A+">A+</option>
+                                                                          <option {{ ($profile_gender == 'B+')?'selected' :''}} value="B+">B+</option>
+                                                                          <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
+                                                                          <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
+                                                                        </select>
                                                                     </div>
                                                                 </div>
-                                                            </div>
-                                                            <div class="col-md-12 col-sm-12 col-12">
-                                                                <div class="formInfo d-flex align-items-center">
-                                                                    <div class="inputLabel">
-                                                                        Nation
-                                                                    </div>
-                                                                    <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_nation" type="text" class="form-control border-info placeicon fas" value="Bangladesh">
-                                                                    </div>
-                                                                </div>
-                                                            </div>
+                                                            </div> -->
+
                                                             <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
                                                                         Age
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_age" type="text" class="form-control border-info placeicon fas" value="{{ $profile_age }}"> -->
-                    <select style="height: 50px;" name="surveyer_age" id="cars" class="userInput form-control border-info placeicon fas" >
-                      <option value="{{ $profile_age }}">{{ $profile_age }}</option>
-                      <option value="">&nbsp;Please Select a Type</option>
-                      <option value="0-18">0-18</option>
-                      <option value="19-25">19-25</option>
-                      <option value="26-35">26-35</option>
-                      <option value="36-50">36-50</option>
-                      <option value="50-100">50-100</option>
-                    </select>
+                                                                        <select name="surveyer_age" id="cars" class="userInput form-control border-info placeicon" >
+                                                                          <option value="">&nbsp;Select Age</option>
+                                                                          <option {{ ($profile_age == '0-18')?'selected' :''}} value="0-18">0-18</option>
+                                                                          <option {{ ($profile_age == '19-25')?'selected' :''}} value="19-25">19-25</option>
+                                                                          <option {{ ($profile_age == '26-35')?'selected' :''}} value="26-35">26-35</option>
+                                                                          <option {{ ($profile_age == '36-50')?'selected' :''}} value="36-50">36-50</option>
+                                                                          <option {{ ($profile_age == '50-100')?'selected' :''}} value="50-100">50-100</option>
+                                                                        </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -367,17 +352,19 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Religion
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_religion" type="text" class="form-control border-info placeicon fas" value="{{ $profile_religion }}"> -->
-                <select style="height: 50px;" name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon fas" >
+                                                                        <select name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon" >
 
-                      <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="{{ $profile_religion }}">{{ $profile_religion }}</option>
-                      <option value="">&nbsp;Please Select Your Religion</option>
-                      <option {{(old('participate_religion')== "islam") ? "selected" :''}}  value="islam">Islam</option>
-                      <option {{(old('participate_religion')== "christianity") ? "selected" :''}} value="christianity">Christianity</option>
-                      <option {{(old('participate_religion')== "hinduism") ? "selected" :''}} value="hinduism">Hinduism</option>
-                      <option {{(old('participate_religion')== "buddhism") ? "selected" :''}} value="buddhism">Buddhism</option>
+                                                                            <option value="">&nbsp;Select Your Religion</option>
 
-                </select>
+                                                                            <option {{ ($profile_religion == 'islam')?'selected' :''}} value="islam">Islam</option>
+
+                                                                            <option {{ ($profile_religion == 'christianity')?'selected' :''}} value="christianity">Christianity</option>
+
+                                                                            <option {{ ($profile_religion == 'Hinduism')?'selected' :''}} value="Hinduism">Hinduism</option>
+                                                                            <option {{ ($profile_religion == 'buddhism')?'selected' :''}} value="buddhism">Buddhism</option>
+                                                                            <option {{ ($profile_religion == 'others')?'selected' :''}} value="others">Others</option>
+
+                                                                        </select>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -385,20 +372,64 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                             <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
-                                                                        Job
+                                                                    Occupation
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_occupation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_occupation }}"> -->
 
-                    <select style="height: 50px;" name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon fas" >
-                      <option value="{{ $profile_occupation }}">{{ $profile_occupation }}</option>
-                      <option value="">&nbsp;Please Select Your Occupation</option>
-                      <option value="student">Student</option>
-                      <option value="teacher">Teacher</option>
-                      <option value="business">Business</option>
-                      <option value="govt-service">Govt. Service</option>
-                      <option value="private-service">Private Service</option>
-                    </select>
+                                                                        <select name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
+                                                                            <option value="">&nbsp;Select Occupation</option>
+
+                                                                                <option {{ ($profile_occupation == 'Accountant')?'selected' :''}}  value="Accountant">Accountant</option>
+                                                                                <option {{ ($profile_occupation == 'Actor')?'selected' :''}}  value="Actor">Actor</option>
+                                                                                <option {{ ($profile_occupation == 'Architect')?'selected' :''}}  value="Architect">Architect</option>
+                                                                                <option {{ ($profile_occupation == 'Artist')?'selected' :''}}  value="Artist">Artist</option>
+                                                                                <option {{ ($profile_occupation == 'Banker')?'selected' :''}}  value="Banker">Banker</option>
+                                                                                <option {{ ($profile_occupation == 'Beautician')?'selected' :''}}  value="Beautician">Beautician</option>
+                                                                                <option {{ ($profile_occupation == 'Broker')?'selected' :''}}  value="Broker">Broker</option>
+                                                                                <option {{ ($profile_occupation == 'Business')?'selected' :''}}  value="Business">Business</option>
+                                                                                <option {{ ($profile_occupation == 'Chef')?'selected' :''}}  value="Chef">Chef</option>
+                                                                                <option {{ ($profile_occupation == 'Copywriter')?'selected' :''}}  value="Copywriter">Copywriter</option>
+                                                                                <option {{ ($profile_occupation == 'Customer_Care_Officer')?'selected' :''}}  value="Customer_Care_Officer">Customer Care Officer</option>
+                                                                                <option {{ ($profile_occupation == 'Dancer')?'selected' :''}}  value="Dancer">Dancer</option>
+                                                                                <option {{ ($profile_occupation == 'Dentist')?'selected' :''}}  value="Dentist">Dentist</option>
+                                                                                <option {{ ($profile_occupation == 'Designer')?'selected' :''}}  value="Designer">Designer</option>
+                                                                                <option {{ ($profile_occupation == 'Director')?'selected' :''}}  value="Director">Director</option>
+                                                                                <option {{ ($profile_occupation == 'Doctor')?'selected' :''}}  value="Doctor">Doctor</option>
+                                                                                <option {{ ($profile_occupation == 'Engineer')?'selected' :''}}  value="Engineer">Engineer</option>
+                                                                                <option {{ ($profile_occupation == 'Event_Manager')?'selected' :''}}  value="Event_Manager">Event Manager</option>
+                                                                                <option {{ ($profile_occupation == 'Fashion_Designer')?'selected' :''}}  value="Fashion_Designer">Fashion Designer</option>
+                                                                                <option {{ ($profile_occupation == 'Freelancer')?'selected' :''}}  value="Freelancer">Freelancer</option>
+                                                                                <option {{ ($profile_occupation == 'Govt_Service')?'selected' :''}}  value="Govt_Service">Govt Service</option>
+                                                                                <option {{ ($profile_occupation == 'House_wife')?'selected' :''}}  value="House_wife">House wife</option>
+                                                                                <option {{ ($profile_occupation == 'Instructor')?'selected' :''}}  value="Instructor">Instructor</option>
+                                                                                <option {{ ($profile_occupation == 'IT_Specialist')?'selected' :''}}  value="IT_Specialist">IT Specialist</option>
+                                                                                <option {{ ($profile_occupation == 'Journalist')?'selected' :''}}  value="Journalist">Journalist</option>
+                                                                                <option {{ ($profile_occupation == 'Lawyer')?'selected' :''}}  value="Lawyer">Lawyer</option>
+                                                                                <option {{ ($profile_occupation == 'Librarian')?'selected' :''}}  value="Librarian">Librarian</option>
+                                                                                <option {{ ($profile_occupation == 'Mechanic')?'selected' :''}}  value="Mechanic">Mechanic</option>
+                                                                                <option {{ ($profile_occupation == 'Merchandiser')?'selected' :''}}  value="Merchandiser">Merchandiser</option>
+                                                                                <option {{ ($profile_occupation == 'Musician')?'selected' :''}}  value="Musician">Musician</option>
+                                                                                <option {{ ($profile_occupation == 'News_Presenter')?'selected' :''}}  value="News_Presenter">News Presenter</option>
+                                                                                <option {{ ($profile_occupation == 'NGO')?'selected' :''}}  value="NGO">NGO</option>
+                                                                                <option {{ ($profile_occupation == 'Nurse')?'selected' :''}}  value="Nurse">Nurse</option>
+                                                                                <option {{ ($profile_occupation == 'Pharmacist')?'selected' :''}}  value="Pharmacist">Pharmacist</option>
+                                                                                <option {{ ($profile_occupation == 'Photographer')?'selected' :''}}  value="Photographer">Photographer</option>
+                                                                                <option {{ ($profile_occupation == 'Plumber')?'selected' :''}}  value="Plumber">Plumber</option>
+                                                                                <option {{ ($profile_occupation == 'Radio_Jockey')?'selected' :''}}  value="Radio_Jockey">Radio Jockey</option>
+                                                                                <option {{ ($profile_occupation == 'Researcher')?'selected' :''}}  value="Researcher">Researcher</option>
+                                                                                <option {{ ($profile_occupation == 'Sailor')?'selected' :''}}  value="Sailor">Sailor</option>
+                                                                                <option {{ ($profile_occupation == 'Salesman')?'selected' :''}}  value="Salesman">Salesman</option>
+                                                                                <option {{ ($profile_occupation == 'Scientist')?'selected' :''}}  value="Scientist">Scientist</option>
+                                                                                <option {{ ($profile_occupation == 'Shopkeeper')?'selected' :''}}  value="Shopkeeper">Shopkeeper</option>
+                                                                                <option {{ ($profile_occupation == 'Sports_Person')?'selected' :''}}  value="Sports_Person">Sports Person</option>
+                                                                                <option {{ ($profile_occupation == 'student')?'selected' :''}}  value="student">Student</option>
+                                                                                <option {{ ($profile_occupation == 'Teacher')?'selected' :''}}  value="Teacher">Teacher</option>
+                                                                                <option {{ ($profile_occupation == 'Video_Jockey')?'selected' :''}}  value="Video_Jockey">Video Jockey</option>
+                                                                                <option {{ ($profile_occupation == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
+                                                                                <option {{ ($profile_occupation == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
+
+
+                                                                        </select>
 
 
                                                                     </div>
@@ -446,7 +477,20 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         District
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_district" type="text" class="form-control border-info placeicon fas" value="{{ $profile_district }}">
+
+
+                                                                    <select name="surveyer_district" id="cars" class="form-control userInput border-info" >
+                                                                        <option value="">Select District</option>
+
+                                                                        @if(!empty($all_district))
+                                                                        @foreach($all_district as $key =>$list)
+                                                                            <option {{ ($profile_district == $list)?'selected' :''}} value="{{$list}}">{{$list}}</option>
+                                                                        @endforeach
+                                                                        @endif
+                                                                       
+                                                                    </select>
+
+
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -466,7 +510,10 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Address
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}">
+                                                                        <!-- <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}"> -->
+
+                                                                        <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"> {{$profile_address }}</textarea>
+
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -490,7 +537,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         School
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="Dhanmondi School">
+                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -500,7 +547,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         College
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="Dhanmondi College">
+                                                                        <input class="userInput" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -510,7 +557,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         University
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="Dhaka University">
+                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -524,7 +571,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Company Name
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="Survey Lancer">
+                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="">
 
                                                                     </div>
                                                                 </div>
@@ -535,7 +582,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Designation
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="Surveyer">
+                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -549,7 +596,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Family Member
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="5">
+                                                                        <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -559,7 +606,8 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                                                         Family details
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="none">
+                                                                        <!-- <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value=""> -->
+                                                                        <textarea  class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value=""  rows="3"></textarea>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -575,7 +623,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                 </form>
                             </div>
                             <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab">
-                                <div class="historyInfoContent">
+                                <div class="historyInfoContent whiteoverlay">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                             @php
@@ -584,7 +632,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                             @endphp
 
                                             @foreach($toDoHistory_all_content as $datas[0])
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
@@ -618,7 +666,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                             </div>
 
                             <div class="tab-pane fade" id="pills-rewards" role="tabpanel" aria-labelledby="pills-history-tab">
-                                <div class="historyInfoContent">
+                                <div class="historyInfoContent whiteoverlay">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                             @php
@@ -626,7 +674,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                             @endphp
 
                                             @foreach($LancerHistory_all_content as $data[0])
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
@@ -686,7 +734,7 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
                                             @foreach($PushHistory_all_content as $data[0])
 
 
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="row">
+                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
@@ -769,5 +817,15 @@ $totalPoint=$point1+$point2+$point3+$point4+$point5+$point6+$point7+$point8+$poi
     });
 </script>
 
+<script type="text/javascript">
+    $('#postal_img_large').change(function () {
+            let reader = new FileReader();
+            reader.onload = (e) => {
+                $('#image_preview_postal_img_large').attr('src', e.target.result);
+            }
+            reader.readAsDataURL(this.files[0]);
+
+        });
+</script>
 
 @endsection

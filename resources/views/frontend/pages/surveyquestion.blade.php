@@ -25,6 +25,45 @@
 
 <div class="questionAnswerStoreWrap translate survey-body modern-browser">
   <div class="container">
+
+    <div class="row">
+        <div class="col-12">
+            @if($errors->count() > 0 )
+                <div class="alert alert-danger">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    <h6>The following errors have occurred:</h6>
+                    <ul>
+                        @foreach( $errors->all() as $message )
+                            <li>{{ $message }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            @if(Session::has('message'))
+                <div class="alert alert-success" role="alert">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    {{ Session::get('message') }}
+                </div>
+            @endif
+            
+            @if(Session::has('success'))
+                <div class="alert alert-success" role="alert">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    {{ Session::get('success') }}
+                </div>
+            @endif
+
+            @if(Session::has('errormessage'))
+                <div class="alert alert-danger" role="alert">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    {{ Session::get('errormessage') }}
+                </div>
+            @endif
+
+        </div>
+    </div>
+        
     <div class="row">
       <div class="col-sm-12 col-12">
         <article class="survey-page survey-page-white auto-scroll">
@@ -65,68 +104,71 @@ $arr1 = explode(' ',trim($s));
 
 
 
-                <div class="question-click-shield" tabindex="-1"></div>
-                <div class="question-row clearfix overlay " tabindex="-1">
-                  <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container ">
-                    <div id="{{ $Questionary->question_position}}question-field-617913911" data-qnumber="1" data-qdispnumber="1" data-question-id="617913911" class=" question-single-choice-radio qn question vertical_two_col">
 
-                      <fieldset class=" question-fieldset" data-radio-button-group>
-                        <!-- Start: Queition Section  -->
-                        <legend class="question-legend">
-                          <h4 id="question-title-617913911" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span></h4>
+                  <div class="question-click-shield" tabindex="-1"></div>
+                  <div class="question-row clearfix overlay" tabindex="-1">
+                    <div data-question-type="multiple_choice_vertical_two_col" data-rq-question-type="multiple_choice_vertical_two_col" class="question-container">
+                      <div id="{{ $Questionary->question_position}}question-field-1046553673" data-qnumber="{{ $Questionary->question_position}}" data-qdispnumber="{{ $Questionary->question_position}}" data-question-id="{{ $Questionary->question_position}}1046553673" class=" question-multiple-choice qn question vertical_two_col">
+                        <h3 class="screenreader-only">Question Title</h3>
+                        <fieldset class=" question-fieldset">
+                          <legend class="question-legend">
+                            <h4 id="question-title-1046553673" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">. </span></span><span class="user-generated notranslate"> {{ $Questionary->question_title }}</span></h4>
+                          </legend>
+
 
                           <input hidden type="text" name="count" value="{{$Questionary->question_position}}">
-                        </legend>
-
-                        <!-- End: Queition Section  -->
-
-                        <!-- Start: Queition Options  -->
-                        <div class="question-body clearfix notranslate ">
-                          <div class="answer-option-colanswer-option-col-2">
-                            <div class="answer-option-cell">
+                          
                                 <!-- question_option_1{{$Questionary->id}} -->
                                  <input hidden name="{{$Questionary->question_position}}[]" value="{{$Questionary->question_position}}" type="text"> 
                                  <input hidden name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_title }}" type="text"> 
+                          
+                          <div class="question-body clearfix notranslate ">
+                            <div class="answer-option-colanswer-option-col-2">
 
 
-                              <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_1 }}_1" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_1}}" />
-                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_1}}">{{ $Questionary->question_option_1}}</label>
-                            </div>
-                            <div class="answer-option-cell">
-                              <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_2}}_2" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_2}}" />
-                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_2}}">{{ $Questionary->question_option_2}}</label>
-                            </div>
-                            <div class="answer-option-cell">
-                              <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_3}}_3" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_3}}" />
-                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_3}}">{{ $Questionary->question_option_3}}</label>
-                            </div>
-@php
-if(isset($Questionary->question_option_4)){
-@endphp
 
-                            <div class="answer-option-cell">
-                              <input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_4}}_4" type="checkbox" id="{{ $Questionary->question_position}}{{ $Questionary->question_option_4}}" />
-                              <label for="{{ $Questionary->question_position}}{{ $Questionary->question_option_4}}">{{ $Questionary->question_option_4}}</label>
+                              <div class="answer-option-cell">
+                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}_1" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_1 }}_1" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}_1"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_1}}</span></label></div>
+                              </div>
+                              <div class="answer-option-cell">
+                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}_2" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_2 }}_2" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}_2"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_2}}</span></label></div>
+                              </div>
+                              <div class="answer-option-cell">
+                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}_3" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_3 }}_3" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}_3"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_3}}</span></label></div>
+                              </div>
+
+                              @php
+                              if(isset($Questionary->question_option_4)){
+                              @endphp
+                              <div class="answer-option-cell">
+                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}_4" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_4 }}_4" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}_4"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_4}}</span></label></div>
+                              </div>
+
+
+                              @php
+                              }
+                              @endphp
+
+                              <!-- <div class="answer-option-cell">
+                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}1046553673_10800231745" name="1046553673[]" type="checkbox" class="checkbox-button-input " value="10800231745" data-other-answer /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}1046553673_10800231745"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">Other (please specify)</span></label></div><input id="1046553673_other" name="1046553673_other" type="text" class="text other-answer-text" size="50" aria-label="Other (please specify)" data-other-text />
+                              </div> -->
+
                             </div>
-@php
-}
-@endphp
                           </div>
-                        </div>
-                      </fieldset>
+                        </fieldset>
+                      </div>
                     </div>
-                  </div>
 
-                  <script>
-                    $(document).ready(function() {
-                      $("#{{ $Questionary->question_position}}question-field-617913911 input[type=checkbox]").on("click", function() {
-                        $("#{{ $Questionary->question_position}}Should_Be_Same_ID").removeClass('hide');
+                    <script>
+                      $(document).ready(function() {
+                        $("#{{ $Questionary->question_position}}question-field-1046553673 input[type=checkbox]").on("click", function() {
+                          $("#{{ $Questionary->question_position}}Should_Be_Same_ID").removeClass('hide');
+                        });
                       });
-                    });
-                  </script>
-                  <button id="{{ $Questionary->question_position}}Should_Be_Same_ID" class="new-button ok-button user-generated notranslate hide " type="submit">OK</button>
+                    </script>
 
-                </div>
+                    <button id="{{ $Questionary->question_position}}Should_Be_Same_ID" class="new-button ok-button user-generated notranslate hide" type="submit">OK</button>
+                  </div>
 
                 @php
                 }elseif($Questionary->question_type=='single'){
@@ -142,7 +184,7 @@ if(isset($Questionary->question_option_4)){
                       <h3 class="screenreader-only">Question Title</h3>
                       <fieldset class=" question-fieldset" data-radio-button-group>
                         <legend class="question-legend">
-                          <h4 id="question-title-617913915" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">{{ $Questionary->question_title }}</span></h4>
+                          <h4 id="question-title-617913915" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span></h4>
                         </legend>
                         <div class="question-body clearfix notranslate ">
                           <div class="answer-option-colanswer-option-col-2">
