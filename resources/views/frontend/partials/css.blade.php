@@ -2796,7 +2796,7 @@
 
   .questionAnswerStoreWrap .container {
     max-width: 930px;
-  } 
+  }
 
   .questionAnswerStoreWrap input[type=checkbox],
   .questionAnswerStoreWrap input[type=radio] {
@@ -3198,5 +3198,17 @@
       padding: 50px 0;
     }
 
+  }
+
+  .modal {
+      position: fixed;
+      top: 110px;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1050;
+      display: none;
+      overflow: hidden;
+      outline: 0;
   }
 </style>
