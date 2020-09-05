@@ -1,5 +1,5 @@
 @extends('frontend.layouts.login_signupApp')
-@section('title', 'Login')
+@section('title', 'OTP')
 @section('content')
 <!-- Page Content -->
 
@@ -70,23 +70,12 @@
       </div>
     </div>
 
-    <div class="row">
-      <div class="col-sm-6 col-12 loginImg">
-        <div class="mainContent">
-          <h2 class="loginTitle">Welcome Back!</strong></h2>
-          <h3 class="loginSubTitle" class="text-left">Do Survey and Earn Money from <span style="color: #CE367F;">Survey Lancer</span></h3>
-          <div class="img">
-            <img class="img-fluid" src="{{asset('frontend/image/Group 877.png')}}">
-          </div>
-        </div>
-      </div>
+    <div class="row justify-content-center">
+      <div class="col-sm-6 col-12 loginFormContent loginImg" style="border-radius: 12px;">
 
-      <div class="col-sm-6 col-12 loginFormContent">
-
-        <div>
-          <br><br><br><br>
-          <h2 style="color: #ffffff;text-align: center;"><strong>Sign In</strong></h2>
-          <br><br><br>
+        <div class="col">
+          <h2 style="color: #ffffff;text-align: center;"><strong>Sign Up</strong></h2>
+          <br>
 
           <!-- Container containing all contents -->
           @if(Session::has('conf_msg'))
@@ -101,63 +90,37 @@
           @endif
 
           <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
-            <!-- Select Items -->
-            {{ csrf_field() }}
-            <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-11 px-0">
-                      <select class="selectpicker form-control" name="user_type" data-live-search="true" required="">
-                        <option data-tokens="ketchup mustard" value="surveyer">Surveyer</option>
-                        <option data-tokens="ketchup mustard" value="surveyer">Participate</option>
-                      </select>
-                    </div>
-                </div> -->
-            <!-- User Name Input -->
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
-                <!-- value="01777777777" -->
                 <div class="inputField">
-                  <label class="inputTitle">Mobile</label>
+                  <p style="color: #ffffff;" >Enter Mobile Number *</p>
                   <input name="mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
                 </div>
               </div>
             </div>
-            <!-- Password Input -->
+            <div class="form-group row justify-content-center px-3">
+              <div class="col-11 px-0">
+                <button type="submit" name="" class="btn form-control loginBtn">Submit</button>
+              </div>
+            </div>
+            <div class="form-group row justify-content-center px-3">
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Go Back</b></a></span>
+              </div>
+            </div>
+          </form>
+
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
-                <!-- value="123456" -->
-                <div class="inputField mb-0">
-                  <label class="inputTitle">Password</label>
-                  <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> -->
-
-                  <input id="myInput" type="password" class="form-control" name="password">
-                  <span style="color: #ffffff;margin-right: 15px;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
+                <div class="inputField">
+                  <p style="color: #ffffff;" >Enter OTP *</p>
+                  <input name="mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
                 </div>
-              </div>
-            </div>
-            <!-- CheckBox Forgot Password-->
-            <div class="form-group row justify-content-center px-3">
-              <div class="col-11">
-                <div class="row">
-                  <div class="col-12 px-0 text-right"> <span class="donThave"><a href='/otp/verifications' class="text-white">Forgot Password?</a></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- Log in Button -->
-            <br>
-            <div class="form-group row justify-content-center px-3">
-              <div class="col-11 px-0">
-                <!--  <a href="" style="background-color: #ffffff;color: #CE367F;height: 45px;" type="button" class="btn  form-control border-info placeicon"><b>Log&nbsp;In</b></a> -->
-                <button type="submit" name="" class="btn form-control loginBtn">Log In</button>
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
-              <div class="col-11">
-                <div class="row">
-                  <div class="col-12 px-0 text-center"> <span class="donThave">Don't have an account?&nbsp;&nbsp;<a href='/otp/verification'><b>Sign Up</b></a></span>
-
-                  </div>
-                </div>
+              <div class="col-11 px-0">
+                <button type="submit" name="" class="btn form-control loginBtn">Verify code</button>
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
