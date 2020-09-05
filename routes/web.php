@@ -110,5 +110,5 @@ Route::get('/otp/verifications', array('as' => 'OTP Verification', 'desc'=>'view
 
 Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage_pass'));
 
-Route::get('districts', 'ApiZipCondeController@');
+Route::get('otp', 'HomeController@otp_send');
 

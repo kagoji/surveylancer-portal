@@ -1263,11 +1263,20 @@ class HomeController extends Controller
     }
 
 
+    public function otp_send()
+    {
+
+        $token_datas=Session::get('token_datas');
+
+          if (!$token_datas) {
+             $tokenValues = $this->getToken();
+          }
 
 
+        $data['page_title'] = $this->page_title;
 
-
-
+        return view('frontend.pages.otp' , $data);
+    }
 
 
 }
