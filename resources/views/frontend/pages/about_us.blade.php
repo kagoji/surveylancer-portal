@@ -40,20 +40,36 @@
 <br><br>
 <div class="ourMissionWrap">
   <div class="container text-left surveyCatagory secMarginBottom">
-    <div class="row">
+    <div class="row mb-3">
       <div class="col-sm-4">
         <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/test01.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
         </div>
       </div>
       <div class="col-sm-4">
-        <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/test02.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+        <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourVision" role="button" aria-expanded="false" aria-controls="collapseExample">
+            <img style="border-radius: 10px;" src="{{asset('frontend/image/test02.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+          </a>
         </div>
       </div>
       <div class="col-sm-4">
-        <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/test03.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+        <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourValues" role="button" aria-expanded="false" aria-controls="collapseExample">
+            <img style="border-radius: 10px;" src="{{asset('frontend/image/test03.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="row collapseCOntent">
+      <div class="col-12">
+        <div class="collapse" id="ourVision"  data-parent=".surveyCatagory">
+          <div class="card card-body">
+          ourVision pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident.
+          </div>
+        </div>
+        <div class="collapse" id="ourValues"  data-parent=".surveyCatagory">
+          <div class="card card-body">
+          ourValues pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident.
+          </div>
         </div>
       </div>
     </div>
