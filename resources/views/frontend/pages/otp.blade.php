@@ -71,7 +71,8 @@
     </div>
 
     <div class="row justify-content-center">
-      <div class="col-sm-6 col-12 loginFormContent loginImg" style="border-radius: 12px;">
+      <div class="col-sm-6">
+      <div class="loginFormContent loginImg" style="border-radius: 12px;">
 
         <div class="col">
           <h2 style="color: #ffffff;text-align: center;"><strong>Sign Up</strong></h2>
@@ -89,7 +90,7 @@
           </div>
           @endif
 
-          <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
+          <!-- <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
                 <div class="inputField">
@@ -107,7 +108,7 @@
               <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Go Back</b></a></span>
               </div>
             </div>
-          </form>
+          </form> -->
 
           <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
             <div class="form-group row justify-content-center px-3 loginForm">
@@ -131,6 +132,7 @@
 
         </div>
       </div>
+    </div>
     </div>
   </div>
 </div>
