@@ -1110,7 +1110,8 @@ class HomeController extends Controller
 
         $data['mobile'] = $mobile;
         $data['page_title'] = $this->page_title;
-        $data['districts'] = DB::table('tbl_districts')->select('id', 'name')->get();
+        // $data['districts'] = DB::table('tbl_districts')->select('id', 'name')->get();
+        $data['all_district']=\App\Common::AllDistrict();
         // return view('frontend.pages.surveyer_signUp' , $data);
         return view('frontend.pages.surveyer_signUp', $data);
     }

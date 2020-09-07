@@ -340,11 +340,17 @@
                                                             class="form-control border-info fas" required>
                                                         <option value="">Select District</option>
 
-                                                        @if(!empty($districts))
+                                                        <!-- @if(!empty($districts))
                                                             @foreach($districts as $district)
                                                                 <option
                                                                     value="{{$district->id}}">{{$district->name}}</option>
                                                             @endforeach
+                                                        @endif -->
+
+                                                        @if(!empty($all_district))
+                                                        @foreach($all_district as $key =>$list)
+                                                            <option value="{{$list}}">{{$list}}</option>
+                                                        @endforeach
                                                         @endif
 
                                                     </select>
@@ -353,8 +359,20 @@
                                             </div>
                                         </div>
 
-                                        <div class="form-group row justify-content-center px-3 loginForm" style="display: none" id="postalCode">
+                                        <!-- <div class="form-group row justify-content-center px-3 loginForm" style="display: none" id="postalCode">
 
+                                        </div> -->
+
+                                        <div class="form-group row justify-content-center px-3 loginForm">
+                                            <div class="col-11 px-0">
+                                                <!-- value="123456" -->
+                                                <div class="inputField">
+                                                    <label class="inputTitle">Postal Code</label>
+
+                                                    <input name="surveyer_post_code" type="text"
+                                                           class="form-control border-info fas" required>
+                                                </div>
+                                            </div>
                                         </div>
 
                                         <div class="form-group row justify-content-center px-3 loginForm">

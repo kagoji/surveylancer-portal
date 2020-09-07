@@ -258,6 +258,10 @@ $user_role=Session::get('user_role');
             </div>
 
             @endforeach
+            @else
+              <div class="col-md-4 col-sm-6 col-12 catItem">
+                  <h3 style="color: #CE367F;">No campain available</h3>
+              </div>
             @endif
           </div>
         </div>
@@ -331,7 +335,7 @@ $user_role=Session::get('user_role');
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"></script>
 <!-- <script src="hide-show-fields-form.js"></script> -->
 
-@if(Session::get('hasLogin')== 'Yes')
+@if(Session::get('hasLogin')== 'Yes' && $categoryContents)
 <script>
   $(document).ready(function() {
     $('.mobile_verify').on('click', function() {
@@ -341,7 +345,7 @@ $user_role=Session::get('user_role');
 </script>
 
 
-@elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
+@elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL) && $categoryContents)
 <script>
   $(document).ready(function() {
     $('.mobile_verify').on('click', function() {
