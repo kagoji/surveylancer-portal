@@ -613,12 +613,12 @@ class HomeController extends Controller
               "participate_mobile" => $request->participate_mobile,
           )));
 
-            $datas = CurlApiSystem::getRequestApi('getCategoryInfo',$data_var, $token_datas);
+            $datas = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
 
             $data['datas2']=isset($datas->categoryinfo)? $datas->categoryinfo : '';
 
 
-        /////////////SLIDER START
+        #START SLIDER 
 
         $data_slider = json_encode(array(
               "userinfo"  =>  array(
@@ -626,11 +626,11 @@ class HomeController extends Controller
         )));
 
 
-          $datas_slider = CurlApiSystem::getRequestApi('getCampaignDetails',$data_slider, $token_datas);
+          $datas_slider = CurlApiSystem::getRequestApi('getCampaignDetails',null, $token_datas);
 
           $data['result_slider']=isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '';
 
-        /////////////SLIDER END
+        #END SLIDER 
 
 
         #SATART: NEWS
@@ -649,36 +649,38 @@ class HomeController extends Controller
         #END NEWS
 
         /////Campain List Start
+          if ($surveyer_mobile) {
 
-          $data_getCamp = json_encode(array(
-              "userinfo"  =>  array(
-              "participate_mobile" => $surveyer_mobile,
-          )));
+              $data_getCamp = json_encode(array(
+                  "userinfo"  =>  array(
+                  "participate_mobile" => $surveyer_mobile,
+              )));
 
-          $data_getCamp_ = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCamp, $token_datas);
+              $data_getCamp_ = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCamp, $token_datas);
 
-          $result_ParticipateInfo=isset($data_getCamp_->campaign_participate_info)? $data_getCamp_->campaign_participate_info :'';
+              $result_ParticipateInfo=isset($data_getCamp_->campaign_participate_info)? $data_getCamp_->campaign_participate_info :'';
 
-          $data['result_ParticipateInfo'] = $result_ParticipateInfo;
+              $data['result_ParticipateInfo'] = $result_ParticipateInfo;
 
 
-          if ($result_ParticipateInfo!="There are no participate campaign info") {
-            $is_visited=[];
-              foreach ($result_ParticipateInfo as $key) {
-                  array_push( $is_visited, $key->campaign_id);
+                if ($result_ParticipateInfo!="There are no participate campaign info") {
+                  $is_visited=[];
+                    foreach ($result_ParticipateInfo as $key) {
+                        array_push( $is_visited, $key->campaign_id);
+                      }
+
+                      $data['is_visited'] = $is_visited;
+                }else{
+                  $data['is_visited'] = array("0");
                 }
-
-                $data['is_visited'] = $is_visited;
-          }else{
-            $data['is_visited'] = array("0");
           }
+          
+          //////Campain List End
 
-        //////Campain List End
+          $data['headerActive']='homeActive';
+          $data['page_title'] = $this->page_title;
 
-        $data['headerActive']='homeActive';
-        $data['page_title'] = $this->page_title;
-
-        return view('home', $data);
+          return view('home', $data);
     }
     /**
      * Survey Page

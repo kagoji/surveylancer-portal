@@ -154,23 +154,7 @@
   </div>
 </div>
 
-<!--   @if(isset($datas2))
-@foreach($datas2 as $data)
-<p>ID:
-    {{ $data->id }}
-    <br>Category Name:
-  {{ $data->category_name }}
-    <br>Category Image:
-  {{ $data->category_image }}
-    <br>Category Campain:
-  {{ $data->total_campaign }}
-    <br>Category Count:
-    <a href="{{route('survey')}}">{{ $data->total_active_campaign }}</a>
-</p>
-  <br><br>
-@endforeach
-@endif
-<br><br> -->
+
 
 
 <br><br><br><br>
@@ -334,6 +318,7 @@
     <div class="row justify-content-center">
       <!-- {{$mbl=Session::get('user_mobile')}} -->
       <!-- {{$typ=$user_role=Session::get('user_role')}} -->
+      @if($datas2!='')
       @foreach($datas2 as $data)
       <div class="col-md-3 col-sm-6 col-12 surveyCatagoryItem">
           <a href="survey/{{$data->category_name}}/#SurveyCategoryWrap" class="itemInner">
@@ -350,6 +335,7 @@
           </a>
       </div>
       @endforeach
+      @endif
 
     </div>
   </div>
@@ -368,7 +354,7 @@
     <div class="SurveyResultSliderWrap">
       <div class="SurveyResultSlider row">
 
-
+@if($result_slider!='')
         @foreach($result_slider as $data)
         <div class="col-12  mostTrendingSingleItem">
           
@@ -412,7 +398,7 @@
           </a>
         </div>
         @endforeach
-
+@endif
 
       </div>
     </div>
@@ -576,6 +562,7 @@
     <br>
     <div class="SurveyResultSliderWrap">
       <div class="SurveyResultSlider row">
+        @if($result_news!='')
         @foreach($result_news as $data)
         <div class="col-12 sliderSingleItem">
           <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
@@ -591,6 +578,7 @@
           </a>
         </div>
         @endforeach
+        @endif
       </div>
     </div>
   </div>
