@@ -605,7 +605,11 @@ class HomeController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
-             $tokenValues = $this->getToken();
+
+            $tokenValues = $this->getToken();
+
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
          }
 
           $data_var = json_encode(array(
@@ -649,7 +653,7 @@ class HomeController extends Controller
         #END NEWS
 
         /////Campain List Start
-          if ($surveyer_mobile) {
+          if ($surveyer_mobile!='') {
 
               $data_getCamp = json_encode(array(
                   "userinfo"  =>  array(

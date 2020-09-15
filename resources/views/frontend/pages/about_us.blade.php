@@ -63,7 +63,7 @@
       <div class="col-12">
         <div class="collapse" id="ourVision"  data-parent=".surveyCatagory">
           <div class="card card-body">
-          ourVision pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident.
+          To be the leading digital surveying, geomatics service and related data analyzing solutions providing Company in Bangladesh. We intend to provide best digital solution for customer and employee feedback that will allow our valued clients to have a clear view of their current scenario. 
           </div>
         </div>
         <div class="collapse" id="ourValues"  data-parent=".surveyCatagory">
