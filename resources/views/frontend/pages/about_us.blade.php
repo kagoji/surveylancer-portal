@@ -68,7 +68,17 @@
         </div>
         <div class="collapse" id="ourValues"  data-parent=".surveyCatagory">
           <div class="card card-body">
-          ourValues pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident.
+          <h6>
+            <b>Integrity</b>: We maintain the highest level of integrity in all of our activities.</h6>
+          <br> <h6>
+            <b>Honesty</b>: Honesty is our highest priority and our reporting is away from any biasedness.
+          <br>
+          <h6>
+            <b>Trust</b>: We value your privecy, so your data is safe with us.
+          <br>
+          
+          <h6>
+            <b>Quality</b>: We prefer quality over quantity. Our team will bring out the authentic data directly from field. 
           </div>
         </div>
       </div>
