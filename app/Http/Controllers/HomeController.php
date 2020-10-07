@@ -617,9 +617,9 @@ class HomeController extends Controller
               "participate_mobile" => $request->participate_mobile,
           )));
 
-            $datas = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
+            $datas_getCategoryInfo = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
 
-            $data['datas2']=isset($datas->categoryinfo)? $datas->categoryinfo : '';
+            $data['datas2']=isset($datas_getCategoryInfo->categoryinfo)? $datas_getCategoryInfo->categoryinfo : '';
 
 
         #START SLIDER 
