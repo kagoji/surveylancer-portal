@@ -192,7 +192,7 @@ $user_role=Session::get('user_role');
           <div class="row catRow">
 
 
-            @if($categoryContents)
+            @if($categoryContents!='')
             @foreach($categoryContents as $data)
 
             @php

@@ -601,8 +601,8 @@ class HomeController extends Controller
     public function home(Request $request)
     {
 
-         $surveyer_mobile=Session::get('user_mobile');
-         $token_datas=Session::get('token_datas');
+        $surveyer_mobile=Session::get('user_mobile');
+        $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
 
@@ -735,6 +735,9 @@ class HomeController extends Controller
 
            if (!$token_datas) {
                $tokenValues = $this->getToken();
+
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
            }
 
 
