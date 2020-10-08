@@ -604,7 +604,7 @@ class HomeController extends Controller
         $surveyer_mobile=Session::get('user_mobile');
         $token_datas=Session::get('token_datas');
 
-         if (!$token_datas) {
+         if (!$token_datas or $token_datas!='') {
 
             $tokenValues = $this->getToken();
 
