@@ -336,7 +336,7 @@
                                                     <label class="inputTitle">District</label>
 
                                                     <select name="surveyer_district" id="district"
-                                                            onchange="getPostalCode(this.value)"
+                                                            onchange="getSubDistrictCode(this.value)"
                                                             class="form-control border-info fas" required>
                                                         <option value="">Select District</option>
 
@@ -359,13 +359,16 @@
                                             </div>
                                         </div>
 
-                                        <!-- <div class="form-group row justify-content-center px-3 loginForm" style="display: none" id="postalCode">
+                                        <div class="form-group row justify-content-center px-3 loginForm" style="display: none" id="postalCode">
 
-                                        </div> -->
+                                        </div>
+                                        <div class="form-group row justify-content-center px-3 loginForm" style="display: none" id="zipcode">
+                                        </div>
 
-                                        <div class="form-group row justify-content-center px-3 loginForm">
+
+
+                                        <!-- <div class="form-group row justify-content-center px-3 loginForm">
                                             <div class="col-11 px-0">
-                                                <!-- value="123456" -->
                                                 <div class="inputField">
                                                     <label class="inputTitle">Postal Code</label>
 
@@ -373,7 +376,7 @@
                                                            class="form-control border-info fas" required>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> -->
 
                                         <div class="form-group row justify-content-center px-3 loginForm">
                                             <div class="col-11 px-0">
@@ -591,9 +594,40 @@
 
     <script>
 
-        function getPostalCode(value) {
+        function getZipCode(value) {
 
-            axios.get(`/get-postal-code/${value}`)
+            console.log(value);
+
+            let district = document.getElementById('district').value;
+
+
+            axios.get(`/get-zip-code/${value}/${district}`)
+                .then(function (response) {
+                    // handle success
+                    if(response){
+
+                        document.getElementById('zipcode').style.display = 'flex';
+                        document.getElementById('zipcode').innerHTML = response.data;
+
+                    }
+                })
+                .catch(function (error) {
+                    // handle error
+                    console.log(error);
+                })
+                .then(function () {
+                    // always executed
+                });
+        }
+
+
+        function getSubDistrictCode(value) {
+
+            console.log(value);
+            document.getElementById('district');
+
+
+            axios.get(`/get-upozila/${value}`)
                 .then(function (response) {
                     // handle success
                     if(response){

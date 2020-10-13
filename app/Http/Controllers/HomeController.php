@@ -143,16 +143,14 @@ class HomeController extends Controller
 
           return view('frontend.pages.surveyquestion', $data);
 
-      break;
+          break;
 
 
 
 
-              case 'without_participate':
+          case 'without_participate':
 
-
-
-                #dd('without');
+          #dd('without');
 
                 $data_campaign_id = json_encode(array(
                       "campaigninfo"  =>  array(
@@ -1119,8 +1117,13 @@ class HomeController extends Controller
 
         $data['mobile'] = $mobile;
         $data['page_title'] = $this->page_title;
+
         // $data['districts'] = DB::table('tbl_districts')->select('id', 'name')->get();
+
+
         $data['all_district']=\App\Common::AllDistrict();
+
+
         // return view('frontend.pages.surveyer_signUp' , $data);
         return view('frontend.pages.surveyer_signUp', $data);
     }

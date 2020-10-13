@@ -55,7 +55,8 @@ Route::get('surveynewsdetails/{id}','HomeController@surveynewsdetails_index')->n
 Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
 
 Route::get('surveyer_signUp/{mobile?}','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
-Route::get('get-postal-code/{id}','ApiZipCondeController@getPostalCodeByDistrictId');
+Route::get('get-upozila/{id}','ApiZipCondeController@getUpojilaCodeByDistrictId');
+Route::get('get-zip-code/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrictId');
 
 Route::get('forgotpassword/{mobile?}','HomeController@forgotpassword')->name('forgotpassword');
 
