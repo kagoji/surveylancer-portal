@@ -152,9 +152,9 @@ for ($i = 0; $i < $length; $i++) { $key .=$keys[array_rand($keys)]; } return $ke
               <div class="qutionBodyContent">
                 <div class="topSecSurv">
                   <div class="sliderText">
-                    <h5>{{$arr1[0]."\n"}} <!-- <span class="float-right rightText"> {{$campaign_detail->campaign_points}} </span> -->
+                    <h5>{{ $campaign_detail->category_name}} <!-- <span class="float-right rightText"> {{$campaign_detail->campaign_points}} </span> -->
                     </h5>
-                    <h3>{{ $campaign_detail->campaign_name }}</h3>
+                    <h3>{{ $campaign_detail->campaign_title }}</h3>
                     <p>Duration: {{ $campaign_detail->campaign_start_date}} <span>to</span> {{ $campaign_detail->campaign_end_date}}</p>
                     <p>{{$campaign_detail->campaign_description}}</p>
                   </div>

@@ -75,7 +75,7 @@
       <div class="loginFormContent loginImg" style="border-radius: 12px;">
 
         <div class="col">
-          <h2 style="color: #ffffff;text-align: center;"><strong>Sign Up</strong></h2>
+          <h2 style="color: #ffffff;text-align: center;"><strong>OTP Verification</strong></h2>
           <br>
 
           <!-- Container containing all contents -->
@@ -90,38 +90,20 @@
           </div>
           @endif
 
-          <!-- <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
+
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('otp_send') }}">
+            {{ csrf_field() }}
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
                 <div class="inputField">
-                  <p style="color: #ffffff;" >Enter Mobile Number *</p>
-                  <input name="mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
+                  <p style="color: #ffffff;" >Enter Your Mobile Number</p>
+                  <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="01681430547">
                 </div>
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
               <div class="col-11 px-0">
                 <button type="submit" name="" class="btn form-control loginBtn">Submit</button>
-              </div>
-            </div>
-            <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Go Back</b></a></span>
-              </div>
-            </div>
-          </form> -->
-
-          <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
-            <div class="form-group row justify-content-center px-3 loginForm">
-              <div class="col-11 px-0">
-                <div class="inputField">
-                  <p style="color: #ffffff;" >Enter OTP *</p>
-                  <input name="mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
-                </div>
-              </div>
-            </div>
-            <div class="form-group row justify-content-center px-3">
-              <div class="col-11 px-0">
-                <button type="submit" name="" class="btn form-control loginBtn">Verify code</button>
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
@@ -138,15 +120,4 @@
 </div>
 
 
-
-<script>
-  function myFunction() {
-    var x = document.getElementById("myInput");
-    if (x.type === "password") {
-      x.type = "text";
-    } else {
-      x.type = "password";
-    }
-  }
-</script>
 @endsection

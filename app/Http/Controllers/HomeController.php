@@ -209,7 +209,7 @@ class HomeController extends Controller
 
 
           $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
-
+//dd($questionDatas);
           $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
           $data['questionData']=isset($questionDatas->all_question)? $questionDatas->all_question : '';
           $data['campaign_detail']=isset($questionDatas->select_campaign)? $questionDatas->select_campaign : '';
@@ -724,7 +724,7 @@ class HomeController extends Controller
              $token_data = json_decode($tokenValues);
              $token_datas=$token_data->token;
          }
-         
+
         $email_data = json_encode([
               "userinfo"=>[
                 "subscriber_email"=>$request->email
@@ -1319,7 +1319,7 @@ class HomeController extends Controller
     }
 
 
-    public function otp_send()
+    public function otp(Request $request)
     {
 
         $token_datas=Session::get('token_datas');
@@ -1329,7 +1329,58 @@ class HomeController extends Controller
              $tokenValues = $this->getToken();
              $token_data = json_decode($tokenValues);
              $token_datas=$token_data->token;
-         }
+          }
+
+
+        $data['page_title'] = $this->page_title;
+
+        return view('frontend.pages.otp' , $data);
+    }
+
+
+    public function otp_send(Request $request)
+    {
+
+        $token_datas=Session::get('token_datas');
+//dd($token_datas);
+          if (!$token_datas) {
+
+             $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+          }
+
+
+          $otp_data = json_encode(array(
+              "userinfo"  =>  array(
+              "user_mobile" => $request->user_mobile,
+            )));
+
+            $curl = curl_init();
+
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/otpSend",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$otp_data,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                  ),
+                ));
+
+              $response = curl_exec($curl);
+              curl_close($curl);
+
+            $result_otp= json_decode($response);
+            dd($result_otp);
+$data['send_otp'] = $result_otp;
+
 
         $data['page_title'] = $this->page_title;
 
