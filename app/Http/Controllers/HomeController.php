@@ -72,7 +72,11 @@ class HomeController extends Controller
         $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
          }
 
         switch($request->submitbutton) {
@@ -191,7 +195,10 @@ class HomeController extends Controller
         $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
          }
 
 
@@ -239,7 +246,11 @@ class HomeController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+             
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
          }
 
                 $participate_mbl=$mbl;
@@ -290,7 +301,11 @@ class HomeController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
          }
 
 
@@ -335,9 +350,11 @@ class HomeController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
-             $tokenValues = $this->getToken();
-         }
 
+             $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+         }
 
                 $data_campaign_id = json_encode(array(
                       "campaigninfo"  =>  array(
@@ -417,7 +434,10 @@ class HomeController extends Controller
         $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+            
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
          }
 
 
@@ -524,7 +544,10 @@ class HomeController extends Controller
         $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+            
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
          }
 
 
@@ -602,10 +625,9 @@ class HomeController extends Controller
         $surveyer_mobile=Session::get('user_mobile');
         $token_datas=Session::get('token_datas');
 
-         if (!$token_datas or $token_datas!='') {
+         if (!$token_datas) {
 
-            $tokenValues = $this->getToken();
-
+             $tokenValues = $this->getToken();
              $token_data = json_decode($tokenValues);
              $token_datas=$token_data->token;
          }
@@ -694,11 +716,15 @@ class HomeController extends Controller
     public function emailAdd_function(Request $request)
     {
 
-         $tokenValues = $this->getToken();
+        $token_datas=Session::get('token_datas');
 
-         $token_data = json_decode($tokenValues);
-         $token_datas=$token_data->token;
+         if (!$token_datas) {
 
+             $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+         }
+         
         $email_data = json_encode([
               "userinfo"=>[
                 "subscriber_email"=>$request->email
@@ -876,7 +902,10 @@ class HomeController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
          }
 
           $data_news = json_encode([
@@ -929,8 +958,11 @@ class HomeController extends Controller
         $token_datas=Session::get('token_datas');
 
           if (!$token_datas) {
+
              $tokenValues = $this->getToken();
-          }
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+         }
 
             $data = json_encode([
               "accessinfo"=>[
@@ -954,9 +986,11 @@ class HomeController extends Controller
         $token_datas=Session::get('token_datas');
 
           if (!$token_datas) {
-             $tokenValues = $this->getToken();
-          }
 
+             $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+         }
 
         $mobile=Session::get('user_mobile');
         $user_role=Session::get('user_role');
@@ -1080,8 +1114,12 @@ class HomeController extends Controller
         $token_datas=Session::get('token_datas');
 
           if (!$token_datas) {
+
              $tokenValues = $this->getToken();
-          }
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+         }
+
 
           $data_news = json_encode([
             "accessinfo"=>[
@@ -1145,9 +1183,11 @@ class HomeController extends Controller
         $token_datas=Session::get('token_datas');
 
           if (!$token_datas) {
-             $tokenValues = $this->getToken();
-          }
 
+             $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+         }
 
          $mbl=$mbl;
          $gift_id=$gift_id;
@@ -1182,8 +1222,11 @@ class HomeController extends Controller
         $token_datas=Session::get('token_datas');
 
           if (!$token_datas) {
+
              $tokenValues = $this->getToken();
-          }
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+         }
 
         # Category START
           $data_var = json_encode(array(
@@ -1282,9 +1325,11 @@ class HomeController extends Controller
         $token_datas=Session::get('token_datas');
 
           if (!$token_datas) {
-             $tokenValues = $this->getToken();
-          }
 
+             $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+         }
 
         $data['page_title'] = $this->page_title;
 

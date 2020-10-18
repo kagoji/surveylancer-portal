@@ -51,7 +51,11 @@ class apiAuthController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
          }
 
         $data = json_encode(array(
@@ -251,7 +255,11 @@ class apiAuthController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
          }
 
           if ($request->surveyer_type=='yes') {
@@ -416,7 +424,11 @@ class apiAuthController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
          }
 
             $data = json_encode(array(
@@ -459,8 +471,13 @@ class apiAuthController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
          }
+
 
          $mobile=$request->surveyer_mobile;
          $user_role=$request->surveyer_type;
@@ -518,11 +535,16 @@ class apiAuthController extends Controller
 #Not working on profileImageUpdate
     public function profileImageUpdate(Request $request){
       
-      //dd(k);
-         $tokenValues = $this->getToken();
+      $token_datas=Session::get('token_datas');
 
-         $token_data = json_decode($tokenValues);
-         $token_datas=$token_data->token;
+         if (!$token_datas) {
+
+             $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
+         }
+
 
          $mobile=$request->surveyer_mobile;
          $user_role=$request->surveyer_type;
@@ -684,8 +706,13 @@ class apiAuthController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
          }
+
 
 
           //dd($request);
@@ -708,7 +735,11 @@ class apiAuthController extends Controller
          $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
          }
 
           $surveyer_mobile=$request->surveyer_mobile;
@@ -872,8 +903,9 @@ class apiAuthController extends Controller
      }
 
 
+
           $message = "Completed";
-          $data['questionDatas']=$questionDatas;
+          // $data['questionDatas']=$questionDatas;
 
           $data['message']=$message;
           $data['headerActive']='surveyActive';
@@ -891,8 +923,13 @@ class apiAuthController extends Controller
         $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
+
              $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
          }
+
 
         if ($request->question_optn) {
 
@@ -1011,14 +1048,17 @@ class apiAuthController extends Controller
     public function VisitorQuestionAnswerStore(Request $request){
       
 
-        $tokenValues = $this->getToken();
-        $token_data = json_decode($tokenValues);
-        $token_datas=$token_data->token;
+        $token_datas=Session::get('token_datas');
 
+         if (!$token_datas) {
+
+             $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
+         }
 
         $campaign_id=$request->campaign_id;
-
-
 
 
       $count=$_POST['count'];
@@ -1183,9 +1223,16 @@ class apiAuthController extends Controller
 
 //****************************************************
 
-        $tokenValues = $this->getToken();
-        $token_data = json_decode($tokenValues);
-        $token_datas=$token_data->token;
+        $token_datas=Session::get('token_datas');
+
+         if (!$token_datas) {
+
+             $tokenValues = $this->getToken();
+             $token_data = json_decode($tokenValues);
+             $token_datas=$token_data->token;
+
+         }
+
 
         ////  Start submit
 

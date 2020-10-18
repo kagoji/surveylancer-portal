@@ -212,9 +212,7 @@
                                         <br>
                                         <div class="form-group row justify-content-center px-3">
                                             <div class="col-11 px-0">
-                                                <button type="submit" name="" class="btn  form-control loginBtn">Sign
-                                                    Up
-                                                </button>
+                                                <button type="submit" name="" class="btn  form-control loginBtn">Sign Up</button>
                                             </div>
                                         </div>
 

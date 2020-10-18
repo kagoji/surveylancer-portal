@@ -335,6 +335,22 @@ for ($i = 0; $i < $length; $i++) { $key .=$keys[array_rand($keys)]; } return $ke
                   @endforeach
                   @endif
                 </div>
+                
+                <!-- Default checked -->
+                <div class="answer-option-cell">
+                    <div data-sm-checkbox class="checkbox-button-container ">
+                      <input id="sub_4" name="11" type="checkbox" class="checkbox-button-input " value="sub_4" checked />
+                      
+                        <label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="sub_4">
+                        
+                        <span class="checkbox-button-display "></span>
+                        
+                        <span class="checkbox-button-label-text question-body-font-theme user-generated ">These information will be used for further research.</span>
+
+                      </label>
+                    </div>
+                </div>
+                
                 <div class="survey-submit-actions center-text clearfix"><button type="submit" data-submit-page-button class="btn small done-button survey-page-button user-generated notranslate">DONE</button>
                 </div>
               </div>
