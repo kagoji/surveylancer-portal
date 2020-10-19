@@ -90,14 +90,14 @@
           </div>
           @endif
 
-
+@if($user_mobile==null)
           <form class="form-horizontal" role="form" method="POST" action="{{ url('otp_send') }}">
             {{ csrf_field() }}
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
                 <div class="inputField">
                   <p style="color: #ffffff;" >Enter Your Mobile Number</p>
-                  <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="01681430547">
+                  <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
                 </div>
               </div>
             </div>
@@ -111,7 +111,37 @@
               </div>
             </div>
           </form>
+@endif
 
+@if($user_mobile)
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('otp_verefy') }}">
+            {{ csrf_field() }}
+            
+            <p style="background-color: #ffffff;">Success</p>
+
+            <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{$user_mobile}}" hidden>
+
+
+
+            <div class="form-group row justify-content-center px-3 loginForm">
+              <div class="col-11 px-0">
+                <div class="inputField">
+                  <p style="color: #ffffff;" >Enter 4 digit OTP</p>
+                  <input name="otp" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
+                </div>
+              </div>
+            </div>
+            <div class="form-group row justify-content-center px-3">
+              <div class="col-11 px-0">
+                <button type="submit" name="" class="btn form-control loginBtn">Submit</button>
+              </div>
+            </div>
+            <div class="form-group row justify-content-center px-3">
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Go Back</b></a></span>
+              </div>
+            </div>
+          </form>
+@endif
         </div>
       </div>
     </div>

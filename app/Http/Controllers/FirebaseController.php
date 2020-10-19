@@ -8,8 +8,39 @@ use Exception;
 use Cookie;
 use Session;
 
+
+use Auth;
+
+
+
 class FirebaseController extends Controller
 {
+    private function getToken(){
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getAccessToken?user_app_key=43423234&imei_no=532334&",
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 0,
+          CURLOPT_FOLLOWLOCATION => true,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "GET",
+        ));
+
+        $response = curl_exec($curl);
+
+        curl_close($curl);
+
+          $token_data = json_decode($response);
+          $token_datas=$token_data->token;
+
+          Session::put('token_datas',$token_datas);
+
+      return $response;
+    }
+
 
     public function __construct()
     {
@@ -56,8 +87,67 @@ class FirebaseController extends Controller
             \Cookie::queue('get_mobile_number',$formatted_msisdn,4320);
             return redirect()->to('/otp/verification')->with('message',"OTP verification successfully completed.");*/
 
-            $mobile=base64_encode($mobile);
 
+
+#Start: Participate signUp
+
+            $tokenValues = $this->getToken();
+            $token_data = json_decode($tokenValues);
+            $token_datas=$token_data->token;
+
+            $data_participate_registration = json_encode(array(
+              "userinfo"  =>  array(   
+              "participate_name" => '', 
+              "participate_mobile" => $mobile, 
+              "participate_email" => '', 
+              "participate_age" => '', 
+              "participate_join_date" => '', 
+              "participate_district" =>'', 
+              "participate_post_code" =>'', 
+              "participate_address" =>'', 
+              "participate_nid" =>'', 
+              "participate_gender" =>'', 
+              "participate_religion" =>'', 
+              "participate_occupation" =>'', 
+              "participate_zone" =>'', 
+              "password" => '',
+              "publisher_id" =>Session::get('publisher_id'),
+            )));
+
+              $curl = curl_init();
+
+              curl_setopt_array($curl, array(
+              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateRegistration",
+              CURLOPT_RETURNTRANSFER => true,
+              CURLOPT_ENCODING => "",
+              CURLOPT_MAXREDIRS => 10,
+              CURLOPT_TIMEOUT => 0,
+              CURLOPT_FOLLOWLOCATION => true,
+              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+              CURLOPT_CUSTOMREQUEST => "POST",
+              CURLOPT_POSTFIELDS =>$data_participate_registration,
+              CURLOPT_HTTPHEADER => array(
+                "Content-Type: application/json",
+                "Authorization: Bearer ".$token_datas
+                ),
+              ));
+
+              $response_participate_registration = curl_exec($curl);
+
+              curl_close($curl);
+ 
+              $response_participate_signup = json_decode($response_participate_registration);
+            
+                $mobile=str_replace("+88","","$mobile");
+                
+                Session::put('hasLogin','Yes');
+                Session::put('user_role','participate');
+                Session::put('user_mobile',$mobile);
+
+               
+#End: Participate signUp
+
+            $mobile=base64_encode($mobile);
             return redirect()->to('/surveyer_signUp/'.$mobile)->with('message',"OTP verification successfully completed.");
 
         }else{

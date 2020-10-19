@@ -114,4 +114,5 @@ Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page',
 #Titu Sir OTP
 Route::get('otp', 'HomeController@otp');
 Route::post('otp_send', 'HomeController@otp_send');
+Route::post('otp_verefy', 'HomeController@otp_verefy');
 

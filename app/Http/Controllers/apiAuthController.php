@@ -331,13 +331,13 @@ class apiAuthController extends Controller
           }
         
           if ($request->surveyer_type=='no') {
+
                 $data_participate_registration = json_encode(array(
                   "userinfo"  =>  array(   
                   "participate_name" => $request->surveyer_name, 
                   "participate_mobile" => $request->surveyer_mobile, 
                   "participate_email" => $request->surveyer_email, 
                   "participate_age" => $request->surveyer_age, 
-                  "participate_join_date" => $request->surveyer_join_date, 
                   "participate_district" => $request->surveyer_district, 
                   "participate_post_code" => $request->surveyer_post_code, 
                   "participate_address" => $request->surveyer_address, 
@@ -350,68 +350,28 @@ class apiAuthController extends Controller
                   "publisher_id" =>Session::get('publisher_id'),
                )));
 
-//dd($data_participate_registration);
+
+              $result_participate_signup= CurlApiSystem::getRequestApi('participateProfileUpdate', $data_participate_registration, $token_datas);
+         
+              \Session::forget('publisher_id');
+
+              Session::put('hasLogin','Yes');
+              Session::put('user_role','participate');
+              Session::put('user_mobile',$request->surveyer_mobile);
 
 
-                $curl = curl_init();
+                if ( \Session::has('pre_login_url') ){
 
-              curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateRegistration",
-              CURLOPT_RETURNTRANSFER => true,
-              CURLOPT_ENCODING => "",
-              CURLOPT_MAXREDIRS => 10,
-              CURLOPT_TIMEOUT => 0,
-              CURLOPT_FOLLOWLOCATION => true,
-              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-              CURLOPT_CUSTOMREQUEST => "POST",
-              CURLOPT_POSTFIELDS =>$data_participate_registration,
-              CURLOPT_HTTPHEADER => array(
-                "Content-Type: application/json",
-                "Authorization: Bearer ".$token_datas
-                ),
-              ));
+                  $successmessage ='Successfully Signup. Please login to continue';
 
-              $response_participate_registration = curl_exec($curl);
-
-              curl_close($curl);
- 
-              $response_participate_signup = json_decode($response_participate_registration);
-
-               \Session::forget('publisher_id');
-
-                if(isset($response_participate_signup->success)) {
-
-                  $successmessage = isset($response_participate_signup->success->successMessage)? $response_participate_signup->success->successMessage : 'Successfully Signup. Please login to continue';
-
-                    Session::put('hasLogin','Yes');
-                    Session::put('id',$response_participate_signup->participateinfo->id);
-                    Session::put('name',$response_participate_signup->participateinfo->participate_name);
-                    Session::put('user_role','participate');
-                    Session::put('user_mobile',$response_participate_signup->participateinfo->participate_mobile);
-
-                    if ( \Session::has('pre_login_url') ){
-
-                        $url = \Session::get('pre_login_url');
-                        \Session::forget('pre_login_url');
-                        return \Redirect::to($url)->with('success', $successmessage);
-                    }
-
-
-
-                  return redirect('profile')->with('success', $successmessage);
-
-                }elseif(isset($response_participate_signup->errors)) {
-        
-                  $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
-                  return redirect()->back()->with('errormessage', $errormessage);
-                  
+                    $url = \Session::get('pre_login_url');
+                    \Session::forget('pre_login_url');
+                    return \Redirect::to($url)->with('success', $successmessage);
                 }
 
-              // if(property_exists($response_participate_signup,'errors')){
-        
-              //     $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
-              //     return redirect('surveyer_signUp')->with('errormessage', $errormessage);
-              // }
+
+          return redirect("profile")->with('message','Profile updated successfully.');
+
           }
 
       }

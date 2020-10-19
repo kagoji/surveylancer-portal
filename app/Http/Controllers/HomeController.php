@@ -1333,6 +1333,7 @@ class HomeController extends Controller
 
 
         $data['page_title'] = $this->page_title;
+          $data['user_mobile'] =null;
 
         return view('frontend.pages.otp' , $data);
     }
@@ -1341,50 +1342,65 @@ class HomeController extends Controller
     public function otp_send(Request $request)
     {
 
-        $token_datas=Session::get('token_datas');
+       // $token_datas=Session::get('token_datas');
 //dd($token_datas);
-          if (!$token_datas) {
 
              $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
-          }
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
 
 
           $otp_data = json_encode(array(
+              "accessinfo"  =>  array(
+              "token" => $token_datas,
+            ),
               "userinfo"  =>  array(
               "user_mobile" => $request->user_mobile,
             )));
 
-            $curl = curl_init();
+            
+          $result_otp= CurlApiSystem::getRequestApi('otpSend', $otp_data, $token_datas);
 
-                curl_setopt_array($curl, array(
-                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/otpSend",
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => "",
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => "POST",
-                CURLOPT_POSTFIELDS =>$otp_data,
-                CURLOPT_HTTPHEADER => array(
-                  "Content-Type: application/json",
-                "Authorization: Bearer ".$token_datas
-                  ),
-                ));
 
-              $response = curl_exec($curl);
-              curl_close($curl);
-
-            $result_otp= json_decode($response);
-            dd($result_otp);
-$data['send_otp'] = $result_otp;
-
+          $data['user_mobile'] = $request->user_mobile;
+          
 
         $data['page_title'] = $this->page_title;
 
         return view('frontend.pages.otp' , $data);
+    }
+
+    public function otp_verefy(Request $request)
+    {
+
+       // $token_datas=Session::get('token_datas');
+//dd($token_datas);
+
+             $tokenValues = $this->getToken();
+
+         $token_data = json_decode($tokenValues);
+         $token_datas=$token_data->token;
+
+
+          $verefy_data = json_encode(array(
+              "accessinfo"  =>  array(
+              "token" => $token_datas,
+            ),
+              "userinfo"  =>  array(
+              "user_mobile" => $request->user_mobile,
+              "otp"=>$request->otp
+            )));
+
+            
+          $verefy_otp= CurlApiSystem::getRequestApi('otpVerify', $verefy_data, $token_datas);
+
+
+        $data['mobile']=base64_encode($request->user_mobile);
+
+        $data['page_title'] = $this->page_title;
+
+        return view('frontend.pages.surveyer_signUp' , $data);
     }
 
 
