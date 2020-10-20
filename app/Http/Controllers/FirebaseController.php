@@ -166,7 +166,7 @@ class FirebaseController extends Controller
                 }elseif(isset($response_participate_signup->errors)) {
         
                   $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
-                  return redirect()->to('/otp/verification')->with('errormessage', $errormessage);
+                  return redirect()->to('/surveyer_login')->with('errormessage', $errormessage);
                   
                 }
 
