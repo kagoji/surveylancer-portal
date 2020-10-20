@@ -88,6 +88,7 @@ class CurlApiSystem extends Model
               "campaigninfo"=>[
                 "disclose_name"=>$disclose_name,
                 "campaign_id"=>$campaign_id,
+                "permission_for_analysis"=>1,
                 // "campaign_participate_longitude"=>34432432,
                 // "campaign_participate_latitude"=>34432432
               ],
@@ -231,6 +232,8 @@ class CurlApiSystem extends Model
               ],
               "campaigninfo"=>[
                 "campaign_id"=>$campaign_id,
+                "permission_for_analysis"=>1,
+
               ],
               "questionanswerinfo"=>[
                 "question_position"=>$q_position,

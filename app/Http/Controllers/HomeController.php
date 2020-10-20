@@ -100,6 +100,7 @@ class HomeController extends Controller
                     "participate_mobile"=>$request->participate_mobile,
                     "participate_name"=>$request->participate_name,
                     "participate_gender"=>$request->participate_gender,
+                    "permission_for_analysis"=>1,
 
 
                     "participate_email"=>null,
@@ -777,7 +778,7 @@ class HomeController extends Controller
          #END: Category Count
 
 
-        #START:  Campain Info Based On category ID
+        #START: Campain Info Based On category ID
 
           if(!$categoryName){
 

@@ -273,7 +273,7 @@ if(isset($Questionary->question_option_4)){
 
               <div class="answer-option-cell">
                     <div data-sm-checkbox class="checkbox-button-container ">
-                      <input id="sub_4" name="11" type="checkbox" class="checkbox-button-input " value="sub_4" checked />
+                      <input id="sub_4" name="permission_for_analysis" type="checkbox" class="checkbox-button-input " value="sub_4" checked />
                       
                         <label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="sub_4">
                         

@@ -155,6 +155,7 @@ class apiAuthController extends Controller
                 "campaigninfo"=>[
                   "disclose_name"=>0,
                   "campaign_id"=>$sessionData[$i]['campaign_id'],
+                  "permission_for_analysis"=>1,
                   // "campaign_participate_longitude"=>null,
                   // "campaign_participate_latitude"=>null
                 ],
@@ -921,6 +922,7 @@ class apiAuthController extends Controller
               "campaigninfo"=>[
                 "disclose_name"=>$request->is_disclose,
                 "campaign_id"=>$request->campaign_id,
+                "permission_for_analysis"=>1,
                 // "campaign_participate_longitude"=>null,
                 // "campaign_participate_latitude"=>34432432
               ],
@@ -951,6 +953,7 @@ class apiAuthController extends Controller
               "campaigninfo"=>[
                 "disclose_name"=>$request->is_disclose,
                 "campaign_id"=>$request->campaign_id,
+                "permission_for_analysis"=>1,
                 // "campaign_participate_longitude"=>34432432,
                 // "campaign_participate_latitude"=>34432432
               ],
@@ -1205,6 +1208,7 @@ class apiAuthController extends Controller
               "campaigninfo"=>[
                 "disclose_name"=>$request->campaign_id,
                 "campaign_id"=>$request->campaign_id,
+                "permission_for_analysis"=>1,
                 // "campaign_participate_longitude"=>34432432,
                 // "campaign_participate_latitude"=>34432432
               ],

@@ -144,7 +144,6 @@ class FirebaseController extends Controller
                 Session::put('user_role','participate');
                 Session::put('user_mobile',$mobile);
 
-               
 #End: Participate signUp
 
             $mobile=base64_encode($mobile);
