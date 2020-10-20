@@ -77,7 +77,9 @@ Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQues
 Route::POST('/resubmitQuestionAnswerStore','apiAuthController@resubmitQuestionAnswerStore');
 
 Route::get('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerPage');
+
 Route::POST('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerStore');
+
 Route::POST('/AnonymousQuestionAnswerStore','apiAuthController@AnonymousQuestionAnswerStore');
 
 Route::POST('profileUpdate','apiAuthController@profileUpdate');
