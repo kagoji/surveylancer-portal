@@ -778,7 +778,7 @@ class HomeController extends Controller
          #END: Category Count
 
 
-        #START: Campain Info Based On category ID
+        #START:  Campain Info Based On category ID
 
           if(!$categoryName){
 

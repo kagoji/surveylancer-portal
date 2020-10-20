@@ -24,7 +24,7 @@
     if(isset($_REQUEST['publisher_id'])){
 
         $publisher_id=$_REQUEST['publisher_id'];
-        session(['publisher_id' => $publisher_id]);
+                session(['publisher_id' => $publisher_id]);
 
         $click_id=$publisher_id."_".rand(000000001,999999999);
         $publisher_msisdn='';

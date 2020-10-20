@@ -91,6 +91,7 @@ class FirebaseController extends Controller
 
 #Start: Participate signUp
 
+            $mobile=str_replace("+88","","$mobile");
             $tokenValues = $this->getToken();
             $token_data = json_decode($tokenValues);
             $token_datas=$token_data->token;
@@ -140,7 +141,7 @@ class FirebaseController extends Controller
             //dd($response_participate_signup);
 
 
-                $mobile=str_replace("+88","","$mobile");
+
               
                 // Session::put('hasLogin','Yes');
                 // Session::put('user_role','participate');
@@ -150,7 +151,7 @@ class FirebaseController extends Controller
 
               if(isset($response_participate_signup->success)) {
 
-                  $successmessage = isset($response_participate_signup->success->successMessage)? $response_participate_signup->success->successMessage : 'Successfully Signup. Please login to continue';
+                  $successmessage = isset($response_participate_signup->success->successMessage)? $response_participate_signup->success->successMessage : 'OTP verification successfully completed.';
 
                     Session::put('hasLogin','Yes');
                     Session::put('id',$response_participate_signup->participateinfo->id);
