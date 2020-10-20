@@ -97,20 +97,20 @@ class FirebaseController extends Controller
 
             $data_participate_registration = json_encode(array(
               "userinfo"  =>  array(   
-              "participate_name" => '', 
+              "participate_name" => null, 
               "participate_mobile" => $mobile, 
-              "participate_email" => '', 
-              "participate_age" => '', 
-              "participate_join_date" => '', 
-              "participate_district" =>'', 
-              "participate_post_code" =>'', 
-              "participate_address" =>'', 
-              "participate_nid" =>'', 
-              "participate_gender" =>'', 
-              "participate_religion" =>'', 
-              "participate_occupation" =>'', 
-              "participate_zone" =>'', 
-              "password" => '',
+              "participate_email" => null, 
+              "participate_age" => null, 
+              "participate_join_date" => null, 
+              "participate_district" =>null, 
+              "participate_post_code" =>null, 
+              "participate_address" =>null, 
+              "participate_nid" =>null, 
+              "participate_gender" =>null, 
+              "participate_religion" =>null, 
+              "participate_occupation" =>null, 
+              "participate_zone" =>null, 
+              "password" => null,
               "publisher_id" =>Session::get('publisher_id'),
             )));
 
@@ -137,12 +137,37 @@ class FirebaseController extends Controller
               curl_close($curl);
  
               $response_participate_signup = json_decode($response_participate_registration);
-            
+            //dd($response_participate_signup);
+
+
                 $mobile=str_replace("+88","","$mobile");
-                
-                Session::put('hasLogin','Yes');
-                Session::put('user_role','participate');
-                Session::put('user_mobile',$mobile);
+              
+                // Session::put('hasLogin','Yes');
+                // Session::put('user_role','participate');
+                // Session::put('user_mobile',$mobile);
+
+
+
+              if(isset($response_participate_signup->success)) {
+
+                  $successmessage = isset($response_participate_signup->success->successMessage)? $response_participate_signup->success->successMessage : 'Successfully Signup. Please login to continue';
+
+                    Session::put('hasLogin','Yes');
+                    Session::put('id',$response_participate_signup->participateinfo->id);
+                    Session::put('name',$response_participate_signup->participateinfo->participate_name);
+                    Session::put('user_role','participate');
+                    Session::put('user_mobile',$response_participate_signup->participateinfo->participate_mobile);
+
+                    $mobile=base64_encode($mobile);
+                    return redirect()->to('/surveyer_signUp/'.$mobile)->with('message',"OTP verification successfully completed.");
+
+
+                }elseif(isset($response_participate_signup->errors)) {
+        
+                  $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
+                  return redirect()->to('/otp/verification')->with('errormessage', $errormessage);
+                  
+                }
 
 #End: Participate signUp
 
