@@ -279,8 +279,7 @@ $user_role=Session::get('user_role');
 
 
 </div>
-
-<!-- 
+{{--
 <div class="mostTrendingWrap">
   <div class="container-fluid mostTrending">
     <h6 class=" text-center mstt">Survey List</h6>
@@ -329,8 +328,7 @@ $user_role=Session::get('user_role');
     </div>
   </div>
 </div>
- -->
-
+ --}}
 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"></script>
 <!-- <script src="hide-show-fields-form.js"></script> -->

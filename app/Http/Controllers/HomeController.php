@@ -858,6 +858,7 @@ class HomeController extends Controller
 
       #START: SLIDER
 /*
+
         $data_slider = json_encode(array(
               "userinfo"  =>  array(
               "participate_mobile" => $request->participate_mobile,
