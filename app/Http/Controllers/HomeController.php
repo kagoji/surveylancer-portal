@@ -441,6 +441,10 @@ class HomeController extends Controller
              $token_datas=$token_data->token;
          }
 
+         if (!$user_role || !$mobile) {
+            $data['page_title'] = $this->page_title;
+            return view('frontend.pages.surveyer_login' , $data);
+         }
 
       if ($user_role=='surveyer') {
 
