@@ -21,7 +21,7 @@ $profile_address=$profileData->surveyer_address;
 $profile_zone=$profileData->surveyer_zone;
 
 }
-if(Session::get('user_role')=='participate'){
+elseif(Session::get('user_role')=='participate'){
 $profile_image=$profileData->participate_profile_image;
 $profile_name=$profileData->participate_name;
 $profile_mobile=$profileData->participate_mobile;
@@ -35,6 +35,21 @@ $profile_nid=$profileData->participate_nid;
 $profile_post_code=$profileData->participate_post_code;
 $profile_address=$profileData->participate_address;
 $profile_zone=$profileData->participate_zone;
+}
+else{
+    $profile_image  ='';
+    $profile_name   ='';
+    $profile_mobile ='';
+    $profile_gender ='';
+    $profile_age    ='';
+    $profile_religion='';
+    $profile_occupation='';
+    $profile_email  ='';
+    $profile_district='';
+    $profile_nid    ='';
+    $profile_post_code='';
+    $profile_address='';
+    $profile_zone   ='';
 }
 
 
@@ -125,11 +140,13 @@ $profile_zone=$profileData->participate_zone;
                         <form class="form-horizontal" role="form" method="POST" action="http://cms.surveylancer.com/api/v2/webUserImageUpload" enctype="multipart/form-data">
                             {{ csrf_field() }}
                             <div class="imgBox">
-                                @if($profile_image)
-                                <img id="image_preview_postal_img_large" src="{{ $profile_image }}" alt="img">
-                                @endif
-                                @if(!$profile_image)
-                                <img id="image_preview_postal_img_large" src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
+                                @if((Session::get('user_role')=='surveyer') || (Session::get('user_role')=='participate') )
+                                    @if($profile_image)
+                                    <img id="image_preview_postal_img_large" src="{{ $profile_image }}" alt="img">
+                                    @endif
+                                    @if(!$profile_image)
+                                    <img id="image_preview_postal_img_large" src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
+                                    @endif
                                 @endif
                                 <label for="uploadImg" class="uploadImg">
                                     <i id="file" class="fa fa-camera"></i>
@@ -690,9 +707,6 @@ $profile_zone=$profileData->participate_zone;
                                                             </div>
 
 
-
-                                                            <!-- The Modal -->
-
                                                         </div>
                                                     </div>
                                                 </div>
@@ -710,12 +724,6 @@ $profile_zone=$profileData->participate_zone;
 
 
 
-
-                                            <!-- Modal -->
-
-
-
-
                                         </div>
                                     </div>
                                 </div>
@@ -725,8 +733,6 @@ $profile_zone=$profileData->participate_zone;
                                 <div class="historyInfoContent">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
-
-
 
 
 
