@@ -857,7 +857,7 @@ class HomeController extends Controller
 
 
       #START: SLIDER
-
+/*
         $data_slider = json_encode(array(
               "userinfo"  =>  array(
               "participate_mobile" => $request->participate_mobile,
@@ -865,7 +865,7 @@ class HomeController extends Controller
 
         $datas_slider= CurlApiSystem::getRequestApi('getCampaignDetails', $data_slider, $token_datas);
         $data['result_slider']=isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '';
-
+*/
       #END:SLIDER
 
 
