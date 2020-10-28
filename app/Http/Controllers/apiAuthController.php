@@ -213,7 +213,12 @@ class apiAuthController extends Controller
                 \Session::forget('pre_login_url');
                 //dd($url);
                 
-                return \Redirect::to($url)->with('success', $successmessage);
+                if ($url=="http://127.0.0.1:8000/surveyer_login") {
+                  return redirect('profile')->with('success', $successmessage);
+                }else{
+                  return \Redirect::to($url)->with('success', $successmessage);
+                }
+                
             }
 
 
