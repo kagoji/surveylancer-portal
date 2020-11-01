@@ -78,7 +78,9 @@ Route::POST('/resubmitQuestionAnswerStore','apiAuthController@resubmitQuestionAn
 
 Route::get('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerPage');
 
-Route::POST('/VisitorQuestionAnswerStore','apiAuthController@VisitorQuestionAnswerStore');
+Route::POST('/VisitorQuestionAnswerSubmit','apiAuthController@VisitorQuestionAnswerSubmit');
+
+Route::get('/AnonymousStore','apiAuthController@AnonymousStoreFunction');
 
 Route::POST('/AnonymousQuestionAnswerStore','apiAuthController@AnonymousQuestionAnswerStore');
 

@@ -85,11 +85,30 @@
 
   @if($message=='Completed')
 
-  <script type="text/javascript">
+
+  <!-- <script type="text/javascript">
     $(window).load(function() {
       $('#myModal').modal('show');
     });
+  </script> -->
+
+
+  <script>
+      $(document).ready(function(){
+        $("#myModal").modal("show");
+          
+        $("#myBtn").click(function(){
+          $("#myModal").modal("hide");
+        });
+        
+        $("#myModal").on('hide.bs.modal', function(){
+          //alert('hi.');
+          window.location.href = '{{url("AnonymousStore")}}';
+        });
+      });
   </script>
+
+
   <br>
   <h5 style="text-align: center;color: #CE367F; margin-bottom: 150px;">You have to sign up for exciting gift offer.</h5>
 
@@ -142,7 +161,7 @@
       <div class="row">
         <div class="col-sm-12 col-12">
           <article class="survey-page survey-page-white auto-scroll">
-            <form class="form-horizontal" role="form" method="POST" action="{{ url('/VisitorQuestionAnswerStore') }}" novalidate data-survey-page-form>
+            <form class="form-horizontal" role="form" method="POST" action="{{ url('/VisitorQuestionAnswerSubmit') }}" novalidate data-survey-page-form>
 
               {{ csrf_field() }}
 
