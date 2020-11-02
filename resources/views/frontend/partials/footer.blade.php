@@ -26,7 +26,7 @@
           </div> -->
 
           <div class="input-group">
-              <input type="text" class="form-control" id="email" placeholder="Type Email" name="email">
+              <input type="email" class="form-control" id="email" placeholder="Type Email" name="email">
               <div class="input-group-append">
                   <button type="submit" class="btn">SUBSCRIBE NOW</button>
               </div>
