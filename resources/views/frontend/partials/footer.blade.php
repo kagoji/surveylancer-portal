@@ -17,13 +17,21 @@
       <div class="col-sm-5">
         <form class="form-horizontal" role="form" method="POST" action="{{ url('emailAdd') }}">
           {{ csrf_field() }}
-          <div class="input-group">
+          <!-- <div class="input-group">
             <input type="text" class="form-control" placeholder="Email Address" name="email">
 
             <div class="input-group-append">
               <button class="btn" type="submit">SUBSCRIBE NOW</button>
             </div>
+          </div> -->
+
+          <div class="input-group">
+              <input type="text" class="form-control" id="email" placeholder="Type Email" name="email">
+              <div class="input-group-append">
+                  <button type="submit" class="btn">SUBSCRIBE NOW</button>
+              </div>
           </div>
+
         </form>
       </div>
     </div>
