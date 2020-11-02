@@ -378,7 +378,7 @@ class apiAuthController extends Controller
             $data_a = json_encode(
               [
                 "userinfo"=>[
-                  "participate_mobile"=>$mobile
+                  "participate_mobile"=>$request->surveyer_mobile,
                 ],
                 "campaigninfo"=>[
                   "disclose_name"=>0,
