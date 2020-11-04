@@ -197,7 +197,7 @@ class apiAuthController extends Controller
 
         ////////Start: Success or failure message show
 
-        session::put('question_array', '');
+        //session::put('question_array', '');
 
         if(property_exists($loginVal,'success')){
             $successmessage = isset($loginVal->success->successMessage)? $loginVal->success->successMessage : '';
@@ -209,7 +209,7 @@ class apiAuthController extends Controller
                 \Session::forget('pre_login_url');
                 //dd($url);
                 
-                if ($url=="http://127.0.0.1:8000/surveyer_login") {
+                if ($url=="http://surveylancer.com/surveyer_login") {
                   return redirect('profile')->with('success', $successmessage);
                 }else{
                   return \Redirect::to($url)->with('success', $successmessage);
@@ -412,7 +412,13 @@ class apiAuthController extends Controller
 
                     $url = \Session::get('pre_login_url');
                     \Session::forget('pre_login_url');
-                    return \Redirect::to($url)->with('success', $successmessage);
+                    
+                    if ($url=="http://surveylancer.com/surveyer_login") {
+                        return redirect('profile')->with('success', $successmessage);
+                    }else{
+                        return \Redirect::to($url)->with('success', $successmessage);
+
+                    }
                 }
 
 
