@@ -426,8 +426,10 @@ class apiAuthController extends Controller
 
           }
 
-      }
-}
+          return redirect("profile")->with('message','Profile updated successfully.');
+
+        }
+    }
 
 
     public function api_passwordchange_index(Request $request){
