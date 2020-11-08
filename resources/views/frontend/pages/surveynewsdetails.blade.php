@@ -46,16 +46,16 @@ $ids=$id;
 
 
         <style type="text/css">
- 
-#share-buttons img {
-width: 35px;
-padding: 5px;
-border: 0;
-box-shadow: 0;
-display: inline;
-}
- 
-</style>
+         
+        #share-buttons img {
+        width: 35px;
+        padding: 5px;
+        border: 0;
+        box-shadow: 0;
+        display: inline;
+        }
+         
+        </style>
 
 <!-- I got these buttons from simplesharebuttons.com -->
 <div id="share-buttons">

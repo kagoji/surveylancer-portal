@@ -112,7 +112,6 @@ class apiAuthController extends Controller
            "user_type"  =>  $user_type,
            "mobile"  =>  $mobile 
            ));
-       // dd($user);
 
 
        $user_role=$loginVal->logininfo->user_role;
@@ -132,47 +131,47 @@ class apiAuthController extends Controller
             Session::put('requester_id',$loginData->requester_id);
 
 
-    #Start: submit
+      #Start: submit
 
-      $sessionData = session::get('question_array');
-      if($sessionData != null){
-       
-          $tokenValues = $this->getToken();
-          $token_data = json_decode($tokenValues);
-          $token_datas=$token_data->token;
+        $sessionData = session::get('question_array');
+        if($sessionData != null){
+         
+            $tokenValues = $this->getToken();
+            $token_data = json_decode($tokenValues);
+            $token_datas=$token_data->token;
 
-        for ($i=0; $i <count($sessionData) ; $i++) { 
+            for ($i=0; $i <count($sessionData) ; $i++) { 
 
-            $data_a = json_encode(
-              [
-                "userinfo"=>[
-                  "participate_mobile"=>$mobile
-                ],
-                "campaigninfo"=>[
-                  "disclose_name"=>0,
-                  "campaign_id"=>$sessionData[$i]['campaign_id'],
-                  "permission_for_analysis"=>1,
-                  // "campaign_participate_longitude"=>null,
-                  // "campaign_participate_latitude"=>null
-                ],
-                "questionanswerinfo"=>[
-                  "question_position"=>$sessionData[$i]['question_position'],
-                  "question_answer_title"=>$sessionData[$i]['question_answer_title'],
-                  "question_option_1"=>$sessionData[$i]['question_option_1'],
-                  "question_option_2"=>$sessionData[$i]['question_option_2'],
-                  "question_option_3"=>$sessionData[$i]['question_option_3'],
-                  "question_option_4"=>$sessionData[$i]['question_option_4'],
+              $data_a = json_encode(
+                [
+                  "userinfo"=>[
+                    "participate_mobile"=>$mobile
+                  ],
+                  "campaigninfo"=>[
+                    "disclose_name"=>0,
+                    "campaign_id"=>$sessionData[$i]['campaign_id'],
+                    "permission_for_analysis"=>1,
+                    // "campaign_participate_longitude"=>null,
+                    // "campaign_participate_latitude"=>null
+                  ],
+                  "questionanswerinfo"=>[
+                    "question_position"=>$sessionData[$i]['question_position'],
+                    "question_answer_title"=>$sessionData[$i]['question_answer_title'],
+                    "question_option_1"=>$sessionData[$i]['question_option_1'],
+                    "question_option_2"=>$sessionData[$i]['question_option_2'],
+                    "question_option_3"=>$sessionData[$i]['question_option_3'],
+                    "question_option_4"=>$sessionData[$i]['question_option_4'],
 
-                  "question_option_new"=>null
-                ]
-              ]);
+                    "question_option_new"=>null
+                  ]
+                ]);
 
-            $questionDatas= CurlApiSystem::getRequestApi('participateQuestionAnswerStore', $data_a, $token_datas);
+              $questionDatas= CurlApiSystem::getRequestApi('participateQuestionAnswerStore', $data_a, $token_datas);
 
-        }
+          }
 
-            session::put('question_array', '');
-    #end:submit
+          session::put('question_array', '');
+      #end:submit
 
 
 
@@ -185,45 +184,34 @@ class apiAuthController extends Controller
             }elseif(property_exists($questionDatas,'errors')){
                   $errormessage = isset($questionDatas->errors->errorMessage)? $questionDatas->errors->errorMessage : '';
                 return redirect('survey')->with('errormessage', $errormessage);
+            }else{
+
             }
 
-        ////////End: Success or failure message show
+        }else{
+                if ( \Session::has('pre_login_url') ){
 
-
-        }
-
-
-       }
-
-        ////////Start: Success or failure message show
-
-        //session::put('question_array', '');
-
-        if(property_exists($loginVal,'success')){
-            $successmessage = isset($loginVal->success->successMessage)? $loginVal->success->successMessage : '';
-            //return redirect('profile')->with('success', $successmessage);
-
-            if ( \Session::has('pre_login_url') ){
-
-                $url = \Session::get('pre_login_url');
-                \Session::forget('pre_login_url');
-                //dd($url);
+                    $url = \Session::get('pre_login_url');
+                    \Session::forget('pre_login_url');
+                    //dd($url);
+                    $successmessage = isset($loginVal->success->successMessage)? $loginVal->success->successMessage : '';
+                    
+                    if ($url=="http://surveylancer.com/surveyer_login") {
+                      return redirect('profile')->with('success', $successmessage);
+                    }else{
+                      return \Redirect::to($url)->with('success', $successmessage);
+                    }
                 
-                if ($url=="http://surveylancer.com/surveyer_login") {
-                  return redirect('profile')->with('success', $successmessage);
-                }else{
-                  return \Redirect::to($url)->with('success', $successmessage);
                 }
-                
             }
 
+       }else{
 
-          }elseif(property_exists($loginVal,'errors')){
+       //elseif(property_exists($loginVal,'errors')){
+
               $errormessage = isset($loginVal->errors->errorMessage)? $loginVal->errors->errorMessage : '';
               return redirect('surveyer_login')->with('errormessage', $errormessage);
-          }
-
-        ////////End: Success or failure message show
+      }
 
     }
 
@@ -310,8 +298,8 @@ class apiAuthController extends Controller
 
                \Session::forget('publisher_id');
 
-                if(isset($response_participate_signup->success)) {
-                  $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup. Please login to continue';
+                if(isset($response_signup->success)) {
+                  $successmessage = isset($response_signup->success->successMessage)? $response_signup->success->successMessage : 'Successfully Signup.';
 
 
                     Session::put('hasLogin','Yes');
@@ -324,7 +312,7 @@ class apiAuthController extends Controller
                 }
 
 
-                if(isset($response_participate_signup->errors)){
+                if(isset($response_signup->errors)){
         
                   // Session::flash('conf_msg','Invalid Sign Up');
                   $errormessage = isset($response_signup->errors->errorMessage)? $response_signup->errors->errorMessage : 'Invalid Sign Up';
@@ -364,14 +352,14 @@ class apiAuthController extends Controller
 
 
 
-    #Start: submit
+      #Start: submit
 
-      $sessionData = session::get('question_array');
-      if($sessionData != null){
-       
-          $tokenValues = $this->getToken();
-          $token_data = json_decode($tokenValues);
-          $token_datas=$token_data->token;
+        $sessionData = session::get('question_array');
+        if($sessionData != null){
+         
+            $tokenValues = $this->getToken();
+            $token_data = json_decode($tokenValues);
+            $token_datas=$token_data->token;
 
         for ($i=0; $i <count($sessionData) ; $i++) { 
 
@@ -404,11 +392,11 @@ class apiAuthController extends Controller
         }
 
           session::put('question_array', '');
-    #end:submit
+      #end:submit
 
                 if ( \Session::has('pre_login_url') ){
 
-                  $successmessage ='Successfully Signup. Please login to continue';
+                  $successmessage ='Successfully Signup.';
 
                     $url = \Session::get('pre_login_url');
                     \Session::forget('pre_login_url');
@@ -421,15 +409,15 @@ class apiAuthController extends Controller
                     }
                 }
 
-
-          return redirect("profile")->with('message','Profile updated successfully.');
+                return redirect("profile")->with('message','Profile updated successfully.');
 
           }
           
           return redirect("profile")->with('message','Profile updated successfully.');
 
       }
-}
+
+    }
 
 
     public function api_passwordchange_index(Request $request){

@@ -175,7 +175,7 @@ class FirebaseController extends Controller
             $mobile=base64_encode($mobile);
             return redirect()->to('/surveyer_signUp/'.$mobile)->with('message',"OTP verification successfully completed.");
 
-        }else{
+        } else{
             return redirect()->to('/otp/verification')->with('errormessage',"Mobile number is not verified");
         }
 
