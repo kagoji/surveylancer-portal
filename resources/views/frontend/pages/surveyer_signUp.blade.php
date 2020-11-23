@@ -2,6 +2,25 @@
 @section('title', 'Sign Up')
 @section('content')
     <!-- Page Content -->
+
+    @php
+        $mobile=str_replace("+88","","$mobile");
+        $mobile=base64_decode($mobile);
+
+        $str_count=strlen($mobile);
+
+        if($str_count==14){
+
+        $mobile=substr($mobile, -11);
+
+        }else{
+
+        //header("Location: http://surveylancer.com/");
+        // exit();
+        }
+    @endphp
+
+                                        
     <style>
         input[type="text"]::placeholder {
 
@@ -112,23 +131,6 @@
                                         <!-- Select Items -->
                                         {{ csrf_field() }}
 
-                                        @php
-                                            $mobile=str_replace("+88","","$mobile");
-                                            $mobile=base64_decode($mobile);
-
-                                            $str_count=strlen($mobile);
-
-                                            if($str_count==14){
-
-                                            $mobile=substr($mobile, -11);
-
-                                            }else{
-
-                                            //header("Location: http://surveylancer.com/");
-                                            // exit();
-                                            }
-                                        @endphp
-
 
                                         <select name="surveyer_type" id="seeAnotherFieldGroup"
                                                 class="form-control border-info fas" required="" hidden="">
@@ -198,7 +200,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="form-group row justify-content-center px-3">
+                                        <!-- <div class="form-group row justify-content-center px-3">
                                             <div class="col-11">
                                                 <div class="row">
                                                     <div class="col-12 px-0 text-right"><span class="donThave"><a
@@ -206,7 +208,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> -->
 
                                         <!-- Log in Button -->
                                         <br>
@@ -242,22 +244,7 @@
                                         <!-- Select Items -->
                                         {{ csrf_field() }}
 
-                                        @php
-                                            $mobile=str_replace("+88","","$mobile");
-                                            $mobile=base64_decode($mobile);
-
-                                            $str_count=strlen($mobile);
-
-                                            if($str_count==14){
-
-                                            $mobile=substr($mobile, -11);
-
-                                            }else{
-
-                                            //header("Location: http://surveylancer.com/");
-                                            // exit();
-                                            }
-                                        @endphp
+                                        
 
                                         <select name="surveyer_type" id="seeAnotherFieldGroup"
                                                 class="form-control border-info fas" required="" hidden="">
@@ -534,7 +521,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="form-group row justify-content-center px-3">
+                                        <!-- <div class="form-group row justify-content-center px-3">
                                             <div class="col-11">
                                                 <div class="row">
                                                     <div class="col-12 px-0 text-right"><span class="donThave"><a
@@ -542,7 +529,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> -->
 
                                         <!-- Log in Button -->
                                         <br>

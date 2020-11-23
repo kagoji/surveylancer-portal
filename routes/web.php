@@ -120,3 +120,6 @@ Route::get('otp', 'HomeController@otp');
 Route::post('otp_send', 'HomeController@otp_send');
 Route::post('otp_verefy', 'HomeController@otp_verefy');
 
+#testing
+Route::get('test', 'HomeController@test01');
+

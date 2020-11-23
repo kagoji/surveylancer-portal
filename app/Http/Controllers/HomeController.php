@@ -762,12 +762,12 @@ class HomeController extends Controller
 
            $token_datas=Session::get('token_datas');
 
-           if (!$token_datas) {
+           //if (!$token_datas) {
                $tokenValues = $this->getToken();
 
              $token_data = json_decode($tokenValues);
              $token_datas=$token_data->token;
-           }
+           //}
 
 
             $categoryName = $request->category_name;
@@ -1406,6 +1406,15 @@ class HomeController extends Controller
         $data['page_title'] = $this->page_title;
 
         return view('frontend.pages.surveyer_signUp' , $data);
+    }
+
+
+    public function test01(Request $request)
+    {
+
+      $data['headerActive']='surveyActive';
+      $data['page_title'] = $this->page_title;
+      return view('frontend.pages.test' , $data);
     }
 
 
