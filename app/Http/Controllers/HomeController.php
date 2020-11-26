@@ -264,16 +264,24 @@ class HomeController extends Controller
                 $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
 
                 $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
+                $data['questionData']=$questionData;
                 //dd($questionData);
                 $countArray = count($questionData);
+                $data['countArray']=$countArray;
 
-                $questionDataJson = json_encode($questionData);
+                $data['questionDataJson'] = json_encode($questionData);
                 // $response_addParticipate=123;
-                $counter = 0;
+                $data['counter'] = 0;
+                $data['question_position']=$question_position;
+                $data['participate_mbl']=$participate_mbl;
+
                 // $participate_mbl=121;
 //dd($questionDataJson);
+
+          $data['headerActive']='surveyActive';
+
         $data['page_title'] = $this->page_title;
-                return view('frontend.pages.resubmit',compact('questionData','countArray','counter','questionDataJson','participate_mbl','data','question_position'));
+                return view('frontend.pages.resubmit',$data);
 
       }
 

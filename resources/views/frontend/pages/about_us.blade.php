@@ -97,21 +97,21 @@
           <p class="ourStrategyPara">We get you to the actionable insights to grow your business. We collect data directly from your customers and put those data to our different types of data analysis reports. Those reports will help you to shape your decision making strategy.</p>
           <div class="ourStrategyProgressWrap">
             <div class="progressItem">
-              <span>Survey Accuricy</span><span class="float-right">40%</span>
-              <div class="progress" style="margin-bottom: 12px;">
-                <div class="progress-bar bg-warning" style="width:40%"></div>
-              </div>
-            </div>
-            <div class="progressItem">
-              <span>Team Work</span><span class="float-right">90%</span>
+              <span>Survey Accuricy</span><span class="float-right">90%</span>
               <div class="progress" style="margin-bottom: 12px;">
                 <div class="progress-bar bg-warning" style="width:90%"></div>
               </div>
             </div>
             <div class="progressItem">
-              <span>Realistic Data</span><span class="float-right">80%</span>
+              <span>Team Work</span><span class="float-right">86%</span>
+              <div class="progress" style="margin-bottom: 12px;">
+                <div class="progress-bar bg-warning" style="width:86%"></div>
+              </div>
+            </div>
+            <div class="progressItem">
+              <span>Realistic Data</span><span class="float-right">92%</span>
               <div class="progress">
-                <div class="progress-bar bg-warning" style="width:80%"></div>
+                <div class="progress-bar bg-warning" style="width:92%"></div>
               </div>
             </div>
           </div>
