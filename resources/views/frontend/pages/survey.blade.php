@@ -222,7 +222,7 @@ $user_role=Session::get('user_role');
 
                   @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
 
-                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
+                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("Surveylancer wants to khow your opinion/$campaign_id")}}'>
 
                     @endif
 
