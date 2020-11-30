@@ -56,7 +56,7 @@
                                 <a href="{{url('visitor/bWF6XzU=')}}" type="button" class="btn">Take This Survey</a>
                                 @endif -->
 
-                                <a href="/visitor/bWF6XzE1" type="button" class="btn" >Take The Quiz</a>
+                                <a href="/survey/Sports#SurveyCategoryWrap" type="button" class="btn" >Take The Quiz</a>
 
                                 @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
