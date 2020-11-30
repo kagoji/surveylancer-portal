@@ -14,7 +14,7 @@ class CurlApiSystem extends Model
             $curl = curl_init();
 
                 curl_setopt_array($curl, array(
-                CURLOPT_URL => 'http://cms.surveylancer.com/api/v2/'.$api,
+                CURLOPT_URL => 'https://cms.surveylancer.com/api/v2/'.$api,
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,
@@ -37,7 +37,7 @@ class CurlApiSystem extends Model
             $curl = curl_init();
 
                 curl_setopt_array($curl, array(
-                CURLOPT_URL => 'http://cms.surveylancer.com/api/v2/'.$api,
+                CURLOPT_URL => 'https://cms.surveylancer.com/api/v2/'.$api,
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,
@@ -108,7 +108,7 @@ class CurlApiSystem extends Model
           $curl = curl_init();
 
                 curl_setopt_array($curl, array(
-                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
+                CURLOPT_URL => "https://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,
@@ -163,7 +163,7 @@ class CurlApiSystem extends Model
           $curl = curl_init();
 
                 curl_setopt_array($curl, array(
-                CURLOPT_URL => "http://cms.surveylancer.com/api/v2/QuestionAnswerStore",
+                CURLOPT_URL => "https://cms.surveylancer.com/api/v2/QuestionAnswerStore",
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,

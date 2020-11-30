@@ -48,7 +48,7 @@
         <h4 class="mt-lg-0 mt-sm-3">Service</h4><br>
         <ul class="m-0 p-0">
           <li> <a href="/survey/Telecom#SurveyCategoryWrap">Freelancer</a></li>
-          <li> <a href="http://cms.surveylancer.com/login">Clients</a></li>
+          <li> <a href="https://cms.surveylancer.com/login">Clients</a></li>
           <li> <a href="{{route('surveyer_login')}}">Employee</a></li>
           <li> <a href="{{route('about_us')}}">Business Boost</a></li>
         </ul>

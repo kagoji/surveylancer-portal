@@ -97,7 +97,7 @@
   <div class="container text-center">
     <div class="row">
       <div class="col-sm-6 col-12">
-        <a href="http://cms.surveylancer.com/login" class="regclientBtn regBtnGlob">
+        <a href="https://cms.surveylancer.com/login" class="regclientBtn regBtnGlob">
           <div class="shapeLt"></div>
           <div class="shapeRt"></div>
           <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client
@@ -325,7 +325,7 @@
 
             <div class="surveyCatIcon">
               <div class="icon">
-                <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
+                <img src="https://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
               </div>
               <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
             </div>
@@ -381,7 +381,7 @@
 
             <div class="sliderItem">
               <div class="surImg">
-                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid" alt="Image">
+                  <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid" alt="Image">
                   <div class="comIcon">
                     <div class="comIconInner">
                       <i class="fas fa-award"></i>
@@ -454,7 +454,7 @@
             <b>Know where to focus!</b>
           </p>
 
-          <a href="http://cms.surveylancer.com/login">CLIENT REGISTER</a>
+          <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a>
 
         </div>
 
@@ -568,7 +568,7 @@
           <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
             <div class="sliderItem">
               <div class="sliderImg">
-                <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                <img src="https://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
               </div>
               <div class="sliderText">
                 <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>

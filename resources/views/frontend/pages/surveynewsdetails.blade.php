@@ -74,22 +74,22 @@ $ids=$id;
     
  
     <!-- Facebook -->
-    <a href="http://www.facebook.com/sharer.php?u=http://surveylancer.com" target="_blank">
+    <a href="http://www.facebook.com/sharer.php?u=https://surveylancer.com" target="_blank">
         <img src="https://simplesharebuttons.com/images/somacro/facebook.png" alt="Facebook" />
     </a>
 
     <!-- Twitter -->
-    <a href="https://twitter.com/share?url=http://surveylancer.com&amp;text=Simple%20Share%20Buttons&amp;hashtags=surveylancer" target="_blank">
+    <a href="https://twitter.com/share?url=https://surveylancer.com&amp;text=Simple%20Share%20Buttons&amp;hashtags=surveylancer" target="_blank">
         <img src="https://simplesharebuttons.com/images/somacro/twitter.png" alt="Twitter" />
     </a>
 
     <!-- LinkedIn -->
-    <a href="http://www.linkedin.com/shareArticle?mini=true&amp;url=http://surveylancer.com" target="_blank">
+    <a href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://surveylancer.com" target="_blank">
         <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" alt="LinkedIn" />
     </a>
 
     <!-- Email -->
-    <a href="mailto:?Subject=Simple Share Buttons&amp;Body=I%20saw%20this%20and%20thought%20of%20you!%20 http://surveylancer.com">
+    <a href="mailto:?Subject=Simple Share Buttons&amp;Body=I%20saw%20this%20and%20thought%20of%20you!%20 https://surveylancer.com">
         <img src="https://simplesharebuttons.com/images/somacro/email.png" alt="Email" />
     </a>
 
@@ -173,7 +173,7 @@ $ids=$id;
               <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
                 <div class="sliderItem">
                   <div class="sliderImg">
-                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                    <img src="https://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
                   </div>
                   <div class="sliderText">
                     <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>

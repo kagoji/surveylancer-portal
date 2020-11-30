@@ -95,7 +95,7 @@
                             	<a style="text-decoration: none;" href='{{url("visitor/$campaign_id")}}'>
                             @endif
                               <div class="sliderItem">
-                                <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
+                                <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
 
                                 <div class="sliderText">
                                   <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->campaign_target_user }} </span> </h5>

@@ -102,7 +102,7 @@
 
                     }else{
 
-                          header("Location: http://surveylancer.com/");
+                          header("Location: https://surveylancer.com/");
                           exit();
                     }
                   @endphp

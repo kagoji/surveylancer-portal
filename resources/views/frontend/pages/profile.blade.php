@@ -137,7 +137,7 @@ else{
                     <div class="profileImg">
                     <!-- <img class="img-fluid" id="image_preview_postal_img_large" src="https://via.placeholder.com/1920x1200.png" alt="preview image" style="max-height: 150px;"> -->
 
-                        <form class="form-horizontal" role="form" method="POST" action="http://cms.surveylancer.com/api/v2/webUserImageUpload" enctype="multipart/form-data">
+                        <form class="form-horizontal" role="form" method="POST" action="https://cms.surveylancer.com/api/v2/webUserImageUpload" enctype="multipart/form-data">
                             {{ csrf_field() }}
                             <div class="imgBox">
                                 @if((Session::get('user_role')=='surveyer') || (Session::get('user_role')=='participate') )
@@ -653,7 +653,7 @@ else{
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $datas[0]->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $datas[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $datas[0]->campaign_title }}</b></h5>
@@ -695,7 +695,7 @@ else{
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $data[0]->campaign_title }}</b></h5>
@@ -744,7 +744,7 @@ else{
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->push_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $data[0]->push_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="">
                                                             <h5 style="color:#CE367F;"><b>{{ $data[0]->push_title }}</b></h5>

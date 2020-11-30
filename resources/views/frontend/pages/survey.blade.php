@@ -69,7 +69,7 @@ $user_role=Session::get('user_role');
                     <a style="text-decoration: none;" href='{{url("visitor/$campaign_category")}}'>
                       @endif
                       <div class="sliderItem">
-                        <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
+                        <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
 
                         <div class="sliderText">
                           <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->surveyer_prize_amount }} </span> </h5>
@@ -229,7 +229,7 @@ $user_role=Session::get('user_role');
                     <!-- <a class="surCatSingleItem" href='#'> -->
                     <div class="sliderItem">
                       <div class="surImg">
-                        <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid" alt="Image">
+                        <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid" alt="Image">
                         <div class="comIcon">
                           <div class="comIconInner">
                             <i class="fas fa-award"></i>
@@ -311,7 +311,7 @@ $user_role=Session::get('user_role');
 
             <div class="sliderItem">
               <div class="slideImgIn">
-                <img src="http://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                <img src="https://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
               </div>
 
               <div class="sliderText">

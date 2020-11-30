@@ -21,7 +21,7 @@ class apiAuthController extends Controller
        $curl = curl_init();
 
         curl_setopt_array($curl, array(
-          CURLOPT_URL => "http://cms.surveylancer.com/api/v2/getAccessToken?user_app_key=43423234&imei_no=532334&",
+          CURLOPT_URL => "https://cms.surveylancer.com/api/v2/getAccessToken?user_app_key=43423234&imei_no=532334&",
           CURLOPT_RETURNTRANSFER => true,
           CURLOPT_ENCODING => "",
           CURLOPT_MAXREDIRS => 10,
@@ -67,7 +67,7 @@ class apiAuthController extends Controller
         $curl = curl_init();
 
           curl_setopt_array($curl, array(
-          CURLOPT_URL => "http://cms.surveylancer.com/api/v2/surveyLogin",
+          CURLOPT_URL => "https://cms.surveylancer.com/api/v2/surveyLogin",
           CURLOPT_RETURNTRANSFER => true,
           CURLOPT_ENCODING => "",
           CURLOPT_MAXREDIRS => 10,
@@ -196,7 +196,7 @@ class apiAuthController extends Controller
                     //dd($url);
                     $successmessage = isset($loginVal->success->successMessage)? $loginVal->success->successMessage : '';
                     
-                    if ($url=="http://surveylancer.com/surveyer_login") {
+                    if ($url=="https://surveylancer.com/surveyer_login") {
                       return redirect('profile')->with('success', $successmessage);
                     }else{
                       return \Redirect::to($url)->with('success', $successmessage);
@@ -276,7 +276,7 @@ class apiAuthController extends Controller
                 $curl = curl_init();
 
               curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/surveyerRegistration",
+              CURLOPT_URL => "https://cms.surveylancer.com/api/v2/surveyerRegistration",
               CURLOPT_RETURNTRANSFER => true,
               CURLOPT_ENCODING => "",
               CURLOPT_MAXREDIRS => 10,
@@ -401,7 +401,7 @@ class apiAuthController extends Controller
                     $url = \Session::get('pre_login_url');
                     \Session::forget('pre_login_url');
                     
-                    if ($url=="http://surveylancer.com/surveyer_login") {
+                    if ($url=="https://surveylancer.com/surveyer_login") {
                         return redirect('profile')->with('success', $successmessage);
                     }else{
                         return \Redirect::to($url)->with('success', $successmessage);
@@ -567,7 +567,7 @@ class apiAuthController extends Controller
         $json_data = json_encode($data);
         $ch = curl_init();
 
-        curl_setopt($ch, CURLOPT_URL,"http://cms.surveylancer.com/api/v2/userImageUpload");
+        curl_setopt($ch, CURLOPT_URL,"https://cms.surveylancer.com/api/v2/userImageUpload");
         curl_setopt($ch, CURLOPT_POST, 1);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $json_data);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -1272,7 +1272,7 @@ class apiAuthController extends Controller
             $curl = curl_init();
 //dd($data);
             curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
+              CURLOPT_URL => "https://cms.surveylancer.com/api/v2/participateQuestionAnswerStore",
               CURLOPT_RETURNTRANSFER => true,
               CURLOPT_ENCODING => "",
               CURLOPT_MAXREDIRS => 10,
@@ -1376,7 +1376,7 @@ class apiAuthController extends Controller
 
             $curl = curl_init();
               curl_setopt_array($curl, array(
-              CURLOPT_URL => "http://cms.surveylancer.com/api/v2/anonymousQuestionAnswerStore",
+              CURLOPT_URL => "https://cms.surveylancer.com/api/v2/anonymousQuestionAnswerStore",
               CURLOPT_RETURNTRANSFER => true,
               CURLOPT_ENCODING => "",
               CURLOPT_MAXREDIRS => 10,

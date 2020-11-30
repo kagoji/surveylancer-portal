@@ -124,7 +124,7 @@
                                                 <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                                     <div class="rewardItem">
                                                         <div class="reIcon">
-                                                            <img src="http://cms.surveylancer.com/{{ $data->gift_image }}" alt="img" class="img-fluid">
+                                                            <img src="https://cms.surveylancer.com/{{ $data->gift_image }}" alt="img" class="img-fluid">
                                                         </div>
                                                         <p class="text-center">{{ $data->gift_name }}</p>
                                                         <p class="text-center"> <span class="rightText"> {{ $gift_point=$data->gift_points }} </span></p>
@@ -185,7 +185,7 @@
                                                     <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                                         <div class="rewardItem">
                                                             <div class="reIcon">
-                                                                <img src="http://cms.surveylancer.com/{{ $data->gift_image }}" alt="img" class="img-fluid">
+                                                                <img src="https://cms.surveylancer.com/{{ $data->gift_image }}" alt="img" class="img-fluid">
                                                             </div>
                                                             <p class="text-center">{{ $data->gift_name }}</p>
                                                             <p class="text-center"> <span class="rightText"> {{ $gift_point=$data->participate_paid_points }} </span></p>
