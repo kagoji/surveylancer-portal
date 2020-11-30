@@ -378,7 +378,7 @@
                         
                         <span class="checkbox-button-display "></span>
                         
-                        <span class="checkbox-button-label-text question-body-font-theme user-generated ">These information will be used for further research.</span>
+                        <span class="checkbox-button-label-text question-body-font-theme user-generated ">I allow these information can be used in further analysis, surveys and marketing, statistical and other research.</span>
 
                       </label>
                     </div>

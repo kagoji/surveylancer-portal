@@ -1363,7 +1363,7 @@
   }
 
   .progileInfo .profileImg .uploadImg input[type='file'] {
-    /*display: none;*/
+    display: none;
   }
 
   .progileInfo .userName {

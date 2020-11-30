@@ -127,6 +127,7 @@ class CurlApiSystem extends Model
               curl_close($curl);
             
              $submit=json_decode($response);
+             return $submit;
 
           //dd($submit_question_multi);
         }else{
@@ -182,6 +183,7 @@ class CurlApiSystem extends Model
               curl_close($curl);
             
              $submit=json_decode($response);
+             return $submit;
             // dd($submit);
 
         }

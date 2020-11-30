@@ -105,7 +105,7 @@ class apiAuthController extends Controller
        $loginValRaw = $this->checkLogin($mobile,$password);
        $loginVal = json_decode($loginValRaw);
        
-       //dd($user_role);
+       
       
        if(property_exists($loginVal,'success')){
         $user = json_encode(array(
@@ -115,6 +115,7 @@ class apiAuthController extends Controller
 
 
        $user_role=$loginVal->logininfo->user_role;
+
 
         // Auth::login($user);
           
@@ -905,7 +906,6 @@ class apiAuthController extends Controller
      }
 
 
-
           $message = "Completed";
           // $data['questionDatas']=$questionDatas;
 
@@ -913,7 +913,14 @@ class apiAuthController extends Controller
           $data['headerActive']='surveyActive';
 
 
-          return redirect('survey/Telecom#SurveyCategoryWrap')->with('success', 'Successfully submited your opinion.');
+
+
+      if(isset($questionDatas->success)? $questionDatas->success : ''){
+            return redirect('survey/Telecom#SurveyCategoryWrap')->with('success', 'Successfully submited your opinion.');
+      }else {
+            return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Missing or incorrect data, Sorry the requested resource does not exist.');
+     }
+          
 
       }
 
