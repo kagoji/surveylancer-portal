@@ -62,12 +62,33 @@
       <div class="col-12">
         <div class="todoSingleItem">
           <h3 class="todoTitle">Sign Up</h3>
-          <p class="todoPara">In Home Page you will find a <a href="{{route('surveyer_login')}}" style="color: #CE367F;">Login</a> button on top right corner. Press the login button. If you already don’t have an account click <a href='/otp/verification' style="color: #CE367F;">Signup</a> and select <span style="color: #CE367F;">Freelancer</span> while filling up the signup form.</p>
+          <p class="todoPara">In Home Page you will find a 
+            
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+            <a href="{{route('surveyer_login')}}" style="color: #CE367F;">Login</a>
+          @elseif(Session::get('hasLogin')== 'Yes') <span style="color: #CE367F;">Login</span> @endif
+             button on top right corner. Press the login button. If you already don’t have an account click 
+
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+            <a href="/otp" style="color: #CE367F;">signed up</a>
+          @elseif(Session::get('hasLogin')== 'Yes') <span style="color: #CE367F;">signed up</span> @endif
+
+             and select <span style="color: #CE367F;">Freelancer</span> while filling up the signup form.</p>
         </div>
+
+
         <div class="todoSingleItem">
           <h3 class="todoTitle">Log In</h3>
-          <p class="todoPara">If you already have an account or you just <a href='/otp/verification' style="color: #CE367F;">signed up</a>, please login with your necessary information and enjoy the world of <span style="color: #CE367F;">Survey Lancer</span>.</p>
+          <p class="todoPara">If you already have an account or you just 
+
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+            <a href="/otp" style="color: #CE367F;">signed up</a>
+          @elseif(Session::get('hasLogin')== 'Yes') <span style="color: #CE367F;">signed up</span> @endif
+
+            , please login with your necessary information and enjoy the world of <span style="color: #CE367F;">Survey Lancer</span>.</p>
         </div>
+
+
         <div class="todoSingleItem">
           <h3 class="todoTitle">Browsing the Categories</h3>
           <p class="todoPara">Click <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">Survey</a> Menu. You will find the survey categories. Open any category you want to. You will find the list of running surveys. However you can find the categories in Home Page too.</p>

@@ -97,18 +97,22 @@
   <div class="container text-center">
     <div class="row">
       <div class="col-sm-6 col-12">
-        <a href="https://cms.surveylancer.com/login" class="regclientBtn regBtnGlob">
-          <div class="shapeLt"></div>
-          <div class="shapeRt"></div>
-          <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client
-        </a>
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+            <a href="https://cms.surveylancer.com/login" class="regclientBtn regBtnGlob">
+              <div class="shapeLt"></div>
+              <div class="shapeRt"></div>
+              <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client
+            </a>
+          @endif
       </div>
       <div class="col-sm-6 col-12">
-        <a href='/otp/verification' class="regfreeLanBtn regBtnGlob">
-          <div class="shapeLt"></div>
-          <div class="shapeRt"></div>
-          <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer
-        </a>
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+            <a href='/otp/verification' class="regfreeLanBtn regBtnGlob">
+              <div class="shapeLt"></div>
+              <div class="shapeRt"></div>
+              <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer
+            </a>
+          @endif
       </div>
     </div>
   </div>
@@ -428,7 +432,9 @@
               <b>Want to earn today?</b>
             </p>
 
-            <a href='/otp/verification'>FREELANCER REGISTER</a>
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+            <a href='/otp'>FREELANCER REGISTER</a>
+          @endif
           </div>
 
         </div>
@@ -454,7 +460,9 @@
             <b>Know where to focus!</b>
           </p>
 
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
           <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a>
+          @endif
 
         </div>
 

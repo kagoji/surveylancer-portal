@@ -752,7 +752,7 @@ class HomeController extends Controller
 
           if ($token_datas == null || $token_datas == 'false'){
           return redirect('/404'); }
-//dd($token_datas);
+
 
       try{
 
@@ -764,8 +764,8 @@ class HomeController extends Controller
              $datas = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
              //dd($datas);
 
-             $catrgories = isset($datas->categoryinfo)? $datas->categoryinfo : '';
-             $data['categories']= $catrgories;
+             $categories = isset($datas->categoryinfo)? $datas->categoryinfo : '';
+             $data['categories']= $categories;
 
           #END: Category Count
 
@@ -776,7 +776,7 @@ class HomeController extends Controller
 
               $data_Telec = json_encode(array(
                 "categoryinfo"  =>  array(
-                "category_id" => $catrgories[0]->id,
+                "category_id" => $categories[0]->id,
               )));
 
               $data_Telecom_= CurlApiSystem::getRequestApi('getCategoryCampaignInfo', $data_Telec, $token_datas);
@@ -785,7 +785,7 @@ class HomeController extends Controller
             }else{
                 $data_Telec = json_encode(array(
                   "categoryinfo"  =>  array(
-                  "category_id" => CurlApiSystem::findByNameFromArray($catrgories, $categoryName),
+                  "category_id" => CurlApiSystem::findByNameFromArray($categories, $categoryName),
                 )));
 
                 $data_Telecom_= CurlApiSystem::getRequestApi('getCategoryCampaignInfo', $data_Telec, $token_datas);
@@ -1096,7 +1096,7 @@ class HomeController extends Controller
 
           if ($token_datas == null || $token_datas == 'false'){
           return redirect('/404'); }
-          
+
       try{
           
           $data_news = json_encode([
