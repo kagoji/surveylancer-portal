@@ -99,6 +99,8 @@ class CurlApiSystem extends Model
     public static function QuestionSubmit($q_position,$q_title,$q_option1,$q_option2,$q_option3,$q_option4,$participate_mobile,$disclose_name,$campaign_id,$token,$surveyer_mobile){
 
       
+      try{
+
           if ($q_option1=='NULL') { $q_option1=null; }
           if ($q_option2=='NULL') { $q_option2=null; }
           if ($q_option3=='NULL') { $q_option3=null; }
@@ -208,15 +210,21 @@ class CurlApiSystem extends Model
              return $submit;
         }
 
+      }catch(Exception $e){
+
+          return view('frontend.pages.404');
+      }
+
+
     }
 
 
     public static function VisitorQuestionSubmit($q_position,$q_title,$q_option1,$q_option2,$q_option3,$q_option4,$campaign_id, $token_datas){
 
+      try{
 
         $campaign_id=base64_decode($campaign_id);
         $campaign_id= (explode("_",$campaign_id)[1]);
-
 
           $questionArray = (session::get('question_array'))? session::get('question_array') : [];
 
@@ -239,9 +247,13 @@ class CurlApiSystem extends Model
                 "campaign_id"=>$campaign_id,
             ];
 
+         array_push( $questionArray, $newData );
+         session::put('question_array', $questionArray );
 
-       array_push( $questionArray, $newData );
-       session::put('question_array', $questionArray );
+      }catch(Exception $e){
+
+            return view('frontend.pages.404');
+        }
 
     }
 }

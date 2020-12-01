@@ -76,11 +76,16 @@ $user_role=Session::get('user_role');
                           <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
                           <p style="color: #666666;"> Date: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }} <br>Duration: {{ $data->campaign_num_of_days}}<br>Task's Pending:
 
-                            @foreach($result_campaign_participate as $datad)
-                            @if($data->id==$datad->id)
-                            {{ $datad->total_participate}}
+                            @if(result_campaign_participate)
+
+                              @foreach($result_campaign_participate as $datad)
+                                @if($data->id==$datad->id)
+                                    {{ $datad->total_participate}}
+                                @endif
+                              @endforeach
+
                             @endif
-                            @endforeach
+
                             /&nbsp;{{ $data->assign_target}}</p>
                         </div>
                       </div>
@@ -163,21 +168,21 @@ $user_role=Session::get('user_role');
           <div class="SurveyCategoryItemSlider">
 
             @if($categoryName)
-            @foreach($categories as $data)
-            <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
-              <div class="{{($categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
-                <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
-              </div>
-            </a>
-            @endforeach
+                @foreach($categories as $data)
+                <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
+                  <div class="{{($categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
+                    <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
+                  </div>
+                </a>
+                @endforeach
             @else
-            @foreach($categories as $data)
-            <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
-              <div class="SurveyCategoryItemSliderItem">
-                <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
-              </div>
-            </a>
-            @endforeach
+                @foreach($categories as $data)
+                <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
+                  <div class="SurveyCategoryItemSliderItem">
+                    <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
+                  </div>
+                </a>
+                @endforeach
             @endif
 
           </div>
@@ -288,40 +293,42 @@ $user_role=Session::get('user_role');
     <div class="SurveyResultSliderWrap">
       <div class="SurveyResultSlider row">
 
+        @if(result_slider)
 
-        @foreach($result_slider as $data)
-        <div class="col-12  mostTrendingSingleItem">
-          
-          @php
-              $campaign_id=$data->campaign_id;
-          @endphp
+            @foreach($result_slider as $data)
+            <div class="col-12  mostTrendingSingleItem">
+              
+              @php
+                  $campaign_id=$data->campaign_id;
+              @endphp
 
-          @if(Session::get('hasLogin')== 'Yes' && $user_role=='participate')
+              @if(Session::get('hasLogin')== 'Yes' && $user_role=='participate')
 
-            <a style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+                <a style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
 
-          @elseif(Session::get('hasLogin')== 'Yes' && $user_role=='surveyer')
+              @elseif(Session::get('hasLogin')== 'Yes' && $user_role=='surveyer')
 
-            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/$campaign_id">
+                <a style="text-decoration: none;" href="/ParticipateAdd_Assign/$campaign_id">
 
-          @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+              @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
-          <a class="mostTrendingSingleItemInner" href='{{url("visitor/$campaign_id")}}'>
-            @endif
+              <a class="mostTrendingSingleItemInner" href='{{url("visitor/$campaign_id")}}'>
+                @endif
 
-            <div class="sliderItem">
-              <div class="slideImgIn">
-                <img src="https://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
-              </div>
+                <div class="sliderItem">
+                  <div class="slideImgIn">
+                    <img src="https://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  </div>
 
-              <div class="sliderText">
-                <h4>{{$data->campaign_title}} <span class="float-right rightText"> {{$data->campaign_target_user}} </span></h4>
-                <p> <span class="start">Start: {{$data->campaign_start_date}} </span> <span class="end">End: {{$data->campaign_end_date}}</span></p>
-              </div>
+                  <div class="sliderText">
+                    <h4>{{$data->campaign_title}} <span class="float-right rightText"> {{$data->campaign_target_user}} </span></h4>
+                    <p> <span class="start">Start: {{$data->campaign_start_date}} </span> <span class="end">End: {{$data->campaign_end_date}}</span></p>
+                  </div>
+                </div>
+              </a>
             </div>
-          </a>
-        </div>
-        @endforeach
+            @endforeach
+        @endif
 
 
       </div>

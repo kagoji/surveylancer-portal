@@ -678,9 +678,9 @@ class apiAuthController extends Controller
 
          if (Session::get('token_datas') != '') {
 
-            $token_datas = $this->getToken();
+             $token_datas = $this->getToken();
          }else{
-            $token_datas = Session::get('token_datas');
+          $token_datas = Session::get('token_datas');
          }
 
 

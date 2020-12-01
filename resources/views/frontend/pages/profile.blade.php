@@ -197,9 +197,9 @@ else{
                     <p class="phone">{{ $profile_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                         <div class="progress">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: {{$profile_complete_percent}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                            <div class="progress-bar bg-info" role="progressbar" style="width: {{isset($profile_complete_percent)? $profile_complete_percent : ''}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
-                        <p class="proComplete">Profile Complete {{$profile_complete_percent}} %</p>
+                        <p class="proComplete">Profile Complete {{isset($profile_complete_percent)? $profile_complete_percent : ''}}&nbsp;%</p>
                         <div class="userInfoTab">
                             <ul class="nav nav-pills" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
