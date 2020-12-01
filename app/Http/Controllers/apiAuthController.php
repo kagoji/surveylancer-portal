@@ -132,7 +132,6 @@ class apiAuthController extends Controller
                 Session::put('surveyer_id',$loginData->surveyer_id);
                 Session::put('requester_id',$loginData->requester_id);
 
-
             #Start: submit
 
             $sessionData = session::get('question_array');
