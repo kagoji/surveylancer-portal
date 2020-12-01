@@ -78,14 +78,16 @@ class HomeController extends Controller
     public function ParticipateAddAndAssign(Request $request)
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
         switch($request->submitbutton) {
 
@@ -191,14 +193,16 @@ class HomeController extends Controller
 
     public function Visitor_question_show($id)
     {
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
         if (Session::get('user_mobile')) {
            
@@ -253,14 +257,16 @@ class HomeController extends Controller
     public function resubmit_question_show($camp_id,$question_position,$mbl)
     {
 
-         $token_datas= '';
+         $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
             $participate_mbl=$mbl;
 
@@ -305,14 +311,16 @@ class HomeController extends Controller
         $camp_id= (explode("_",$camp_id)[1]);
 
 
-         $token_datas= '';
+         $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
 
           $data_campaign_id = json_encode(array(
@@ -349,14 +357,16 @@ class HomeController extends Controller
     public function anonymous_question_show($camp_id_ano,$is_disclose,$mobile)
     {
 
-         $token_datas= '';
+         $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
             $data_campaign_id = json_encode(array(
                   "campaigninfo"  =>  array(
@@ -385,14 +395,16 @@ class HomeController extends Controller
         $user_role=Session::get('user_role');
 
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
          if (!$user_role || !$mobile) {
             $data['page_title'] = $this->page_title;
@@ -496,14 +508,16 @@ class HomeController extends Controller
     public function show_detailse(Request $request)
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
 
       $user_mobile = $request->mobile;
@@ -580,14 +594,16 @@ class HomeController extends Controller
         $surveyer_mobile=Session::get('user_mobile');
         $token_datas=Session::get('token_datas');
 
-         $token_datas= '';
+         $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
       try{
           $data_var = json_encode(array(
@@ -685,14 +701,16 @@ class HomeController extends Controller
     public function emailAdd_function(Request $request)
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
         $email_data = json_encode([
               "userinfo"=>[
@@ -724,14 +742,17 @@ class HomeController extends Controller
     public function survey_index_login(Request $request)
     {
 
-          $token_datas= '';
+          $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
+//dd($token_datas);
 
       try{
 
@@ -739,9 +760,10 @@ class HomeController extends Controller
           $data['categoryName'] = $categoryName;
 
           #START: Category Count
-          dd($token_datas);
 
              $datas = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
+             //dd($datas);
+
              $catrgories = isset($datas->categoryinfo)? $datas->categoryinfo : '';
              $data['categories']= $catrgories;
 
@@ -789,7 +811,9 @@ class HomeController extends Controller
                 // $result_toDo=$data_toDo_->all_content;
                 $result_toDo=isset($data_toDo_->all_content)? $data_toDo_->all_content : '';
                 $data['result_toDo']=$result_toDo;
+
                 // $data['result_campaign_participate']=$data_toDo_->campaign_participate;
+
                 $data['result_campaign_participate']=isset($data_toDo_->campaign_participate)? $data_toDo_->campaign_participate : '';
               }
 
@@ -870,14 +894,16 @@ class HomeController extends Controller
     public function news_index()
     {
 
-         $token_datas= '';
+         $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
       try{
           $data_news = json_encode([
@@ -933,14 +959,16 @@ class HomeController extends Controller
     public function reward_index()
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
       try{
 
@@ -968,14 +996,16 @@ class HomeController extends Controller
     public function reward_page(Request $request)
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
         $mobile=Session::get('user_mobile');
         $user_role=Session::get('user_role');
@@ -1056,15 +1086,17 @@ class HomeController extends Controller
 
     public function surveynewsdetails_index($id)
     {
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
-
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
+          
       try{
           
           $data_news = json_encode([
@@ -1129,14 +1161,16 @@ class HomeController extends Controller
     public function giftClaim($mbl,$gift_id,$typ)
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
       try{
          $mbl=$mbl;
@@ -1173,14 +1207,16 @@ class HomeController extends Controller
     public function survey_category()
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
         # Category START
           $data_var = json_encode(array(
@@ -1235,15 +1271,16 @@ class HomeController extends Controller
     public function otp(Request $request)
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
-
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
         $data['page_title'] = $this->page_title;
           $data['user_mobile'] =null;
@@ -1255,14 +1292,16 @@ class HomeController extends Controller
     public function otp_send(Request $request)
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
         $number=substr($request->user_mobile, 0, -9);
         
@@ -1295,14 +1334,16 @@ class HomeController extends Controller
     public function otp_verefy(Request $request)
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
       try{
 
@@ -1320,9 +1361,6 @@ class HomeController extends Controller
           if(property_exists($verefy_otp,'success')){
 
             // START: Auto signUp
-          
-              $token_datas = $this->getToken();
-
                 $data_p_registration = json_encode(array(
                   "userinfo"  =>  array(   
                   "participate_name" => null, 

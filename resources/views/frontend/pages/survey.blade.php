@@ -76,7 +76,7 @@ $user_role=Session::get('user_role');
                           <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
                           <p style="color: #666666;"> Date: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }} <br>Duration: {{ $data->campaign_num_of_days}}<br>Task's Pending:
 
-                            @if(result_campaign_participate)
+                            @if($result_campaign_participate)
 
                               @foreach($result_campaign_participate as $datad)
                                 @if($data->id==$datad->id)

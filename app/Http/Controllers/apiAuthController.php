@@ -56,14 +56,16 @@ class apiAuthController extends Controller
     private function checkLogin($mobile,$password)
     {
 
-         $token_datas= '';
+         $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
 
         $data = json_encode(array(
@@ -102,6 +104,17 @@ class apiAuthController extends Controller
     public function index(Request $request)
     {
 
+        $token_datas = '';
+
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
+
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
+
         $user_type = $request->user_type;
         $mobile = $request->mobile;
         $password = $request->password;
@@ -137,8 +150,6 @@ class apiAuthController extends Controller
             $sessionData = session::get('question_array');
 
             if($sessionData != null){
-             
-                $token_datas = $this->getToken();
 
                 for ($i=0; $i <count($sessionData) ; $i++) { 
 
@@ -226,7 +237,6 @@ class apiAuthController extends Controller
         Session::put('publisher_id','');
 
         \Session::forget('pre_login_url');
-        \Session::forget('token_datas');
          
          return redirect('home');
     }
@@ -235,14 +245,16 @@ class apiAuthController extends Controller
     public function checkSignUp(Request $request)
     {
       
-         $token_datas= '';
+         $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
           if ($request->surveyer_type=='yes') {
               
@@ -323,8 +335,6 @@ class apiAuthController extends Controller
 
             $sessionData = session::get('question_array');
             if($sessionData != null){
-             
-                $token_datas = $this->getToken();
 
             for ($i=0; $i <count($sessionData) ; $i++) { 
 
@@ -388,14 +398,16 @@ class apiAuthController extends Controller
     public function api_passwordchange_index(Request $request)
     {
       
-         $token_datas= '';
+         $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
           $pass_change = json_encode(array(
               "userinfo"  =>  array(   
@@ -421,14 +433,16 @@ class apiAuthController extends Controller
     public function profileUpdate(Request $request)
     {
       
-         $token_datas= '';
+         $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
          $mobile=$request->surveyer_mobile;
          $user_role=$request->surveyer_type;
@@ -483,14 +497,16 @@ class apiAuthController extends Controller
     public function participateQuestionAnswerStore(Request $request)
     {
                
-         $token_datas= '';
+         $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-            $token_datas = $this->getToken();
-         }else{
-            $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
           $surveyer_mobile=$request->surveyer_mobile;
           $participate_mobile=$request->participate_mobile;
@@ -670,17 +686,18 @@ class apiAuthController extends Controller
 
 
 
-    public function resubmitQuestionAnswerStore(Request $request){
-      
-       
-        $token_datas= '';
+    public function resubmitQuestionAnswerStore(Request $request)
+    {
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-             $token_datas = $this->getToken();
-         }else{
-          $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
 
         if ($request->question_optn) {
@@ -802,14 +819,16 @@ class apiAuthController extends Controller
     public function VisitorQuestionAnswerSubmit(Request $request)
     {
       
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-            $token_datas = $this->getToken();
-         }else{
-            $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
         $campaign_id=$request->campaign_id;
 
@@ -975,16 +994,16 @@ class apiAuthController extends Controller
 
     public function AnonymousQuestionAnswerStore(Request $request)
     {
-      dd(123);
+      $token_datas = '';
 
-        $token_datas= '';
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-         if (Session::get('token_datas') != '') {
-
-            $token_datas = $this->getToken();
-         }else{
-            $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
 
         ////  Start submit
@@ -1045,14 +1064,16 @@ class apiAuthController extends Controller
     public function AnonymousStoreFunction()
     {
 
-        $token_datas= '';
+        $token_datas = '';
 
-         if (Session::get('token_datas') != '') {
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
 
-            $token_datas = $this->getToken();
-         }else{
-            $token_datas = Session::get('token_datas');
-         }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
 
       $sessionData = session::get('question_array');
 
