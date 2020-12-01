@@ -840,14 +840,20 @@ class HomeController extends Controller
 
           if ($result_ParticipateInfo!="There are no participate campaign info") {
 
-            $is_visited=[];
-              foreach ($result_ParticipateInfo as $key) {
-                  array_push( $is_visited, $key->campaign_id);
-                }
+              try {
+                  $is_visited=[];
+                  foreach ($result_ParticipateInfo as $key) {
+                      array_push( $is_visited, $key->campaign_id);
+                    }
 
-                $data['is_visited'] = $is_visited;
+                    $data['is_visited'] = $is_visited;
+              }
+              catch(Exception $e) {
+                $data['is_visited'] = array("0");
+              }
+
           }else{
-            $data['is_visited'] = array("0");
+              $data['is_visited'] = array("0");
           }
 
       #END: Campain List

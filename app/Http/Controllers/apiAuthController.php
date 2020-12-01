@@ -1282,7 +1282,7 @@ class apiAuthController extends Controller
 
 
 
-        ///// end submit/////////////////////////////////////////////////////////
+        ///// end submit/////////////////////////////////
 
 
          $questionDataJson = $request->questionDataJson;
