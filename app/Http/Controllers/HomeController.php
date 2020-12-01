@@ -739,6 +739,7 @@ class HomeController extends Controller
           $data['categoryName'] = $categoryName;
 
           #START: Category Count
+          dd($token_datas);
 
              $datas = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
              $catrgories = isset($datas->categoryinfo)? $datas->categoryinfo : '';
