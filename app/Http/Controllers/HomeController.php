@@ -19,29 +19,38 @@ class HomeController extends Controller
     //     $this->middleware('auth');
     // }
 
-    private function getToken(){
-       $curl = curl_init();
+    private function getToken()
+    {
+       try{
 
-        curl_setopt_array($curl, array(
-          CURLOPT_URL => "https://cms.surveylancer.com/api/v2/getAccessToken?user_app_key=43423234&imei_no=532334&",
-          CURLOPT_RETURNTRANSFER => true,
-          CURLOPT_ENCODING => "",
-          CURLOPT_MAXREDIRS => 10,
-          CURLOPT_TIMEOUT => 0,
-          CURLOPT_FOLLOWLOCATION => true,
-          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-          CURLOPT_CUSTOMREQUEST => "GET",
-        ));
+            $curl = curl_init();
 
-        $response = curl_exec($curl);
-        curl_close($curl);
+              curl_setopt_array($curl, array(
+                CURLOPT_URL => "https://cms.surveylancer.com/api/v2/getAccessToken?user_app_key=43423234&imei_no=532334&",
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "GET",
+              ));
 
-          $token_data = json_decode($response);
-          $token_datas=$token_data->token;
+              $response = curl_exec($curl);
+
+              curl_close($curl);
+
+            $token_data = json_decode($response);
+            $token_datas=$token_data->token;
 
             Session::put('token_datas',$token_datas);
 
-      return $token_datas;
+            return $token_datas;
+
+        }catch(Exception $e){
+
+            return "false";
+        }
     }
 
     public function __construct(Request $request)
@@ -69,12 +78,13 @@ class HomeController extends Controller
     public function ParticipateAddAndAssign(Request $request)
     {
 
-        $token_datas=Session::get('token_datas');
+        $token_datas= '';
 
-         if (!$token_datas) {
+         if (Session::get('token_datas') != '') {
 
              $token_datas = $this->getToken();
-
+         }else{
+          $token_datas = Session::get('token_datas');
          }
 
         switch($request->submitbutton) {
@@ -176,115 +186,108 @@ class HomeController extends Controller
               break;
           }
 
-
-
-
-////QUESTION PAGE SHOW////
-
-
       }
 
 
     public function Visitor_question_show($id)
     {
+        $token_datas= '';
 
-        $camp_id=base64_decode($id);
-        $camp_id= (explode("_",$camp_id)[1]);
+         if (Session::get('token_datas') != '') {
 
-        $mobile=Session::get('user_mobile');
-        $user_role=Session::get('user_role');
+             $token_datas = $this->getToken();
+         }else{
+          $token_datas = Session::get('token_datas');
+         }
 
         if (Session::get('user_mobile')) {
            
             return redirect()->away('/question/bWF6XzE1/0');
 
         }
-     
 
-        $token_datas=Session::get('token_datas');
+        $mobile=Session::get('user_mobile');
+        $user_role=Session::get('user_role');
 
-         if (!$token_datas) {
-
-             $token_datas = $this->getToken();
-         }
-
+    try{
+      
+        $camp_id=base64_decode($id);
+        $camp_id= (explode("_",$camp_id)[1]);  
 
           $data_campaign_id = json_encode(array(
                 "campaigninfo"  =>  array(
                 "campaign_id" => $camp_id,
             )));
 
-
           $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
-//dd($questionDatas);
+
           $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
           $data['questionData']=isset($questionDatas->all_question)? $questionDatas->all_question : '';
           $data['campaign_detail']=isset($questionDatas->select_campaign)? $questionDatas->select_campaign : '';
 
 
-
-            // $data['countArray'] = count($questionData);
-
-            // $data['questionDataJson'] = json_encode($questionData);
-            $data['counter'] = 0;
+          $data['counter'] = 0;
 
           $data['headerActive']='surveyActive';
 
           $data['campaign_id']=$id;
 
-        $data['page_title'] = $this->page_title;
+          $data['page_title'] = $this->page_title;
 
           $message = "NotCompleted";
 
           $data['message']=$message;
           $data['camp_id']=$camp_id;
 
-        //dd($data);
-
         return view('frontend.pages.visitorSurvey',$data);
-      }
+
+      }catch(Exception $e){
+
+            return view('frontend.pages.404');
+        }
+
+    }
 
 
 
     public function resubmit_question_show($camp_id,$question_position,$mbl)
     {
 
-         $token_datas=Session::get('token_datas');
+         $token_datas= '';
 
-         if (!$token_datas) {
-             
+         if (Session::get('token_datas') != '') {
+
              $token_datas = $this->getToken();
-
+         }else{
+          $token_datas = Session::get('token_datas');
          }
 
-                $participate_mbl=$mbl;
+            $participate_mbl=$mbl;
 
-                $data_campaign_id = json_encode(array(
-                      "campaigninfo"  =>  array(
-                      "campaign_id" => $camp_id,
-                   )));
+            $data_campaign_id = json_encode(array(
+                  "campaigninfo"  =>  array(
+                  "campaign_id" => $camp_id,
+               )));
 
-                $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+            $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
 
-                $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
-                $data['questionData']=$questionData;
-                //dd($questionData);
-                $countArray = count($questionData);
-                $data['countArray']=$countArray;
+            $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
+            $data['questionData']=$questionData;
+            
+            $countArray = count($questionData);
+            $data['countArray']=$countArray;
 
-                $data['questionDataJson'] = json_encode($questionData);
-                // $response_addParticipate=123;
-                $data['counter'] = 0;
-                $data['question_position']=$question_position;
-                $data['participate_mbl']=$participate_mbl;
+            $data['questionDataJson'] = json_encode($questionData);
+            
+            $data['counter'] = 0;
+            $data['question_position']=$question_position;
+            $data['participate_mbl']=$participate_mbl;
 
-                // $participate_mbl=121;
-//dd($questionDataJson);
 
           $data['headerActive']='surveyActive';
 
         $data['page_title'] = $this->page_title;
-                return view('frontend.pages.resubmit',$data);
+        return view('frontend.pages.resubmit',$data);
 
       }
 
@@ -301,21 +304,14 @@ class HomeController extends Controller
         $camp_id=base64_decode($camp_id);
         $camp_id= (explode("_",$camp_id)[1]);
 
-        // $camp_id= isset( (explode("_",$camp_id)[1]) );
 
-        // if(!$camp_id){
-        // //dd(12);
-        // return redirect()->route('home');
-        // }
+         $token_datas= '';
 
-        //dd($camp_id);
-
-         $token_datas=Session::get('token_datas');
-
-         if (!$token_datas) {
+         if (Session::get('token_datas') != '') {
 
              $token_datas = $this->getToken();
-
+         }else{
+          $token_datas = Session::get('token_datas');
          }
 
 
@@ -330,10 +326,10 @@ class HomeController extends Controller
 
 
 
-            $data['countArray'] = count($questionData);
+          $data['countArray'] = count($questionData);
 
-            $data['questionDataJson'] = json_encode($questionData);
-            $data['counter'] = 0;
+          $data['questionDataJson'] = json_encode($questionData);
+          $data['counter'] = 0;
 
           $data['headerActive']='surveyActive';
 
@@ -341,14 +337,10 @@ class HomeController extends Controller
           $data['campaign_id']=$camp_id;
           $data['is_disclose']=$is_disclose;
 
-        $data['page_title'] = $this->page_title;
+          $data['page_title'] = $this->page_title;
           $data['campaign_detail']=isset($questionDatas->select_campaign)? $questionDatas->select_campaign : '';
 
-        //dd($data);
-
         return view('frontend.pages.surveyquestion',$data);
-
-        //return view('frontend.pages.surveyquestion',compact('questionData','countArray','counter','questionDataJson','participate_mbl','data'));
 
       }
 
@@ -357,26 +349,28 @@ class HomeController extends Controller
     public function anonymous_question_show($camp_id_ano,$is_disclose,$mobile)
     {
 
-         $token_datas=Session::get('token_datas');
+         $token_datas= '';
 
-         if (!$token_datas) {
+         if (Session::get('token_datas') != '') {
 
              $token_datas = $this->getToken();
+         }else{
+          $token_datas = Session::get('token_datas');
          }
 
-                $data_campaign_id = json_encode(array(
-                      "campaigninfo"  =>  array(
-                      "campaign_id" => $camp_id_ano,
-                   )));
+            $data_campaign_id = json_encode(array(
+                  "campaigninfo"  =>  array(
+                  "campaign_id" => $camp_id_ano,
+               )));
 
-                $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+            $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
 
-                $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
-                $countArray = count($questionData);
+            $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
+            $countArray = count($questionData);
 
-                $questionDataJson = json_encode($questionData);
-                $counter = 0;
-                $participate_mbl=$mobile;
+            $questionDataJson = json_encode($questionData);
+            $counter = 0;
+            $participate_mbl=$mobile;
 
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.surveyquestion',compact('questionData','countArray','counter','questionDataJson','participate_mbl','data','is_disclose'));
@@ -384,10 +378,10 @@ class HomeController extends Controller
       }
 
 
-    public function surveyquestion_form($id){
+    public function surveyquestion_form($id)
+    {
 
       $survey_id = $id;
-      // dd($survey_id);
 
         $data = json_encode([
             "accessinfo"=>[

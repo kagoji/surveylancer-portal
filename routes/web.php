@@ -21,8 +21,6 @@ Route::get('/Surveylancer wants to khow your opinion/{id}','HomeController@Visit
 Route::get('/question/{camp_id}/{is_disclose}','HomeController@participate_question_show');
 Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@anonymous_question_show');
 
-// Route::get('survey','HomeController@survey_index')->name('survey');
-
 Route::get('todo','HomeController@todo_index')->name('todo');
 Route::get('404','HomeController@index_404')->name('404');
 
@@ -32,8 +30,6 @@ Route::get('survey/{category_name}','HomeController@survey_index_login');
 Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_Assign');
 
 Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign');
-
-// Route::get('/surveyquestion_form/{survey_id}','HomeController@surveyquestion_form');
 
 Route::get('profile','HomeController@profile')->name('profile');
 Route::get('reward','HomeController@reward_page')->name('reward');
@@ -65,13 +61,9 @@ Route::POST('apilogin','apiAuthController@index');
 Route::get('surveyer_logout','apiAuthController@logout')->name('surveyer_logout');
 
 Route::POST('apipasswordchange','apiAuthController@api_passwordchange_index');
-// Route::get('/apilogin', function () {
-//     return 22;
-// });
+
 Route::POST('apisignup','apiAuthController@checkSignUp');
-Route::get('category_count','apiAuthController@category_count');
-Route::get('getCategoryCampaignInfo','apiAuthController@getCategoryCampaignInfo');
-// Route::get('getCampaignQuestionInfo','apiAuthController@getCampaignQuestionInfo'); #Testing
+
 Route::POST('/participateQuestionAnswerStore','apiAuthController@participateQuestionAnswerStore');
 
 Route::POST('/resubmitQuestionAnswerStore','apiAuthController@resubmitQuestionAnswerStore');
@@ -82,13 +74,11 @@ Route::POST('/VisitorQuestionAnswerSubmit','apiAuthController@VisitorQuestionAns
 
 Route::get('/AnonymousStore','apiAuthController@AnonymousStoreFunction');
 
-Route::POST('/AnonymousQuestionAnswerStore','apiAuthController@AnonymousQuestionAnswerStore');
+#//Route::POST('/AnonymousQuestionAnswerStore','apiAuthController@AnonymousQuestionAnswerStore');
 
 Route::POST('profileUpdate','apiAuthController@profileUpdate');
-Route::POST('profileImageUpdate','apiAuthController@profileImageUpdate');
 
 Route::get('/giftClaim/{mbl}/{gift_id}/{typ}','HomeController@giftClaim');
-
 
 Route::post('/show-detailse','HomeController@show_detailse');
 
