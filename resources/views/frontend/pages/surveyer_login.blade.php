@@ -154,7 +154,8 @@
             <div class="form-group row justify-content-center px-3">
               <div class="col-11">
                 <div class="row">
-                  <div class="col-12 px-0 text-center"> <span class="donThave">Don't have an account?&nbsp;&nbsp;<a href='/otp/verification'><b>Sign Up</b></a></span>
+                  <div class="col-12 px-0 text-center">
+                    <span class="donThave">Don't have an account?&nbsp;&nbsp;<!-- <a href='/otp/verification'> --><a href='/otp'><b>Sign Up</b></a></span>
 
                   </div>
                 </div>

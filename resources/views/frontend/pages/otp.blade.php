@@ -96,8 +96,8 @@
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
                 <div class="inputField">
-                  <p style="color: #ffffff;" >Enter Your Mobile Number</p>
-                  <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
+                  <p style="color: #ffffff;" >Enter Your 11 Digit Mobile Number</p>
+                  <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" maxlength="11">
                 </div>
               </div>
             </div>
@@ -117,7 +117,6 @@
           <form class="form-horizontal" role="form" method="POST" action="{{ url('otp_verefy') }}">
             {{ csrf_field() }}
             
-            <p style="background-color: #ffffff;">Success</p>
 
             <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{$user_mobile}}" hidden>
 

@@ -40,7 +40,7 @@ class apiAuthController extends Controller
 
           Session::put('token_datas',$token_datas);
 
-      return $response;
+          return $token_datas;
     }
 
 
@@ -52,9 +52,7 @@ class apiAuthController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -137,9 +135,7 @@ class apiAuthController extends Controller
         $sessionData = session::get('question_array');
         if($sessionData != null){
          
-            $tokenValues = $this->getToken();
-            $token_data = json_decode($tokenValues);
-            $token_datas=$token_data->token;
+            $token_datas = $this->getToken();
 
             for ($i=0; $i <count($sessionData) ; $i++) { 
 
@@ -247,9 +243,7 @@ class apiAuthController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -358,9 +352,7 @@ class apiAuthController extends Controller
         $sessionData = session::get('question_array');
         if($sessionData != null){
          
-            $tokenValues = $this->getToken();
-            $token_data = json_decode($tokenValues);
-            $token_datas=$token_data->token;
+            $token_datas = $this->getToken();
 
         for ($i=0; $i <count($sessionData) ; $i++) { 
 
@@ -428,9 +420,7 @@ class apiAuthController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -475,9 +465,7 @@ class apiAuthController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -542,9 +530,7 @@ class apiAuthController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -710,9 +696,7 @@ class apiAuthController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -739,9 +723,7 @@ class apiAuthController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -933,9 +915,7 @@ class apiAuthController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -1241,9 +1221,7 @@ class apiAuthController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -1335,9 +1313,7 @@ class apiAuthController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -1349,9 +1325,7 @@ class apiAuthController extends Controller
          //dd($sessionData);
          //foreach($sessionData as $data)
  
-          $tokenValues = $this->getToken();
-          $token_data = json_decode($tokenValues);
-          $token_datas=$token_data->token;
+          $token_datas = $this->getToken();
 
         ////  Start submit
         

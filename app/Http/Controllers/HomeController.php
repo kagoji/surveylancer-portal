@@ -36,12 +36,12 @@ class HomeController extends Controller
         $response = curl_exec($curl);
         curl_close($curl);
 
-            $token_data = json_decode($response);
-            $token_datas=$token_data->token;
+          $token_data = json_decode($response);
+          $token_datas=$token_data->token;
 
             Session::put('token_datas',$token_datas);
 
-      return $response;
+      return $token_datas;
     }
 
     public function __construct(Request $request)
@@ -73,9 +73,7 @@ class HomeController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -193,13 +191,21 @@ class HomeController extends Controller
         $camp_id=base64_decode($id);
         $camp_id= (explode("_",$camp_id)[1]);
 
+        $mobile=Session::get('user_mobile');
+        $user_role=Session::get('user_role');
+
+        if (Session::get('user_mobile')) {
+           
+            return redirect()->away('/question/bWF6XzE1/0');
+
+        }
+     
+
         $token_datas=Session::get('token_datas');
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
 
@@ -236,7 +242,6 @@ class HomeController extends Controller
         //dd($data);
 
         return view('frontend.pages.visitorSurvey',$data);
-
       }
 
 
@@ -248,9 +253,7 @@ class HomeController extends Controller
 
          if (!$token_datas) {
              
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -311,9 +314,7 @@ class HomeController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
 
          }
 
@@ -360,9 +361,7 @@ class HomeController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
                 $data_campaign_id = json_encode(array(
@@ -444,9 +443,7 @@ class HomeController extends Controller
 
          if (!$token_datas) {
             
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
          if (!$user_role || !$mobile) {
@@ -558,9 +555,7 @@ class HomeController extends Controller
 
          if (!$token_datas) {
             
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
 
@@ -640,9 +635,7 @@ class HomeController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
           $data_var = json_encode(array(
@@ -733,9 +726,7 @@ class HomeController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
         $email_data = json_encode([
@@ -765,29 +756,24 @@ class HomeController extends Controller
     }
 
 
-        public function survey_index_login(Request $request)
+    public function survey_index_login(Request $request)
     {
 
-           $token_datas=Session::get('token_datas');
+          $token_datas=Session::get('token_datas');
 
-           //if (!$token_datas) {
-               $tokenValues = $this->getToken();
-
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
-           //}
+          $token_datas = $this->getToken();
 
 
-            $categoryName = $request->category_name;
-            $data['categoryName'] = $categoryName;
+          $categoryName = $request->category_name;
+          $data['categoryName'] = $categoryName;
 
-         #START: Category Count
+       #START: Category Count
 
-           $datas = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
-           $catrgories = isset($datas->categoryinfo)? $datas->categoryinfo : '';
-           $data['categories']= $catrgories;
+         $datas = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
+         $catrgories = isset($datas->categoryinfo)? $datas->categoryinfo : '';
+         $data['categories']= $catrgories;
 
-         #END: Category Count
+       #END: Category Count
 
 
         #START:  Campain Info Based On category ID
@@ -846,11 +832,14 @@ class HomeController extends Controller
             )));
 
             $data_getCamp_ = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCamp, $token_datas);
+
             $result_ParticipateInfo=isset($data_getCamp_->campaign_participate_info)? $data_getCamp_->campaign_participate_info :'';
+
             $data['result_ParticipateInfo'] = $result_ParticipateInfo;
 
 
           if ($result_ParticipateInfo!="There are no participate campaign info") {
+
             $is_visited=[];
               foreach ($result_ParticipateInfo as $key) {
                   array_push( $is_visited, $key->campaign_id);
@@ -864,18 +853,6 @@ class HomeController extends Controller
       #END: Campain List
 
 
-      #START: SLIDER
-/*
-        $data_slider = json_encode(array(
-              "userinfo"  =>  array(
-              "participate_mobile" => $request->participate_mobile,
-           )));
-
-        $datas_slider= CurlApiSystem::getRequestApi('getCampaignDetails', $data_slider, $token_datas);
-        $data['result_slider']=isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '';
-*/
-      #END:SLIDER
-
 
         $data['headerActive']='surveyActive';
         $data['page_title'] = $this->page_title;
@@ -886,6 +863,7 @@ class HomeController extends Controller
     }
 
 
+      #Start: To do page
         public function todo_index(Request $request)
     {
 
@@ -916,9 +894,7 @@ class HomeController extends Controller
 
          if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
           $data_news = json_encode([
@@ -972,9 +948,7 @@ class HomeController extends Controller
 
           if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
             $data = json_encode([
@@ -1000,9 +974,7 @@ class HomeController extends Controller
 
           if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
         $mobile=Session::get('user_mobile');
@@ -1128,9 +1100,7 @@ class HomeController extends Controller
 
           if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
 
@@ -1197,9 +1167,7 @@ class HomeController extends Controller
 
           if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
          $mbl=$mbl;
@@ -1236,9 +1204,7 @@ class HomeController extends Controller
 
           if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
          }
 
         # Category START
@@ -1339,9 +1305,7 @@ class HomeController extends Controller
 
           if (!$token_datas) {
 
-             $tokenValues = $this->getToken();
-             $token_data = json_decode($tokenValues);
-             $token_datas=$token_data->token;
+             $token_datas = $this->getToken();
           }
 
 
@@ -1355,13 +1319,17 @@ class HomeController extends Controller
     public function otp_send(Request $request)
     {
 
-       // $token_datas=Session::get('token_datas');
-//dd($token_datas);
+        // $token_datas=Session::get('token_datas');
+        //dd($token_datas);
 
-             $tokenValues = $this->getToken();
+        $token_datas = $this->getToken();
 
-         $token_data = json_decode($tokenValues);
-         $token_datas=$token_data->token;
+        $number=substr($request->user_mobile, 0, -9);
+        
+        if ($number!=01) {
+            $data['user_mobile']=null;
+            return view('frontend.pages.otp',$data);
+        }
 
 
           $otp_data = json_encode(array(
@@ -1387,14 +1355,7 @@ class HomeController extends Controller
     public function otp_verefy(Request $request)
     {
 
-       // $token_datas=Session::get('token_datas');
-//dd($token_datas);
-
-             $tokenValues = $this->getToken();
-
-         $token_data = json_decode($tokenValues);
-         $token_datas=$token_data->token;
-
+        $token_datas = $this->getToken();
 
           $verefy_data = json_encode(array(
               "accessinfo"  =>  array(
@@ -1405,15 +1366,54 @@ class HomeController extends Controller
               "otp"=>$request->otp
             )));
 
-            
           $verefy_otp= CurlApiSystem::getRequestApi('otpVerify', $verefy_data, $token_datas);
+          
+          if(property_exists($verefy_otp,'success')){
 
+            // START: Auto signUp
+          
+              $token_datas = $this->getToken();
 
-        $data['mobile']=base64_encode($request->user_mobile);
+                $data_p_registration = json_encode(array(
+                  "userinfo"  =>  array(   
+                  "participate_name" => null, 
+                  "participate_mobile" => $request->user_mobile, 
+                  "participate_email" => null, 
+                  "participate_age" => null, 
+                  "participate_join_date" => null, 
+                  "participate_district" =>null, 
+                  "participate_post_code" =>null, 
+                  "participate_address" =>null, 
+                  "participate_nid" =>null, 
+                  "participate_gender" =>null, 
+                  "participate_religion" =>null, 
+                  "participate_occupation" =>null, 
+                  "participate_zone" =>null, 
+                  "password" => null,
+                  "publisher_id" =>Session::get('publisher_id'),
+                )));
 
-        $data['page_title'] = $this->page_title;
+                $signup= CurlApiSystem::getRequestApi('participateRegistration', $data_p_registration, $token_datas);
+                
+                if(property_exists($signup,'success')){
 
-        return view('frontend.pages.surveyer_signUp' , $data);
+                  $data['mobile']=base64_encode($request->user_mobile);
+                  $data['page_title'] = $this->page_title;
+
+                  return view('frontend.pages.surveyer_signUp' , $data);
+                }
+
+            // END:Auto signUp
+
+              return view('frontend.pages.todo' , $data);
+          }else{
+
+                $data['user_mobile'] = $request->user_mobile;
+                $data['page_title'] = $this->page_title;
+
+                return view('frontend.pages.otp' , $data);
+          }
+          
     }
 
 

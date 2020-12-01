@@ -38,7 +38,7 @@ class FirebaseController extends Controller
 
           Session::put('token_datas',$token_datas);
 
-      return $response;
+      return $token_datas;
     }
 
 
@@ -92,9 +92,7 @@ class FirebaseController extends Controller
 #Start: Participate signUp
 
             $mobile=str_replace("+88","","$mobile");
-            $tokenValues = $this->getToken();
-            $token_data = json_decode($tokenValues);
-            $token_datas=$token_data->token;
+            $token_datas = $this->getToken();
 
             $data_participate_registration = json_encode(array(
               "userinfo"  =>  array(   

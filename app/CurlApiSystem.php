@@ -8,11 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class CurlApiSystem extends Model
 {
+
     public static function getRequestApi($api, $data, $token){
 
-        if($data != null){
-            $curl = curl_init();
+      try {
+          
+          if($data != null){
 
+              $curl = curl_init();
                 curl_setopt_array($curl, array(
                 CURLOPT_URL => 'https://cms.surveylancer.com/api/v2/'.$api,
                 CURLOPT_RETURNTRANSFER => true,
@@ -33,9 +36,11 @@ class CurlApiSystem extends Model
               curl_close($curl);
                         
             return json_decode($response);
-        }else{
-            $curl = curl_init();
 
+
+          }else{
+              
+              $curl = curl_init();
                 curl_setopt_array($curl, array(
                 CURLOPT_URL => 'https://cms.surveylancer.com/api/v2/'.$api,
                 CURLOPT_RETURNTRANSFER => true,
@@ -55,19 +60,40 @@ class CurlApiSystem extends Model
               curl_close($curl);
             
             return json_decode($response);
-        }
+          }
+
+      }
+
+      //catch exception
+      catch(Exception $e) {
+        
+        return view('frontend.pages.404');
+
+      }
+
         
     }
 
     public static function findByNameFromArray($datas, $name){
 
-        $result = 0;
-        foreach ($datas as $data){
-             if($data->category_name == $name){
-                 $result = $data->id;
-             }
+        try {
+            $result = 0;
+            
+              foreach ($datas as $data){
+                  if($data->category_name == $name){
+                        $result = $data->id;
+                  }
+              }
+            return $result;
+        }      
+
+        //catch exception
+        catch(Exception $e) {
+        
+            return view('frontend.pages.404');
+
         }
-        return $result;
+
     }
 
     public static function QuestionSubmit($q_position,$q_title,$q_option1,$q_option2,$q_option3,$q_option4,$participate_mobile,$disclose_name,$campaign_id,$token,$surveyer_mobile){
