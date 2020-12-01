@@ -93,14 +93,20 @@
           <h3 class="todoTitle">Browsing the Categories</h3>
           <p class="todoPara">Click <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">Survey</a> Menu. You will find the survey categories. Open any category you want to. You will find the list of running surveys. However you can find the categories in Home Page too.</p>
         </div>
+
+
         <div class="todoSingleItem">
           <h3 class="todoTitle">Attend Survey</h3>
           <p class="todoPara">Click on a <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">survey</a> you want to attend. Complete the survey by submitting all the answers. You will get the <a href="{{route('reward')}}" style="color: #CE367F;">point</a> accordingly. Your point will be stored and be added with the earlier points.</p>
         </div>
+
+
         <div class="todoSingleItem">
           <h3 class="todoTitle">Get Gifts</h3>
           <p class="todoPara">Gifts are based on points you earn. You can claim a gift if you have enough points to have it. Please go to <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">Reward</a> menu to claim gifts. You can see how much points you have earned from this menu. If you don’t have enough points, please be patience and attend more surveys to earn more point to get your <span style="color: #CE367F;">expected gift</span>!</p>
         </div>
+
+
         <div style="text-align: center;" class="todoSingleItem">
           <h1 class="SurVsecTitle">Benefits of Online Earnings</h1>
         </div>
@@ -108,6 +114,8 @@
           <h3 class="todoTitle">WORK FROM ANYWHERE</h3>
           <p class="todoPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at the beach, at a restaurant, anywhere.</p>
         </div>
+
+        
         <div class="todoSingleItem">
           <h3 class="todoTitle">FIND OUT MORE ADVANTAGES</h3>
           <h4 class="todoSubtitle">Fun and Easy Work</h4>
