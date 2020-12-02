@@ -1911,8 +1911,8 @@
   }
 
   .bannerTitle {
-    font-size: 36px;
-    line-height: 48px;
+    font-size: 32px;
+    line-height: 44px;
 
     font-weight: 700;
   }
