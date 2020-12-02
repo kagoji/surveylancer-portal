@@ -107,7 +107,7 @@
       </div>
       <div class="col-sm-6 col-12">
           @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-            <a href='/otp/verification' class="regfreeLanBtn regBtnGlob">
+            <a href='/otp/' class="regfreeLanBtn regBtnGlob">
               <div class="shapeLt"></div>
               <div class="shapeRt"></div>
               <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer
