@@ -317,9 +317,6 @@ class HomeController extends Controller
         $camp_id= (explode("_",$camp_id)[1]);
 
 
-        
-
-
          $token_datas = '';
 
           if (Session::get('token_datas') == null) {

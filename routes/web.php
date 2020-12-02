@@ -105,10 +105,18 @@ Route::get('/otp/verifications', array('as' => 'OTP Verification', 'desc'=>'view
 
 Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage_pass'));
 
-#Titu Sir OTP
+#START: Titu Sir OTP
 Route::get('otp', 'HomeController@otp');
 Route::post('otp_send', 'HomeController@otp_send');
 Route::post('otp_verefy', 'HomeController@otp_verefy');
+#END: Titu Sir OTP
+
+#START:Forgot Password
+Route::get('ForgetPasswordOTP', 'otpChannel@ForgetPasswordOTP');
+Route::post('ForgetPasswordOTP_send', 'otpChannel@ForgetPasswordOTP_send');
+Route::post('ForgetPasswordOTP_verefy', 'otpChannel@ForgetPasswordOTP_verefy');
+
+#END:Forgot Password
 
 #testing
 Route::get('test', 'HomeController@test01');

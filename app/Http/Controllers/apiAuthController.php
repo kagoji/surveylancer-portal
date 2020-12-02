@@ -421,7 +421,7 @@ class apiAuthController extends Controller
 
             if(property_exists($response_passwordChange,'success')){
               $successmessage = isset($response_passwordChange->success->successMessage)? $response_passwordChange->success->successMessage : '';
-              return redirect('forgotpassword')->with('success', $successmessage);
+              return redirect('surveyer_login')->with('success', $successmessage);
 
             }elseif(property_exists($result_giftClaim,'errors')){
                 $errormessage = isset($response_passwordChange->errors->errorMessage)? $response_passwordChange->errors->errorMessage : '';
