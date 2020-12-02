@@ -90,8 +90,9 @@
           </div>
           @endif
 
-@if($user_mobile==null)
-          <form class="form-horizontal" role="form" method="POST" action="{{ url('otp_send') }}">
+      @if($user_mobile==null)
+
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('otp_send') }}" autocomplete="off">
             {{ csrf_field() }}
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">

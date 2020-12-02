@@ -462,6 +462,7 @@ class apiAuthController extends Controller
                   "surveyer_religion" => $request->surveyer_religion, 
                   "surveyer_occupation" => $request->surveyer_occupation, 
                   "surveyer_zone" => $request->surveyer_zone, 
+                  "participate_school" => $request->surveyer_school, 
                )));
 
             $result_response_surv_profile= CurlApiSystem::getRequestApi('surveyerUpdate', $profile_update_surveyer, $token_datas);
@@ -484,6 +485,8 @@ class apiAuthController extends Controller
                   "participate_religion" => $request->surveyer_religion, 
                   "participate_occupation" => $request->surveyer_occupation, 
                   "participate_zone" => $request->surveyer_zone, 
+                  "participate_school" => $request->surveyer_school, 
+                  
                )));
 
               $result_participate_signup= CurlApiSystem::getRequestApi('participateProfileUpdate', $profile_update_participate, $token_datas);

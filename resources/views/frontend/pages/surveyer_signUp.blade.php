@@ -127,7 +127,7 @@
                                      aria-labelledby="Freelancer-tab">
 
                                     <form class="form-horizontal signUpForm" role="form" method="POST"
-                                          action="{{ url('apisignup') }}">
+                                          action="{{ url('apisignup') }}" autocomplete="off">
                                         <!-- Select Items -->
                                         {{ csrf_field() }}
 
@@ -240,7 +240,7 @@
 
                                 <div class="tab-pane fade" id="Surveyer" role="tabpanel" aria-labelledby="Surveyer-tab">
                                     <form class="form-horizontal signUpForm" role="form" method="POST"
-                                          action="{{ url('apisignup') }}">
+                                          action="{{ url('apisignup') }}" autocomplete="off">
                                         <!-- Select Items -->
                                         {{ csrf_field() }}
 

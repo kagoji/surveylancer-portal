@@ -90,8 +90,8 @@
           </div>
           @endif
 
-@if($user_mobile==null)
-          <form class="form-horizontal" role="form" method="POST" action="{{ url('ForgetPasswordOTP_send') }}">
+      @if($user_mobile==null)
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('ForgetPasswordOTP_send') }}" autocomplete="off">
             {{ csrf_field() }}
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
@@ -111,10 +111,11 @@
               </div>
             </div>
           </form>
-@endif
+      @endif
 
-@if($user_mobile)
-          <form class="form-horizontal" role="form" method="POST" action="{{ url('ForgetPasswordOTP_verefy') }}">
+      @if($user_mobile)
+
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('ForgetPasswordOTP_verefy') }}" autocomplete="off">
             {{ csrf_field() }}
             
 
@@ -140,7 +141,9 @@
               </div>
             </div>
           </form>
-@endif
+
+      @endif
+      
         </div>
       </div>
     </div>

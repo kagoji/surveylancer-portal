@@ -19,6 +19,7 @@ $profile_nid=$profileData->surveyer_nid;
 $profile_post_code=$profileData->surveyer_post_code;
 $profile_address=$profileData->surveyer_address;
 $profile_zone=$profileData->surveyer_zone;
+$profile_school=$profileData->participate_school;
 
 }
 elseif(Session::get('user_role')=='participate'){
@@ -35,6 +36,8 @@ $profile_nid=$profileData->participate_nid;
 $profile_post_code=$profileData->participate_post_code;
 $profile_address=$profileData->participate_address;
 $profile_zone=$profileData->participate_zone;
+$profile_school=$profileData->participate_school;
+
 }
 else{
     $profile_image  ='';
@@ -50,6 +53,8 @@ else{
     $profile_post_code='';
     $profile_address='';
     $profile_zone   ='';
+
+    $profile_school='';
 }
 
 
@@ -324,28 +329,7 @@ else{
                                                                 </div>
                                                             </div>
 
-                                                            <!-- <div class="col-md-12 col-sm-12 col-12">
-                                                                <div class="formInfo d-flex align-items-center">
-                                                                    <div class="inputLabel">
-                                                                        Blood Group
-                                                                    </div>
-                                                                    <div class="userInputField">
-                                                                        <select name="surveyer_blood" id="cars" class="userInput form-control border-info placeicon" >
-
-                                                                          <option value="">Select Your Blood Group</option>
-                                                                          <option {{ ($profile_gender == 'AB+')?'selected' :''}} value="AB+">AB+</option>
-                                                                          <option {{ ($profile_gender == 'AB-')?'selected' :''}} value="AB-">AB-</option>
-                                                                          <option {{ ($profile_gender == 'O+')?'selected' :''}} value="O+">O+</option>
-                                                                          <option {{ ($profile_gender == 'O-')?'selected' :''}} value="Male">O-</option>
-                                                                          <option {{ ($profile_gender == 'A+')?'selected' :''}} value="A+">A+</option>
-                                                                          <option {{ ($profile_gender == 'B+')?'selected' :''}} value="B+">B+</option>
-                                                                          <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
-                                                                          <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
-                                                                        </select>
-                                                                    </div>
-                                                                </div>
-                                                            </div> -->
-
+                                                            
                                                             <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
@@ -527,7 +511,6 @@ else{
                                                                         Address
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}"> -->
 
                                                                         <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"> {{$profile_address }}</textarea>
 
@@ -554,7 +537,7 @@ else{
                                                                         School
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="">
+                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="{{ $profile_school }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
