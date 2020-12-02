@@ -252,13 +252,15 @@ $user_role=Session::get('user_role');
                     </div>
                   </a>
                   @if($data->is_disclose==1)
-                  @php
-                  $camp_id_ano=$data->campaign_id;
-                  @endphp
+                      @php
+                          $camp_id_ano=$data->campaign_id;
+                      @endphp
+
 
                   <input type="checkbox" id="vehicle1" class="mobile_verify">
                   <!-- <label for="vehicle1">Survey As Anonymous</label> -->
                   <label>Survey As Anonymous</label>
+
                   @endif
             </div>
 
@@ -312,7 +314,7 @@ $user_role=Session::get('user_role');
 
               @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
-              <a class="mostTrendingSingleItemInner" href='{{url("visitor/$campaign_id")}}'>
+              <a class="mostTrendingSingleItemInner" href='{{url("Surveylancer_wants_to_know_your_opinion/$campaign_id")}}'>
                 @endif
 
                 <div class="sliderItem">
@@ -354,7 +356,7 @@ $user_role=Session::get('user_role');
 <script>
   $(document).ready(function() {
     $('.mobile_verify').on('click', function() {
-      window.location.href = '<?php echo e(url("visitor/$campaign_id_maz")); ?>'; //  j route e pathaba
+      window.location.href = '<?php echo e(url("Surveylancer_wants_to_know_your_opinion/$campaign_id_maz")); ?>'; //  j route e pathaba
     });
   });
 </script>
