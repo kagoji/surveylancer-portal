@@ -44,7 +44,7 @@
                         <div class="row">
                             <div class="col-12">
 
-                                <h1 style="color: #3a97e6;" class="bannerTitle ">Chattogram VS Rajshahi<span style="font-size: 22px;line-height: 20px;display:block;">Prediction Quiz</span></h1>
+                                <h1 style="color: #3a97e6;" class="bannerTitle">Chattogram VS Rajshahi<span style="font-size: 22px;line-height: 20px;display:block;">Prediction Quiz</span></h1>
                                 <small style="color: #3a97e6;font-size: 20px;" class="display-6">WIN UP TO <br>10 GB MOBILE DATA!<br><br></small>
                                 <!-- <h6 style="color: #3a97e6;" class="">What's your opinion?</h6>
                                 <br> -->

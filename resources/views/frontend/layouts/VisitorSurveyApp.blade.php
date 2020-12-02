@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="">
     <meta name="author" content="">
-    <title>{{ $campaign_detail->campaign_title }} | SurveyLancer</title>
+    <title>Rajshahi VS Chattogram (Prediction Quiz) | SurveyLancer</title>
 
 
     <meta name='fb:page_id' content='SurveyLancer'>
-    <meta name='og:title' content='{{ $campaign_detail->campaign_title }}'>
+    <meta name='og:title' content='Rajshahi VS Chattogram (Prediction Quiz)'>
     <meta name='og:type' content='Survey'>
     <meta name='og:url' content='https://surveylancer.com/'>
-    <meta property="og:image" content="https://cms.surveylancer.com/{{ $campaign_detail->campaign_image }}"/>
+    <meta property="og:image" content="https://cms.surveylancer.com/images/survey/campaign/small/quiz-1606903229-6332977.png"/>
     <meta name='og:site_name' content='surveylancer'>
     <meta name='og:description' content='Surveylancer'>
 

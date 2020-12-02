@@ -1911,10 +1911,10 @@
   }
 
   .bannerTitle {
-    font-size: 48px;
-    line-height: 56px;
+    font-size: 36px;
+    line-height: 48px;
 
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .navbar-dark .navbar-brand {
