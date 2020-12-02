@@ -311,6 +311,13 @@ class HomeController extends Controller
         $camp_id= (explode("_",$camp_id)[1]);
 
 
+        if (Session::get('user_mobile')) {
+           
+            return redirect()->away('/Surveylancer_wants_to_know_your_opinion/bWF6XzE1/');
+
+        }
+
+
          $token_datas = '';
 
           if (Session::get('token_datas') == null) {
