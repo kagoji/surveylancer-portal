@@ -206,7 +206,7 @@ class HomeController extends Controller
 
         if (Session::get('user_mobile')) {
            
-            return redirect()->away('/question/bWF6XzE1/0');
+            return redirect()->away('/question/'.$id.'/0');
 
         }
 
@@ -303,6 +303,12 @@ class HomeController extends Controller
         $mobile=Session::get('user_mobile');
         $user_role=Session::get('user_role');
 
+        if (!Session::get('user_mobile')) {
+           
+            return redirect()->away('/Surveylancer_wants_to_know_your_opinion/'.$camp_id.'/');
+
+        }
+
         if ($is_disclose!=1 && $is_disclose!=0) {
           $is_disclose=0;
         }
@@ -311,11 +317,7 @@ class HomeController extends Controller
         $camp_id= (explode("_",$camp_id)[1]);
 
 
-        if (Session::get('user_mobile')) {
-           
-            return redirect()->away('/Surveylancer_wants_to_know_your_opinion/bWF6XzE1/');
-
-        }
+        
 
 
          $token_datas = '';
