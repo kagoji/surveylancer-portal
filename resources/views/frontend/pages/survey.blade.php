@@ -2,11 +2,12 @@
 @section('title', 'Survey')
 @section('content')
 <!-- Page Content -->
-@php
-$camp_id_ano=0;
 
-$mbl=Session::get('user_mobile');
-$user_role=Session::get('user_role');
+@php
+  $camp_id_ano=0;
+
+  $mbl=Session::get('user_mobile');
+  $user_role=Session::get('user_role');
 @endphp
 
 
@@ -51,8 +52,8 @@ $user_role=Session::get('user_role');
             <div class="container text-left surveyCatagory secMarginBottom">
               <div class="row">
 
-                @if($result_toDo!=null)
-                @foreach($result_toDo as $data)
+                @if($task_assign->all_content!=null)
+                @foreach($task_assign->all_content as $data)
 
                 <div class="col-sm-4">
 
@@ -76,11 +77,11 @@ $user_role=Session::get('user_role');
                           <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
                           <p style="color: #666666;"> Date: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }} <br>Duration: {{ $data->campaign_num_of_days}}<br>Task's Pending:
 
-                            @if($result_campaign_participate)
+                            @if($task_assign->campaign_participate)
 
-                              @foreach($result_campaign_participate as $datad)
-                                @if($data->id==$datad->id)
-                                    {{ $datad->total_participate}}
+                              @foreach($task_assign->campaign_participate as $pending_data)
+                                @if($data->id==$pending_data->id)
+                                    {{ $pending_data->total_participate}}
                                 @endif
                               @endforeach
 
@@ -169,19 +170,19 @@ $user_role=Session::get('user_role');
 
             @if($categoryName)
                 @foreach($categories as $data)
-                <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
-                  <div class="{{($categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
-                    <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
-                  </div>
-                </a>
+                  <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
+                    <div class="{{($categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
+                      <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
+                    </div>
+                  </a>
                 @endforeach
             @else
                 @foreach($categories as $data)
-                <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
-                  <div class="SurveyCategoryItemSliderItem">
-                    <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
-                  </div>
-                </a>
+                  <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
+                    <div class="SurveyCategoryItemSliderItem">
+                      <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
+                    </div>
+                  </a>
                 @endforeach
             @endif
 

@@ -9,6 +9,9 @@ use Session;
 
 class HomeController extends Controller
 {
+
+  private $page_title = 'Page Tile';
+    
     /**
      * Create a new controller instance.
      *
@@ -136,20 +139,12 @@ class HomeController extends Controller
 
 /////////////QUESTION PAGE SHOW//////////////////////
 
-
             $data_campaign_id = json_encode(array(
                   "campaigninfo"  =>  array(
                   "campaign_id" => $request->campaign_id,
                )));
 
-          $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
-
-          $data['questionData']=isset($questionDatas->all_question)? $questionDatas->all_question : '';
-
-          $data['campaign_detail']=isset($questionDatas->select_campaign)? $questionDatas->select_campaign : '';
-
-
-
+          $data['participateQuestionInfo']= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
 
           $data['headerActive']='surveyActive';
           $data['participate_mbl']=$request->participate_mobile;
@@ -159,34 +154,24 @@ class HomeController extends Controller
           return view('frontend.pages.surveyquestion', $data);
 
           break;
-
-
-
-
           case 'without_participate':
 
           #dd('without');
 
-                $data_campaign_id = json_encode(array(
-                      "campaigninfo"  =>  array(
-                      "campaign_id" => $request->campaign_id,
-                   )));
+            $data_campaign_id = json_encode(array(
+                "campaigninfo"  =>  array(
+                  "campaign_id" => $request->campaign_id,
+            )));
 
-                  $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+            $data['participateQuestionInfo']= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
 
-                $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
-
-                $countArray = count($questionData);
-
-                $questionDataJson = json_encode($questionData);
-                $response_addParticipate=123;
-                $counter = 0;
-                $participate_mbl=121;
-                return view('frontend.pages.surveyquestion',compact('response_addParticipate','questionData','countArray','counter','questionDataJson','participate_mbl'));
-
-
-              break;
-          }
+            $data['response_addParticipate']=123;
+            $data['counter'] = 0;
+            $data['participate_mbl']=121;
+          return view('frontend.pages.surveyquestion',$data);
+        
+        break;
+        }
 
       }
 
@@ -213,45 +198,87 @@ class HomeController extends Controller
         $mobile=Session::get('user_mobile');
         $user_role=Session::get('user_role');
 
-    try{
-
+        //For base decode section
         $camp_id=base64_decode($id);
-        $camp_id= (explode("_",$camp_id)[1]);  
+        if(!strpos($camp_id, "_")){
+          return redirect('/404');
+        }else{
+         $camp_id = explode("_",$camp_id)[1];
+       }  
 
           $data_campaign_id = json_encode(array(
                 "campaigninfo"  =>  array(
                 "campaign_id" => $camp_id,
             )));
 
-          $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
-
-          $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
-          $data['questionData']=isset($questionDatas->all_question)? $questionDatas->all_question : '';
-          $data['campaign_detail']=isset($questionDatas->select_campaign)? $questionDatas->select_campaign : '';
-
-
+          $data['questionInfo']= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
           $data['counter'] = 0;
 
-          $data['headerActive']='surveyActive';
-
           $data['campaign_id']=$id;
-
+          $data['headerActive']='surveyActive';
           $data['page_title'] = $this->page_title;
-
-          $message = "NotCompleted";
-
-          $data['message']=$message;
+          $data['message']= "NotCompleted";
           $data['camp_id']=$camp_id;
 
         return view('frontend.pages.visitorSurvey',$data);
 
-      }catch(Exception $e){
-
-            return view('frontend.pages.404');
-        }
-
     }
 
+
+    public function participate_question_show($camp_id,$is_disclose)
+    {
+
+        $mobile=Session::get('user_mobile');
+        $user_role=Session::get('user_role');
+
+        #Start: Token Section
+          $token_datas = '';
+
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
+        #End: Token Section
+
+        if (!Session::get('user_mobile')) {
+            return redirect()->away('/Surveylancer_wants_to_know_your_opinion/'.$camp_id.'/');
+        }
+
+
+        if ($is_disclose!=1 && $is_disclose!=0) {
+          $is_disclose=0;
+        }
+
+          //For base decode section
+          $camp_id=base64_decode($camp_id);
+          if(!strpos($camp_id, "_")){
+            return redirect('/404');
+          }else{
+           $camp_id = explode("_",$camp_id)[1];
+          }  
+
+
+          $data_campaign_id = json_encode(array(
+              "campaigninfo"  =>  array(
+              "campaign_id" => $camp_id,
+          )));
+
+          $data['participateQuestionInfo']= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+
+          $data['counter'] = 0;
+          $data['headerActive']='surveyActive';
+          $data['participate_mbl']=$mobile;
+          $data['campaign_id']=$camp_id;
+          $data['is_disclose']=$is_disclose;
+
+          $data['page_title'] = $this->page_title;
+
+        return view('frontend.pages.surveyquestion',$data);
+
+      }
 
 
     public function resubmit_question_show($camp_id,$question_position,$mbl)
@@ -296,69 +323,6 @@ class HomeController extends Controller
         return view('frontend.pages.resubmit',$data);
 
       }
-
-
-    public function participate_question_show($camp_id,$is_disclose){
-
-        $mobile=Session::get('user_mobile');
-        $user_role=Session::get('user_role');
-
-        if (!Session::get('user_mobile')) {
-           
-            return redirect()->away('/Surveylancer_wants_to_know_your_opinion/'.$camp_id.'/');
-
-        }
-
-        if ($is_disclose!=1 && $is_disclose!=0) {
-          $is_disclose=0;
-        }
-
-        $camp_id=base64_decode($camp_id);
-        $camp_id= (explode("_",$camp_id)[1]);
-
-
-         $token_datas = '';
-
-          if (Session::get('token_datas') == null) {
-              $token_datas = $this->getToken();
-          } else {
-              $token_datas = Session::get('token_datas');
-          }
-
-          if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
-
-
-          $data_campaign_id = json_encode(array(
-                "campaigninfo"  =>  array(
-                "campaign_id" => $camp_id,
-             )));
-
-          $questionDatas= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
-          $questionData=isset($questionDatas->all_question)? $questionDatas->all_question : '';
-          $data['questionData']=isset($questionDatas->all_question)? $questionDatas->all_question : '';
-
-
-
-          $data['countArray'] = count($questionData);
-
-          $data['questionDataJson'] = json_encode($questionData);
-          $data['counter'] = 0;
-
-          $data['headerActive']='surveyActive';
-
-          $data['participate_mbl']=$mobile;
-          $data['campaign_id']=$camp_id;
-          $data['is_disclose']=$is_disclose;
-
-          $data['page_title'] = $this->page_title;
-          $data['campaign_detail']=isset($questionDatas->select_campaign)? $questionDatas->select_campaign : '';
-
-        return view('frontend.pages.surveyquestion',$data);
-
-      }
-
-
 
     public function anonymous_question_show($camp_id_ano,$is_disclose,$mobile)
     {
@@ -748,6 +712,10 @@ class HomeController extends Controller
     public function survey_index_login(Request $request)
     {
 
+          $categoryName = $request->category_name;
+          $data['categoryName'] = $categoryName;
+
+      #START: Token Collece
           $token_datas = '';
 
           if (Session::get('token_datas') == null) {
@@ -758,26 +726,19 @@ class HomeController extends Controller
 
           if ($token_datas == null || $token_datas == 'false'){
           return redirect('/404'); }
+      #END: Token Collece
 
-
-      try{
-
-          $categoryName = $request->category_name;
-          $data['categoryName'] = $categoryName;
-
-          #START: Category Count
+      #START: Category Count
 
              $datas = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
-             //dd($datas);
 
              $categories = isset($datas->categoryinfo)? $datas->categoryinfo : '';
              $data['categories']= $categories;
 
-          #END: Category Count
+      #END: Category Count
 
 
-          #START:  Campain Info Based On category ID
-
+      #START:  Campain Info Based On category ID
             if(!$categoryName){
 
               $data_Telec = json_encode(array(
@@ -797,80 +758,62 @@ class HomeController extends Controller
                 $data_Telecom_= CurlApiSystem::getRequestApi('getCategoryCampaignInfo', $data_Telec, $token_datas);
                 $data['categoryContents']=isset($data_Telecom_->campaign_info)? $data_Telecom_->campaign_info : '';
             }
+      #END:  Campain Info Based On category ID
 
-          #END:  Campain Info Based On category ID
+         
+      #START: Surveyere Assign Campain--->TO-DO Category
+            $surveyer_mobile=Session::get('user_mobile');
+            $user_role=Session::get('user_role');
 
+            if ($user_role=='surveyer') {
 
-
-          #START: TO-DO Category
-              $surveyer_mobile=Session::get('user_mobile');
-              $user_role=Session::get('user_role');
-
-              if ($user_role=='surveyer') {
-
-                $data_toDo = json_encode(array(
-                  "userinfo"  =>  array(
-                  "surveyer_mobile" => $surveyer_mobile,
-                )));
-
-                $data_toDo_ = CurlApiSystem::getRequestApi('getSurveyerCampaignInfo',$data_toDo, $token_datas);
-                // $result_toDo=$data_toDo_->all_content;
-                $result_toDo=isset($data_toDo_->all_content)? $data_toDo_->all_content : '';
-                $data['result_toDo']=$result_toDo;
-
-                // $data['result_campaign_participate']=$data_toDo_->campaign_participate;
-
-                $data['result_campaign_participate']=isset($data_toDo_->campaign_participate)? $data_toDo_->campaign_participate : '';
-              }
-
-          #END: TO-DO Category
-
-
-          #START: Campain List
-
-              $data_getCamp = json_encode(array(
+              $data_toDo = json_encode(array(
                 "userinfo"  =>  array(
-                "participate_mobile" => $surveyer_mobile,
+                "surveyer_mobile" => $surveyer_mobile,
               )));
 
-              $data_getCamp_ = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCamp, $token_datas);
-
-              $result_ParticipateInfo=isset($data_getCamp_->campaign_participate_info) ? $data_getCamp_->campaign_participate_info :'';
-
-              $data['result_ParticipateInfo'] = $result_ParticipateInfo;
-
-
-            if ($result_ParticipateInfo !='') {
-
-                
-                    $is_visited=[];
-                     if(!empty($result_ParticipateInfo)){
-
-                        foreach ($result_ParticipateInfo as $key) {
-                            array_push( $is_visited, $key->campaign_id);
-                        }
-
-                        $data['is_visited'] = $is_visited;
-                    }
-                
-
-            }else{
-                $data['is_visited'] = array("0");
+              $data['task_assign'] = CurlApiSystem::getRequestApi('getSurveyerCampaignInfo',$data_toDo, $token_datas);
             }
+      #END: Surveyere Assign Campain--->TO-DO Category
 
-          #END: Campain List
+
+      #START: Campain List
+            $data_getCamp = json_encode(array(
+              "userinfo"  =>  array(
+              "participate_mobile" => $surveyer_mobile,
+            )));
+
+            $data_getCamp_ = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCamp, $token_datas);
+
+            $result_ParticipateInfo=isset($data_getCamp_->campaign_participate_info) ? $data_getCamp_->campaign_participate_info :'';
+
+            $data['result_ParticipateInfo'] = $result_ParticipateInfo;
+
+          if ($result_ParticipateInfo !='') {
+
+                  $is_visited=[];
+                   if(!empty($result_ParticipateInfo)){
+
+                      foreach ($result_ParticipateInfo as $key) {
+                          array_push( $is_visited, $key->campaign_id);
+                      }
+
+                      $data['is_visited'] = $is_visited;
+                  }                
+
+          }else{
+              $data['is_visited'] = array("0");
+          }
+      #END: Campain List
 
         $data['headerActive']='surveyActive';
         $data['page_title'] = $this->page_title;
         $data['length']=count($data);
 
+//dd($data);
 
         return view('frontend.pages.survey', $data);
 
-        }catch(Exception $e){
-
-            return view('frontend.pages.404');
-        }
     }
 
 

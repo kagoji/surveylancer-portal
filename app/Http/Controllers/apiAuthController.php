@@ -379,8 +379,8 @@ class apiAuthController extends Controller
                         if ($url=="https://surveylancer.com/surveyer_login") {
                             return redirect('profile')->with('success', $successmessage);
                         }else{
-                            return \Redirect::to($url)->with('success', $successmessage);
-
+                            #//return \Redirect::to($url)->with('success', $successmessage);
+                            return redirect('profile')->with('success', $successmessage);
                         }
                     }
 
@@ -499,7 +499,7 @@ class apiAuthController extends Controller
 
     public function participateQuestionAnswerStore(Request $request)
     {
-               
+        
          $token_datas = '';
 
           if (Session::get('token_datas') == null) {
