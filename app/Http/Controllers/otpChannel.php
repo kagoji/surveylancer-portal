@@ -144,7 +144,6 @@ class otpChannel extends Controller
 
 				return redirect()->away('/forgotpassword/'.$mobile);
 
-
               //return redirect('/forgotpassword/$mobile');
 
           }else{

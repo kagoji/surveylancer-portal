@@ -153,14 +153,12 @@ else{
                                     <img id="image_preview_postal_img_large" src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
                                     @endif
                                 @endif
-                                <label for="uploadImg" class="uploadImg">
+                                <label for="postal_img_large" class="uploadImg">
                                     <i id="file" class="fa fa-camera"></i>
-                                    <!-- <input type="file" id="uploadImg" name="surveyer_image"> -->
-
-
 
                            <div id="hide"></div>
                                     <input id="postal_img_large" type="file" name="user_image" required=""></input>
+
                                     <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
                                     <script type="text/javascript">
                                         var wrapper = $('<div/>').css({

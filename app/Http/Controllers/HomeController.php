@@ -1393,7 +1393,12 @@ class HomeController extends Controller
                   $data['mobile']=base64_encode($request->user_mobile);
                   $data['page_title'] = $this->page_title;
 
-                  return view('frontend.pages.surveyer_signUp' , $data);
+                  //return view('frontend.pages.surveyer_signUp' , $data);
+
+                  $mobile=base64_encode($request->user_mobile);
+
+                  return redirect()->away('/surveyer_signUp/'.$mobile);
+
                 }
 
             // END:Auto signUp
