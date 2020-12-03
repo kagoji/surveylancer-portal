@@ -221,7 +221,6 @@ class HomeController extends Controller
           $data['camp_id']=$camp_id;
 
         return view('frontend.pages.visitorSurvey',$data);
-
     }
 
 

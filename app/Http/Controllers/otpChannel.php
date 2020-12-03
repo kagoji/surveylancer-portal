@@ -139,10 +139,10 @@ class otpChannel extends Controller
           
           if(property_exists($verefy_otp,'success')){
 
-				$mobile=base64_encode($request->user_mobile);
-				$data['mobile']=$mobile;
+      				$mobile=base64_encode($request->user_mobile);
+      				$data['mobile']=$mobile;
 
-				return redirect()->away('/forgotpassword/'.$mobile);
+      				return redirect()->away('/forgotpassword/'.$mobile);
 
               //return redirect('/forgotpassword/$mobile');
 

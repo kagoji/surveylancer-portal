@@ -205,11 +205,11 @@ class apiAuthController extends Controller
                         //dd($url);
                         $successmessage = isset($loginVal->success->successMessage)? $loginVal->success->successMessage : '';
                         
-                        if ($url=="https://surveylancer.com/surveyer_login") {
+                       // if ($url=="https://surveylancer.com/surveyer_login") {
                           return redirect('profile')->with('success', $successmessage);
-                        }else{
-                          return \Redirect::to($url)->with('success', $successmessage);
-                        }
+                       // }else{
+                        //  return \Redirect::to($url)->with('success', $successmessage);
+                      //  }
                     
                     }
                 }
@@ -423,9 +423,13 @@ class apiAuthController extends Controller
               $successmessage = isset($response_passwordChange->success->successMessage)? $response_passwordChange->success->successMessage : '';
               return redirect('surveyer_login')->with('success', $successmessage);
 
-            }elseif(property_exists($result_giftClaim,'errors')){
+            }else{
+
+              $mobile=base64_encode($request->user_mobile);
+              $data['mobile']=$mobile;
+
                 $errormessage = isset($response_passwordChange->errors->errorMessage)? $response_passwordChange->errors->errorMessage : '';
-                return redirect('forgotpassword')->with('errormessage', $errormessage);
+                return redirect()->away('/forgotpassword/'.$mobile)->with('errormessage', $errormessage);
             }
 
       }
