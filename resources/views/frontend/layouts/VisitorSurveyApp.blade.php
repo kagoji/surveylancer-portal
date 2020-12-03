@@ -5,19 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="">
     <meta name="author" content="">
-    @if($questionInfo)
 
-        <title>{{ $questionInfo->select_campaign->campaign_title }}</title>
+        <title>@yield('title')</title>
 
         <meta name='fb:page_id' content='SurveyLancer'>
-        <meta name='og:title' content='{{ $questionInfo->select_campaign->campaign_title }}'>
+        <meta name='og:title' content='@yield('title')'>
         <meta name='og:type' content='Survey'>
         <meta name='og:url' content='https://surveylancer.com/'>
-        <meta property="og:image" content="https://cms.surveylancer.com/{{ $questionInfo->select_campaign->campaign_image }}"/>
+        <meta property="og:image" content="https://surveylancer.com/frontend/image/SurveyLancerLogo.png"/>
         <meta name='og:site_name' content='surveylancer'>
         <meta name='og:description' content='Surveylancer'>
         
-    @endif
 
     @include('frontend.partials.css')
 

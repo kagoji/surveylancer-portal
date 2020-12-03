@@ -23,91 +23,78 @@
 </style>
 
 
-@if(Session::get('user_role')=='surveyer')
-<div class="container text-center ourFeatures secMarginBottom">
-  <div class="historyTabContent">
-    <div class="userTabInfo">
+  @if(Session::get('user_role')=='surveyer')
+    <div class="container text-center ourFeatures secMarginBottom">
+      <div class="historyTabContent">
+        <div class="userTabInfo">
+          <br><br><br>
+          <div class="infoTab">
+            <h4 style="color: #CE367F;">Task Assign Info</h4>
+          </div>
+          <div class="historyInfoContent">
+            <div class="tab-content" id="pills-tabContent">
+              <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+                <!-- <div class="row"> -->
 
-      <br><br><br>
-      <div class="infoTab">
-        <h4 style="color: #CE367F;">Task Assign Info</h4>
-        <!-- <ul class="nav nav-pills" id="pills-tab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pillshome" role="tab" aria-controls="pills-home" aria-selected="true">
-                            <div class="item">
-                                <div class="icon">
-                                    <p class="">Task Assign Info</p>
+                <div class="container text-left surveyCatagory secMarginBottom">
+                  <div class="row">
+
+                    @if(count($task_assign->all_content)>0)
+
+                      @foreach($task_assign->all_content as $data)
+
+                        <div class="col-sm-4">
+
+                          @if(Session::get('hasLogin')== 'Yes')
+                          <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->id}}">
+
+
+                            @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
+
+                            @php
+                            $campaign_category=$data->campaign_category;
+
+                            @endphp
+                            <a style="text-decoration: none;" href='{{url("visitor/$campaign_category")}}'>
+                              @endif
+                              <div class="sliderItem">
+                                <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
+
+                                <div class="sliderText">
+                                  <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->surveyer_prize_amount }} </span> </h5>
+                                  <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
+                                  <p style="color: #666666;"> Date: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }} <br>Duration: {{ $data->campaign_num_of_days}}<br>Task's Pending:
+
+                                    @if(count($task_assign->campaign_participate)>0)
+
+                                      @foreach($task_assign->campaign_participate as $pending_data)
+                                        @if($data->id==$pending_data->id)
+                                            {{ $pending_data->total_participate}}
+                                        @endif
+                                      @endforeach
+
+                                    @endif
+
+                                    /&nbsp;{{ $data->assign_target}}</p>
                                 </div>
-                            </div>
-                        </a>
-                    </li>
-                    
-                </ul> -->
-      </div>
-      <div class="historyInfoContent">
-        <div class="tab-content" id="pills-tabContent">
-          <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
-            <!-- <div class="row"> -->
-
-            <div class="container text-left surveyCatagory secMarginBottom">
-              <div class="row">
-
-                @if($task_assign->all_content!=null)
-                @foreach($task_assign->all_content as $data)
-
-                <div class="col-sm-4">
-
-                  @if(Session::get('hasLogin')== 'Yes')
-                  <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->id}}">
-
-
-                    @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
-
-                    @php
-                    $campaign_category=$data->campaign_category;
-
-                    @endphp
-                    <a style="text-decoration: none;" href='{{url("visitor/$campaign_category")}}'>
-                      @endif
-                      <div class="sliderItem">
-                        <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
-
-                        <div class="sliderText">
-                          <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->surveyer_prize_amount }} </span> </h5>
-                          <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
-                          <p style="color: #666666;"> Date: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }} <br>Duration: {{ $data->campaign_num_of_days}}<br>Task's Pending:
-
-                            @if($task_assign->campaign_participate)
-
-                              @foreach($task_assign->campaign_participate as $pending_data)
-                                @if($data->id==$pending_data->id)
-                                    {{ $pending_data->total_participate}}
-                                @endif
-                              @endforeach
-
-                            @endif
-
-                            /&nbsp;{{ $data->assign_target}}</p>
+                              </div>
+                            </a>
                         </div>
-                      </div>
-                    </a>
+
+                      @endforeach
+                    @else
+                    <div class="alert alert-danger">No task assigned.</div>
+                    @endif
+
+                  </div>
                 </div>
-
-                @endforeach
-                @else
-                <p>No task assigned.</p>
-                @endif
-
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
-
-@endif
+  @endif
 
 
 <!-- Survey Category  -->
@@ -168,8 +155,8 @@
         <div class="col-12">
           <div class="SurveyCategoryItemSlider">
 
-            @if($categoryName)
-                @foreach($categories as $data)
+            @if($category_content->categoryinfo)
+                @foreach($category_content->categoryinfo as $data)
                   <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
                     <div class="{{($categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
                       <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
@@ -177,7 +164,7 @@
                   </a>
                 @endforeach
             @else
-                @foreach($categories as $data)
+                @foreach($category_content->categoryinfo as $data)
                   <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
                     <div class="SurveyCategoryItemSliderItem">
                       <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
@@ -198,39 +185,36 @@
           <div class="row catRow">
 
 
-            @if($categoryContents!='')
-            @foreach($categoryContents as $data)
+          @if(count($categoryContents->campaign_info)>0)
+            @foreach($categoryContents->campaign_info as $data)
 
-            @php
+                @php
 
-            $camp_id=$data->campaign_id;
-            $is_disclose=$data->is_disclose;
+                  $camp_id=$data->campaign_id;
+                  $is_disclose=$data->is_disclose;
 
+                  $campaign_id=$data->campaign_id;
+                  $campaign_id=base64_encode('maz_'.$campaign_id);
 
-            $campaign_id=$data->campaign_id;
-            $campaign_id=base64_encode('maz_'.$campaign_id);
+                  $campaign_id_maz=$campaign_id;
 
-            $campaign_id_maz=$campaign_id;
-
-            @endphp
-            <div class="col-md-4 col-sm-6 col-12 catItem">
+                @endphp
+              
+              <div class="col-md-4 col-sm-6 col-12 catItem">
 
               @if(Session::get('hasLogin')== 'Yes')
 
                   @if(in_array($data->campaign_id, $is_visited))
-
                       <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
                   @else
-
                       <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
-
                   @endif
 
-                  @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
+              @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
 
                   <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("Surveylancer_wants_to_know_your_opinion/$campaign_id")}}'>
 
-                    @endif
+              @endif
 
                     <!-- <a class="surCatSingleItem" href='#'> -->
                     <div class="sliderItem">
@@ -257,20 +241,19 @@
                           $camp_id_ano=$data->campaign_id;
                       @endphp
 
-
                   <input type="checkbox" id="vehicle1" class="mobile_verify">
                   <!-- <label for="vehicle1">Survey As Anonymous</label> -->
                   <label>Survey As Anonymous</label>
 
                   @endif
-            </div>
+              </div>
 
             @endforeach
-            @else
-              <div class="col-md-4 col-sm-6 col-12 catItem">
-                  <h3 style="color: #CE367F;">No campain available</h3>
+          @else
+              <div class="col-md-4 col-sm-6 col-12 catItem alert alert-danger">
+                  No campain available.
               </div>
-            @endif
+          @endif
           </div>
         </div>
       </div>

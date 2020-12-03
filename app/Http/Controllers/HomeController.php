@@ -714,6 +714,9 @@ class HomeController extends Controller
 
           $categoryName = $request->category_name;
           $data['categoryName'] = $categoryName;
+          $surveyer_mobile=Session::get('user_mobile');
+          $user_role=Session::get('user_role');
+
 
       #START: Token Collece
           $token_datas = '';
@@ -730,13 +733,11 @@ class HomeController extends Controller
 
       #START: Category Count
 
-             $datas = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
-
-             $categories = isset($datas->categoryinfo)? $datas->categoryinfo : '';
-             $data['categories']= $categories;
+           $category_content= CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
+           $data['category_content']= $category_content;
+          $categories = isset($category_content->categoryinfo)? $category_content->categoryinfo : '';
 
       #END: Category Count
-
 
       #START:  Campain Info Based On category ID
             if(!$categoryName){
@@ -746,24 +747,18 @@ class HomeController extends Controller
                 "category_id" => $categories[0]->id,
               )));
 
-              $data_Telecom_= CurlApiSystem::getRequestApi('getCategoryCampaignInfo', $data_Telec, $token_datas);
-              $data['categoryContents']=isset($data_Telecom_->campaign_info)? $data_Telecom_->campaign_info : '';
-
             }else{
                 $data_Telec = json_encode(array(
                   "categoryinfo"  =>  array(
                   "category_id" => CurlApiSystem::findByNameFromArray($categories, $categoryName),
                 )));
-
-                $data_Telecom_= CurlApiSystem::getRequestApi('getCategoryCampaignInfo', $data_Telec, $token_datas);
-                $data['categoryContents']=isset($data_Telecom_->campaign_info)? $data_Telecom_->campaign_info : '';
             }
-      #END:  Campain Info Based On category ID
 
+            $data['categoryContents']= CurlApiSystem::getRequestApi('getCategoryCampaignInfo', $data_Telec, $token_datas);
+                 
+      #END:  Campain Info Based On category ID
          
       #START: Surveyere Assign Campain--->TO-DO Category
-            $surveyer_mobile=Session::get('user_mobile');
-            $user_role=Session::get('user_role');
 
             if ($user_role=='surveyer') {
 
@@ -774,22 +769,23 @@ class HomeController extends Controller
 
               $data['task_assign'] = CurlApiSystem::getRequestApi('getSurveyerCampaignInfo',$data_toDo, $token_datas);
             }
+
       #END: Surveyere Assign Campain--->TO-DO Category
 
 
       #START: Campain List
-            $data_getCamp = json_encode(array(
+          if ($surveyer_mobile) {
+          
+            $data_getCampa = json_encode(array(
               "userinfo"  =>  array(
               "participate_mobile" => $surveyer_mobile,
             )));
 
-            $data_getCamp_ = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCamp, $token_datas);
+            $data_getCamp = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCampa, $token_datas);
 
-            $result_ParticipateInfo=isset($data_getCamp_->campaign_participate_info) ? $data_getCamp_->campaign_participate_info :'';
+            $result_ParticipateInfo=isset($data_getCamp->campaign_participate_info) ? $data_getCamp->campaign_participate_info :'';
 
-            $data['result_ParticipateInfo'] = $result_ParticipateInfo;
-
-          if ($result_ParticipateInfo !='') {
+          if (count($result_ParticipateInfo)>0) {
 
                   $is_visited=[];
                    if(!empty($result_ParticipateInfo)){
@@ -804,13 +800,12 @@ class HomeController extends Controller
           }else{
               $data['is_visited'] = array("0");
           }
+        }
       #END: Campain List
 
         $data['headerActive']='surveyActive';
         $data['page_title'] = $this->page_title;
         $data['length']=count($data);
-
-//dd($data);
 
         return view('frontend.pages.survey', $data);
 
@@ -960,13 +955,13 @@ class HomeController extends Controller
         $user_role=Session::get('user_role');
 
       try{
-            $data_Telec = json_encode(array(
+            $data_reward = json_encode(array(
               "userinfo"  =>  array(
               "participate_mobile" => $mobile,
             )));
 
 
-          $data_Tele= CurlApiSystem::getRequestApi('getParticipateLevel', $data_Telec, $token_datas);
+          $data_Tele= CurlApiSystem::getRequestApi('getParticipateLevel', $data_reward, $token_datas);
 
           $data['data_Tele']=$data_Tele;
 

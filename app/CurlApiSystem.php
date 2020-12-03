@@ -70,30 +70,23 @@ class CurlApiSystem extends Model
         return view('frontend.pages.404');
 
       }
-
         
     }
 
     public static function findByNameFromArray($datas, $name){
 
-        try {
             $result = 0;
-            
+            if($datas){
               foreach ($datas as $data){
                   if($data->category_name == $name){
                         $result = $data->id;
                   }
               }
+            }else{
+              $result=1;
+            }
             return $result;
-        }      
-
-        //catch exception
-        catch(Exception $e) {
-        
-            return view('frontend.pages.404');
-
-        }
-
+              
     }
 
     public static function QuestionSubmit($q_position,$q_title,$q_option1,$q_option2,$q_option3,$q_option4,$participate_mobile,$disclose_name,$campaign_id,$token,$surveyer_mobile){
