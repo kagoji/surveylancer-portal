@@ -469,6 +469,7 @@ class HomeController extends Controller
         $data['headerActive']='profileActive';
 
         $data['all_district']=\App\Common::AllDistrict();
+        dd($data);
         return view('frontend.pages.profile', $data);
 
     }
@@ -688,14 +689,15 @@ class HomeController extends Controller
           ]);
 
         $questionDatas= CurlApiSystem::getRequestApi('subscribeEmail', $email_data, $token_datas);
-
+        //#dd(property_exists($questionDatas,'success'));
+        
         ////////Start: Success or failure message show
 
             if(property_exists($questionDatas,'success')){
                 $successmessage = isset($questionDatas->success->successMessage)? $questionDatas->success->successMessage : '';
                 return redirect('home')->with('success', $successmessage);
 
-            }elseif(property_exists($questionDatas,'errors')){
+            }else{
                   $errormessage = isset($questionDatas->errors->errorMessage)? $questionDatas->errors->errorMessage : '';
                 return redirect('home')->with('errormessage', $errormessage);
             }

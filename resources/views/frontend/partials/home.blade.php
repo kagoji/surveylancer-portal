@@ -212,7 +212,7 @@
 
 <body>
   <nav id="mainNavbar" class="navbar navbar-dark navbar-expand-md py-0 fixed-top">
-    <a href="#" class="navbar-brand"><img class="nav navbar-nav" src="{{asset('frontend/image/7.Survey Lancer Logo-01.png')}}" style="width:180px;margin-top: 15px;"></a>
+    <a href="#" class="navbar-brand"><img class="nav navbar-nav" src="{{asset('frontend/image/SurveyLancerLogo.png')}}" style="width:180px;margin-top: 15px;"></a>
 
     <div class="collapse navbar-collapse navbar-right" id="navLinks">
       <!-- <ul class="navbar-nav">
