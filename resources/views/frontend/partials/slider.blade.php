@@ -9,7 +9,7 @@
 
         <div class="carousel-inner" role="listbox">
             <!-- Slide One - Set the background image for this slide in the line below -->
-            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/pasta_vs_fuska_final.png')}}')">
+            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/pasta_vs_fuska_final.png')}}');">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
@@ -38,7 +38,7 @@
                     </div>
                 </div>
             </div> <!-- Slide Two - Set the background image for this slide in the line below -->
-            <div class="carousel-item active" style="background-image: url('{{asset('frontend/image/survey_banner02.jpg')}}')">
+            <div class="carousel-item active" style="background-image: url('{{asset('frontend/image/survey_banner02.jpg')}}');">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
@@ -67,7 +67,7 @@
                     </div>
                 </div>
             </div> <!-- Slide Three - Set the background image for this slide in the line below -->
-            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/slider_img_02.png')}}')">
+            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/slider_img.png')}}')">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">

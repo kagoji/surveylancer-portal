@@ -469,7 +469,6 @@ class HomeController extends Controller
         $data['headerActive']='profileActive';
 
         $data['all_district']=\App\Common::AllDistrict();
-        dd($data);
         return view('frontend.pages.profile', $data);
 
     }
