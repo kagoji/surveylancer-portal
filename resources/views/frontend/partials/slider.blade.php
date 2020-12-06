@@ -38,7 +38,7 @@
                     </div>
                 </div>
             </div> <!-- Slide Two - Set the background image for this slide in the line below -->
-            <div class="carousel-item active" style="background-image: url('{{asset('frontend/image/survey_banner02.jpg')}}')">
+            <div class="carousel-item active" style="background-image: url('frontend/image/survey_banner02.jpg')">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
