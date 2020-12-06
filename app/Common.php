@@ -507,7 +507,7 @@ class Common extends Model
      */
 
     #Not Used
-    public static function allUpzillaInfo()
+    public static function allUpzillaInfoTest()
     {
         $upzilla = [
             'Joypurhat' => ['Akkelpur', 'Joypurhat Sadar', 'Kalai', 'Khetlal', 'Panchbibi'],
