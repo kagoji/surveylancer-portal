@@ -100,10 +100,11 @@
 
                           $mobile=substr($mobile, -11);
 
-                    }else{
+                    }
+                    else{
 
-                          header("Location: http://surveylancer.com/");
-                          exit();
+                          //header("Location: https://surveylancer.com/");
+                          //exit();
                     }
                   @endphp
 

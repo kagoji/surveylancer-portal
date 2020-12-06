@@ -40,20 +40,46 @@
 <br><br>
 <div class="ourMissionWrap">
   <div class="container text-left surveyCatagory secMarginBottom">
-    <div class="row">
+    <div class="row mb-3">
       <div class="col-sm-4">
         <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/test01.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
         </div>
       </div>
       <div class="col-sm-4">
-        <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/test02.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+        <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourVision" role="button" aria-expanded="false" aria-controls="collapseExample">
+            <img style="border-radius: 10px;" src="{{asset('frontend/image/test02.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+          </a>
         </div>
       </div>
       <div class="col-sm-4">
-        <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/test03.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+        <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourValues" role="button" aria-expanded="false" aria-controls="collapseExample">
+            <img style="border-radius: 10px;" src="{{asset('frontend/image/test03.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="row collapseCOntent">
+      <div class="col-12">
+        <div class="collapse" id="ourVision"  data-parent=".surveyCatagory">
+          <div class="card card-body">
+          To be the leading digital surveying, geomatics service and related data analyzing solutions providing Company in Bangladesh. We intend to provide best digital solution for customer and employee feedback that will allow our valued clients to have a clear view of their current scenario. 
+          </div>
+        </div>
+        <div class="collapse" id="ourValues"  data-parent=".surveyCatagory">
+          <div class="card card-body">
+          <h6>
+            <b>Integrity</b>: We maintain the highest level of integrity in all of our activities.</h6>
+          <br> <h6>
+            <b>Honesty</b>: Honesty is our highest priority and our reporting is away from any biasedness.
+          <br>
+          <h6>
+            <b>Trust</b>: We value your privecy, so your data is safe with us.
+          <br>
+          
+          <h6>
+            <b>Quality</b>: We prefer quality over quantity. Our team will bring out the authentic data directly from field. 
+          </div>
         </div>
       </div>
     </div>
@@ -71,21 +97,21 @@
           <p class="ourStrategyPara">We get you to the actionable insights to grow your business. We collect data directly from your customers and put those data to our different types of data analysis reports. Those reports will help you to shape your decision making strategy.</p>
           <div class="ourStrategyProgressWrap">
             <div class="progressItem">
-              <span>Survey Accuricy</span><span class="float-right">40%</span>
-              <div class="progress" style="margin-bottom: 12px;">
-                <div class="progress-bar bg-warning" style="width:40%"></div>
-              </div>
-            </div>
-            <div class="progressItem">
-              <span>Team Work</span><span class="float-right">90%</span>
+              <span>Survey Accuricy</span><span class="float-right">90%</span>
               <div class="progress" style="margin-bottom: 12px;">
                 <div class="progress-bar bg-warning" style="width:90%"></div>
               </div>
             </div>
             <div class="progressItem">
-              <span>Realistic Data</span><span class="float-right">80%</span>
+              <span>Team Work</span><span class="float-right">86%</span>
+              <div class="progress" style="margin-bottom: 12px;">
+                <div class="progress-bar bg-warning" style="width:86%"></div>
+              </div>
+            </div>
+            <div class="progressItem">
+              <span>Realistic Data</span><span class="float-right">92%</span>
               <div class="progress">
-                <div class="progress-bar bg-warning" style="width:80%"></div>
+                <div class="progress-bar bg-warning" style="width:92%"></div>
               </div>
             </div>
           </div>

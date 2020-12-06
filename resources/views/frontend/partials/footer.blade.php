@@ -17,13 +17,21 @@
       <div class="col-sm-5">
         <form class="form-horizontal" role="form" method="POST" action="{{ url('emailAdd') }}">
           {{ csrf_field() }}
-          <div class="input-group">
+          <!-- <div class="input-group">
             <input type="text" class="form-control" placeholder="Email Address" name="email">
 
             <div class="input-group-append">
               <button class="btn" type="submit">SUBSCRIBE NOW</button>
             </div>
+          </div> -->
+
+          <div class="input-group">
+              <input type="email" class="form-control" id="email" placeholder="Type Email" name="email">
+              <div class="input-group-append">
+                  <button type="submit" class="btn">SUBSCRIBE NOW</button>
+              </div>
           </div>
+
         </form>
       </div>
     </div>
@@ -40,7 +48,7 @@
         <h4 class="mt-lg-0 mt-sm-3">Service</h4><br>
         <ul class="m-0 p-0">
           <li> <a href="/survey/Telecom#SurveyCategoryWrap">Freelancer</a></li>
-          <li> <a href="http://cms.surveylancer.com/login">Clients</a></li>
+          <li> <a href="https://cms.surveylancer.com/login">Clients</a></li>
           <li> <a href="{{route('surveyer_login')}}">Employee</a></li>
           <li> <a href="{{route('about_us')}}">Business Boost</a></li>
         </ul>

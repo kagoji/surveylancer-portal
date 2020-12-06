@@ -1363,7 +1363,7 @@
   }
 
   .progileInfo .profileImg .uploadImg input[type='file'] {
-    /*display: none;*/
+    display: none;
   }
 
   .progileInfo .userName {
@@ -1911,10 +1911,10 @@
   }
 
   .bannerTitle {
-    font-size: 48px;
-    line-height: 56px;
+    font-size: 32px;
+    line-height: 44px;
 
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .navbar-dark .navbar-brand {
@@ -2218,23 +2218,53 @@
 
     .profileBodyContent {
       padding-left: 0;
-      margin-top: 50px;
+      margin-top: 30px;
     }
 
     .historyTabContent .userTabInfo .infoTab {
-      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .rewardsContent {
+      padding: 30px 10px;
+    }
+
+    .historyTabContent .userTabInfo .infoTab {
+      padding: 15px 15px 5px;
     }
 
     .historyTabContent .userTabInfo .infoTab .nav .nav-item {
-      width: 50%;
+      -webkit-box-flex: 0;
+      -ms-flex: 0 0 20%;
+      flex: 0 0 20%;
+      max-width: 20%;
     }
 
     .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link {
-      margin: 30px 0;
+      margin: 10px 0 20px;
+      font-size: 14px;
+    }
+
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon {
+      width: 50px;
+      height: 50px;
     }
 
     .historyInfoContent .tab-content {
-      padding: 30px;
+      padding: 20px;
+    }
+
+    .historyInfoContent .tab-content .formInfo {
+      margin-bottom: 20px;
+    }
+
+    .historyInfoContent .tab-content .formInfo .inputLabel {
+      margin-right: 0;
+      margin-bottom: 5px;
+      width: 100%;
+    }
+    .historyInfoContent .tab-content .formInfo .userInput {
+      padding: 15px;
     }
 
     .historyInfoContent .tab-content .formInfo .inputLabel {
@@ -3388,12 +3418,14 @@
   .signUpTab nav .nav .nav-link.active {
     background: #ffb925;
   }
-  .loginForm .form-control + span.fa.fa-eye.toggle-password {
+
+  .loginForm .form-control+span.fa.fa-eye.toggle-password {
     cursor: pointer;
   }
-  .loginForm .form-control[type="text"] + span.fa.fa-eye.toggle-password:before {
+
+  .loginForm .form-control[type="text"]+span.fa.fa-eye.toggle-password:before {
     content: "\f070";
-}
+  }
 
   /*=============================================================================
                                       custom end
@@ -3772,6 +3804,17 @@
 
   }
 
+  @media (max-width:420px) {
+
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item {
+      -webkit-box-flex: 0;
+      -ms-flex: 0 0 33.333333%;
+      flex: 0 0 33.333333%;
+      max-width: 33.333333%;
+    }
+
+  }
+
   @media (max-width:380px) {
     .carousel-item .carousel-cap .btn {
       margin-bottom: 20px;
@@ -3790,5 +3833,17 @@
       overflow-x: hidden;
       overflow-y: scroll;
     }
+  }
+
+  .modal {
+      position: fixed;
+      top: 110px;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1050;
+      display: none;
+      overflow: hidden;
+      outline: 0;
   }
 </style>

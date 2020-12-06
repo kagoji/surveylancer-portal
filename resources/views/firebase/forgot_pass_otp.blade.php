@@ -69,7 +69,7 @@
         <div class="col-md-3"></div>
     </div>
         <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Go Back</b></a></span>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b style="color: #333333;"><i class="flaticon-back"></i> Go Back</b></a></span>
               </div>
         </div>
 </div>

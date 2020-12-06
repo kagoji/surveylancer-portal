@@ -19,9 +19,10 @@ $profile_nid=$profileData->surveyer_nid;
 $profile_post_code=$profileData->surveyer_post_code;
 $profile_address=$profileData->surveyer_address;
 $profile_zone=$profileData->surveyer_zone;
+$profile_school=$profileData->participate_school;
 
 }
-if(Session::get('user_role')=='participate'){
+elseif(Session::get('user_role')=='participate'){
 $profile_image=$profileData->participate_profile_image;
 $profile_name=$profileData->participate_name;
 $profile_mobile=$profileData->participate_mobile;
@@ -35,6 +36,25 @@ $profile_nid=$profileData->participate_nid;
 $profile_post_code=$profileData->participate_post_code;
 $profile_address=$profileData->participate_address;
 $profile_zone=$profileData->participate_zone;
+$profile_school=$profileData->participate_school;
+
+}
+else{
+    $profile_image  ='';
+    $profile_name   ='';
+    $profile_mobile ='';
+    $profile_gender ='';
+    $profile_age    ='';
+    $profile_religion='';
+    $profile_occupation='';
+    $profile_email  ='';
+    $profile_district='';
+    $profile_nid    ='';
+    $profile_post_code='';
+    $profile_address='';
+    $profile_zone   ='';
+
+    $profile_school='';
 }
 
 
@@ -122,23 +142,23 @@ $profile_zone=$profileData->participate_zone;
                     <div class="profileImg">
                     <!-- <img class="img-fluid" id="image_preview_postal_img_large" src="https://via.placeholder.com/1920x1200.png" alt="preview image" style="max-height: 150px;"> -->
 
-                        <form class="form-horizontal" role="form" method="POST" action="http://cms.surveylancer.com/api/v2/webUserImageUpload" enctype="multipart/form-data">
+                        <form class="form-horizontal" role="form" method="POST" action="https://cms.surveylancer.com/api/v2/webUserImageUpload" enctype="multipart/form-data">
                             {{ csrf_field() }}
                             <div class="imgBox">
-                                @if($profile_image)
-                                <img id="image_preview_postal_img_large" src="{{ $profile_image }}" alt="img">
+                                @if((Session::get('user_role')=='surveyer') || (Session::get('user_role')=='participate') )
+                                    @if($profile_image)
+                                    <img id="image_preview_postal_img_large" src="{{ $profile_image }}" alt="img">
+                                    @endif
+                                    @if(!$profile_image)
+                                    <img id="image_preview_postal_img_large" src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
+                                    @endif
                                 @endif
-                                @if(!$profile_image)
-                                <img id="image_preview_postal_img_large" src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
-                                @endif
-                                <label for="uploadImg" class="uploadImg">
+                                <label for="postal_img_large" class="uploadImg">
                                     <i id="file" class="fa fa-camera"></i>
-                                    <!-- <input type="file" id="uploadImg" name="surveyer_image"> -->
-
-
 
                            <div id="hide"></div>
                                     <input id="postal_img_large" type="file" name="user_image" required=""></input>
+
                                     <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
                                     <script type="text/javascript">
                                         var wrapper = $('<div/>').css({
@@ -180,9 +200,9 @@ $profile_zone=$profileData->participate_zone;
                     <p class="phone">{{ $profile_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                         <div class="progress">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: {{$profile_complete_percent}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                            <div class="progress-bar bg-info" role="progressbar" style="width: {{isset($profile_complete_percent)? $profile_complete_percent : ''}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
-                        <p class="proComplete">Profile Complete {{$profile_complete_percent}} %</p>
+                        <p class="proComplete">Profile Complete {{isset($profile_complete_percent)? $profile_complete_percent : ''}}&nbsp;%</p>
                         <div class="userInfoTab">
                             <ul class="nav nav-pills" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
@@ -307,28 +327,7 @@ $profile_zone=$profileData->participate_zone;
                                                                 </div>
                                                             </div>
 
-                                                            <!-- <div class="col-md-12 col-sm-12 col-12">
-                                                                <div class="formInfo d-flex align-items-center">
-                                                                    <div class="inputLabel">
-                                                                        Blood Group
-                                                                    </div>
-                                                                    <div class="userInputField">
-                                                                        <select name="surveyer_blood" id="cars" class="userInput form-control border-info placeicon" >
-
-                                                                          <option value="">Select Your Blood Group</option>
-                                                                          <option {{ ($profile_gender == 'AB+')?'selected' :''}} value="AB+">AB+</option>
-                                                                          <option {{ ($profile_gender == 'AB-')?'selected' :''}} value="AB-">AB-</option>
-                                                                          <option {{ ($profile_gender == 'O+')?'selected' :''}} value="O+">O+</option>
-                                                                          <option {{ ($profile_gender == 'O-')?'selected' :''}} value="Male">O-</option>
-                                                                          <option {{ ($profile_gender == 'A+')?'selected' :''}} value="A+">A+</option>
-                                                                          <option {{ ($profile_gender == 'B+')?'selected' :''}} value="B+">B+</option>
-                                                                          <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
-                                                                          <option {{ ($profile_gender == 'A-')?'selected' :''}} value="A-">A-</option>
-                                                                        </select>
-                                                                    </div>
-                                                                </div>
-                                                            </div> -->
-
+                                                            
                                                             <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
@@ -336,7 +335,7 @@ $profile_zone=$profileData->participate_zone;
                                                                     </div>
                                                                     <div class="userInputField">
                                                                         <select name="surveyer_age" id="cars" class="userInput form-control border-info placeicon" >
-                                                                          <option value="">&nbsp;Please Select a Type</option>
+                                                                          <option value="">&nbsp;Select Age</option>
                                                                           <option {{ ($profile_age == '0-18')?'selected' :''}} value="0-18">0-18</option>
                                                                           <option {{ ($profile_age == '19-25')?'selected' :''}} value="19-25">19-25</option>
                                                                           <option {{ ($profile_age == '26-35')?'selected' :''}} value="26-35">26-35</option>
@@ -354,7 +353,7 @@ $profile_zone=$profileData->participate_zone;
                                                                     <div class="userInputField">
                                                                         <select name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon" >
 
-                                                                            <option value="">&nbsp;Please Select Your Religion</option>
+                                                                            <option value="">&nbsp;Select Your Religion</option>
 
                                                                             <option {{ ($profile_religion == 'islam')?'selected' :''}} value="islam">Islam</option>
 
@@ -377,7 +376,7 @@ $profile_zone=$profileData->participate_zone;
                                                                     <div class="userInputField">
 
                                                                         <select name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
-                                                                            <option value="">&nbsp;Please Select Your Occupation</option>
+                                                                            <option value="">&nbsp;Select Occupation</option>
 
                                                                                 <option {{ ($profile_occupation == 'Accountant')?'selected' :''}}  value="Accountant">Accountant</option>
                                                                                 <option {{ ($profile_occupation == 'Actor')?'selected' :''}}  value="Actor">Actor</option>
@@ -510,7 +509,6 @@ $profile_zone=$profileData->participate_zone;
                                                                         Address
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $profile_address }}"> -->
 
                                                                         <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"> {{$profile_address }}</textarea>
 
@@ -537,7 +535,7 @@ $profile_zone=$profileData->participate_zone;
                                                                         School
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="">
+                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="{{ $profile_school }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -636,7 +634,7 @@ $profile_zone=$profileData->participate_zone;
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $datas[0]->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $datas[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $datas[0]->campaign_title }}</b></h5>
@@ -678,7 +676,7 @@ $profile_zone=$profileData->participate_zone;
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $data[0]->campaign_title }}</b></h5>
@@ -689,9 +687,6 @@ $profile_zone=$profileData->participate_zone;
                                                                 <button  type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->campaign_id}}" data-role="12" class="btn myModalBtn">View Details</button>
                                                             </div>
 
-
-
-                                                            <!-- The Modal -->
 
                                                         </div>
                                                     </div>
@@ -710,12 +705,6 @@ $profile_zone=$profileData->participate_zone;
 
 
 
-
-                                            <!-- Modal -->
-
-
-
-
                                         </div>
                                     </div>
                                 </div>
@@ -729,8 +718,6 @@ $profile_zone=$profileData->participate_zone;
 
 
 
-
-
                                             @foreach($PushHistory_all_content as $data[0])
 
 
@@ -738,7 +725,7 @@ $profile_zone=$profileData->participate_zone;
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="http://cms.surveylancer.com/{{ $data[0]->push_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $data[0]->push_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="">
                                                             <h5 style="color:#CE367F;"><b>{{ $data[0]->push_title }}</b></h5>

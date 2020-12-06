@@ -37,50 +37,157 @@ $ids=$id;
       </div>
       <div class="col-sm-12 text-center">
         <br>
-        <a href="{{route('survey')}}"  class="btn btn-lg WantToShareYourOpinion">Want To Share Your Opinion!</a>
+        <!-- <a href="{{route('survey')}}"  class="btn btn-lg WantToShareYourOpinion">Want To Share Your Opinion!</a> -->
+
+
+
+
+
+
+
+        <style type="text/css">
+         
+        #share-buttons img {
+        width: 35px;
+        padding: 5px;
+        border: 0;
+        box-shadow: 0;
+        display: inline;
+        }
+         
+        </style>
+
+<!-- I got these buttons from simplesharebuttons.com -->
+<div id="share-buttons">
+    
+    <!-- Buffer -->
+    <!-- <a href="https://bufferapp.com/add?url=http://surveylancer.com&amp;text=Simple Share Buttons" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/buffer.png" alt="Buffer" />
+    </a>
+ -->    
+    <!-- Digg -->
+    <!-- <a href="http://www.digg.com/submit?url=http://surveylancer.com" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/diggit.png" alt="Digg" />
+    </a>
+ -->
+ Share on <img src="{{asset('frontend/image/shaIcon.png')}}" style="width: 3%;">    
+    
+ 
+    <!-- Facebook -->
+    <a href="http://www.facebook.com/sharer.php?u=https://surveylancer.com" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/facebook.png" alt="Facebook" />
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://twitter.com/share?url=https://surveylancer.com&amp;text=Simple%20Share%20Buttons&amp;hashtags=surveylancer" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/twitter.png" alt="Twitter" />
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="http://www.linkedin.com/shareArticle?mini=true&amp;url=https://surveylancer.com" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/linkedin.png" alt="LinkedIn" />
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:?Subject=Simple Share Buttons&amp;Body=I%20saw%20this%20and%20thought%20of%20you!%20 https://surveylancer.com">
+        <img src="https://simplesharebuttons.com/images/somacro/email.png" alt="Email" />
+    </a>
+
+    
+
+    
+    <!-- Google+ -->
+    <!-- <a href="https://plus.google.com/share?url=http://surveylancer.com" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/google.png" alt="Google" />
+    </a> -->
+    
+        
+    <!-- Pinterest -->
+    <!-- <a href="javascript:void((function()%7Bvar%20e=document.createElement('script');e.setAttribute('type','text/javascript');e.setAttribute('charset','UTF-8');e.setAttribute('src','http://assets.pinterest.com/js/pinmarklet.js?r='+Math.random()*99999999);document.body.appendChild(e)%7D)());">
+        <img src="https://simplesharebuttons.com/images/somacro/pinterest.png" alt="Pinterest" />
+    </a>
+ -->    
+    <!-- Print -->
+    <!-- <a href="javascript:;" onclick="window.print()">
+        <img src="https://simplesharebuttons.com/images/somacro/print.png" alt="Print" />
+    </a> -->
+    
+    <!-- Reddit -->
+    <!-- <a href="http://reddit.com/submit?url=http://surveylancer.com&amp;title=Simple Share Buttons" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/reddit.png" alt="Reddit" />
+    </a> -->
+    
+    <!-- StumbleUpon-->
+    <!-- <a href="http://www.stumbleupon.com/submit?url=http://surveylancer.com&amp;title=Simple Share Buttons" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/stumbleupon.png" alt="StumbleUpon" />
+    </a> -->
+    
+    <!-- Tumblr-->
+    <!-- <a href="http://www.tumblr.com/share/link?url=http://surveylancer.com&amp;title=Simple Share Buttons" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/tumblr.png" alt="Tumblr" />
+    </a> -->
+     
+
+    
+    <!-- VK -->
+    <!-- <a href="http://vkontakte.ru/share.php?url=https://surveylancer.com" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/vk.png" alt="VK" />
+    </a> -->
+    
+    <!-- Yummly -->
+    <!-- <a href="http://www.yummly.com/urb/verify?url=https://surveylancer.com&amp;title=Simple Share Buttons" target="_blank">
+        <img src="https://simplesharebuttons.com/images/somacro/yummly.png" alt="Yummly" />
+    </a> -->
+
+</div>
+
+
+
+
+
+
         <br>
       </div>
     </div>
   </div>
 
 </div>
-
 <br>
 
 @endif
 @endforeach
 
-<div class="container-fluid seeTrending">
-  <h6 class=" text-center">NEWS</h6>
-  <h3 class=" text-center" style="color: #CE367F;"><strong>See Trending Survey News!</strong></h3>
-  <br>
-  <div class="SurveyResultSliderWrap">
-    <div class="SurveyResultSlider row">
 
-      @foreach($result_news as $data)
-      @if($data->id != $ids)
-      <div class="col-12">
-        <a style="text-decoration: none;color: #000000;" href='{{url("surveynewsdetails/$data->id")}}'>
-          <div class="sliderItem" style="box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.3);">
-            <h5 style="color: #CE367F;"><b>{{$data->author}}</b></h5>
-            <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
 
-            <div class="sliderText" style="padding: 0 0px;">
-              <h6 style="color: #555555;text-transform: capitalize;font-size: 12px;margin-top: -10px;">{{$data->news_date}}</h6>
-              <h2 style="font-family: Helvetica Neue,Helvetica,Arial,sans-serif;margin-top: 25px;"><b>{{str_limit($data->news_title, 20)}}</b></h2>
-              <!-- <p style="margin-top: -3px;">{{str_limit($data->news_details, 80)}}</p> -->
+
+<div class="surveyNwesSliderWrap">
+  <div class="container-fluid seeTrending">
+    <h6 class="text-center mstt">NEWS</h6>
+    <h3 class="text-center mst"><strong>See Trending Survey Result</strong></h3>
+    <br>
+    <div class="SurveyResultSliderWrap">
+      <div class="SurveyResultSlider row">
+        @foreach($result_news as $data)
+          @if($data->id != $ids)
+            <div class="col-12 sliderSingleItem">
+              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
+                <div class="sliderItem">
+                  <div class="sliderImg">
+                    <img src="https://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  </div>
+                  <div class="sliderText">
+                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
+                  </div>
+                </div>
+              </a>
             </div>
-          </div>
-        </a>
+          @endif
+        @endforeach
       </div>
-      @endif
-      @endforeach
-
-
     </div>
   </div>
 </div>
-
 
 
 @endsection
