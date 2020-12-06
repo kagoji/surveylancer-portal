@@ -147,7 +147,7 @@
 
       <div class="col-sm-6 col-12">
         <div class="bnMapImg">
-          <img class="img-fluid" src="{{asset('frontend/image/map_bangladesh.png')}}"/>
+          <img class="img-fluid" src="{{asset('frontend/image/map_bangladesh.png')}}" />
         </div>
       </div>
     </div>
@@ -226,7 +226,7 @@
         <div class="ourFeatureItem">
           <h5>TAKE SURVEYS</h5>
           <div class="icon">
-            <img src="{{asset('frontend/image/4.How it works-01.png')}}" class="img-responsive" alt="Image">
+            <img src="{{asset('frontend/image/how_it_works.png')}}" class="img-responsive" alt="Image">
           </div>
           <p style="color: #555555;">Receive survey invitations and participate in open surveys based on your interest.</p>
         </div>
