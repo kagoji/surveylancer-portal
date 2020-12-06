@@ -466,7 +466,14 @@ class apiAuthController extends Controller
                   "surveyer_religion" => $request->surveyer_religion, 
                   "surveyer_occupation" => $request->surveyer_occupation, 
                   "surveyer_zone" => $request->surveyer_zone, 
-                  "participate_school" => $request->surveyer_school, 
+                  "surveyer_school" => $request->surveyer_school, 
+                  "surveyer_collage" => $request->surveyer_collage,
+                  "participate_university" => $request->surveyer_university, 
+                  "participate_company" => $request->surveyer_company_name, 
+                  "participate_designation" => $request->surveyer_company_designation, 
+                  "participate_family_member" => $request->surveyer_family_member, 
+                  "participate_family_details" => $request->surveyer_family_details, 
+
                )));
 
             $result_response_surv_profile= CurlApiSystem::getRequestApi('surveyerUpdate', $profile_update_surveyer, $token_datas);
@@ -490,11 +497,16 @@ class apiAuthController extends Controller
                   "participate_occupation" => $request->surveyer_occupation, 
                   "participate_zone" => $request->surveyer_zone, 
                   "participate_school" => $request->surveyer_school, 
+                  "participate_university" => $request->surveyer_university, 
+                  "participate_company" => $request->surveyer_company_name, 
+                  "participate_designation" => $request->surveyer_company_designation, 
+                  "participate_family_member" => $request->surveyer_family_member, 
+                  "participate_family_details" => $request->surveyer_family_details,
                   
                )));
 
               $result_participate_signup= CurlApiSystem::getRequestApi('participateProfileUpdate', $profile_update_participate, $token_datas);
-         
+
           }
 
         return redirect("profile")->with('message','Profile updated successfully.');

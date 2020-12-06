@@ -5,58 +5,73 @@
 
 @php
 
-if(Session::get('user_role')=='surveyer'){
-$profile_image=$profileData->surveyer_profile_image;
-$profile_name=$profileData->surveyer_name;
-$profile_mobile=$profileData->surveyer_mobile;
-$profile_gender=$profileData->participate_gender;
-$profile_age=$profileData->participate_age;
-$profile_religion=$profileData->participate_religion;
-$profile_occupation=$profileData->participate_occupation;
-$profile_email=$profileData->surveyer_email;
-$profile_district=$profileData->surveyer_district;
-$profile_nid=$profileData->surveyer_nid;
-$profile_post_code=$profileData->surveyer_post_code;
-$profile_address=$profileData->surveyer_address;
-$profile_zone=$profileData->surveyer_zone;
-$profile_school=$profileData->participate_school;
+    if(Session::get('user_role')=='surveyer'){
+        $profile_image=$profileData->surveyer_profile_image;
+        $profile_name=$profileData->surveyer_name;
+        $profile_mobile=$profileData->surveyer_mobile;
+        $profile_gender=$profileData->participate_gender;
+        $profile_age=$profileData->participate_age;
+        $profile_religion=$profileData->participate_religion;
+        $profile_occupation=$profileData->participate_occupation;
+        $profile_email=$profileData->surveyer_email;
+        $profile_district=$profileData->surveyer_district;
+        $profile_nid=$profileData->surveyer_nid;
+        $profile_post_code=$profileData->surveyer_post_code;
+        $profile_address=$profileData->surveyer_address;
+        $profile_zone=$profileData->surveyer_zone;
+        $profile_school=$profileData->participate_school;
+        $profile_college=$profileData->participate_collage;
+        $profile_university=$profileData->participate_university;
+        $profile_participate_company=$profileData->participate_company;
+        $profile_participate_designation=$profileData->participate_designation;
+        $profile_participate_family_member=$profileData->participate_family_member;
+        $profile_participate_family_details=$profileData->participate_family_details; 
+    }
+    elseif(Session::get('user_role')=='participate'){
+        $profile_image=$profileData->participate_profile_image;
+        $profile_name=$profileData->participate_name;
+        $profile_mobile=$profileData->participate_mobile;
+        $profile_gender=$profileData->participate_gender;
+        $profile_age=$profileData->participate_age;
+        $profile_religion=$profileData->participate_religion;
+        $profile_occupation=$profileData->participate_occupation;
+        $profile_email=$profileData->participate_email;
+        $profile_district=$profileData->participate_district;
+        $profile_nid=$profileData->participate_nid;
+        $profile_post_code=$profileData->participate_post_code;
+        $profile_address=$profileData->participate_address;
+        $profile_zone=$profileData->participate_zone;
+        $profile_school=$profileData->participate_school;
+        $profile_college=$profileData->participate_collage;
+        $profile_university=$profileData->participate_university;
+        $profile_participate_company=$profileData->participate_company;
+        $profile_participate_designation=$profileData->participate_designation; 
+        $profile_participate_family_member=$profileData->participate_family_member; 
+        $profile_participate_family_details=$profileData->participate_family_details; 
 
-}
-elseif(Session::get('user_role')=='participate'){
-$profile_image=$profileData->participate_profile_image;
-$profile_name=$profileData->participate_name;
-$profile_mobile=$profileData->participate_mobile;
-$profile_gender=$profileData->participate_gender;
-$profile_age=$profileData->participate_age;
-$profile_religion=$profileData->participate_religion;
-$profile_occupation=$profileData->participate_occupation;
-$profile_email=$profileData->participate_email;
-$profile_district=$profileData->participate_district;
-$profile_nid=$profileData->participate_nid;
-$profile_post_code=$profileData->participate_post_code;
-$profile_address=$profileData->participate_address;
-$profile_zone=$profileData->participate_zone;
-$profile_school=$profileData->participate_school;
-
-}
-else{
-    $profile_image  ='';
-    $profile_name   ='';
-    $profile_mobile ='';
-    $profile_gender ='';
-    $profile_age    ='';
-    $profile_religion='';
-    $profile_occupation='';
-    $profile_email  ='';
-    $profile_district='';
-    $profile_nid    ='';
-    $profile_post_code='';
-    $profile_address='';
-    $profile_zone   ='';
-
-    $profile_school='';
-}
-
+    }
+    else{
+        $profile_image  ='';
+        $profile_name   ='';
+        $profile_mobile ='';
+        $profile_gender ='';
+        $profile_age    ='';
+        $profile_religion='';
+        $profile_occupation='';
+        $profile_email  ='';
+        $profile_district='';
+        $profile_nid    ='';
+        $profile_post_code='';
+        $profile_address='';
+        $profile_zone   ='';
+        $profile_school='';
+        $profile_college='';
+        $profile_university='';
+        $profile_participate_company='';
+        $profile_participate_designation='';
+        $profile_participate_family_member='';
+        $profile_participate_family_details='';
+    }
 
 @endphp
 
@@ -545,7 +560,7 @@ else{
                                                                         College
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_college" type="text" class="form-control border-info placeicon fas" value="">
+                                                                        <input class="userInput" name="surveyer_collage" type="text" class="form-control border-info placeicon fas" value="{{ $profile_college }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -555,7 +570,7 @@ else{
                                                                         University
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="">
+                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="{{ $profile_university }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -569,7 +584,7 @@ else{
                                                                         Company Name
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="">
+                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="{{ $profile_participate_company }}">
 
                                                                     </div>
                                                                 </div>
@@ -580,7 +595,7 @@ else{
                                                                         Designation
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="">
+                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_participate_designation}}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -594,7 +609,7 @@ else{
                                                                         Family Member
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="">
+                                                                        <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="{{ $profile_participate_family_member}}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -604,8 +619,7 @@ else{
                                                                         Family details
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <!-- <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value=""> -->
-                                                                        <textarea  class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value=""  rows="3"></textarea>
+                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="{{ $profile_participate_family_details }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
