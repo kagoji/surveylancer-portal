@@ -147,7 +147,7 @@
 
       <div class="col-sm-6 col-12">
         <div class="bnMapImg">
-          <img class="img-fluid" src="{{URL::asset('frontend/image/map_bangladesh.png')}}">
+          <img class="img-fluid" src="{{asset('frontend/image/map_bangladesh.png')}}"/>
         </div>
       </div>
     </div>
