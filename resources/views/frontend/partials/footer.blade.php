@@ -3,7 +3,7 @@
   <div class="container">
     <div class="row footerContactBox">
       <div class="col-sm-1 text-right">
-        <img src="{{asset('frontend/image/22.Number&Mail-01.png')}}" class="img-responsive" style="width:60px;" alt="Image">
+        <img src="{{asset('frontend/image/number.png')}}" class="img-responsive" style="width:60px;" alt="Image">
       </div>
       <div class="col-sm-2 text-left">
         <p>8801847 050791<br>contact@surveylancer.com</p>
