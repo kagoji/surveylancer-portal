@@ -9,7 +9,7 @@
 
         <div class="carousel-inner" role="listbox">
             <!-- Slide One - Set the background image for this slide in the line below -->
-            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/pasta_vs_fuska_final.png')}}')">
+            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/pasta_vs_fuska_final.png')}}');">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
