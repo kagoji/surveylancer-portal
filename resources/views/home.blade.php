@@ -488,16 +488,16 @@
       <div class="col-12">
         <div class="clientImgSlider">
           <div class="sliderItem">
-            <div class="imgBox"><img src="{{asset('frontend/image/me.jpg')}}" alt=""></div>
+            <div class="imgBox"><img src="{{asset('frontend/image/testemonials01.jpg')}}" alt=""></div>
           </div>
           <div class="sliderItem">
-            <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
+            <div class="imgBox"><img src="{{asset('frontend/image/testemonials04.jpg')}}" alt=""></div>
           </div>
           <div class="sliderItem">
-            <div class="imgBox"><img src="{{asset('frontend/image/me02.jpg')}}" alt=""></div>
+            <div class="imgBox"><img src="{{asset('frontend/image/testemonials03.jpg')}}" alt=""></div>
           </div>
           <div class="sliderItem">
-            <div class="imgBox"><img src="{{asset('frontend/image/me03.jpg')}}" alt=""></div>
+            <div class="imgBox"><img src="{{asset('frontend/image/testemonials04.jpg')}}" alt=""></div>
           </div>
         </div>
         <div class="clientTextSlider">
