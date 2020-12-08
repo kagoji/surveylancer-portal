@@ -497,14 +497,14 @@
             <div class="imgBox"><img src="{{asset('frontend/image/me02.jpg')}}" alt=""></div>
           </div>
           <div class="sliderItem">
-            <div class="imgBox"><img src="{{asset('frontend/image/me01.jpg')}}" alt=""></div>
+            <div class="imgBox"><img src="{{asset('frontend/image/me03.jpg')}}" alt=""></div>
           </div>
         </div>
         <div class="clientTextSlider">
           <div class="sliderItem">
             <div class="sliderText">
               <p class="testimonial">&nbsp;In marketing, things are moving so fast that we need a tool to be up to date with the market. And I found Survey Lancer is the best platform to analyze market data and turn the data into important information so that we can understand the market and satisfy our customers. Thank you Survey Lancer.</p>
-              <h5 class="name">Rifat Hasan</h5>
+              <h5 class="name">Mazharul Haq</h5>
               <p class="type">Freelancer</p>
             </div>
           </div>
