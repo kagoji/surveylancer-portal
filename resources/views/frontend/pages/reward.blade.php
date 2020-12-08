@@ -57,7 +57,7 @@
             <div class="col-lg-4 col-md-12 col-sm-12 col-12">
                 <div class="rewardsInfo">
                     <div class="rewardsImg">
-                        <img src="{{asset('frontend/image/52.Reward-01.png')}}" alt="img" class="img-fluid">
+                        <img src="{{asset('frontend/image/reward_icon.png')}}" alt="img" class="img-fluid">
                     </div>
                     @if($data_Level)
                     <!-- {{Session::get('user_mobile')}} -->
@@ -72,6 +72,9 @@
                         </span>
                         <span class="sItem">
                             <span>Purchase Gift</span> <span>:</span> <span>{{ $data_Level->participate_total_paid_points }}</span>
+                        </span>
+                        <span class="sItem">
+                            <span>Available Points</span> <span>:</span> <span>{{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</span>
                         </span>
                     </p>
                     @elseif(!$data_Level)
@@ -114,23 +117,25 @@
                                     <div class="rewardsBodyContent">
                                         <div class="reBodyTop">
                                             <h4 class="collectReward">
-                                                <img src="{{asset('frontend/image/44.Reward-01.png')}}" alt="img" class="img-fluid">Collect Your Reward</h4>
+                                                <img src="{{asset('frontend/image/reward_batch.png')}}" alt="img" class="img-fluid">Collect Your Reward</h4>
                                         </div>
                                         <div class="rewardItemWrap">
                                             <div class="row">
-                                                @if($data_result_gift)
-                                                @foreach($data_result_gift as $data)
+
+                                        @if(is_object($rewardInfo))
+                                            @if(count($rewardInfo->gift_info)>0)
+                                                @foreach($rewardInfo->gift_info as $data2)
 
                                                 <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                                     <div class="rewardItem">
                                                         <div class="reIcon">
-                                                            <img src="https://cms.surveylancer.com/{{ $data->gift_image }}" alt="img" class="img-fluid">
+                                                            <img src="https://cms.surveylancer.com/{{ $data2->gift_image }}" alt="img" class="img-fluid">
                                                         </div>
-                                                        <p class="text-center">{{ $data->gift_name }}</p>
-                                                        <p class="text-center"> <span class="rightText"> {{ $gift_point=$data->gift_points }} </span></p>
+                                                        <p class="text-center">{{ $data2->gift_name }}</p>
+                                                        <p class="text-center"> <span class="rightText"> {{ $gift_point=$data2->gift_points }} </span></p>
                                                         @php
                                                         $mbl=Session::get('user_mobile');
-                                                        $gift_id=$data->gift_id;
+                                                        $gift_id=$data2->gift_id;
                                                         $typ=$user_role=Session::get('user_role');
                                                         if($data_Level){
                                                         if(Session::get('user_mobile') && ($rewards_point!=$gift_point)){
@@ -157,7 +162,8 @@
                                                 </div>
 
                                                 @endforeach
-                                                @endif
+                                            @endif
+                                        @endif
                                             </div>
                                         </div>
                                     </div>
@@ -173,26 +179,25 @@
                                         <div class="rewardsBodyContent">
                                             <div class="reBodyTop">
                                                 <h4 class="collectReward">
-                                                    <img src="{{asset('frontend/image/44.Reward-01.png')}}" alt="img" class="img-fluid">Reward History</h4>
+                                                    <img src="{{asset('frontend/image/reward_batch.png')}}" alt="img" class="img-fluid">Reward History</h4>
                                             </div>
                                             <div class="rewardItemWrap">
                                                 <div class="row">
+                                                @if(is_object($reward_history))
 
-                                                    @if($data_gift_history != null && count($data_gift_history) > 0)
-
-                                                    @foreach($data_gift_history as $data)
+                                                    @foreach($reward_history->gift_history_info->data as $data1)
 
                                                     <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                                         <div class="rewardItem">
                                                             <div class="reIcon">
-                                                                <img src="https://cms.surveylancer.com/{{ $data->gift_image }}" alt="img" class="img-fluid">
+                                                                <img src="https://cms.surveylancer.com/{{ $data1->gift_image }}" alt="img" class="img-fluid">
                                                             </div>
-                                                            <p class="text-center">{{ $data->gift_name }}</p>
-                                                            <p class="text-center"> <span class="rightText"> {{ $gift_point=$data->participate_paid_points }} </span></p>
+                                                            <p class="text-center">{{ $data1->gift_name }}</p>
+                                                            <p class="text-center"> <span class="rightText"> {{ $gift_point=$data1->participate_paid_points }} </span></p>
                                                             @php
                                                             $mbl=Session::get('user_mobile');
-                                                            $gift_id=$data->gift_name;
-                                                            $earn_paid_status=isset($data->earn_paid_status) ? $data->earn_paid_status : '';
+                                                            $gift_id=$data1->gift_name;
+                                                            $earn_paid_status=isset($data1->earn_paid_status) ? $data1->earn_paid_status : '';
                                                             $typ=$user_role=Session::get('user_role');
                                                             if(Session::get('user_mobile')){
                                                             // if($rewards_point>$gift_point){ }
@@ -204,7 +209,7 @@
                                                             <!-- <a class="claim" type="button" class="btn btn-primary">Pending</a> -->
                                                             <p class="claim">
                                                                 <span class="sItem">
-                                                                    <span>Claimed</span> <span>:</span> <span>20/12/2020</span>
+                                                                    <span>Claimed</span> <span>:</span> <span>{{ $data1->earn_paid_date }}</span>
                                                                 </span>
                                                                 <span class="sItem">
                                                                     <span>Status</span> <span>:</span> <span>Pending</span>
@@ -233,11 +238,11 @@
                                                     </div>
 
                                                     @endforeach
-                                                    @elseif(!$data_gift_history)
+                                                @else
                                                     <div class="col-12">
                                                         <p class="mb-5 note">You have no REWARD history.</p>
                                                     </div>
-                                                    @endif
+                                                @endif
                                                 </div>
                                             </div>
                                         </div>

@@ -9,7 +9,7 @@
         <p>8801847 050791<br>contact@surveylancer.com</p>
       </div>
       <div class="col-sm-2 text-right">
-        <img src="{{asset('frontend/image/23.Location-01.png')}}" class="img-responsive" style="width:60px;" alt="Image">
+        <img src="{{asset('frontend/image/location.png')}}" class="img-responsive" style="width:60px;" alt="Image">
       </div>
       <div class="col-sm-2 text-left">
         <p>Pranthapoth<br>Dhaka-1205</p>
@@ -79,7 +79,7 @@
           <br>
           <span class="text-white-50">© 2020 - Live Technologies Ltd. All Rights Reserved.</span><span class="text-white-50 float-right">
             <!--Facebook-->
-            <a style="color: #ffffff;" href="https://www.facebook.com/LiveTechOfficial/" class="fb-ic mr-3" role="button"><i class="fab fa-lg fa-facebook-f"></i></a>
+            <a style="color: #ffffff;" href="https://www.facebook.com/Surveylancer/" class="fb-ic mr-3" role="button"><i class="fab fa-lg fa-facebook-f"></i></a>
             <!--Twitter-->
             <a class="tw-ic mr-3" role="button"><i class="fab fa-lg fa-twitter"></i></a>
             <!--Instagram-->

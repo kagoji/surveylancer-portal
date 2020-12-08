@@ -82,38 +82,30 @@
 
 
   @if($message=='Completed')
-
-
-  <!-- <script type="text/javascript">
-    $(window).load(function() {
-      $('#myModal').modal('show');
-    });
-  </script> -->
-
-
-  <script>
-      $(document).ready(function(){
-        $("#myModal").modal("show");
+    <script>
+        $(document).ready(function(){
+          $("#myModal").modal("show");
+            
+          $("#myBtn").click(function(){
+            $("#myModal").modal("hide");
+          });
           
-        $("#myBtn").click(function(){
-          $("#myModal").modal("hide");
+          $("#myModal").on('hide.bs.modal', function(){
+            //alert('hi.');
+            window.location.href = '{{url("AnonymousStore")}}';
+          });
         });
-        
-        $("#myModal").on('hide.bs.modal', function(){
-          //alert('hi.');
-          window.location.href = '{{url("AnonymousStore")}}';
-        });
-      });
-  </script>
+    </script>
+    <br><h5 style="text-align: center;color: #CE367F; margin-bottom: 150px;">You have to sign up for exciting gift offer.</h5>
 
+  @else
 
-  <br>
-  <h5 style="text-align: center;color: #CE367F; margin-bottom: 150px;">You have to sign up for exciting gift offer.</h5>
-
-
-  @elseif($message=='NotCompleted')
-
-
+    @if(!is_object($questionInfo))
+      @php
+          header("Location: " . URL::to('/'), true, 302);
+          exit();
+      @endphp
+    @endif
 
   <div class="questionAnswerStoreWrap translate survey-body modern-browser">
     <div class="container">
@@ -156,8 +148,7 @@
         </div>
       </div>
 
-
-@if($questionInfo)
+    @if(is_object($questionInfo))
       <div class="row">
         <div class="col-sm-12 col-12">
           <article class="survey-page survey-page-white auto-scroll">
@@ -187,8 +178,7 @@
                   @foreach($questionInfo->all_question as $Questionary)
 
                   @php
-
-                  if($Questionary->question_type=='multi'){
+                    if($Questionary->question_type=='multi'){
                   @endphp
 
 
@@ -362,9 +352,8 @@
 
 
                   @endforeach
-                  @endif
                 </div>
-                @endif
+              @endif
                 <!-- Default checked -->
                   @if($questionInfo->select_campaign)
                 <div class="answer-option-cell">
@@ -397,5 +386,7 @@
       @endif
     </div>
   </div>
+  @endif
+  
 
   @endsection

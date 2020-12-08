@@ -63,8 +63,8 @@
                     </div>
                     <div class="rewardItemWrap">
                         <div class="row">
-                        @if($data_result_gift)
-                        @foreach($data_result_gift as $data)
+                        @if($reward_history->gift_info)
+                        @foreach($$reward_history->gift_info as $data)
 
                             <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="rewardItem">

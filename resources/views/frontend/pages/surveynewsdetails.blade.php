@@ -70,7 +70,7 @@ $ids=$id;
         <img src="https://simplesharebuttons.com/images/somacro/diggit.png" alt="Digg" />
     </a>
  -->
- Share on <img src="{{asset('frontend/image/shaIcon.png')}}" style="width: 3%;">    
+ Share on <img src="{{asset('frontend/image/shaIcon.png')}}" style="width: 3%;">&nbsp;    
     
  
     <!-- Facebook -->

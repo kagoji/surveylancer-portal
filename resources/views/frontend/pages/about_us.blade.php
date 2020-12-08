@@ -11,7 +11,7 @@
 
       <div class="col-sm-5 col-12">
         <div class="abtImg">
-          <img class="img-fluid" src="{{asset('frontend/image/Group 877.png')}}" alt="img">
+          <img class="img-fluid" src="{{asset('frontend/image/group_bangladesh.png')}}" alt="img">
         </div>
       </div>
 
@@ -43,18 +43,18 @@
     <div class="row mb-3">
       <div class="col-sm-4">
         <div class="sliderItem">
-          <img style="border-radius: 10px;" src="{{asset('frontend/image/test01.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+          <img style="border-radius: 10px;" src="{{asset('frontend/image/mission.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
         </div>
       </div>
       <div class="col-sm-4">
         <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourVision" role="button" aria-expanded="false" aria-controls="collapseExample">
-            <img style="border-radius: 10px;" src="{{asset('frontend/image/test02.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+            <img style="border-radius: 10px;" src="{{asset('frontend/image/vision.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
           </a>
         </div>
       </div>
       <div class="col-sm-4">
         <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourValues" role="button" aria-expanded="false" aria-controls="collapseExample">
-            <img style="border-radius: 10px;" src="{{asset('frontend/image/test03.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+            <img style="border-radius: 10px;" src="{{asset('frontend/image/values.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
           </a>
         </div>
       </div>
@@ -119,7 +119,7 @@
       </div>
       <div class="col-sm-5 offset-sm-1 col-12">
         <div class="ourStrategyImg">
-          <img class="img-fluid" src="{{asset('frontend/image/46.Strategy illustration-01.png')}}">
+          <img class="img-fluid" src="{{asset('frontend/image/strategy.png')}}">
         </div>
       </div>
     </div>

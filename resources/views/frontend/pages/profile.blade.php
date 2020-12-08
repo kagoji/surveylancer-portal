@@ -3,77 +3,64 @@
 @section('content')
 <!-- Page Content -->
 
-@php
+@if(is_object($profile))
+    @if(isset($profile))
+        @if(Session::get('user_role')=='surveyer')
+            @php
+                $p_image=    $profile->surveyerinfo->surveyer_profile_image;
+                $p_name=     $profile->surveyerinfo->surveyer_name;
+                $p_mobile=   $profile->surveyerinfo->surveyer_mobile;
+                $p_gender=   $profile->surveyerinfo->participate_gender;
+                $p_age=      $profile->surveyerinfo->participate_age;
+                $p_religion= $profile->surveyerinfo->participate_religion;
+                $p_job=      $profile->surveyerinfo->participate_occupation;
+                $p_email=    $profile->surveyerinfo->surveyer_email;
+                $p_district= $profile->surveyerinfo->surveyer_district;
+                $p_nid=      $profile->surveyerinfo->surveyer_nid;
+                $p_postCode= $profile->surveyerinfo->surveyer_post_code;
+                $p_address=  $profile->surveyerinfo->surveyer_address;
+                $p_zone=     $profile->surveyerinfo->surveyer_zone;
+                $p_school=   $profile->surveyerinfo->participate_school;
+                $p_college=  $profile->surveyerinfo->participate_collage;
+                $p_versity=  $profile->surveyerinfo->participate_university;
+                $p_company=  $profile->surveyerinfo->participate_company;
+                $p_employ=   $profile->surveyerinfo->participate_designation;
+                $p_member=   $profile->surveyerinfo->participate_family_member;
+                $p_details=  $profile->surveyerinfo->participate_family_details; 
+            @endphp
+        @else
 
-    if(Session::get('user_role')=='surveyer'){
-        $profile_image=$profileData->surveyer_profile_image;
-        $profile_name=$profileData->surveyer_name;
-        $profile_mobile=$profileData->surveyer_mobile;
-        $profile_gender=$profileData->participate_gender;
-        $profile_age=$profileData->participate_age;
-        $profile_religion=$profileData->participate_religion;
-        $profile_occupation=$profileData->participate_occupation;
-        $profile_email=$profileData->surveyer_email;
-        $profile_district=$profileData->surveyer_district;
-        $profile_nid=$profileData->surveyer_nid;
-        $profile_post_code=$profileData->surveyer_post_code;
-        $profile_address=$profileData->surveyer_address;
-        $profile_zone=$profileData->surveyer_zone;
-        $profile_school=$profileData->participate_school;
-        $profile_college=$profileData->participate_collage;
-        $profile_university=$profileData->participate_university;
-        $profile_participate_company=$profileData->participate_company;
-        $profile_participate_designation=$profileData->participate_designation;
-        $profile_participate_family_member=$profileData->participate_family_member;
-        $profile_participate_family_details=$profileData->participate_family_details; 
-    }
-    elseif(Session::get('user_role')=='participate'){
-        $profile_image=$profileData->participate_profile_image;
-        $profile_name=$profileData->participate_name;
-        $profile_mobile=$profileData->participate_mobile;
-        $profile_gender=$profileData->participate_gender;
-        $profile_age=$profileData->participate_age;
-        $profile_religion=$profileData->participate_religion;
-        $profile_occupation=$profileData->participate_occupation;
-        $profile_email=$profileData->participate_email;
-        $profile_district=$profileData->participate_district;
-        $profile_nid=$profileData->participate_nid;
-        $profile_post_code=$profileData->participate_post_code;
-        $profile_address=$profileData->participate_address;
-        $profile_zone=$profileData->participate_zone;
-        $profile_school=$profileData->participate_school;
-        $profile_college=$profileData->participate_collage;
-        $profile_university=$profileData->participate_university;
-        $profile_participate_company=$profileData->participate_company;
-        $profile_participate_designation=$profileData->participate_designation; 
-        $profile_participate_family_member=$profileData->participate_family_member; 
-        $profile_participate_family_details=$profileData->participate_family_details; 
+            @php
+                $p_image=    $profile->participateinfo->participate_profile_image;
+                $p_name=     $profile->participateinfo->participate_name;
+                $p_mobile=   $profile->participateinfo->participate_mobile;
+                $p_gender=   $profile->participateinfo->participate_gender;
+                $p_age=      $profile->participateinfo->participate_age;
+                $p_religion= $profile->participateinfo->participate_religion;
+                $p_job=      $profile->participateinfo->participate_occupation;
+                $p_email=    $profile->participateinfo->participate_email;
+                $p_district= $profile->participateinfo->participate_district;
+                $p_nid=      $profile->participateinfo->participate_nid;
+                $p_postCode= $profile->participateinfo->participate_post_code;
+                $p_address=  $profile->participateinfo->participate_address;
+                $p_zone=     $profile->participateinfo->participate_zone;
+                $p_school=   $profile->participateinfo->participate_school;
+                $p_college=  $profile->participateinfo->participate_collage;
+                $p_versity=  $profile->participateinfo->participate_university;
+                $p_company=  $profile->participateinfo->participate_company;
+                $p_employ=   $profile->participateinfo->participate_designation; 
+                $p_member=   $profile->participateinfo->participate_family_member; 
+                $p_details=  $profile->participateinfo->participate_family_details; 
+            @endphp
+        @endif    
 
-    }
-    else{
-        $profile_image  ='';
-        $profile_name   ='';
-        $profile_mobile ='';
-        $profile_gender ='';
-        $profile_age    ='';
-        $profile_religion='';
-        $profile_occupation='';
-        $profile_email  ='';
-        $profile_district='';
-        $profile_nid    ='';
-        $profile_post_code='';
-        $profile_address='';
-        $profile_zone   ='';
-        $profile_school='';
-        $profile_college='';
-        $profile_university='';
-        $profile_participate_company='';
-        $profile_participate_designation='';
-        $profile_participate_family_member='';
-        $profile_participate_family_details='';
-    }
-
-@endphp
+    @endif
+@else
+ @php
+        header("Location: " . URL::to('/'), true, 302);
+        exit();
+    @endphp
+@endif
 
 
 <!-- ////////////MODAL////////////// -->
@@ -161,10 +148,10 @@
                             {{ csrf_field() }}
                             <div class="imgBox">
                                 @if((Session::get('user_role')=='surveyer') || (Session::get('user_role')=='participate') )
-                                    @if($profile_image)
-                                    <img id="image_preview_postal_img_large" src="{{ $profile_image }}" alt="img">
+                                    @if($p_image)
+                                    <img id="image_preview_postal_img_large" src="{{ $p_image }}" alt="img">
                                     @endif
-                                    @if(!$profile_image)
+                                    @if(!$p_image)
                                     <img id="image_preview_postal_img_large" src="{{asset('frontend/image/blank-user-profile-picture.jpg')}}" alt="img">
                                     @endif
                                 @endif
@@ -208,31 +195,28 @@
                                 <button type="submit" name="" class="btn">Save Photo</button>
                             </div>
 
-
                         </form>
                     </div>
-                    <h3 class="userName">{{ $profile_name }}</h3>
-                    <p class="phone">{{ $profile_mobile }}
+                    <h3 class="userName">{{ $p_name }}</h3>
+                    <p class="phone">{{ $p_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                         <div class="progress">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: {{isset($profile_complete_percent)? $profile_complete_percent : ''}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                            <div class="progress-bar bg-info" role="progressbar" style="width: {{isset($profile->profile_complete_percent) ? $profile->profile_complete_percent : ''}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
-                        <p class="proComplete">Profile Complete {{isset($profile_complete_percent)? $profile_complete_percent : ''}}&nbsp;%</p>
+                        <p class="proComplete">
+                            Profile Complete {{isset($profile->profile_complete_percent)? $profile->profile_complete_percent : ''}}
+                        &nbsp;%</p>
                         <div class="userInfoTab">
                             <ul class="nav nav-pills" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="far fa-user-circle"></i> Profile</a>
                                 </li>
-                                @php
-                                if(Session::get('user_role')=='surveyer'){
-                                @endphp
+                                @if(Session::get('user_role')=='surveyer')
 
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link" id="pills-history-tab" data-toggle="pill" href="#pills-history" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-history"></i> History-ToDo</a>
                                 </li>
-                                @php
-                                }
-                                @endphp
+                                @endif
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> History</a>
                                 </li>
@@ -306,6 +290,8 @@
                                                     </li>
                                                 </ul>
                                             </div>
+
+
                                             <div class="historyInfoContent">
                                                 <div class="tab-content" id="pills-tabContent">
 
@@ -320,7 +306,7 @@
                                                                     </div>
                                                                     <!-- aita nicher class form-control userInput -->
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst($profile_name) }}">
+                                                                        <input class="userInput" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst($p_name) }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -333,9 +319,9 @@
                                                                         <select name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon" >
 
                                                                           <option value="">Select Your Gender</option>
-                                                                          <option {{ ($profile_gender == 'Male')?'selected' :''}} value="Male">Male</option>
-                                                                          <option {{ ($profile_gender == 'Female')?'selected' :''}} value="Female">Female</option>
-                                                                          <option {{ ($profile_gender == 'Others')?'selected' :''}} value="Others">Others</option>
+                                                                          <option {{ ($p_gender == 'Male')?'selected' :''}} value="Male">Male</option>
+                                                                          <option {{ ($p_gender == 'Female')?'selected' :''}} value="Female">Female</option>
+                                                                          <option {{ ($p_gender == 'Others')?'selected' :''}} value="Others">Others</option>
 
                                                                         </select>
                                                                     </div>
@@ -351,11 +337,11 @@
                                                                     <div class="userInputField">
                                                                         <select name="surveyer_age" id="cars" class="userInput form-control border-info placeicon" >
                                                                           <option value="">&nbsp;Select Age</option>
-                                                                          <option {{ ($profile_age == '0-18')?'selected' :''}} value="0-18">0-18</option>
-                                                                          <option {{ ($profile_age == '19-25')?'selected' :''}} value="19-25">19-25</option>
-                                                                          <option {{ ($profile_age == '26-35')?'selected' :''}} value="26-35">26-35</option>
-                                                                          <option {{ ($profile_age == '36-50')?'selected' :''}} value="36-50">36-50</option>
-                                                                          <option {{ ($profile_age == '50-100')?'selected' :''}} value="50-100">50-100</option>
+                                                                          <option {{ ($p_age == '0-18')?'selected' :''}} value="0-18">0-18</option>
+                                                                          <option {{ ($p_age == '19-25')?'selected' :''}} value="19-25">19-25</option>
+                                                                          <option {{ ($p_age == '26-35')?'selected' :''}} value="26-35">26-35</option>
+                                                                          <option {{ ($p_age == '36-50')?'selected' :''}} value="36-50">36-50</option>
+                                                                          <option {{ ($p_age == '50-100')?'selected' :''}} value="50-100">50-100</option>
                                                                         </select>
                                                                     </div>
                                                                 </div>
@@ -370,13 +356,13 @@
 
                                                                             <option value="">&nbsp;Select Your Religion</option>
 
-                                                                            <option {{ ($profile_religion == 'islam')?'selected' :''}} value="islam">Islam</option>
+                                                                            <option {{ ($p_religion == 'islam')?'selected' :''}} value="islam">Islam</option>
 
-                                                                            <option {{ ($profile_religion == 'christianity')?'selected' :''}} value="christianity">Christianity</option>
+                                                                            <option {{ ($p_religion == 'christianity')?'selected' :''}} value="christianity">Christianity</option>
 
-                                                                            <option {{ ($profile_religion == 'Hinduism')?'selected' :''}} value="Hinduism">Hinduism</option>
-                                                                            <option {{ ($profile_religion == 'buddhism')?'selected' :''}} value="buddhism">Buddhism</option>
-                                                                            <option {{ ($profile_religion == 'others')?'selected' :''}} value="others">Others</option>
+                                                                            <option {{ ($p_religion == 'Hinduism')?'selected' :''}} value="Hinduism">Hinduism</option>
+                                                                            <option {{ ($p_religion == 'buddhism')?'selected' :''}} value="buddhism">Buddhism</option>
+                                                                            <option {{ ($p_religion == 'others')?'selected' :''}} value="others">Others</option>
 
                                                                         </select>
                                                                     </div>
@@ -393,54 +379,54 @@
                                                                         <select name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
                                                                             <option value="">&nbsp;Select Occupation</option>
 
-                                                                                <option {{ ($profile_occupation == 'Accountant')?'selected' :''}}  value="Accountant">Accountant</option>
-                                                                                <option {{ ($profile_occupation == 'Actor')?'selected' :''}}  value="Actor">Actor</option>
-                                                                                <option {{ ($profile_occupation == 'Architect')?'selected' :''}}  value="Architect">Architect</option>
-                                                                                <option {{ ($profile_occupation == 'Artist')?'selected' :''}}  value="Artist">Artist</option>
-                                                                                <option {{ ($profile_occupation == 'Banker')?'selected' :''}}  value="Banker">Banker</option>
-                                                                                <option {{ ($profile_occupation == 'Beautician')?'selected' :''}}  value="Beautician">Beautician</option>
-                                                                                <option {{ ($profile_occupation == 'Broker')?'selected' :''}}  value="Broker">Broker</option>
-                                                                                <option {{ ($profile_occupation == 'Business')?'selected' :''}}  value="Business">Business</option>
-                                                                                <option {{ ($profile_occupation == 'Chef')?'selected' :''}}  value="Chef">Chef</option>
-                                                                                <option {{ ($profile_occupation == 'Copywriter')?'selected' :''}}  value="Copywriter">Copywriter</option>
-                                                                                <option {{ ($profile_occupation == 'Customer_Care_Officer')?'selected' :''}}  value="Customer_Care_Officer">Customer Care Officer</option>
-                                                                                <option {{ ($profile_occupation == 'Dancer')?'selected' :''}}  value="Dancer">Dancer</option>
-                                                                                <option {{ ($profile_occupation == 'Dentist')?'selected' :''}}  value="Dentist">Dentist</option>
-                                                                                <option {{ ($profile_occupation == 'Designer')?'selected' :''}}  value="Designer">Designer</option>
-                                                                                <option {{ ($profile_occupation == 'Director')?'selected' :''}}  value="Director">Director</option>
-                                                                                <option {{ ($profile_occupation == 'Doctor')?'selected' :''}}  value="Doctor">Doctor</option>
-                                                                                <option {{ ($profile_occupation == 'Engineer')?'selected' :''}}  value="Engineer">Engineer</option>
-                                                                                <option {{ ($profile_occupation == 'Event_Manager')?'selected' :''}}  value="Event_Manager">Event Manager</option>
-                                                                                <option {{ ($profile_occupation == 'Fashion_Designer')?'selected' :''}}  value="Fashion_Designer">Fashion Designer</option>
-                                                                                <option {{ ($profile_occupation == 'Freelancer')?'selected' :''}}  value="Freelancer">Freelancer</option>
-                                                                                <option {{ ($profile_occupation == 'Govt_Service')?'selected' :''}}  value="Govt_Service">Govt Service</option>
-                                                                                <option {{ ($profile_occupation == 'House_wife')?'selected' :''}}  value="House_wife">House wife</option>
-                                                                                <option {{ ($profile_occupation == 'Instructor')?'selected' :''}}  value="Instructor">Instructor</option>
-                                                                                <option {{ ($profile_occupation == 'IT_Specialist')?'selected' :''}}  value="IT_Specialist">IT Specialist</option>
-                                                                                <option {{ ($profile_occupation == 'Journalist')?'selected' :''}}  value="Journalist">Journalist</option>
-                                                                                <option {{ ($profile_occupation == 'Lawyer')?'selected' :''}}  value="Lawyer">Lawyer</option>
-                                                                                <option {{ ($profile_occupation == 'Librarian')?'selected' :''}}  value="Librarian">Librarian</option>
-                                                                                <option {{ ($profile_occupation == 'Mechanic')?'selected' :''}}  value="Mechanic">Mechanic</option>
-                                                                                <option {{ ($profile_occupation == 'Merchandiser')?'selected' :''}}  value="Merchandiser">Merchandiser</option>
-                                                                                <option {{ ($profile_occupation == 'Musician')?'selected' :''}}  value="Musician">Musician</option>
-                                                                                <option {{ ($profile_occupation == 'News_Presenter')?'selected' :''}}  value="News_Presenter">News Presenter</option>
-                                                                                <option {{ ($profile_occupation == 'NGO')?'selected' :''}}  value="NGO">NGO</option>
-                                                                                <option {{ ($profile_occupation == 'Nurse')?'selected' :''}}  value="Nurse">Nurse</option>
-                                                                                <option {{ ($profile_occupation == 'Pharmacist')?'selected' :''}}  value="Pharmacist">Pharmacist</option>
-                                                                                <option {{ ($profile_occupation == 'Photographer')?'selected' :''}}  value="Photographer">Photographer</option>
-                                                                                <option {{ ($profile_occupation == 'Plumber')?'selected' :''}}  value="Plumber">Plumber</option>
-                                                                                <option {{ ($profile_occupation == 'Radio_Jockey')?'selected' :''}}  value="Radio_Jockey">Radio Jockey</option>
-                                                                                <option {{ ($profile_occupation == 'Researcher')?'selected' :''}}  value="Researcher">Researcher</option>
-                                                                                <option {{ ($profile_occupation == 'Sailor')?'selected' :''}}  value="Sailor">Sailor</option>
-                                                                                <option {{ ($profile_occupation == 'Salesman')?'selected' :''}}  value="Salesman">Salesman</option>
-                                                                                <option {{ ($profile_occupation == 'Scientist')?'selected' :''}}  value="Scientist">Scientist</option>
-                                                                                <option {{ ($profile_occupation == 'Shopkeeper')?'selected' :''}}  value="Shopkeeper">Shopkeeper</option>
-                                                                                <option {{ ($profile_occupation == 'Sports_Person')?'selected' :''}}  value="Sports_Person">Sports Person</option>
-                                                                                <option {{ ($profile_occupation == 'student')?'selected' :''}}  value="student">Student</option>
-                                                                                <option {{ ($profile_occupation == 'Teacher')?'selected' :''}}  value="Teacher">Teacher</option>
-                                                                                <option {{ ($profile_occupation == 'Video_Jockey')?'selected' :''}}  value="Video_Jockey">Video Jockey</option>
-                                                                                <option {{ ($profile_occupation == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
-                                                                                <option {{ ($profile_occupation == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
+                                                                                <option {{ ($p_job == 'Accountant')?'selected' :''}}  value="Accountant">Accountant</option>
+                                                                                <option {{ ($p_job == 'Actor')?'selected' :''}}  value="Actor">Actor</option>
+                                                                                <option {{ ($p_job == 'Architect')?'selected' :''}}  value="Architect">Architect</option>
+                                                                                <option {{ ($p_job == 'Artist')?'selected' :''}}  value="Artist">Artist</option>
+                                                                                <option {{ ($p_job == 'Banker')?'selected' :''}}  value="Banker">Banker</option>
+                                                                                <option {{ ($p_job == 'Beautician')?'selected' :''}}  value="Beautician">Beautician</option>
+                                                                                <option {{ ($p_job == 'Broker')?'selected' :''}}  value="Broker">Broker</option>
+                                                                                <option {{ ($p_job == 'Business')?'selected' :''}}  value="Business">Business</option>
+                                                                                <option {{ ($p_job == 'Chef')?'selected' :''}}  value="Chef">Chef</option>
+                                                                                <option {{ ($p_job == 'Copywriter')?'selected' :''}}  value="Copywriter">Copywriter</option>
+                                                                                <option {{ ($p_job == 'Customer_Care_Officer')?'selected' :''}}  value="Customer_Care_Officer">Customer Care Officer</option>
+                                                                                <option {{ ($p_job == 'Dancer')?'selected' :''}}  value="Dancer">Dancer</option>
+                                                                                <option {{ ($p_job == 'Dentist')?'selected' :''}}  value="Dentist">Dentist</option>
+                                                                                <option {{ ($p_job == 'Designer')?'selected' :''}}  value="Designer">Designer</option>
+                                                                                <option {{ ($p_job == 'Director')?'selected' :''}}  value="Director">Director</option>
+                                                                                <option {{ ($p_job == 'Doctor')?'selected' :''}}  value="Doctor">Doctor</option>
+                                                                                <option {{ ($p_job == 'Engineer')?'selected' :''}}  value="Engineer">Engineer</option>
+                                                                                <option {{ ($p_job == 'Event_Manager')?'selected' :''}}  value="Event_Manager">Event Manager</option>
+                                                                                <option {{ ($p_job == 'Fashion_Designer')?'selected' :''}}  value="Fashion_Designer">Fashion Designer</option>
+                                                                                <option {{ ($p_job == 'Freelancer')?'selected' :''}}  value="Freelancer">Freelancer</option>
+                                                                                <option {{ ($p_job == 'Govt_Service')?'selected' :''}}  value="Govt_Service">Govt Service</option>
+                                                                                <option {{ ($p_job == 'House_wife')?'selected' :''}}  value="House_wife">House wife</option>
+                                                                                <option {{ ($p_job == 'Instructor')?'selected' :''}}  value="Instructor">Instructor</option>
+                                                                                <option {{ ($p_job == 'IT_Specialist')?'selected' :''}}  value="IT_Specialist">IT Specialist</option>
+                                                                                <option {{ ($p_job == 'Journalist')?'selected' :''}}  value="Journalist">Journalist</option>
+                                                                                <option {{ ($p_job == 'Lawyer')?'selected' :''}}  value="Lawyer">Lawyer</option>
+                                                                                <option {{ ($p_job == 'Librarian')?'selected' :''}}  value="Librarian">Librarian</option>
+                                                                                <option {{ ($p_job == 'Mechanic')?'selected' :''}}  value="Mechanic">Mechanic</option>
+                                                                                <option {{ ($p_job == 'Merchandiser')?'selected' :''}}  value="Merchandiser">Merchandiser</option>
+                                                                                <option {{ ($p_job == 'Musician')?'selected' :''}}  value="Musician">Musician</option>
+                                                                                <option {{ ($p_job == 'News_Presenter')?'selected' :''}}  value="News_Presenter">News Presenter</option>
+                                                                                <option {{ ($p_job == 'NGO')?'selected' :''}}  value="NGO">NGO</option>
+                                                                                <option {{ ($p_job == 'Nurse')?'selected' :''}}  value="Nurse">Nurse</option>
+                                                                                <option {{ ($p_job == 'Pharmacist')?'selected' :''}}  value="Pharmacist">Pharmacist</option>
+                                                                                <option {{ ($p_job == 'Photographer')?'selected' :''}}  value="Photographer">Photographer</option>
+                                                                                <option {{ ($p_job == 'Plumber')?'selected' :''}}  value="Plumber">Plumber</option>
+                                                                                <option {{ ($p_job == 'Radio_Jockey')?'selected' :''}}  value="Radio_Jockey">Radio Jockey</option>
+                                                                                <option {{ ($p_job == 'Researcher')?'selected' :''}}  value="Researcher">Researcher</option>
+                                                                                <option {{ ($p_job == 'Sailor')?'selected' :''}}  value="Sailor">Sailor</option>
+                                                                                <option {{ ($p_job == 'Salesman')?'selected' :''}}  value="Salesman">Salesman</option>
+                                                                                <option {{ ($p_job == 'Scientist')?'selected' :''}}  value="Scientist">Scientist</option>
+                                                                                <option {{ ($p_job == 'Shopkeeper')?'selected' :''}}  value="Shopkeeper">Shopkeeper</option>
+                                                                                <option {{ ($p_job == 'Sports_Person')?'selected' :''}}  value="Sports_Person">Sports Person</option>
+                                                                                <option {{ ($p_job == 'student')?'selected' :''}}  value="student">Student</option>
+                                                                                <option {{ ($p_job == 'Teacher')?'selected' :''}}  value="Teacher">Teacher</option>
+                                                                                <option {{ ($p_job == 'Video_Jockey')?'selected' :''}}  value="Video_Jockey">Video Jockey</option>
+                                                                                <option {{ ($p_job == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
+                                                                                <option {{ ($p_job == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
 
 
                                                                         </select>
@@ -455,7 +441,7 @@
                                                                         NID
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ $profile_nid }}">
+                                                                        <input class="userInput" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ $p_nid }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -470,7 +456,7 @@
                                                                         Mobile
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_mobile" type="text" class="form-control border-info placeicon fas" value="{{ $profile_mobile }}" readonly>
+                                                                        <input class="userInput" name="surveyer_mobile" type="text" class="form-control border-info placeicon fas" value="{{ $p_mobile }}" readonly>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -481,7 +467,7 @@
                                                                         Email
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_email" type="text" class="form-control border-info placeicon fas" value="{{ $profile_email }}">
+                                                                        <input class="userInput" name="surveyer_email" type="text" class="form-control border-info placeicon fas" value="{{ $p_email }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -498,7 +484,7 @@
 
                                                                         @if(!empty($all_district))
                                                                         @foreach($all_district as $key =>$list)
-                                                                            <option {{ ($profile_district == $list)?'selected' :''}} value="{{$list}}">{{$list}}</option>
+                                                                            <option {{ ($p_district == $list)?'selected' :''}} value="{{$list}}">{{$list}}</option>
                                                                         @endforeach
                                                                         @endif
                                                                        
@@ -514,7 +500,7 @@
                                                                         Postcode
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="{{ $profile_post_code }}">
+                                                                        <input class="userInput" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="{{ $p_postCode }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -525,7 +511,7 @@
                                                                     </div>
                                                                     <div class="userInputField">
 
-                                                                        <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"> {{$profile_address }}</textarea>
+                                                                        <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"> {{$p_address }}</textarea>
 
                                                                     </div>
                                                                 </div>
@@ -536,7 +522,7 @@
                                                                         Zone
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" value="{{ $profile_zone }}">
+                                                                        <input class="userInput" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" value="{{ $p_zone }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -550,7 +536,7 @@
                                                                         School
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="{{ $profile_school }}">
+                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="{{ $p_school }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -560,7 +546,7 @@
                                                                         College
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_collage" type="text" class="form-control border-info placeicon fas" value="{{ $profile_college }}">
+                                                                        <input class="userInput" name="surveyer_collage" type="text" class="form-control border-info placeicon fas" value="{{ $p_college }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -570,7 +556,7 @@
                                                                         University
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="{{ $profile_university }}">
+                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="{{ $p_versity }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -584,7 +570,7 @@
                                                                         Company Name
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="{{ $profile_participate_company }}">
+                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="{{ $p_company }}">
 
                                                                     </div>
                                                                 </div>
@@ -595,7 +581,7 @@
                                                                         Designation
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="{{ $profile_participate_designation}}">
+                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="{{ $p_employ}}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -609,7 +595,7 @@
                                                                         Family Member
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="{{ $profile_participate_family_member}}">
+                                                                        <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="{{ $p_member}}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -619,7 +605,7 @@
                                                                         Family details
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="{{ $profile_participate_family_details }}">
+                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="{{ $p_details }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -634,30 +620,29 @@
                                     </div>
                                 </form>
                             </div>
+                        @if(isset($assign_history))
                             <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab">
                                 <div class="historyInfoContent whiteoverlay">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
-                                            @php
-                                            if(Session::get('user_role')=='surveyer' && $toDoHistory_all_content!=''){
-                                            //print_r($toDoHistory_all_content);
-                                            @endphp
+                                        
+                                        @if(count($assign_history->all_content)>0)
 
-                                            @foreach($toDoHistory_all_content as $datas[0])
+                                            @foreach($assign_history->all_content as $datas)
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $datas[0]->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $datas->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
-                                                            <h5 style="color:#CE367F;"><b>{{ $datas[0]->campaign_title }}</b></h5>
+                                                            <h5 style="color:#CE367F;"><b>{{ $datas->campaign_title }}</b></h5>
 
-                                                            <h6> Duration: {{ $datas[0]->campaign_start_date }} to {{ $datas[0]->campaign_end_date }}</h6>
-                                                            <h6> Category: <span style="color: #FFB925;">{{ $datas[0]->category_name }}</span> </h6>
-                                                            <h6> Submission Date: {{ $datas[0]->campaign_start_date }} </h6>
+                                                            <h6> Duration: {{ $datas->campaign_start_date }} to {{ $datas->campaign_end_date }}</h6>
+                                                            <h6> Category: <span style="color: #FFB925;">{{ $datas->category_name }}</span> </h6>
+                                                            <h6> Submission Date: {{ $datas->campaign_start_date }} </h6>
                                                             <div class="viewBtn">
-                                                                <button type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas[0]->id}}" data-role="11" class="btn myModalBtn">View Details</button>
+                                                                <button type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas->id}}" data-role="11" class="btn myModalBtn">View Details</button>
                                                             </div>
 
                                                         </div>
@@ -666,42 +651,37 @@
                                             </div>
                                             <br>
                                             @endforeach
-
-                                            @php
-
-                                            }
-                                            @endphp
+                                        @endif
 
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                        @endif
 
+                        @if(isset($History))
                             <div class="tab-pane fade" id="pills-rewards" role="tabpanel" aria-labelledby="pills-history-tab">
                                 <div class="historyInfoContent whiteoverlay">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
-                                            @php
-                                            if($LancerHistory_all_content!='There are no participate campaign info'){
-                                            @endphp
 
-                                            @foreach($LancerHistory_all_content as $data[0])
+                                        @if($History->campaign_participate_info!='There are no participate campaign info')
+
+                                            @foreach($History->campaign_participate_info as $data)
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $data[0]->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
-                                                            <h5 style="color:#CE367F;"><b>{{ $data[0]->campaign_title }}</b></h5>
-                                                            <h6> Duration: {{ $data[0]->campaign_start_date }} to {{ $data[0]->campaign_end_date }}</h6>
-                                                            <h6> Category: <span style="color: #FFB925;">{{ $data[0]->category_name }}</span> </h6>
-                                                            <h6> Submission Date: {{ $data[0]->updated_at }}</h6>
+                                                            <h5 style="color:#CE367F;"><b>{{ $data->campaign_title }}</b></h5>
+                                                            <h6> Duration: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }}</h6>
+                                                            <h6> Category: <span style="color: #FFB925;">{{ $data->category_name }}</span> </h6>
+                                                            <h6> Submission Date: {{ $data->updated_at }}</h6>
                                                             <div class="viewBtn">
-                                                                <button  type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->campaign_id}}" data-role="12" class="btn myModalBtn">View Details</button>
+                                                                <button  type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data->campaign_id}}" data-role="12" class="btn myModalBtn">View Details</button>
                                                             </div>
-
-
                                                         </div>
                                                     </div>
                                                 </div>
@@ -710,10 +690,11 @@
 
 
                                             @endforeach
-
-                                            @php
-                                            }
-                                            @endphp
+                                        @else
+                                            <div class="col-12">
+                                                <p class="mb-5 note">You have no Campain history.</p>
+                                            </div>
+                                        @endif
 
 
 
@@ -723,57 +704,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <!-- Notification Section START-->
-                            <div class="tab-pane fade" id="pills-notification" role="tabpanel" aria-labelledby="pills-notification-tab">
-                                <div class="historyInfoContent">
-                                    <div class="tab-content" id="pills-tabContent">
-                                        <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
-
-
-
-
-                                            @foreach($PushHistory_all_content as $data[0])
-
-
-                                            <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
-                                                <div class="col-md-12 col-sm-6 col-12">
-                                                    <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
-                                                        <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $data[0]->push_image }}" data-holder-rendered="true">
-                                                        </div>
-                                                        <div class="">
-                                                            <h5 style="color:#CE367F;"><b>{{ $data[0]->push_title }}</b></h5>
-                                                            <h6> Date: {{ $data[0]->created_at }}</h6>
-                                                            <!-- <h6 > Category: <span style="color: #FFB925;">{{ $data[0]->push_title }}</span> </h6>
-                                                            <h6 > Submission Date: {{ $data[0]->push_title }}</h6> -->
-                                                            <!-- <button  type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data[0]->push_title}}" data-role="12" class="btn myModalBtn" >View Details</button> -->
-                                                            @php
-                                                            $campaign_id=$data[0]->push_campaign_id;
-
-                                                            @endphp
-                                                            <div class="viewBtn">
-                                                                <a href='{{url("/ParticipateAdd_Assign/$campaign_id")}}' type="button"  class="btn">Start Survey</a>
-                                                            </div>
-
-
-                                                            <!-- The Modal -->
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <br>
-
-
-                                            @endforeach
-
-
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                            <!-- Notification Section END-->
+                        @endif
                         </div>
                     </div>
                 </div>

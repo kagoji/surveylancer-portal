@@ -124,7 +124,10 @@ class apiAuthController extends Controller
        $loginVal = json_decode($loginValRaw);
        
        
-      
+      if(is_object($loginVal)){}else{
+          return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
+      }
+
       if(property_exists($loginVal,'success')){
           $user = json_encode(array(
              "user_type"  =>  $user_type,
@@ -184,6 +187,10 @@ class apiAuthController extends Controller
                     session::put('question_array', '');
 
                 ////////Start: Success or failure message show
+
+                if(is_object($questionDatas)){}else{
+                  return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
+                }
             
                 if(property_exists($questionDatas,'success')){
                     $successmessage = isset($questionDatas->success->successMessage)? $questionDatas->success->successMessage : '';
@@ -506,6 +513,7 @@ class apiAuthController extends Controller
                )));
 
               $result_participate_signup= CurlApiSystem::getRequestApi('participateProfileUpdate', $profile_update_participate, $token_datas);
+              dd($result_participate_signup);
 
           }
 
@@ -850,8 +858,6 @@ class apiAuthController extends Controller
           return redirect('/404'); }
 
         $campaign_id=$request->campaign_id;
-
-      try{
       
           $count=$_POST['count'];
             $q_option1='';
@@ -988,18 +994,7 @@ class apiAuthController extends Controller
         
        }
           $x++;
-       }
-
-    }catch(Exception $e){
-
-          $message = "NotCompleted";
-
-          $data['message']=$message;
-          $data['headerActive']='surveyActive';
-          $data['campaign_id']=$campaign_id;
-
-          return view('frontend.pages.visitorSurvey', $data);
-      } 
+       } 
 
           $message = "Completed";
 

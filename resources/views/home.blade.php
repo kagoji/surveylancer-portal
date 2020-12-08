@@ -93,26 +93,31 @@
   </div>
 
 
-<div class="regClientWrap">
-  <div class="container text-center">
-    <div class="row">
-      <div class="col-sm-6 col-12">
-        <a href="http://cms.surveylancer.com/login" class="regclientBtn regBtnGlob">
-          <div class="shapeLt"></div>
-          <div class="shapeRt"></div>
-          <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client
-        </a>
-      </div>
-      <div class="col-sm-6 col-12">
-        <a href='/otp/verification' class="regfreeLanBtn regBtnGlob">
-          <div class="shapeLt"></div>
-          <div class="shapeRt"></div>
-          <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer
-        </a>
+  <div class="regClientWrap">
+    <div class="container text-center">
+      <div class="row">
+        <div class="col-sm-6 col-12">
+            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+              <a href="https://cms.surveylancer.com/login" class="regclientBtn regBtnGlob">
+                <div class="shapeLt"></div>
+                <div class="shapeRt"></div>
+                <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client
+              </a>
+            @endif
+        </div>
+        <div class="col-sm-6 col-12">
+            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+              <a href='/otp/' class="regfreeLanBtn regBtnGlob">
+                <div class="shapeLt"></div>
+                <div class="shapeRt"></div>
+                <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer
+              </a>
+            @endif
+        </div>
       </div>
     </div>
   </div>
-</div>
+
 
 
 <div class="surveyMapWrap">
@@ -122,9 +127,6 @@
         <div class="innerDiv">
           <p class="BestsecSubTitle">WELCOME TO</p>
           <h1 class="BestsecTitle">Best <span>Survey Site</span> of Bangladesh</h1>
-          <!-- <h3 style="color: #CE367F;text-align: left;"><strong>Best Survey<br>Site in Bangladesh</strong></h3> -->
-
-          <!-- <p style="text-align: left;color: #CE367F;">Get to know your customers through <b>SurveyLancer</b>, the largest survey platform of Bangladesh. Your ultimate <b>NPS</b> (Net Promoters Score) solution.</p> -->
 
           <span>Survey Accuricy</span><span class="float-right">90%</span>
           <div class="progress" style="margin-bottom: 12px;">
@@ -153,24 +155,6 @@
     </div>
   </div>
 </div>
-
-<!--   @if(isset($datas2))
-@foreach($datas2 as $data)
-<p>ID:
-    {{ $data->id }}
-    <br>Category Name:
-  {{ $data->category_name }}
-    <br>Category Image:
-  {{ $data->category_image }}
-    <br>Category Campain:
-  {{ $data->total_campaign }}
-    <br>Category Count:
-    <a href="{{route('survey')}}">{{ $data->total_active_campaign }}</a>
-</p>
-  <br><br>
-@endforeach
-@endif
-<br><br> -->
 
 
 <br><br><br><br>
@@ -217,7 +201,7 @@
         <div class="ourFeatureItem">
           <h5>SIGN UP</h5>
           <div class="icon">
-            <img src="{{asset('frontend/image/3.What is survey lancer-01-01.png')}}" class="img-responsive" alt="Image">
+            <img src="{{asset('frontend/image/what_is_survey_lancer.png')}}" class="img-responsive" alt="Image">
           </div>
           <p style="color: #555555;">Sign up with your active email/phone number & get latest paid survey updates</p>
         </div>
@@ -235,7 +219,7 @@
         <div class="ourFeatureItem">
           <h5>EARN POINTS</h5>
           <div class="icon">
-            <img src="{{asset('frontend/image/5.Latest News-01.png')}}" class="img-responsive" alt="Image">
+            <img src="{{asset('frontend/image/latest_news.png')}}" class="img-responsive" alt="Image">
           </div>
           <p style="color: #555555;">Participate and complete your paid surveys and earn your points.</p>
           <!-- <p>&nbsp;</p><p>&nbsp;</p> -->
@@ -245,7 +229,7 @@
         <div class="ourFeatureItem">
           <h5>GET REWARDS</h5>
           <div class="icon">
-            <img src="{{asset('frontend/image/6.Use Surveylancer-01.png')}}" class="img-responsive" alt="Image">
+            <img src="{{asset('frontend/image/use_surveylancer.png')}}" class="img-responsive" alt="Image">
           </div>
           <p style="color: #555555;">Collect rewards with your points. Like: Data Pack upto 8 GB, T-Shirts, Mugs etc.</p>
         </div>
@@ -332,24 +316,28 @@
     </div>
 
     <div class="row justify-content-center">
-      <!-- {{$mbl=Session::get('user_mobile')}} -->
-      <!-- {{$typ=$user_role=Session::get('user_role')}} -->
-      @foreach($datas2 as $data)
-      <div class="col-md-3 col-sm-6 col-12 surveyCatagoryItem">
-          <a href="survey/{{$data->category_name}}/#SurveyCategoryWrap" class="itemInner">
+      @if(is_object($datas_getCategoryInfo))
+        @if(property_exists($datas_getCategoryInfo,'success'))
+          @if(count($datas_getCategoryInfo->categoryinfo) >0)
+            @foreach($datas_getCategoryInfo->categoryinfo as $data)
+              <div class="col-md-3 col-sm-6 col-12 surveyCatagoryItem">
+                  <a href="survey/{{$data->category_name}}/#SurveyCategoryWrap" class="itemInner">
 
-            <div class="surveyCatIcon">
-              <div class="icon">
-                <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
+                    <div class="surveyCatIcon">
+                      <div class="icon">
+                        <img src="http://cms.surveylancer.com/{{$data->category_image}}" alt="img" class="img-fluid">
+                      </div>
+                      <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
+                    </div>
+                    <div class="catShapeRb"></div>
+                    <div class="catShapeRt"></div>
+                    <div class="catShapeLt"></div>
+                  </a>
               </div>
-              <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
-            </div>
-            <div class="catShapeRb"></div>
-            <div class="catShapeRt"></div>
-            <div class="catShapeLt"></div>
-          </a>
-      </div>
-      @endforeach
+            @endforeach
+          @endif
+        @endif
+      @endif
 
     </div>
   </div>
@@ -368,50 +356,53 @@
     <div class="SurveyResultSliderWrap">
       <div class="SurveyResultSlider row">
 
+      @if(is_object($datas_slider))
+        @if(count($datas_slider->campaign_info) >0)
+          @foreach($datas_slider->campaign_info as $data)
+            <div class="col-12 mostTrendingSingleItem">
+              
+              @php
+                  $campaign_id=$data->campaign_id;
+                  $campaign_id=base64_encode('maz_'.$campaign_id);
+              @endphp
 
-        @foreach($result_slider as $data)
-        <div class="col-12  mostTrendingSingleItem">
-          
-          @php
-              $campaign_id=$data->campaign_id;
-              $campaign_id=base64_encode('maz_'.$campaign_id);
-          @endphp
+              @if(Session::get('hasLogin')== 'Yes')
 
-          @if(Session::get('hasLogin')== 'Yes')
+                      @if(in_array($data->campaign_id, $is_visited))
 
-                  @if(in_array($data->campaign_id, $is_visited))
+                          <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
+                      @else
 
-                      <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
-                  @else
+                          <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
 
-                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+                      @endif
 
-                  @endif
+              @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
-          @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+              <a class="mostTrendingSingleItemInner" href='{{url("visitor/$campaign_id")}}'>
+              @endif
 
-          <a class="mostTrendingSingleItemInner" href='{{url("visitor/$campaign_id")}}'>
-          @endif
-
-            <div class="sliderItem">
-              <div class="surImg">
-                  <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid" alt="Image">
-                  <div class="comIcon">
-                    <div class="comIconInner">
-                      <i class="fas fa-award"></i>
-                      <p>Completed</p>
+                <div class="sliderItem">
+                  <div class="surImg">
+                      <img style="border-radius: 10px;" src="http://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid" alt="Image">
+                      <div class="comIcon">
+                        <div class="comIconInner">
+                          <i class="fas fa-award"></i>
+                          <p>Completed</p>
+                        </div>
+                      </div>
                     </div>
+
+                  <div class="sliderText">
+                    <h4>{{$data->campaign_title}} <span class="float-right rightText"> {{$data->campaign_target_user}} </span></h4>
+                    <p> <span class="start">Start: {{$data->campaign_start_date}} </span> <span class="end">End: {{$data->campaign_end_date}}</span></p>
                   </div>
                 </div>
-
-              <div class="sliderText">
-                <h4>{{$data->campaign_title}} <span class="float-right rightText"> {{$data->campaign_target_user}} </span></h4>
-                <p> <span class="start">Start: {{$data->campaign_start_date}} </span> <span class="end">End: {{$data->campaign_end_date}}</span></p>
-              </div>
+              </a>
             </div>
-          </a>
-        </div>
-        @endforeach
+          @endforeach
+        @endif
+      @endif
 
 
       </div>
@@ -426,7 +417,7 @@
 
       <div class="col-sm-6 col-12">
         <div class="">
-          <img class="img-fluid" src="{{asset('frontend/image/8.Freelancer Illustration-01.png')}}">
+          <img class="img-fluid" src="{{asset('frontend/image/freelancer_illustration.png')}}">
         </div>
       </div>
 
@@ -442,7 +433,9 @@
               <b>Want to earn today?</b>
             </p>
 
-            <a href='/otp/verification'>FREELANCER REGISTER</a>
+              @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                <a href='/otp'>FREELANCER REGISTER</a>
+              @endif
           </div>
 
         </div>
@@ -468,15 +461,16 @@
             <b>Know where to focus!</b>
           </p>
 
-          <a href="http://cms.surveylancer.com/login">CLIENT REGISTER</a>
-
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+          <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a>
+          @endif
         </div>
 
       </div>
 
       <div class="col-sm-6">
         <div class="">
-          <img class="img-fluid" src="{{asset('frontend/image/9.Client Illustration-01.png')}}">
+          <img class="img-fluid" src="{{asset('frontend/image/client_illustration.png')}}">
         </div>
       </div>
     </div>
@@ -576,21 +570,26 @@
     <br>
     <div class="SurveyResultSliderWrap">
       <div class="SurveyResultSlider row">
-        @foreach($result_news as $data)
-        <div class="col-12 sliderSingleItem">
-          <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
-            <div class="sliderItem">
-              <div class="sliderImg">
-                <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
-              </div>
-              <div class="sliderText">
-                <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
-                <h4 class="catMainTitle">{{($data->news_title)}}</h4>
-              </div>
+
+      @if(is_object($datas_slider))
+        @if(count($datas_news->news_info) >0)
+          @foreach($datas_news->news_info as $data)
+            <div class="col-12 sliderSingleItem">
+              <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
+                <div class="sliderItem">
+                  <div class="sliderImg">
+                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                  </div>
+                  <div class="sliderText">
+                    <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
+                    <h4 class="catMainTitle">{{($data->news_title)}}</h4>
+                  </div>
+                </div>
+              </a>
             </div>
-          </a>
-        </div>
-        @endforeach
+          @endforeach
+        @endif
+      @endif
       </div>
     </div>
   </div>

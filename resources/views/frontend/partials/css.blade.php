@@ -1765,7 +1765,7 @@
     left: 0;
     right: 0;
     margin: 0 auto;
-    background: url("{{asset('frontend/image/19.Comment-01.png')}}") no-repeat scroll center center / 35px auto;
+    background: url("{{asset('frontend/image/comments.png')}}") no-repeat scroll center center / 35px auto;
     z-index: 100;
     width: 100%;
     height: 50px;
@@ -1821,12 +1821,12 @@
 
   .ourClientSliderWrap .clientTextSlider .slick-prev {
     left: -50px;
-    background: url("{{asset('frontend/image/Group 912.png')}}") no-repeat scroll center center / 60px auto;
+    background: url("{{asset('frontend/image/left_arrow.png')}}") no-repeat scroll center center / 60px auto;
   }
 
   .ourClientSliderWrap .clientTextSlider .slick-next {
     right: -50px;
-    background: url("{{asset('frontend/image/Group 911.png')}}") no-repeat scroll center center / 60px auto;
+    background: url("{{asset('frontend/image/right_arrow.png')}}") no-repeat scroll center center / 60px auto;
   }
 
 
@@ -1858,12 +1858,12 @@
 
   .SurveyResultSliderWrap .SurveyResultSlider .slick-prev {
     left: 50px;
-    background: url("{{asset('frontend/image/Group 912.png')}}") no-repeat scroll center center / 60px auto;
+    background: url("{{asset('frontend/image/left_arrow.png')}}") no-repeat scroll center center / 60px auto;
   }
 
   .SurveyResultSliderWrap .SurveyResultSlider .slick-next {
     right: 50px;
-    background: url("{{asset('frontend/image/Group 911.png')}}") no-repeat scroll center center / 60px auto;
+    background: url("{{asset('frontend/image/right_arrow.png')}}") no-repeat scroll center center / 60px auto;
   }
 
   .SurveyResultSliderWrap .sliderItem {
@@ -1889,7 +1889,7 @@
     font-size: 30px;
     color: #CE367F;
     padding-left: 40px;
-    background: url("{{asset('frontend/image/10.Coin.png')}}") no-repeat scroll left center / 25px auto;
+    background: url("{{asset('frontend/image/coin.png')}}") no-repeat scroll left center / 25px auto;
   }
 
   .rightText {
@@ -1897,7 +1897,7 @@
     font-size: 18px;
     color: #CE367F;
     padding-left: 20px;
-    background: url("{{asset('frontend/image/10.Coin.png')}}") no-repeat scroll left center / 15px auto;
+    background: url("{{asset('frontend/image/coin.png')}}") no-repeat scroll left center / 15px auto;
   }
 
   .carousel-item {

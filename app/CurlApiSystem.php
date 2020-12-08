@@ -31,8 +31,10 @@ class CurlApiSystem extends Model
                 "Authorization: Bearer ".$token
                   ),
                 ));
-
               $response = curl_exec($curl);
+                if(curl_errno($curl)){
+                    return view('frontend.pages.404');
+                }
               curl_close($curl);
                         
             return json_decode($response);
@@ -57,6 +59,9 @@ class CurlApiSystem extends Model
                 ));
 
               $response = curl_exec($curl);
+                if(curl_errno($curl)){
+                    return view('frontend.pages.404');
+                }
               curl_close($curl);
             
             return json_decode($response);

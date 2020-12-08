@@ -34,13 +34,8 @@ Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign')
 Route::get('profile','HomeController@profile')->name('profile');
 Route::get('reward','HomeController@reward_page')->name('reward');
 
-
 Route::get('news','HomeController@news_index')->name('news');
 Route::get('about_us','HomeController@about_us_index')->name('about_us');
-# testing
-// Route::get('profile','HomeController@profile_index')->name('profile');
-
-Route::get('rewardPage','HomeController@reward_index')->name('rewardPage');
 
 Route::get('surveydetails','HomeController@surveydetails_index')->name('surveydetails');
 
@@ -106,16 +101,15 @@ Route::get('/otp/verifications', array('as' => 'OTP Verification', 'desc'=>'view
 Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page', 'desc'=>'view & detail', 'uses' => 'FirebaseController@FinalRedirectPage_pass'));
 
 #START: Titu Sir OTP
-Route::get('otp', 'HomeController@otp');
-Route::post('otp_send', 'HomeController@otp_send');
-Route::post('otp_verefy', 'HomeController@otp_verefy');
+	Route::get('otp', 'HomeController@otp');
+	Route::post('otp_send', 'HomeController@otp_send');
+	Route::post('otp_verefy', 'HomeController@otp_verefy');
 #END: Titu Sir OTP
 
 #START:Forgot Password
-Route::get('ForgetPasswordOTP', 'otpChannel@ForgetPasswordOTP');
-Route::post('ForgetPasswordOTP_send', 'otpChannel@ForgetPasswordOTP_send');
-Route::post('ForgetPasswordOTP_verefy', 'otpChannel@ForgetPasswordOTP_verefy');
-
+	Route::get('ForgetPasswordOTP', 'otpChannel@ForgetPasswordOTP');
+	Route::post('ForgetPasswordOTP_send', 'otpChannel@ForgetPasswordOTP_send');
+	Route::post('ForgetPasswordOTP_verefy', 'otpChannel@ForgetPasswordOTP_verefy');
 #END:Forgot Password
 
 #testing

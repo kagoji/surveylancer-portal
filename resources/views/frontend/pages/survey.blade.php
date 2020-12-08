@@ -5,6 +5,7 @@
 
 @php
   $camp_id_ano=0;
+  $campaign_id_maz=1;
 
   $mbl=Session::get('user_mobile');
   $user_role=Session::get('user_role');
@@ -39,6 +40,7 @@
                 <div class="container text-left surveyCatagory secMarginBottom">
                   <div class="row">
 
+                  @if(is_object($task_assign))
                     @if(count($task_assign->all_content)>0)
 
                       @foreach($task_assign->all_content as $data)
@@ -85,6 +87,7 @@
                     @else
                     <div class="alert alert-danger">No task assigned.</div>
                     @endif
+                  @endif
 
                   </div>
                 </div>
@@ -154,24 +157,25 @@
       <div class="row">
         <div class="col-12">
           <div class="SurveyCategoryItemSlider">
-
-            @if($category_content->categoryinfo)
-                @foreach($category_content->categoryinfo as $data)
-                  <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
-                    <div class="{{($categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
-                      <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
-                    </div>
-                  </a>
-                @endforeach
-            @else
-                @foreach($category_content->categoryinfo as $data)
-                  <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
-                    <div class="SurveyCategoryItemSliderItem">
-                      <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
-                    </div>
-                  </a>
-                @endforeach
-            @endif
+              @if(is_object($category_content))
+                  @if(count($category_content->categoryinfo)>0)
+                      @foreach($category_content->categoryinfo as $data)
+                        <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
+                          <div class="{{($categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
+                            <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
+                          </div>
+                        </a>
+                      @endforeach
+                  @else
+                      @foreach($category_content->categoryinfo as $data)
+                        <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
+                          <div class="SurveyCategoryItemSliderItem">
+                            <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
+                          </div>
+                        </a>
+                      @endforeach
+                  @endif            
+              @endif
 
           </div>
         </div>
@@ -184,7 +188,7 @@
         <div class="container">
           <div class="row catRow">
 
-
+        @if(is_object($category_content))
           @if(count($categoryContents->campaign_info)>0)
             @foreach($categoryContents->campaign_info as $data)
 
@@ -241,9 +245,16 @@
                           $camp_id_ano=$data->campaign_id;
                       @endphp
 
-                  <input type="checkbox" id="vehicle1" class="mobile_verify">
-                  <!-- <label for="vehicle1">Survey As Anonymous</label> -->
-                  <label>Survey As Anonymous</label>
+                      @if(Session::get('hasLogin')== 'Yes')
+                          @if(in_array($data->campaign_id, $is_visited))
+                              <input type="checkbox" id="vehicle1" class="">
+                          @else
+                            <input type="checkbox" id="vehicle1" class="mobile_verify">
+                          @endif
+                      @else
+                          <input type="checkbox" id="vehicle1" class="mobile_verify">
+                      @endif
+                          <label>Survey As Anonymous</label>
 
                   @endif
               </div>
@@ -254,6 +265,7 @@
                   No campain available.
               </div>
           @endif
+        @endif
           </div>
         </div>
       </div>

@@ -64,7 +64,7 @@
         </div>
     </div>
         
-  @if($participateQuestionInfo)
+  @if(is_object($participateQuestionInfo))
 
     <div class="row">
       <div class="col-sm-12 col-12">
@@ -74,10 +74,10 @@
               {{ csrf_field() }}
 
 
-<input hidden name="surveyer_mobile" value="{{Session::get('user_mobile')}}" type="text"> 
-<input hidden name="participate_mobile" value="{{$participate_mbl}}" type="text"> 
-<input hidden name="is_disclose" value="{{$is_disclose}}" type="text"> 
-<input hidden name="campaign_id" value="{{$campaign_id}}" type="text"> 
+      <input hidden name="surveyer_mobile" value="{{Session::get('user_mobile')}}" type="text"> 
+      <input hidden name="participate_mobile" value="{{$participate_mbl}}" type="text"> 
+      <input hidden name="is_disclose" value="{{$is_disclose}}" type="text"> 
+      <input hidden name="campaign_id" value="{{$campaign_id}}" type="text"> 
 
 
             <div class="qutionBodyContent">

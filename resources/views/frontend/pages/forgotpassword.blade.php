@@ -53,7 +53,7 @@
         <p>&nbsp;</p>
         <h2 style="color: #333333;" class="text-left"><strong>Welcome!</strong></h2>
         <h3 style="color: #444444;" class="text-left">Do Survey and Earn Money from <span style="color: #CE367F;">Survey Lancer</span></h3>
-        <img  style="width: 80%;" src="{{asset('frontend/image/Group 877.png')}}"><br><br>
+        <img  style="width: 80%;" src="{{asset('frontend/image/group_bangladesh.png')}}"><br><br>
       </div>
     </div>
 
