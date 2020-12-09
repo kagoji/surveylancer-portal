@@ -513,8 +513,6 @@ class apiAuthController extends Controller
                )));
 
               $result_participate_signup= CurlApiSystem::getRequestApi('participateProfileUpdate', $profile_update_participate, $token_datas);
-              dd($result_participate_signup);
-
           }
 
         return redirect("profile")->with('message','Profile updated successfully.');

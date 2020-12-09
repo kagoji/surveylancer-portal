@@ -55,8 +55,8 @@
                                 @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
                                 <a href="{{url('visitor/bWF6XzU=')}}" type="button" class="btn">Take This Survey</a>
                                 @endif -->
-
-                                <a href="Surveylancer_wants_to_know_your_opinion/bWF6XzE2" type="button" class="btn" >Take The Quiz</a>
+<!-- Surveylancer_wants_to_know_your_opinion/bWF6XzE2 -->
+                                <a href="/survey/Sports#SurveyCategoryWrap" type="button" class="btn" >Quiz has been ended.</a>
 
                                 @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
