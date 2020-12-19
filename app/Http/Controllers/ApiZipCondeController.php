@@ -37,6 +37,32 @@ class ApiZipCondeController extends Controller
         }
     }
 
+    public function getZipCodeByDistrictIdForProfile(Request $request)
+    {
+
+        try {
+            
+           $result=\App\Common::singlePostcodeInfo($request->id1,$request->id);
+            ?>
+
+                <div class="formInfo d-flex align-items-center">
+                    <div class="inputLabel">Zip Code</div>
+                    <div class="userInputField">
+                        <select name="surveyer_post_code" id="postal_code_select" class="userInput form-control border-info placeicon">
+                            <?php foreach ($result as $results) { ?>
+                                <option value="<?php echo $results; ?>"><?php echo $results ?></option>
+                            <?php } ?>
+                        </select>
+                    </div>
+            </div>
+
+            <?php
+        } catch (\Exception $e) {
+
+            return $e->getMessage();
+        }
+    }
+
     public function getUpojilaCodeByDistrictId(Request $request)
     {
 
@@ -60,6 +86,38 @@ class ApiZipCondeController extends Controller
                 </div>
             </div>
 
+
+            <?php
+        } catch (\Exception $e) {
+
+            return $e->getMessage();
+        }
+    }
+
+    public function getUpojilaCodeByDistrictIdForProfile(Request $request)
+    {
+
+        try {
+            
+           $items=\App\Common::upzillaInfo($request->id);
+
+
+            ?>
+
+                <div class="formInfo d-flex align-items-center">
+                    <div class="inputLabel">
+                        Upozila
+                    </div>
+                    <div class="userInputField">
+                        <select name="" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
+
+                          <?php foreach ($items as $item) { ?>
+                            <option value="<?php echo $item; ?>"><?php echo $item ?></option>
+                        <?php } ?>
+
+                        </select>
+                </div>
+            </div>
 
             <?php
         } catch (\Exception $e) {

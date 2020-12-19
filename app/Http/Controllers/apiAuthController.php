@@ -459,6 +459,17 @@ class apiAuthController extends Controller
          $user_role=$request->surveyer_type;
 
           if ($request->surveyer_type=='surveyer') {
+
+
+            if (filter_var($request->surveyer_email, FILTER_VALIDATE_EMAIL)) {
+              $email=$request->surveyer_email;
+              $message="Profile updated successfully.";
+            } else {
+              $email='';
+              $message="Invalid email format.";
+            }
+
+
               $profile_update_surveyer = json_encode(array(
                   "userinfo"  =>  array(   
                   "surveyer_name" => $request->surveyer_name, 
@@ -488,12 +499,21 @@ class apiAuthController extends Controller
           }
         
           if ($request->surveyer_type=='participate') {
+
+
+            if (filter_var($request->surveyer_email, FILTER_VALIDATE_EMAIL)) {
+              $email=$request->surveyer_email;
+              $message="Profile updated successfully.";
+            } else {
+              $email='';
+              $message="Invalid email format.";
+            }
             
                 $profile_update_participate= json_encode(array(
                   "userinfo"  =>  array(   
                   "participate_name" => $request->surveyer_name, 
                   "participate_mobile" => $request->surveyer_mobile, 
-                  "participate_email" => $request->surveyer_email, 
+                  "participate_email" => $email,
                   "participate_age" => $request->surveyer_age, 
                   "participate_district" => $request->surveyer_district, 
                   "participate_post_code" => $request->surveyer_post_code, 
@@ -504,6 +524,7 @@ class apiAuthController extends Controller
                   "participate_occupation" => $request->surveyer_occupation, 
                   "participate_zone" => $request->surveyer_zone, 
                   "participate_school" => $request->surveyer_school, 
+                  "participate_collage" => $request->surveyer_collage,
                   "participate_university" => $request->surveyer_university, 
                   "participate_company" => $request->surveyer_company_name, 
                   "participate_designation" => $request->surveyer_company_designation, 
@@ -515,7 +536,7 @@ class apiAuthController extends Controller
               $result_participate_signup= CurlApiSystem::getRequestApi('participateProfileUpdate', $profile_update_participate, $token_datas);
           }
 
-        return redirect("profile")->with('message','Profile updated successfully.');
+        return redirect("profile")->with('message',$message);
       }
 
 

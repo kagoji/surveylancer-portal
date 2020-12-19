@@ -167,7 +167,6 @@
 
                                         <div class="form-group row justify-content-center px-3 loginForm">
                                             <div class="col-11 px-0">
-                                                <!-- value="123456" -->
                                                 <div class="inputField">
                                                     <label class="inputTitle">Email</label>
 

@@ -13,7 +13,7 @@
   <div style="background-color: #F8F2F3;border-radius: 10px;">
     <br>
     <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $data[0]->question_answer_title }}</h6>
-    <h6 style="color: #00b386;">&nbsp;Your Answer:&nbsp;
+    <h6 style="color: #00b386;">&nbsp;Answer:&nbsp;
       @php
       $camp_id=$data[0]->answer_campaign_id;
       $question_position=$data[0]->answer_question_id;

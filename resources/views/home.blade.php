@@ -481,7 +481,7 @@
 <div class="teastemonialWrap">
   <div class="container text-center ourClientWrap">
     <h6 class="mstt">TESTEMONIALS</h6>
-    <h3 class="mst"><strong>What Our's Users Say!</strong></h3>
+    <h3 class="mst"><strong>What Our Users Say!</strong></h3>
     <br>
 
     <div class="row ourClientSliderWrap">
