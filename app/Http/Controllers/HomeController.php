@@ -1171,7 +1171,7 @@ class HomeController extends Controller
 
                 $signup= CurlApiSystem::getRequestApi('participateRegistration', $data_p_registration, $token_datas);
                 
-                if(property_exists($signup,'success')){
+                if(property_exists($signup,'participateinfo')){
 
                   $data['mobile']=base64_encode($request->user_mobile);
                   $data['page_title'] = $this->page_title;
@@ -1182,6 +1182,8 @@ class HomeController extends Controller
 
                   return redirect()->away('/surveyer_signUp/'.$mobile);
 
+                }else{
+                  return redirect('surveyer_login')->with('errormessage', "You already have an account. Please login.");
                 }
 
             // END:Auto signUp
