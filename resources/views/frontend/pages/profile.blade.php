@@ -35,7 +35,7 @@
                 $p_name=     $profile->participateinfo->participate_name;
                 $p_mobile=   $profile->participateinfo->participate_mobile;
                 $p_gender=   $profile->participateinfo->participate_gender;
-                $p_age=      $profile->participateinfo->participate_age;
+                $p_age=      $profile->participateinfo->participate_date_of_birth;
                 $p_religion= $profile->participateinfo->participate_religion;
                 $p_job=      $profile->participateinfo->participate_occupation;
                 $p_email=    $profile->participateinfo->participate_email;
@@ -480,7 +480,7 @@
 
                                                     <select name="surveyer_district" id="district"
                                                             onchange="getSubDistrictCodeForProfile(this.value)"
-                                                            class="userInput form-control border-info placeicon" required>
+                                                            class="userInput form-control border-info placeicon">
                                                         <option value="">Select District</option>
 
                                                         <!-- @if(!empty($districts))
@@ -503,12 +503,22 @@
                                                                 </div>
                                                             </div>
 
-                                <div class="col-md-12 col-sm-12 col-12"  id="postalCode">
+                                <!-- <div class="col-md-12 col-sm-12 col-12"  id="postalCode">
 
-                                </div>
+                                </div> -->
                                 <!-- <div class="col-md-12 col-sm-12 col-12"  id="zipcode">
 
                                 </div> -->
+                                                            <div class="col-md-12 col-sm-12 col-12" id="postalCode">
+                                                                <div class="formInfo d-flex align-items-center">
+                                                                    <div class="inputLabel">
+                                                                        Upazila
+                                                                    </div>
+                                                                    <div class="userInputField">
+                                                                        <input class="userInput" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" value="{{ $p_zone }}" readonly>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
                                                             <div class="col-md-12 col-sm-12 col-12" id="zipcode">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">

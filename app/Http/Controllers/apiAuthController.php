@@ -515,6 +515,7 @@ class apiAuthController extends Controller
                   "participate_mobile" => $request->surveyer_mobile, 
                   "participate_email" => $email,
                   "participate_age" => $request->surveyer_age, 
+                  "participate_date_of_birth" => $request->surveyer_age, 
                   "participate_district" => $request->surveyer_district, 
                   "participate_post_code" => $request->surveyer_post_code, 
                   "participate_address" => $request->surveyer_address, 

@@ -549,11 +549,9 @@ class HomeController extends Controller
 
               $participateInfos = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCamp, $token_datas);
 
-              //print_r($participateInfos);
-
               if (is_object($participateInfos)) {
 
-                if (is_array($participateInfos->campaign_participate_info) ==1) {
+                if (is_array($participateInfos->campaign_participate_info)) {
                 
                     $is_visited=[];
                     if(count($participateInfos->campaign_participate_info)>0){
@@ -857,7 +855,7 @@ class HomeController extends Controller
         #START: Reward History
           $reward_history = CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_reward, $token_datas);
           $data['reward_history']=$reward_history;
-
+//dd($data);
           if(property_exists($reward_history,'errors')){
               $data['reward_history']=null;
           }
