@@ -74,7 +74,7 @@ class ApiZipCondeController extends Controller
             ?>
             <div class="col-11 px-0">
                 <div class="inputField">
-                    <label class="inputTitle">Upozila</label>
+                    <label class="inputTitle">Upazila</label>
 
                     <select name="surveyer_zone" id="postal_code_select"
                             class="form-control border-info fas" required onchange="getZipCode(this.value)">
@@ -106,7 +106,7 @@ class ApiZipCondeController extends Controller
 
                 <div class="formInfo d-flex align-items-center">
                     <div class="inputLabel">
-                        Upozila
+                        Upazila
                     </div>
                     <div class="userInputField">
                         <select name="surveyer_zone" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
