@@ -719,6 +719,7 @@ class HomeController extends Controller
                 return redirect('home')->with('success', $successmessage);
 
             }else{
+                  Session::put('token_datas',null);
                   $errormessage = isset($questionDatas->errors->errorMessage)? $questionDatas->errors->errorMessage : '';
                 return redirect('home')->with('errormessage', $errormessage);
             }
@@ -982,6 +983,7 @@ class HomeController extends Controller
             $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
             return redirect('reward')->with('success', $successmessage);
           }elseif(property_exists($result_giftClaim,'errors')){
+              Session::put('token_datas',null);
               $errormessage = isset($result_giftClaim->errors->errorMessage)? $result_giftClaim->errors->errorMessage : '';
               return redirect('reward')->with('errormessage', $errormessage);
           }

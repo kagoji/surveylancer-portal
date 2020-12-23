@@ -125,6 +125,7 @@ class apiAuthController extends Controller
        
        
       if(is_object($loginVal)){}else{
+          Session::put('token_datas',null);
           return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
       }
 
@@ -189,6 +190,7 @@ class apiAuthController extends Controller
                 ////////Start: Success or failure message show
 
                 if(is_object($questionDatas)){}else{
+                  Session::put('token_datas',null);
                   return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
                 }
             
@@ -197,6 +199,7 @@ class apiAuthController extends Controller
                     return redirect('survey')->with('success', $successmessage);
               
                 }elseif(property_exists($questionDatas,'errors')){
+                      Session::put('token_datas',null);
                       $errormessage = isset($questionDatas->errors->errorMessage)? $questionDatas->errors->errorMessage : '';
                     return redirect('survey')->with('errormessage', $errormessage);
                 }else{
@@ -223,6 +226,7 @@ class apiAuthController extends Controller
 
       }else{
 
+            Session::put('token_datas',null);
             $errormessage = isset($loginVal->errors->errorMessage)? $loginVal->errors->errorMessage : '';
             return redirect('surveyer_login')->with('errormessage', $errormessage);
       }
@@ -304,6 +308,7 @@ class apiAuthController extends Controller
                 if(isset($response_signup->errors)){
         
                   // Session::flash('conf_msg','Invalid Sign Up');
+                  Session::put('token_datas',null);
                   $errormessage = isset($response_signup->errors->errorMessage)? $response_signup->errors->errorMessage : 'Invalid Sign Up';
                   return redirect()->back()->with('errormessage', $errormessage);
                 }
@@ -436,6 +441,7 @@ class apiAuthController extends Controller
               $data['mobile']=$mobile;
 
                 $errormessage = isset($response_passwordChange->errors->errorMessage)? $response_passwordChange->errors->errorMessage : '';
+                Session::put('token_datas',null);
                 return redirect()->away('/forgotpassword/'.$mobile)->with('errormessage', $errormessage);
             }
 
@@ -720,12 +726,14 @@ class apiAuthController extends Controller
           if(isset($questionDatas->success)? $questionDatas->success : ''){
                 return redirect('survey/Telecom#SurveyCategoryWrap')->with('success', 'Successfully submited your opinion.');
           }else {
+
+                Session::put('token_datas',null);
                 return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Missing or incorrect data, Sorry the requested resource does not exist.');
          }
 
 
       }catch(Exception $e){
-
+            Session::put('token_datas',null);
             return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Missing or incorrect data, Sorry the requested resource does not exist.');
         }          
 
