@@ -527,6 +527,7 @@ class HomeController extends Controller
 
         #START SLIDER 
           $data['datas_slider'] = CurlApiSystem::getRequestApi('getCampaignDetails',null, $token_datas);
+          //dd($data);
         #END SLIDER 
 
         #SATART: NEWS

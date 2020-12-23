@@ -123,6 +123,7 @@
                                             <div class="row">
 
                                         @if(is_object($rewardInfo))
+                                        @if(isset($rewardInfo->gift_info)? $rewardInfo->gift_info : '')
                                             @if(count($rewardInfo->gift_info)>0)
                                                 @foreach($rewardInfo->gift_info as $data2)
 
@@ -163,6 +164,7 @@
 
                                                 @endforeach
                                             @endif
+                                        @endif
                                         @endif
                                             </div>
                                         </div>

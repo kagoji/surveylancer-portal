@@ -31,14 +31,19 @@ class CurlApiSystem extends Model
                 "Authorization: Bearer ".$token
                   ),
                 ));
-              $response = curl_exec($curl);
+              
+              $pre_response = curl_exec($curl);
                 if(curl_errno($curl)){
                     return view('frontend.pages.404');
                 }
-              curl_close($curl);
-                        
-            return json_decode($response);
+                curl_close($curl);
+              
+                $response=json_decode($pre_response,true);
 
+                if(isset($response['errors'])){  
+                    Session::put('token_datas',null);
+                }
+              return json_decode($pre_response);
 
           }else{
               
@@ -58,13 +63,19 @@ class CurlApiSystem extends Model
                   ),
                 ));
 
-              $response = curl_exec($curl);
+              $pre_response = curl_exec($curl);
                 if(curl_errno($curl)){
                     return view('frontend.pages.404');
                 }
               curl_close($curl);
             
-            return json_decode($response);
+              $response=json_decode($pre_response,true);
+
+              if(isset($response['errors'])){  
+                  Session::put('token_datas',null);
+              }
+            return json_decode($pre_response);
+
           }
 
       }

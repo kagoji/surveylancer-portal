@@ -158,6 +158,7 @@
         <div class="col-12">
           <div class="SurveyCategoryItemSlider">
               @if(is_object($category_content))
+                @if(isset($category_content->categoryinfo)? $category_content->categoryinfo : '')
                   @if(count($category_content->categoryinfo)>0)
                       @foreach($category_content->categoryinfo as $data)
                         <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
@@ -175,6 +176,7 @@
                         </a>
                       @endforeach
                   @endif            
+                @endif          
               @endif
 
           </div>
@@ -189,6 +191,7 @@
           <div class="row catRow">
 
         @if(is_object($category_content))
+        @if(isset($category_content->categoryinfo)? $category_content->categoryinfo : '')
           @if(count($categoryContents->campaign_info)>0)
             @foreach($categoryContents->campaign_info as $data)
 
@@ -265,6 +268,7 @@
                   No campain available.
               </div>
           @endif
+        @endif
         @endif
           </div>
         </div>

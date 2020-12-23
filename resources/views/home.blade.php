@@ -357,7 +357,7 @@
       <div class="SurveyResultSlider row">
 
       @if(is_object($datas_slider))
-        @if(count($datas_slider->campaign_info) >0)
+        @if(isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '')
           @foreach($datas_slider->campaign_info as $data)
             <div class="col-12 mostTrendingSingleItem">
               
@@ -572,6 +572,7 @@
       <div class="SurveyResultSlider row">
 
       @if(is_object($datas_slider))
+      @if(isset($datas_news->news_info)? $datas_news->news_info : '')
         @if(count($datas_news->news_info) >0)
           @foreach($datas_news->news_info as $data)
             <div class="col-12 sliderSingleItem">
@@ -589,6 +590,7 @@
             </div>
           @endforeach
         @endif
+      @endif
       @endif
       </div>
     </div>
