@@ -57,7 +57,7 @@
                             $campaign_category=$data->campaign_category;
 
                             @endphp
-                            <a style="text-decoration: none;" href='{{url("visitor/$campaign_category")}}'>
+                            <a style="text-decoration: none;" href='{{url("Surveylancer_wants_to_know_your_opinion/$campaign_category")}}'>
                               @endif
                               <div class="sliderItem">
                                 <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
