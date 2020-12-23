@@ -429,11 +429,11 @@
 
             <p class="callPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at home, at a restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!
             </p>
-            <p class="callPara">
-              <b>Want to earn today?</b>
-            </p>
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                <p class="callPara">
+                  <b>Want to earn today?</b>
+                </p>
                 <a href='/otp'>FREELANCER REGISTER</a>
               @endif
           </div>
@@ -457,12 +457,12 @@
 
           <p class="callPara">Grow your business with a Customer Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.
           </p>
-          <p class="callPara">
-            <b>Know where to focus!</b>
-          </p>
 
           @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-          <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a>
+            <p class="callPara">
+                <b>Know where to focus!</b>
+            </p>
+            <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a>
           @endif
         </div>
 
