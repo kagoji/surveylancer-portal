@@ -551,7 +551,7 @@ class HomeController extends Controller
 
               if (is_object($participateInfos)) {
 
-                if (is_array($participateInfos->campaign_participate_info)) {
+              if (isset($participateInfos->campaign_participate_info) && is_array($participateInfos->campaign_participate_info)) {
                 
                     $is_visited=[];
                     if(count($participateInfos->campaign_participate_info)>0){
@@ -662,7 +662,7 @@ class HomeController extends Controller
 
               if (is_object($participateInformation)) {
 
-                if (is_array($participateInformation->campaign_participate_info) ==1) {
+                if (isset($participateInformation->campaign_participate_info) && is_array($participateInformation->campaign_participate_info)) {
                 
                     $is_visited=[];
                     if(count($participateInformation->campaign_participate_info)>0){
