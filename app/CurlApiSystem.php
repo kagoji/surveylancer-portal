@@ -25,6 +25,7 @@ class CurlApiSystem extends Model
                 CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => "POST",
+                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false),
                 CURLOPT_POSTFIELDS =>$data,
                 CURLOPT_HTTPHEADER => array(
                   "Content-Type: application/json",
@@ -52,6 +53,7 @@ class CurlApiSystem extends Model
                 CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => "POST",
+                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false),
                 CURLOPT_HTTPHEADER => array(
                   "Content-Type: application/json",
                 "Authorization: Bearer ".$token
@@ -142,6 +144,7 @@ class CurlApiSystem extends Model
                 CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => "POST",
+                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false),
                 CURLOPT_POSTFIELDS =>$data_multi,
                 CURLOPT_HTTPHEADER => array(
                   "Content-Type: application/json",
@@ -194,6 +197,7 @@ class CurlApiSystem extends Model
                 CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => "POST",
+                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false),
                 CURLOPT_POSTFIELDS =>$data_multi,
                 CURLOPT_HTTPHEADER => array(
                   "Content-Type: application/json",

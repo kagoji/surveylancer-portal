@@ -26,6 +26,7 @@ class FirebaseController extends Controller
           CURLOPT_FOLLOWLOCATION => true,
           CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
           CURLOPT_CUSTOMREQUEST => "GET",
+          curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false),
         ));
 
         $response = curl_exec($curl);
@@ -123,6 +124,7 @@ class FirebaseController extends Controller
               CURLOPT_FOLLOWLOCATION => true,
               CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
               CURLOPT_CUSTOMREQUEST => "POST",
+              curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false),
               CURLOPT_POSTFIELDS =>$data_participate_registration,
               CURLOPT_HTTPHEADER => array(
                 "Content-Type: application/json",
