@@ -306,7 +306,6 @@ class apiAuthController extends Controller
 
 
                 if(isset($response_signup->errors)){
-        
                   // Session::flash('conf_msg','Invalid Sign Up');
                   Session::put('token_datas',null);
                   $errormessage = isset($response_signup->errors->errorMessage)? $response_signup->errors->errorMessage : 'Invalid Sign Up';
@@ -398,6 +397,18 @@ class apiAuthController extends Controller
 
                     return redirect("profile")->with('message','Profile updated successfully.');
 
+              }else{
+                
+                  if(isset($result_participate_signup->success)) {
+                    $successmessage = isset($result_participate_signup->success->successMessage)? $result_participate_signup->success->successMessage : 'Successfully Signup.';
+                    return redirect('profile')->with('success', $successmessage);
+                  }
+                  if(isset($result_participate_signup->errors)){
+          
+                    Session::put('token_datas',null);
+                    $errormessage = isset($result_participate_signup->errors->errorMessage)? $result_participate_signup->errors->errorMessage : 'Invalid Sign Up';
+                    return redirect()->back()->with('errormessage', $errormessage);
+                  }
               }
           
           return redirect("profile")->with('message','Profile updated successfully.');
