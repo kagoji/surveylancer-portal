@@ -842,7 +842,7 @@ class HomeController extends Controller
             "participate_mobile" => $mobile,
           )));
 
-        
+
         $data['reward_history']=null;
         if($mobile){
           
