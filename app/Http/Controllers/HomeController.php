@@ -850,9 +850,9 @@ class HomeController extends Controller
             $reward_history = CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_reward, $token_datas);
             $data['reward_history']=$reward_history;
 
-            if(property_exists($reward_history,'errors')){
-                $data['reward_history']=null;
-            }
+            // if(property_exists($reward_history,'errors')){
+            //     $data['reward_history']=null;
+            // }
           #END: Reward History
 
 
