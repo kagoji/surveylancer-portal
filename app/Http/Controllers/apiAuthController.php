@@ -35,11 +35,13 @@ class apiAuthController extends Controller
               ));
 
               $response = curl_exec($curl);
-
+                if(curl_errno($curl)){
+                  return view('frontend.pages.404');
+                }
               curl_close($curl);
+              $token_data = json_decode($response);
 
-            $token_data = json_decode($response);
-            $token_datas=$token_data->token;
+              $token_datas=$token_data->token;
 
             Session::put('token_datas',$token_datas);
 
@@ -123,7 +125,10 @@ class apiAuthController extends Controller
        $loginValRaw = $this->checkLogin($mobile,$password);
        $loginVal = json_decode($loginValRaw);
        
-       
+
+      if (!$loginVal) {
+          return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
+      }       
       if(is_object($loginVal)){}else{
           Session::put('token_datas',null);
           return redirect('surveyer_login')->with('errormessage', "Something went wrong.");

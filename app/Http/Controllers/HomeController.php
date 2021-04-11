@@ -40,10 +40,12 @@ class HomeController extends Controller
               ));
 
               $response = curl_exec($curl);
-
+                if(curl_errno($curl)){
+                  return view('frontend.pages.404');
+                }
               curl_close($curl);
+              $token_data = json_decode($response);
 
-            $token_data = json_decode($response);
             $token_datas=$token_data->token;
 
             Session::put('token_datas',$token_datas);
@@ -389,10 +391,15 @@ class HomeController extends Controller
               ]
             ]);
           $data['profile']= CurlApiSystem::getRequestApi('getSurveyerInfo', $dataSurveyer, $token_datas);
+          if (!$data['profile']) {
+            return view('frontend.pages.404');
+          }
 
         #Surveyer Assigned Campain History
           $data['assign_history']= CurlApiSystem::getRequestApi('getSurveyerCampaignInfo', $dataSurveyer, $token_datas);
-          //dd($data);
+          if (!$data['assign_history']) {
+            return view('frontend.pages.404');
+          }
       }
 
       #START: Participate Profile Section
@@ -405,7 +412,9 @@ class HomeController extends Controller
           ]);
 
           $data['profile']= CurlApiSystem::getRequestApi('getParticipateInfo', $dataParticipate, $token_datas);
-          //dd($data);
+          if (!$data['profile']) {
+            return view('frontend.pages.404');
+          }
       }
       #END: Participate Profile Section
 
@@ -520,6 +529,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
+            dd(11);
           return redirect('/404'); }
 
           $data['datas_getCategoryInfo'] = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
@@ -606,16 +616,14 @@ class HomeController extends Controller
       #END: Token Collece
 
       #START: Category Count
-
           $category_content= CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
           
           if ($category_content) {
             $data['category_content']= $category_content;
             $categories = isset($category_content->categoryinfo)? $category_content->categoryinfo : '';
-  //dd($category_content);
-        #END: Category Count
+      #END: Category Count
 
-        #START:  Campain Info Based On category ID
+      #START:  Campain Info Based On category ID
               if(!$categoryName){
 
                 $data_Telec = json_encode(array(
@@ -635,7 +643,7 @@ class HomeController extends Controller
             return view('frontend.pages.404');
           }
       #END:  Campain Info Based On category ID
-  
+
       #START: Surveyere Assign Campain--->TO-DO Category
             if ($user_role=='surveyer') {
 

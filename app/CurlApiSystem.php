@@ -33,8 +33,10 @@ class CurlApiSystem extends Model
                 ));
               
               $pre_response = curl_exec($curl);
+
                 if(curl_errno($curl)){
-                    return view('frontend.pages.404');
+                  return false;
+                  //return view('frontend.pages.404');
                 }
                 curl_close($curl);
               
@@ -42,6 +44,7 @@ class CurlApiSystem extends Model
 
                 if(isset($response['errors'])){  
                     Session::put('token_datas',null);
+                    return false;
                 }
               return json_decode($pre_response);
 
@@ -65,7 +68,7 @@ class CurlApiSystem extends Model
 
               $pre_response = curl_exec($curl);
                 if(curl_errno($curl)){
-                    return view('frontend.pages.404');
+                  return false;
                 }
               curl_close($curl);
             
@@ -73,6 +76,7 @@ class CurlApiSystem extends Model
 
               if(isset($response['errors'])){  
                   Session::put('token_datas',null);
+                  return false;
               }
             return json_decode($pre_response);
 
@@ -167,7 +171,6 @@ class CurlApiSystem extends Model
              return $submit;
 
         }else{
-
 
           $data_multi = json_encode(
             [
