@@ -101,7 +101,7 @@ class apiAuthController extends Controller
               }
               curl_close($curl);
 
-          return $response;
+        return $response;
 
     }
 

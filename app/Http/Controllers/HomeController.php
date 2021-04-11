@@ -529,7 +529,6 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-            dd(11);
           return redirect('/404'); }
 
           $data['datas_getCategoryInfo'] = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
@@ -842,8 +841,21 @@ class HomeController extends Controller
             "userinfo"  =>  array(
             "participate_mobile" => $mobile,
           )));
+
+        
+        $data['reward_history']=null;
         if($mobile){
           
+          #START: Reward History
+            $reward_history = CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_reward, $token_datas);
+            $data['reward_history']=$reward_history;
+
+            if(property_exists($reward_history,'errors')){
+                $data['reward_history']=null;
+            }
+          #END: Reward History
+
+
           $data_Tele= CurlApiSystem::getRequestApi('getParticipateLevel', $data_reward, $token_datas);
 
           $data['data_Tele']=$data_Tele;
@@ -862,15 +874,7 @@ class HomeController extends Controller
           $data['rewardInfo']= CurlApiSystem::getRequestApi('getGiftInfo', NULL, $token_datas);
         #END: Reward Ponits
 
-        #START: Reward History
-          $reward_history = CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_reward, $token_datas);
-          $data['reward_history']=$reward_history;
-//dd($data);
-          if(property_exists($reward_history,'errors')){
-              $data['reward_history']=null;
-          }
-        #END: Reward History
-//dd($data);
+
         $data['headerActive']='rewardActive';
         return view('frontend.pages.reward' , $data);
     }
@@ -976,7 +980,6 @@ class HomeController extends Controller
          $mbl=$mbl;
          $gift_id=$gift_id;
 
-          //dd($user_role,$mobile);
               $data_q = json_encode(array(
               "userinfo"  =>  array(
               "participate_mobile" => $mbl,
