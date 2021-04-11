@@ -94,11 +94,14 @@ class apiAuthController extends Controller
             ),
           ));
 
-        $response = curl_exec($curl);
 
-        curl_close($curl);
-        //dd($response);
-        return $response;
+          $response = curl_exec($curl);
+              if(curl_errno($curl)){
+                  return view('frontend.pages.404');
+              }
+              curl_close($curl);
+
+          return $response;
 
     }
 
