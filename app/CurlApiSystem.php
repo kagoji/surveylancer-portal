@@ -11,7 +11,7 @@ class CurlApiSystem extends Model
 
     public static function getRequestApi($api, $data, $token){
 
-      // try {
+       try {
           
           if($data != null){
 
@@ -36,7 +36,6 @@ class CurlApiSystem extends Model
 
                 if(curl_errno($curl)){
                   return false;
-                  //return view('frontend.pages.404');
                 }
                 curl_close($curl);
               
@@ -82,14 +81,14 @@ class CurlApiSystem extends Model
 
           }
 
-      /*}
+      }
 
       //catch exception
       catch(Exception $e) {
         
         return view('frontend.pages.404');
 
-      }*/
+      }
         
     }
 
