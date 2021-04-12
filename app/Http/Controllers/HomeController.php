@@ -532,11 +532,9 @@ class HomeController extends Controller
           return redirect('/404'); }
 
           $data['datas_getCategoryInfo'] = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
-          //dd($data);
 
         #START SLIDER 
           $data['datas_slider'] = CurlApiSystem::getRequestApi('getCampaignDetails',null, $token_datas);
-          //dd($data);
         #END SLIDER 
 
         #SATART: NEWS
@@ -742,7 +740,7 @@ class HomeController extends Controller
 
         $data['headerActive']='todoActive';
         $data['page_title'] = $this->page_title;
-        //  dd($data);
+        
         return view('frontend.pages.todo', $data);
     }
 
@@ -752,7 +750,7 @@ class HomeController extends Controller
 
         $data['headerActive']='todoActive';
         $data['page_title'] = $this->page_title;
-        //  dd($data);
+        
         return view('frontend.pages.404', $data);
     }
     /**
@@ -837,22 +835,17 @@ class HomeController extends Controller
         $user_role=Session::get('user_role');
 
         #START: Reward Information
-        $data_reward = json_encode(array(
+        if($mobile!=NULL || $mobile!='NULL'){
+          
+          $data_reward = json_encode(array(
             "userinfo"  =>  array(
             "participate_mobile" => $mobile,
           )));
 
-
-        $data['reward_history']=null;
-        if($mobile){
-          
           #START: Reward History
             $reward_history = CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_reward, $token_datas);
+            
             $data['reward_history']=$reward_history;
-
-            // if(property_exists($reward_history,'errors')){
-            //     $data['reward_history']=null;
-            // }
           #END: Reward History
 
 
@@ -866,6 +859,7 @@ class HomeController extends Controller
               $data['data_Level']=isset($data_Tele->participate_info)? $data_Tele->participate_info : '';
             }
         }else{
+          $data['reward_history']=null;
           $data['data_Level']=null;
         }
         #END: Reward Information
