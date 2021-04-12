@@ -42,7 +42,8 @@ Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_A
 Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign');
 
 Route::get('profile','HomeController@profile')->name('profile');
-Route::get('reward','HomeController@reward_page')->name('survey');
+Route::get('reward','HomeController@reward_page')->name('reward');
+Route::get('reward_page','HomeController@survey')->name('reward');
 
 Route::get('news','HomeController@news_index')->name('news');
 Route::get('about_us','HomeController@about_us_index')->name('about_us');
