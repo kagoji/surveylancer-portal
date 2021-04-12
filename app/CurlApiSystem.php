@@ -11,7 +11,7 @@ class CurlApiSystem extends Model
 
     public static function getRequestApi($api, $data, $token){
 
-       try {
+      try {
           
           if($data != null){
 
