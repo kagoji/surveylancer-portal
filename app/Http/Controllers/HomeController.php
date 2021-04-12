@@ -822,7 +822,7 @@ class HomeController extends Controller
     public function reward_page(Request $request)
     {
 
-      echo "test";
+      echo "testing";
       exit;
 
         $token_datas = '';
