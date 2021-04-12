@@ -820,6 +820,9 @@ class HomeController extends Controller
     public function reward_page(Request $request)
     {
 
+      echo "hello";
+      exit;
+
         $token_datas = '';
 
           if (Session::get('token_datas') == null) {
@@ -828,8 +831,8 @@ class HomeController extends Controller
               $token_datas = Session::get('token_datas');
           }
 
-          if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          /*if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }*/
 
         $mobile=Session::get('user_mobile');
         $user_role=Session::get('user_role');

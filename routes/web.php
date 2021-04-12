@@ -43,6 +43,7 @@ Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign')
 
 Route::get('profile','HomeController@profile')->name('profile');
 Route::get('reward','HomeController@reward_page')->name('reward');
+Route::get('reward_page','HomeController@survey')->name('reward_page');
 
 Route::get('news','HomeController@news_index')->name('news');
 Route::get('about_us','HomeController@about_us_index')->name('about_us');
