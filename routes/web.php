@@ -32,7 +32,7 @@ Route::get('/question/{camp_id}/{is_disclose}','HomeController@participate_quest
 Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@anonymous_question_show');
 
 Route::get('todo','HomeController@todo_index')->name('todo');
-Route::get('404','HomeController@index_404')->name('404');
+// Route::get('404','HomeController@index_404')->name('404');
 
 Route::get('survey','HomeController@survey_index_login')->name('survey');
 Route::get('survey/{category_name}','HomeController@survey_index_login');
