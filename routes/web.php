@@ -133,7 +133,7 @@ Route::get('test', 'HomeController@test01');
 
 
 Route::get('/hello',function (){
-    echo "Hello Testing";
+    return "Hello Testing";
 });
 
 
