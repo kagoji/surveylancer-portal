@@ -849,7 +849,6 @@ class HomeController extends Controller
             $data['reward_history']=$reward_history;
           #END: Reward History
 
-
           $data_Tele= CurlApiSystem::getRequestApi('getParticipateLevel', $data_reward, $token_datas);
 
           $data['data_Tele']=$data_Tele;
