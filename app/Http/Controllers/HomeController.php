@@ -834,8 +834,9 @@ class HomeController extends Controller
         $mobile=Session::get('user_mobile');
         $user_role=Session::get('user_role');
 
+
         #START: Reward Information
-        if($mobile!=NULL || $mobile!='NULL'){
+        if(!is_null($mobile)){
           
           $data_reward = json_encode(array(
             "userinfo"  =>  array(
@@ -847,7 +848,6 @@ class HomeController extends Controller
             
             $data['reward_history']=$reward_history;
           #END: Reward History
-
 
           $data_Tele= CurlApiSystem::getRequestApi('getParticipateLevel', $data_reward, $token_datas);
 

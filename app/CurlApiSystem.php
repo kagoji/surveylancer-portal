@@ -36,7 +36,6 @@ class CurlApiSystem extends Model
 
                 if(curl_errno($curl)){
                   return false;
-                  //return view('frontend.pages.404');
                 }
                 curl_close($curl);
               
