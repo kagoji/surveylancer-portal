@@ -132,7 +132,7 @@ Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page',
 Route::get('test', 'HomeController@test01');
 
 
-Route::get('/testing',function (){
+Route::get('/hello',function (){
     echo "Hello Testing";
 });
 
