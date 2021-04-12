@@ -35,11 +35,13 @@ class apiAuthController extends Controller
               ));
 
               $response = curl_exec($curl);
-
+                if(curl_errno($curl)){
+                  return view('frontend.pages.404');
+                }
               curl_close($curl);
+              $token_data = json_decode($response);
 
-            $token_data = json_decode($response);
-            $token_datas=$token_data->token;
+              $token_datas=$token_data->token;
 
             Session::put('token_datas',$token_datas);
 
@@ -92,10 +94,13 @@ class apiAuthController extends Controller
             ),
           ));
 
-        $response = curl_exec($curl);
 
-        curl_close($curl);
-        //dd($response);
+          $response = curl_exec($curl);
+              if(curl_errno($curl)){
+                  return view('frontend.pages.404');
+              }
+              curl_close($curl);
+
         return $response;
 
     }
@@ -123,8 +128,12 @@ class apiAuthController extends Controller
        $loginValRaw = $this->checkLogin($mobile,$password);
        $loginVal = json_decode($loginValRaw);
        
-       
+
+      if (!$loginVal) {
+          return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
+      }       
       if(is_object($loginVal)){}else{
+          Session::put('token_datas',null);
           return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
       }
 
@@ -189,6 +198,7 @@ class apiAuthController extends Controller
                 ////////Start: Success or failure message show
 
                 if(is_object($questionDatas)){}else{
+                  Session::put('token_datas',null);
                   return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
                 }
             
@@ -197,6 +207,7 @@ class apiAuthController extends Controller
                     return redirect('survey')->with('success', $successmessage);
               
                 }elseif(property_exists($questionDatas,'errors')){
+                      Session::put('token_datas',null);
                       $errormessage = isset($questionDatas->errors->errorMessage)? $questionDatas->errors->errorMessage : '';
                     return redirect('survey')->with('errormessage', $errormessage);
                 }else{
@@ -223,6 +234,7 @@ class apiAuthController extends Controller
 
       }else{
 
+            Session::put('token_datas',null);
             $errormessage = isset($loginVal->errors->errorMessage)? $loginVal->errors->errorMessage : '';
             return redirect('surveyer_login')->with('errormessage', $errormessage);
       }
@@ -302,8 +314,8 @@ class apiAuthController extends Controller
 
 
                 if(isset($response_signup->errors)){
-        
                   // Session::flash('conf_msg','Invalid Sign Up');
+                  Session::put('token_datas',null);
                   $errormessage = isset($response_signup->errors->errorMessage)? $response_signup->errors->errorMessage : 'Invalid Sign Up';
                   return redirect()->back()->with('errormessage', $errormessage);
                 }
@@ -393,6 +405,18 @@ class apiAuthController extends Controller
 
                     return redirect("profile")->with('message','Profile updated successfully.');
 
+              }else{
+                
+                  if(isset($result_participate_signup->success)) {
+                    $successmessage = isset($result_participate_signup->success->successMessage)? $result_participate_signup->success->successMessage : 'Successfully Signup.';
+                    return redirect('profile')->with('success', $successmessage);
+                  }
+                  if(isset($result_participate_signup->errors)){
+          
+                    Session::put('token_datas',null);
+                    $errormessage = isset($result_participate_signup->errors->errorMessage)? $result_participate_signup->errors->errorMessage : 'Invalid Sign Up';
+                    return redirect()->back()->with('errormessage', $errormessage);
+                  }
               }
           
           return redirect("profile")->with('message','Profile updated successfully.');
@@ -436,6 +460,7 @@ class apiAuthController extends Controller
               $data['mobile']=$mobile;
 
                 $errormessage = isset($response_passwordChange->errors->errorMessage)? $response_passwordChange->errors->errorMessage : '';
+                Session::put('token_datas',null);
                 return redirect()->away('/forgotpassword/'.$mobile)->with('errormessage', $errormessage);
             }
 
@@ -720,12 +745,14 @@ class apiAuthController extends Controller
           if(isset($questionDatas->success)? $questionDatas->success : ''){
                 return redirect('survey/Telecom#SurveyCategoryWrap')->with('success', 'Successfully submited your opinion.');
           }else {
+
+                Session::put('token_datas',null);
                 return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Missing or incorrect data, Sorry the requested resource does not exist.');
          }
 
 
       }catch(Exception $e){
-
+            Session::put('token_datas',null);
             return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Missing or incorrect data, Sorry the requested resource does not exist.');
         }          
 

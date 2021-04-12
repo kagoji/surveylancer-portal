@@ -11,6 +11,16 @@
 |
 */
 // Route::get('/',array('as'=>'home' , 'uses' =>'HomeController@home'));
+
+//START: Cache CLEAR 
+Route::get('/all', function() {
+$exitCode = Artisan::call('config:clear');
+$exitCode = Artisan::call('cache:clear');
+$exitCode = Artisan::call('config:cache');
+return 'DONE'; //Return anything
+});
+//END: Cache CLEAR 
+
 Route::get('/','HomeController@home')->name('home');
 Route::get('/home','HomeController@home')->name('home');
 

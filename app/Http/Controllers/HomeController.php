@@ -40,10 +40,12 @@ class HomeController extends Controller
               ));
 
               $response = curl_exec($curl);
-
+                if(curl_errno($curl)){
+                  return view('frontend.pages.404');
+                }
               curl_close($curl);
+              $token_data = json_decode($response);
 
-            $token_data = json_decode($response);
             $token_datas=$token_data->token;
 
             Session::put('token_datas',$token_datas);
@@ -389,10 +391,15 @@ class HomeController extends Controller
               ]
             ]);
           $data['profile']= CurlApiSystem::getRequestApi('getSurveyerInfo', $dataSurveyer, $token_datas);
+          if (!$data['profile']) {
+            return view('frontend.pages.404');
+          }
 
         #Surveyer Assigned Campain History
           $data['assign_history']= CurlApiSystem::getRequestApi('getSurveyerCampaignInfo', $dataSurveyer, $token_datas);
-          //dd($data);
+          if (!$data['assign_history']) {
+            return view('frontend.pages.404');
+          }
       }
 
       #START: Participate Profile Section
@@ -405,7 +412,9 @@ class HomeController extends Controller
           ]);
 
           $data['profile']= CurlApiSystem::getRequestApi('getParticipateInfo', $dataParticipate, $token_datas);
-          //dd($data);
+          if (!$data['profile']) {
+            return view('frontend.pages.404');
+          }
       }
       #END: Participate Profile Section
 
@@ -527,6 +536,7 @@ class HomeController extends Controller
 
         #START SLIDER 
           $data['datas_slider'] = CurlApiSystem::getRequestApi('getCampaignDetails',null, $token_datas);
+          //dd($data);
         #END SLIDER 
 
         #SATART: NEWS
@@ -605,16 +615,14 @@ class HomeController extends Controller
       #END: Token Collece
 
       #START: Category Count
-
           $category_content= CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
           
           if ($category_content) {
             $data['category_content']= $category_content;
             $categories = isset($category_content->categoryinfo)? $category_content->categoryinfo : '';
-  //dd($category_content);
-        #END: Category Count
+      #END: Category Count
 
-        #START:  Campain Info Based On category ID
+      #START:  Campain Info Based On category ID
               if(!$categoryName){
 
                 $data_Telec = json_encode(array(
@@ -634,7 +642,7 @@ class HomeController extends Controller
             return view('frontend.pages.404');
           }
       #END:  Campain Info Based On category ID
-  
+
       #START: Surveyere Assign Campain--->TO-DO Category
             if ($user_role=='surveyer') {
 
@@ -718,6 +726,7 @@ class HomeController extends Controller
                 return redirect('home')->with('success', $successmessage);
 
             }else{
+                  Session::put('token_datas',null);
                   $errormessage = isset($questionDatas->errors->errorMessage)? $questionDatas->errors->errorMessage : '';
                 return redirect('home')->with('errormessage', $errormessage);
             }
@@ -832,8 +841,21 @@ class HomeController extends Controller
             "userinfo"  =>  array(
             "participate_mobile" => $mobile,
           )));
+
+
+        $data['reward_history']=null;
         if($mobile){
           
+          #START: Reward History
+            $reward_history = CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_reward, $token_datas);
+            $data['reward_history']=$reward_history;
+
+            // if(property_exists($reward_history,'errors')){
+            //     $data['reward_history']=null;
+            // }
+          #END: Reward History
+
+
           $data_Tele= CurlApiSystem::getRequestApi('getParticipateLevel', $data_reward, $token_datas);
 
           $data['data_Tele']=$data_Tele;
@@ -852,15 +874,7 @@ class HomeController extends Controller
           $data['rewardInfo']= CurlApiSystem::getRequestApi('getGiftInfo', NULL, $token_datas);
         #END: Reward Ponits
 
-        #START: Reward History
-          $reward_history = CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_reward, $token_datas);
-          $data['reward_history']=$reward_history;
-//dd($data);
-          if(property_exists($reward_history,'errors')){
-              $data['reward_history']=null;
-          }
-        #END: Reward History
-//dd($data);
+
         $data['headerActive']='rewardActive';
         return view('frontend.pages.reward' , $data);
     }
@@ -966,7 +980,6 @@ class HomeController extends Controller
          $mbl=$mbl;
          $gift_id=$gift_id;
 
-          //dd($user_role,$mobile);
               $data_q = json_encode(array(
               "userinfo"  =>  array(
               "participate_mobile" => $mbl,
@@ -981,6 +994,7 @@ class HomeController extends Controller
             $successmessage = isset($result_giftClaim->success->successMessage)? $result_giftClaim->success->successMessage : '';
             return redirect('reward')->with('success', $successmessage);
           }elseif(property_exists($result_giftClaim,'errors')){
+              Session::put('token_datas',null);
               $errormessage = isset($result_giftClaim->errors->errorMessage)? $result_giftClaim->errors->errorMessage : '';
               return redirect('reward')->with('errormessage', $errormessage);
           }

@@ -161,7 +161,7 @@ class FirebaseController extends Controller
 
 
                 }elseif(isset($response_participate_signup->errors)) {
-        
+                  Session::put('token_datas',null);
                   $errormessage = isset($response_participate_signup->errors->errorMessage)? $response_participate_signup->errors->errorMessage : 'Invalid Sign Up';
                   return redirect()->to('/surveyer_login')->with('errormessage', $errormessage);
                   
@@ -173,6 +173,7 @@ class FirebaseController extends Controller
             return redirect()->to('/surveyer_signUp/'.$mobile)->with('message',"OTP verification successfully completed.");
 
         } else{
+              Session::put('token_datas',null);
             return redirect()->to('/otp/verification')->with('errormessage',"Mobile number is not verified");
         }
 

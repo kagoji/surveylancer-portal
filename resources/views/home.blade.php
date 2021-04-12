@@ -357,7 +357,7 @@
       <div class="SurveyResultSlider row">
 
       @if(is_object($datas_slider))
-        @if(count($datas_slider->campaign_info) >0)
+        @if(isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '')
           @foreach($datas_slider->campaign_info as $data)
             <div class="col-12 mostTrendingSingleItem">
               
@@ -379,7 +379,7 @@
 
               @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
-              <a class="mostTrendingSingleItemInner" href='{{url("visitor/$campaign_id")}}'>
+              <a class="mostTrendingSingleItemInner" href='{{url("Surveylancer_wants_to_know_your_opinion/$campaign_id")}}'>
               @endif
 
                 <div class="sliderItem">
@@ -429,11 +429,11 @@
 
             <p class="callPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at home, at a restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!
             </p>
-            <p class="callPara">
-              <b>Want to earn today?</b>
-            </p>
 
               @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                <p class="callPara">
+                  <b>Want to earn today?</b>
+                </p>
                 <a href='/otp'>FREELANCER REGISTER</a>
               @endif
           </div>
@@ -457,12 +457,12 @@
 
           <p class="callPara">Grow your business with a Customer Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.
           </p>
-          <p class="callPara">
-            <b>Know where to focus!</b>
-          </p>
 
           @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-          <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a>
+            <p class="callPara">
+                <b>Know where to focus!</b>
+            </p>
+            <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a>
           @endif
         </div>
 
@@ -572,6 +572,7 @@
       <div class="SurveyResultSlider row">
 
       @if(is_object($datas_slider))
+      @if(isset($datas_news->news_info)? $datas_news->news_info : '')
         @if(count($datas_news->news_info) >0)
           @foreach($datas_news->news_info as $data)
             <div class="col-12 sliderSingleItem">
@@ -589,6 +590,7 @@
             </div>
           @endforeach
         @endif
+      @endif
       @endif
       </div>
     </div>
