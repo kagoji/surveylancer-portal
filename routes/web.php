@@ -42,8 +42,7 @@ Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_A
 Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign');
 
 Route::get('profile','HomeController@profile')->name('profile');
-Route::get('/reward','HomeController@reward_page')->name('reward');
-Route::get('/prize','HomeController@reward_page')->name('prize');
+Route::get('reward','HomeController@reward_page')->name('reward');
 
 Route::get('news','HomeController@news_index')->name('news');
 Route::get('about_us','HomeController@about_us_index')->name('about_us');
@@ -131,4 +130,10 @@ Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page',
 
 #testing
 Route::get('test', 'HomeController@test01');
+
+
+Route::get('/testing',function (){
+    echo "Hello Testing";
+});
+
 
