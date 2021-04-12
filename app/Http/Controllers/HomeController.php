@@ -822,6 +822,9 @@ class HomeController extends Controller
     public function reward_page(Request $request)
     {
 
+      echo "test";
+      exit;
+
         $token_datas = '';
 
           if (Session::get('token_datas') == null) {
