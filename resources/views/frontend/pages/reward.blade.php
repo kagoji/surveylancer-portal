@@ -139,7 +139,7 @@
                                                         $gift_id=$data2->gift_id;
                                                         $typ=$user_role=Session::get('user_role');
                                                         if($data_Level){
-                                                        if(Session::get('user_mobile') && ($rewards_point!=$gift_point)){
+                                                        if(Session::get('user_mobile') && ($rewards_point>=$gift_point)){
                                                         @endphp
 
                                                         <a href='{{url("giftClaim/$mbl/$gift_id/$typ")}}' class="claim" type="button" class="btn btn-primary">Claim</a>

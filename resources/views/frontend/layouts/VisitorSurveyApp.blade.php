@@ -9,10 +9,10 @@
         <title>@yield('title')</title>
 
         <meta name='fb:page_id' content='SurveyLancer'>
-        <meta name='og:title' content='@yield('title')'>
+        <meta name='og:title' content="Surveylancer_wants_to_know_your_opinion">
         <meta name='og:type' content='Survey'>
         <meta name='og:url' content='https://surveylancer.com/'>
-        <meta property="og:image" content="https://surveylancer.com/frontend/image/SurveyLancerLogo.png"/>
+        <meta property="og:image" content="https://cms.surveylancer.com/images/survey/campaign/small/banking-1594730537-3161278.png"/>
         <meta name='og:site_name' content='surveylancer'>
         <meta name='og:description' content='Surveylancer'>
         
