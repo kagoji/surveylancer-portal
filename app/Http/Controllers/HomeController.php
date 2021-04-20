@@ -391,14 +391,17 @@ class HomeController extends Controller
               ]
             ]);
           $data['profile']= CurlApiSystem::getRequestApi('getSurveyerInfo', $dataSurveyer, $token_datas);
+
           if (!$data['profile']) {
             return view('frontend.pages.404');
           }
 
         #Surveyer Assigned Campain History
           $data['assign_history']= CurlApiSystem::getRequestApi('getSurveyerCampaignInfo', $dataSurveyer, $token_datas);
+
           if (!$data['assign_history']) {
-            return view('frontend.pages.404');
+              $data['assign_history']=null;
+              //return view('frontend.pages.404');
           }
       }
 
@@ -844,17 +847,18 @@ class HomeController extends Controller
           )));
 
           #START: Reward History
-            $reward_history = CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_reward, $token_datas);
-            
-            $data['reward_history']=$reward_history;
+            $data['reward_history'] = CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_reward, $token_datas);
+            if (!$data['reward_history']) {
+                $data['reward_history']=null;
+            }
           #END: Reward History
 
           $data_Tele= CurlApiSystem::getRequestApi('getParticipateLevel', $data_reward, $token_datas);
 
           $data['data_Tele']=$data_Tele;
-
-            if(property_exists($data_Tele,'errors')){
-              $data['data_Level']=null;
+            if (!$data['data_Tele']) {
+                $data['data_Tele']=null;
+                $data['data_Level']=null;
             }else{
               $data['data_Level']=isset($data_Tele->participate_info)? $data_Tele->participate_info : '';
             }
