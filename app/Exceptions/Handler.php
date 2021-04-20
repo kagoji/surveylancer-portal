@@ -56,6 +56,6 @@ class Handler extends ExceptionHandler
         // return \View::make('pages.error.404');
         return \Redirect::to('/404');
 
-        //return parent::render($request, $exception);
+        return parent::render($request, $exception);
     }
 }
