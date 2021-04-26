@@ -257,7 +257,7 @@ class apiAuthController extends Controller
 
         \Session::forget('pre_login_url');
          
-         return redirect('home');
+         return redirect('home')->with('errormessage', "Successfully logout.");
     }
 
 
@@ -440,6 +440,16 @@ class apiAuthController extends Controller
           if ($token_datas == null || $token_datas == 'false'){
           return redirect('/404'); }
 
+
+          $pass_match=strcmp("$request->password","$request->confirm_password");
+
+          if ($pass_match!=0) {
+              //dd(22);
+              $data['user_mobile']=$request->user_mobile;
+              $data['errormessage']='wrong otp';
+              return view('frontend.pages.forgotpassword' , $data);
+          }
+
           $pass_change = json_encode(array(
               "userinfo"  =>  array(   
               "user_mobile" => $request->user_mobile, 
@@ -449,6 +459,14 @@ class apiAuthController extends Controller
 
 
           $response_passwordChange= CurlApiSystem::getRequestApi('passwordChange', $pass_change, $token_datas);
+            
+            if(!$response_passwordChange){
+                
+                $data['user_mobile']=$request->user_mobile;
+                $data['errormessage']='wrong otp';
+
+                return view('frontend.pages.forgotpassword' , $data);
+            }
 
             if(property_exists($response_passwordChange,'success')){
               $successmessage = isset($response_passwordChange->success->successMessage)? $response_passwordChange->success->successMessage : '';
@@ -561,6 +579,38 @@ class apiAuthController extends Controller
 
               $result_participate_signup= CurlApiSystem::getRequestApi('participateProfileUpdate', $profile_update_participate, $token_datas);
           }
+
+        return redirect("profile")->with('message',$message);
+      }
+
+    public function profileImageUpdated(Request $request)
+    {
+      
+         $token_datas = '';
+
+          if (Session::get('token_datas') == null) {
+              $token_datas = $this->getToken();
+          } else {
+              $token_datas = Session::get('token_datas');
+          }
+
+          if ($token_datas == null || $token_datas == 'false'){
+          return redirect('/404'); }
+
+         //$mobile=$request->surveyer_mobile;
+
+          $profile_image_update= json_encode(array(
+                  "userinfo"  =>  array(   
+                  "user_image" => $request->user_image, 
+                  "mobile" => $request->mobile,
+                  
+               )));
+dd($profile_image_update);
+          $result_participate_signup= CurlApiSystem::getRequestApi('webUserImageUpload', $profile_image_update, $token_datas);
+          dd($result_participate_signup);
+
+
+// "https://cms.surveylancer.com/api/v2/webUserImageUpload";
 
         return redirect("profile")->with('message',$message);
       }

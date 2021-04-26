@@ -1104,12 +1104,17 @@ class HomeController extends Controller
           if ($token_datas == null || $token_datas == 'false'){
           return redirect('/404'); }
 
+
         $number=substr($request->user_mobile, 0, -9);
         
-        if ($number!=01) {
+        if ($number!=01 || strlen("$request->user_mobile")!=11) {
             $data['user_mobile']=null;
+            $data['errormessage']='Invalid number. Please provide 11 digit mobile number.';
             return view('frontend.pages.otp',$data);
         }
+
+
+
 
 
           $otp_data = json_encode(array(
@@ -1158,7 +1163,16 @@ class HomeController extends Controller
             )));
 
           $verefy_otp= CurlApiSystem::getRequestApi('otpVerify', $verefy_data, $token_datas);
-          
+          if(!$verefy_otp){
+
+            $data['user_mobile'] = $request->user_mobile;
+            $data['page_title'] = $this->page_title;
+            $data['errormessage']='wrong otp';
+           // dd($data);
+            return view('frontend.pages.otp' , $data);
+
+          }
+         
           if(property_exists($verefy_otp,'success')){
 
             // START: Auto signUp

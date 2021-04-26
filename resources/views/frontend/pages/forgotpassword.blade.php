@@ -3,6 +3,26 @@
 @section('content')
 <!-- Page Content -->
 
+<style>
+  input[type="text"]::placeholder {
+
+    text-align: right;
+  }
+
+  /*input[type="Password"]::placeholder {  
+                  
+                text-align: right; 
+            }*/
+
+  .field-icon {
+    float: right;
+    margin-left: -25px;
+    margin-top: -35px;
+    position: relative;
+    z-index: 2;
+  }
+</style>
+
 
 <div style="background-color: #F8F2F3;" class="container shadow p-3 mb-5 rounded">
 
@@ -77,60 +97,45 @@
                   </div>
              @endif
 
-            <form class="form-horizontal" role="form" method="POST" action="{{ url('apipasswordchange') }}">
+            <form class="form-horizontal" role="form" method="POST" action="{{ url('apipasswordchange') }}" autocomplete="off">
                             <!-- Select Items -->
                             {{ csrf_field() }}
-                <!-- <div class="form-group row justify-content-center px-3">
-                    <div class="col-9 px-0">
-                      <select class="selectpicker form-control" name="user_type" data-live-search="true" required="">
-                        <option data-tokens="ketchup mustard" value="surveyer">Surveyer</option>
-                        <option data-tokens="ketchup mustard" value="surveyer">Participate</option>
-                      </select>
-                    </div>
-                </div> --> 
-                            <!-- User Name Input -->
-              <!-- value="123456" -->
 
-                  @php
-                        $mobile=str_replace("+88","","$mobile");
-                        $mobile=base64_decode($mobile);
-                        $str_count=strlen($mobile);
-
-                    if($str_count==14){
-
-                          $mobile=substr($mobile, -11);
-
-                    }
-                    else{
-
-                          //header("Location: https://surveylancer.com/");
-                          //exit();
-                    }
-                  @endphp
+                <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{$user_mobile}}" hidden>
 
 
+                  @php if(isset($errormessage)){ @endphp
+                     <p style="color: #ffffff;" >In correct combination.</p> 
+                  @php } @endphp
 
-                <input hidden style="height: 45px;" name="user_mobile" type="text" placeholder="&#xf3cd;" class="form-control border-info placeicon fas" value="{{$mobile}}" readonly="">
 
           <div class="form-group row justify-content-center px-3 loginForm">
             <div class="col-9 px-0">
               <!-- value="123456" -->
-              <div class="inputField">
-                <label class="inputTitle">Password</label>
+              
 
-                <input style="height: 45px;" name="password" type="text" placeholder="***" class="form-control border-info placeicon fas" required="">
-              </div>
+              <div class="inputField mb-0">
+                  <label class="inputTitle">Password</label>
+                  <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> -->
+
+                  <input id="myInput" type="password" class="form-control" name="password">
+                  <span style="color: #ffffff;margin-right: 15px;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
+                </div>
+
+
             </div>
           </div>
 
           <div class="form-group row justify-content-center px-3 loginForm">
             <div class="col-9 px-0">
               <!-- value="123456" -->
-              <div class="inputField">
-                <label class="inputTitle">Confirm Password</label>
+              <div class="inputField mb-0">
+                  <label class="inputTitle">Confirm Password</label>
+                  <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" required=""> -->
 
-                <input style="height: 45px;" name="confirm_password" type="text" placeholder="***" class="form-control border-info placeicon fas" required="">
-              </div>
+                  <input id="myInput1" type="password" class="form-control" name="confirm_password">
+                  <span style="color: #ffffff;margin-right: 15px;" type="checkbox" onclick="myFunction1()" class="fa fa-fw fa-eye  field-icon toggle-password"></span>
+                </div>
             </div>
           </div>
                             <!-- Password Input -->
@@ -179,6 +184,26 @@
           window.location.href = '<?php echo e( url( "/otp/verifications" ) ); ?>'; //  j route e pathaba
        });
     });
+</script>
+
+
+<script>
+  function myFunction() {
+    var x = document.getElementById("myInput");
+    if (x.type === "password") {
+      x.type = "text";
+    } else {
+      x.type = "password";
+    }
+  }
+  function myFunction1() {
+    var x = document.getElementById("myInput1");
+    if (x.type === "password") {
+      x.type = "text";
+    } else {
+      x.type = "password";
+    }
+  }
 </script>
 
 @endsection

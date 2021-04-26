@@ -3846,4 +3846,40 @@
       overflow: hidden;
       outline: 0;
   }
+
+
+.resendOtp {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: inline-block;
+  position: relative;
+  padding: 0;
+}
+
+.resendOtp:before {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 1px;
+  transition: all 0.5s;
+  opacity: 0;
+  background: #fff;
+
+}
+.resendOtp:hover:before {
+  opacity: 1;
+  width: 100%;
+  right: auto;
+  left: 0;
+}
+
 </style>
+
+
+
+

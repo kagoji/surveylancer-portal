@@ -97,8 +97,12 @@
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
                 <div class="inputField">
-                  <p style="color: #ffffff;" >Enter Your 11 Digit Mobile Number</p>
-                  <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" maxlength="11">
+                  @php if(isset($errormessage)){ @endphp
+                     <p style="color: #ffffff;" >Invalid number. Please provide 11 digit mobile number.</p> 
+                  @php }else{ @endphp
+                    <p style="color: #ffffff;" >Enter Your 11 Digit Mobile Number</p>
+                  @php } @endphp
+                  <input name="user_mobile" type="number" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" maxlength="11">
                 </div>
               </div>
             </div>
@@ -108,7 +112,7 @@
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Go Back</b></a></span>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('surveyer_login')}}"><b><i class="flaticon-back"></i> Go Back</b></a></span>
               </div>
             </div>
           </form>
@@ -126,8 +130,14 @@
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
                 <div class="inputField">
-                  <p style="color: #ffffff;" >Enter 4 digit OTP</p>
-                  <input name="otp" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
+                  
+                  @php if(isset($errormessage)){ @endphp
+                     <p style="color: #ffffff;" >Wrong OTP. Please try again.</p> 
+                  @php }else{ @endphp
+                    <p style="color: #ffffff;" >Enter 4 digit OTP</p>
+                  @php } @endphp
+                  
+                  <input name="otp" type="number" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
                 </div>
               </div>
             </div>
@@ -136,11 +146,26 @@
                 <button type="submit" name="" class="btn form-control loginBtn">Submit</button>
               </div>
             </div>
+          </form>
+
+            <form class="form-horizontal" role="form" method="POST" action="{{ url('otp_send') }}" autocomplete="off">
+            {{ csrf_field() }}
+
+                <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{$user_mobile}}" hidden>
+            
+                <div class="form-group row justify-content-center px-3">
+                  <div class="col-12 px-0 text-center"> <button type="submit" name="" class="resendOtp">Resend OTP</button>
+                  </div>
+                </div>
+
+            </form>
+
             <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Go Back</b></a></span>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('surveyer_login')}}"><b><i class="flaticon-back"></i> Go Back</b></a></span>
               </div>
             </div>
-          </form>
+
+
 @endif
         </div>
       </div>

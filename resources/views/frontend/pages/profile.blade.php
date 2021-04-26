@@ -144,6 +144,7 @@
                     <div class="profileImg">
                     <!-- <img class="img-fluid" id="image_preview_postal_img_large" src="https://via.placeholder.com/1920x1200.png" alt="preview image" style="max-height: 150px;"> -->
 
+<!-- #{{ #url('profileImageUpdated') }} -->
                         <form class="form-horizontal" role="form" method="POST" action="https://cms.surveylancer.com/api/v2/webUserImageUpload" enctype="multipart/form-data">
                             {{ csrf_field() }}
                             <div class="imgBox">
@@ -341,7 +342,7 @@
                                                                           <option {{ ($p_age == '19-25')?'selected' :''}} value="19-25">19-25</option>
                                                                           <option {{ ($p_age == '26-35')?'selected' :''}} value="26-35">26-35</option>
                                                                           <option {{ ($p_age == '36-50')?'selected' :''}} value="36-50">36-50</option>
-                                                                          <option {{ ($p_age == '50-100')?'selected' :''}} value="50-100">50-100</option>
+                                                                          <option {{ ($p_age == '51-100')?'selected' :''}} value="50-100">51-100</option>
                                                                         </select>
                                                                     </div>
                                                                 </div>
@@ -503,12 +504,7 @@
                                                                 </div>
                                                             </div>
 
-                                <!-- <div class="col-md-12 col-sm-12 col-12"  id="postalCode">
-
-                                </div> -->
-                                <!-- <div class="col-md-12 col-sm-12 col-12"  id="zipcode">
-
-                                </div> -->
+                                
                                                             <div class="col-md-12 col-sm-12 col-12" id="postalCode">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">

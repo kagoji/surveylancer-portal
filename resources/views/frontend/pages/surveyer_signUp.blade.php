@@ -127,7 +127,7 @@
                                      aria-labelledby="Freelancer-tab">
 
                                     <form class="form-horizontal signUpForm" role="form" method="POST"
-                                          action="{{ url('apisignup') }}" autocomplete="off">
+                                          action="{{ url('apisignup') }}">
                                         <!-- Select Items -->
                                         {{ csrf_field() }}
 
@@ -160,7 +160,7 @@
                                                     <label class="inputTitle">Name</label>
 
                                                     <input name="surveyer_name" type="text" placeholder="&#xf2bd;"
-                                                           class="form-control border-info placeicon fas" required>
+                                                           class="form-control border-info placeicon fas" required  autocomplete="off">
                                                 </div>
                                             </div>
                                         </div>
@@ -171,7 +171,7 @@
                                                     <label class="inputTitle">Email</label>
 
                                                     <input name="surveyer_email" type="text" placeholder="&#xf674;"
-                                                           class="form-control border-info fas">
+                                                           class="form-control border-info fas"  autocomplete="off">
                                                 </div>
                                             </div>
                                         </div>
@@ -190,8 +190,7 @@
                                                     <label class="inputTitle">Password</label>
                                                     <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" > -->
 
-                                                    <input required id="myInput" type="password" class="form-control"
-                                                           name="password">
+                                                    <input required id="myInput" type="password" class="form-control" name="password" autocomplete="off">
                                                     <span style="color: #ffffff;margin-right: 15px;" type="checkbox"
                                                           onclick="myFunction()"
                                                           class="fa fa-fw fa-eye  field-icon toggle-password"></span>
@@ -284,7 +283,7 @@
                                                     <label class="inputTitle">Email</label>
 
                                                     <input name="surveyer_email" type="text" placeholder="&#xf674;"
-                                                           class="form-control border-info fas" required>
+                                                           class="form-control border-info fas" required autocomplete="off">
                                                 </div>
                                             </div>
                                         </div>
@@ -512,7 +511,7 @@
                                                     <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" > -->
 
                                                     <input required id="myInputSurveyer" type="password"
-                                                           class="form-control" name="password">
+                                                           class="form-control" name="password" autocomplete="off">
                                                     <span style="color: #ffffff;margin-right: 15px;" type="checkbox"
                                                           onclick="myFunctionSurveyer()"
                                                           class="fa fa-fw fa-eye  field-icon toggle-password"></span>

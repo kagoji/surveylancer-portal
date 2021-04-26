@@ -100,7 +100,8 @@
           </div>
           @endif
 
-          <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}" autocomplete="off">
+<!-- autocomplete="off" -->
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
             <!-- Select Items -->
             {{ csrf_field() }}
             <!-- <div class="form-group row justify-content-center px-3">

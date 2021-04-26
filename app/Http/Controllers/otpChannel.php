@@ -63,7 +63,7 @@ class otpChannel extends Controller
 
         // $data['page_title'] = $this->page_title;
           $data['user_mobile'] =null;
-
+//dd(11);
         return view('frontend.pages.forgetPass' , $data);
     }
 
@@ -84,8 +84,9 @@ class otpChannel extends Controller
 
         $number=substr($request->user_mobile, 0, -9);
         
-        if ($number!=01) {
+        if ($number!=01 || strlen("$request->user_mobile")!=11) {
             $data['user_mobile']=null;
+            $data['errormessage']='Invalid number. Please provide 11 digit mobile number.';
             return view('frontend.pages.forgetPass',$data);
         }
 
@@ -137,14 +138,19 @@ class otpChannel extends Controller
 
           $verefy_otp= CurlApiSystem::getRequestApi('otpVerify', $verefy_data, $token_datas);
           
+          if(!$verefy_otp){
+
+            $data['user_mobile'] = $request->user_mobile;
+            //$data['page_title'] = $this->page_title;
+            $data['errormessage']='wrong otp';
+            return view('frontend.pages.forgetPass' , $data);
+
+          }
+
           if(property_exists($verefy_otp,'success')){
-
-      				$mobile=base64_encode($request->user_mobile);
-      				$data['mobile']=$mobile;
-
-      				return redirect()->away('/forgotpassword/'.$mobile);
-
-              //return redirect('/forgotpassword/$mobile');
+              
+              $data['user_mobile']=$request->user_mobile;
+              return view('frontend.pages.forgotpassword' , $data);
 
           }else{
 

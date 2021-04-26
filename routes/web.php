@@ -89,6 +89,9 @@ Route::get('/AnonymousStore','apiAuthController@AnonymousStoreFunction');
 
 Route::POST('profileUpdate','apiAuthController@profileUpdate');
 
+Route::POST('profileImageUpdated', 'apiAuthController@profileImageUpdated');
+
+
 Route::get('/giftClaim/{mbl}/{gift_id}/{typ}','HomeController@giftClaim');
 
 Route::post('/show-detailse','HomeController@show_detailse');
