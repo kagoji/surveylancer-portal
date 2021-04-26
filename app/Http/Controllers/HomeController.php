@@ -1116,7 +1116,6 @@ class HomeController extends Controller
 
           $mobileNo="88".$request->user_mobile;
 
-
           $otp_data = json_encode(array(
               "accessinfo"  =>  array(
               "token" => $token_datas,
@@ -1124,14 +1123,10 @@ class HomeController extends Controller
               "userinfo"  =>  array(
               "user_mobile" => $mobileNo,
             )));
-
             
           $result_otp= CurlApiSystem::getRequestApi('otpSend', $otp_data, $token_datas);
 
-
-          $data['user_mobile'] = $request->user_mobile;
-          
-
+        $data['user_mobile'] = $request->user_mobile;
         $data['page_title'] = $this->page_title;
 
         return view('frontend.pages.otp' , $data);
