@@ -144,7 +144,7 @@
                     <div class="profileImg">
                     <!-- <img class="img-fluid" id="image_preview_postal_img_large" src="https://via.placeholder.com/1920x1200.png" alt="preview image" style="max-height: 150px;"> -->
 
-<!-- #{{ #url('profileImageUpdated') }} -->
+<!-- doubleSecondBracket #url('profileImageUpdated') doubleSecondBracket -->
                         <form class="form-horizontal" role="form" method="POST" action="https://cms.surveylancer.com/api/v2/webUserImageUpload" enctype="multipart/form-data">
                             {{ csrf_field() }}
                             <div class="imgBox">
