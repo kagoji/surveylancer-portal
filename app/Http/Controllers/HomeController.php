@@ -1114,7 +1114,7 @@ class HomeController extends Controller
         }
 
 
-
+          $mobileNo="88".$request->user_mobile;
 
 
           $otp_data = json_encode(array(
@@ -1122,7 +1122,7 @@ class HomeController extends Controller
               "token" => $token_datas,
             ),
               "userinfo"  =>  array(
-              "user_mobile" => $request->user_mobile,
+              "user_mobile" => $mobileNo,
             )));
 
             
