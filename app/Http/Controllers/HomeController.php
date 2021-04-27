@@ -1105,27 +1105,32 @@ class HomeController extends Controller
           return redirect('/404'); }
 
 
-        $number=substr($request->user_mobile, 0, -9);
+        $number_length=substr($request->user_mobile, -11);
         
-        if ($number!=01 || strlen("$request->user_mobile")!=11) {
+        $prefix=substr($number_length, 0, -9);
+        
+        if ($prefix!=01) {
             $data['user_mobile']=null;
             $data['errormessage']='Invalid number. Please provide 11 digit mobile number.';
             return view('frontend.pages.otp',$data);
         }
-
-
-          $mobileNo="88".$request->user_mobile;
 
           $otp_data = json_encode(array(
               "accessinfo"  =>  array(
               "token" => $token_datas,
             ),
               "userinfo"  =>  array(
-              "user_mobile" => $mobileNo,
+              "user_mobile" => $number_length,
             )));
-            
-          $result_otp= CurlApiSystem::getRequestApi('otpSend', $otp_data, $token_datas);
-
+          
+            $result_otp= CurlApiSystem::getRequestApi('otpSend', $otp_data, $token_datas);
+              
+              if(!$result_otp){
+                  $data['user_mobile']=null;
+                  $data['errormessage']='Invalid number. Please provide 11 digit mobile number.';
+                  return view('frontend.pages.otp' , $data);
+              }
+                
         $data['user_mobile'] = $request->user_mobile;
         $data['page_title'] = $this->page_title;
 
