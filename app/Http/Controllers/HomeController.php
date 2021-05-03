@@ -1130,12 +1130,32 @@ class HomeController extends Controller
                   $data['errormessage']='Invalid number. Please provide 11 digit mobile number.';
                   return view('frontend.pages.otp' , $data);
               }
-                
-        $data['user_mobile'] = $request->user_mobile;
-        $data['page_title'] = $this->page_title;
 
-        return view('frontend.pages.otp' , $data);
+
+
+          
+        // $data['otp_send_mobile'] = $request->user_mobile;
+
+          Session::put('otp_send_mobile',$request->user_mobile);
+
+         //$data['page_title'] = $this->page_title;
+
+        // return view('frontend.pages.otp' , $data);
+        return redirect()->route('otp_send_view');
     }
+
+    
+
+    public function otp_send_view(Request $request)
+    {
+
+      $otp_send_mobile=Session::get('otp_send_mobile');
+      //dd($otp_send_mobile);
+      $data['user_mobile'] = $otp_send_mobile;
+    
+    return view('frontend.pages.otp' , $data);
+    }
+    
 
     public function otp_verefy(Request $request)
     {

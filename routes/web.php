@@ -122,12 +122,14 @@ Route::get('finals/redirect/page-{number}', array('as' => 'Final Redirect Page',
 #START: Titu Sir OTP
 	Route::get('otp', 'HomeController@otp');
 	Route::post('otp_send', 'HomeController@otp_send');
+	Route::get('otp_send_view', 'HomeController@otp_send_view')->name('otp_send_view');
 	Route::post('otp_verefy', 'HomeController@otp_verefy');
 #END: Titu Sir OTP
 
 #START:Forgot Password
 	Route::get('ForgetPasswordOTP', 'otpChannel@ForgetPasswordOTP');
 	Route::post('ForgetPasswordOTP_send', 'otpChannel@ForgetPasswordOTP_send');
+	Route::get('ForgetPasswordOTP_send_view', 'otpChannel@ForgetPasswordOTP_send_view')->name('ForgetPasswordOTP_send_view');
 	Route::post('ForgetPasswordOTP_verefy', 'otpChannel@ForgetPasswordOTP_verefy');
 #END:Forgot Password
 

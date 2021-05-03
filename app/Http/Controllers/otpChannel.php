@@ -109,13 +109,26 @@ class otpChannel extends Controller
                   return view('frontend.pages.otp' , $data);
               }
 
-          $data['user_mobile'] = $request->user_mobile;
+          //$data['user_mobile'] = $request->user_mobile;
+
+          Session::put('otp_send_mobile',$request->user_mobile);
+          return redirect()->route('ForgetPasswordOTP_send_view');
           
 
         // $data['page_title'] = $this->page_title;
 
-        return view('frontend.pages.forgetPass' , $data);
+        //return view('frontend.pages.forgetPass' , $data);
     }
+
+    public function ForgetPasswordOTP_send_view(Request $request)
+    {
+      $otp_send_mobile=Session::get('otp_send_mobile');
+      //dd($otp_send_mobile);
+      $data['user_mobile'] = $otp_send_mobile;
+    
+      return view('frontend.pages.forgetPass' , $data);
+    }
+
 
     public function ForgetPasswordOTP_verefy(Request $request)
     {
