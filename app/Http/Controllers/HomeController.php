@@ -1122,7 +1122,7 @@ class HomeController extends Controller
               "userinfo"  =>  array(
               "user_mobile" => $number_length,
             )));
-          
+          //dd($otp_data);
             $result_otp= CurlApiSystem::getRequestApi('otpSend', $otp_data, $token_datas);
               
               if(!$result_otp){
