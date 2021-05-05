@@ -188,6 +188,7 @@
                       <div id="{{ $Questionary->question_position}}question-field-1046553673" data-qnumber="{{ $Questionary->question_position}}" data-qdispnumber="{{ $Questionary->question_position}}" data-question-id="{{ $Questionary->question_position}}1046553673" class=" question-multiple-choice qn question vertical_two_col">
                         <h3 class="screenreader-only">Question Title</h3>
                         <fieldset class=" question-fieldset">
+                          <p class="quenstionCountdown">{{ $Questionary->question_position}} / {{ $numOfQuestion }}</p>
                           <legend class="question-legend">
                             <h4 id="question-title-1046553673" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">. </span></span><span class="user-generated notranslate"> {{ $Questionary->question_title }}</span></h4>
                           </legend>
@@ -264,6 +265,7 @@
                       <div id="question-field-617913915" data-qnumber="5" data-qdispnumber="5" data-question-id="617913915" class=" question-single-choice-radio qn question vertical_two_col">
                         <h3 class="screenreader-only">Question Title</h3>
                         <fieldset class=" question-fieldset" data-radio-button-group>
+                            <p class="quenstionCountdown">{{ $Questionary->question_position}} / {{ $numOfQuestion }}</p>
                           <legend class="question-legend">
                             <h4 id="question-title-617913915" class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span></h4>
                           </legend>

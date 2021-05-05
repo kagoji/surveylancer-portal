@@ -3878,6 +3878,22 @@
   left: 0;
 }
 
+.survey-page .question-container .quenstionCountdown {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+
+.signInBody {
+height: auto;
+}
+}
+
+
+
 </style>
 
 

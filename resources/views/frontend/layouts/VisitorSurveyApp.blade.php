@@ -12,7 +12,7 @@
         <meta name='og:title' content="Surveylancer wants to know your opinion">
         <meta name='og:type' content='Survey'>
         <meta name='og:url' content='https://surveylancer.com/'>
-        <meta property="og:image" content="https://cms.surveylancer.com/images/survey/campaign/small/banking-1594730537-3161278.png"/>
+        <meta property="og:image" content="{{$title_image}}"/>
         <meta name='og:site_name' content='surveylancer'>
         <meta name='og:description' content='Surveylancer'>
         

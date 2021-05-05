@@ -153,6 +153,12 @@ class HomeController extends Controller
           $data['campaign_id']=$request->campaign_id;
           $data['is_disclose']=$request->is_disclose;
 
+          $data['title_image']=isset($data['participateQuestionInfo']->select_campaign->campaign_image)? $data['participateQuestionInfo']->select_campaign->campaign_image : '';
+
+          $numOfQuestion_all=isset($data['participateQuestionInfo']->all_question)? $data['participateQuestionInfo']->all_question : '';
+          $data['numOfQuestion']=count($numOfQuestion_all);
+
+
           return view('frontend.pages.surveyquestion', $data);
 
           break;
@@ -170,6 +176,12 @@ class HomeController extends Controller
             $data['response_addParticipate']=123;
             $data['counter'] = 0;
             $data['participate_mbl']=121;
+
+            $data['title_image']=isset($data['participateQuestionInfo']->select_campaign->campaign_image)? $data['participateQuestionInfo']->select_campaign->campaign_image : '';
+
+            $numOfQuestion_all=isset($data['participateQuestionInfo']->all_question)? $data['participateQuestionInfo']->all_question : '';
+          $data['numOfQuestion']=count($numOfQuestion_all);
+          
           return view('frontend.pages.surveyquestion',$data);
         
         break;
@@ -213,7 +225,8 @@ class HomeController extends Controller
                 "campaign_id" => $camp_id,
             )));
 
-          $data['questionInfo']= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+          $questionInfo= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+          $data['questionInfo']=$questionInfo;
           $data['counter'] = 0;
 
           $data['campaign_id']=$id;
@@ -221,6 +234,11 @@ class HomeController extends Controller
           $data['page_title'] = $this->page_title;
           $data['message']= "NotCompleted";
           $data['camp_id']=$camp_id;
+
+          $data['title_image']=isset($questionInfo->select_campaign->campaign_image)? $questionInfo->select_campaign->campaign_image : '';
+
+          $numOfQuestion_all=isset($questionInfo->all_question)? $questionInfo->all_question : '';
+          $data['numOfQuestion']=count($numOfQuestion_all);
 
         return view('frontend.pages.visitorSurvey',$data);
     }
@@ -267,7 +285,8 @@ class HomeController extends Controller
               "campaign_id" => $camp_id,
           )));
 
-          $data['participateQuestionInfo']= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+          $participateQuestionInfo_all= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+          $data['participateQuestionInfo']=$participateQuestionInfo_all;
 
           $data['counter'] = 0;
           $data['headerActive']='surveyActive';
@@ -276,6 +295,11 @@ class HomeController extends Controller
           $data['is_disclose']=$is_disclose;
 
           $data['page_title'] = $this->page_title;
+
+          $numOfQuestion_all=isset($participateQuestionInfo_all->all_question)? $participateQuestionInfo_all->all_question : '';
+          $data['numOfQuestion']=count($numOfQuestion_all);
+
+          $data['title_image']=isset($data['participateQuestionInfo']->select_campaign->campaign_image)? $data['participateQuestionInfo']->select_campaign->campaign_image : '';
 
         return view('frontend.pages.surveyquestion',$data);
 
@@ -354,6 +378,10 @@ class HomeController extends Controller
             $participate_mbl=$mobile;
 
         $data['page_title'] = $this->page_title;
+
+        $data['title_image']=isset($questionDatas->select_campaign->campaign_image)? $questionDatas->select_campaign->campaign_image : '';
+
+
         return view('frontend.pages.surveyquestion',compact('questionData','countArray','counter','questionDataJson','participate_mbl','data','is_disclose'));
 
       }
@@ -1106,6 +1134,19 @@ class HomeController extends Controller
 
 
         $number_length=substr($request->user_mobile, -11);
+
+
+          //Check Users
+            $check_info = json_encode(array(
+              "userinfo"  =>  array(
+              "surveyer_mobile" => $number_length,
+            )));
+
+            $user_infos= CurlApiSystem::getRequestApi('getSurveyerInfo', $check_info, $token_datas);
+            if($user_infos){
+                return redirect('surveyer_login')->with('errormessage', "You already have an account. Please login.");
+            }
+
         
         $prefix=substr($number_length, 0, -9);
         
@@ -1125,11 +1166,11 @@ class HomeController extends Controller
           //dd($otp_data);
             $result_otp= CurlApiSystem::getRequestApi('otpSend', $otp_data, $token_datas);
               
-              if(!$result_otp){
-                  $data['user_mobile']=null;
-                  $data['errormessage']='Invalid number. Please provide 11 digit mobile number.';
-                  return view('frontend.pages.otp' , $data);
-              }
+            if(!$result_otp){
+                $data['user_mobile']=null;
+                $data['errormessage']='Invalid number. Please provide 11 digit mobile number.';
+                return view('frontend.pages.otp' , $data);
+            }
 
 
 

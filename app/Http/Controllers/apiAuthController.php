@@ -921,6 +921,7 @@ dd($profile_image_update);
           if($counter>= $countArray){
             $questionData = '';
             $message = "Completed";
+            $data['title_image']=null;
             return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl'));
           }
 
@@ -1099,6 +1100,9 @@ dd($profile_image_update);
           $data['headerActive']='surveyActive';
           $data['campaign_id']=$campaign_id;
 
+          $data['title_image']=null;
+          $data['numOfQuestion']=null;
+
           return view('frontend.pages.visitorSurvey', $data);
 
       }
@@ -1160,9 +1164,12 @@ dd($profile_image_update);
           if($counter>= $countArray){
             $questionData = '';
             $message = "Completed";
+
+            $data['title_image']=null;
             return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','message','response_sendAns','participate_mbl'));
           }
-
+        
+        $data['title_image']=null;
          return view('frontend.pages.surveyquestion',compact('questionData','questionDataJson','countArray','counter','response_sendAns','participate_mbl'));
 
       }
