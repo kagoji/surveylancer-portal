@@ -379,7 +379,7 @@
 
               @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
-              <a class="mostTrendingSingleItemInner" href='{{url("Surveylancer_wants_to_know_your_opinion/$campaign_id")}}'>
+              <a class="mostTrendingSingleItemInner" href='{{url("question/$campaign_id")}}'>
               @endif
 
                 <div class="sliderItem">

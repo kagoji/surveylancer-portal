@@ -57,7 +57,7 @@
                             $campaign_category=$data->campaign_category;
 
                             @endphp
-                            <a style="text-decoration: none;" href='{{url("Surveylancer_wants_to_know_your_opinion/$campaign_category")}}'>
+                            <a style="text-decoration: none;" href='{{url("question/$campaign_category")}}'>
                               @endif
                               <div class="sliderItem">
                                 <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
@@ -219,7 +219,7 @@
 
               @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
 
-                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("Surveylancer_wants_to_know_your_opinion/$campaign_id")}}'>
+                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
 
               @endif
 
@@ -314,7 +314,7 @@
 
               @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
-              <a class="mostTrendingSingleItemInner" href='{{url("Surveylancer_wants_to_know_your_opinion/$campaign_id")}}'>
+              <a class="mostTrendingSingleItemInner" href='{{url("question/$campaign_id")}}'>
                 @endif
 
                 <div class="sliderItem">
@@ -356,7 +356,7 @@
 <script>
   $(document).ready(function() {
     $('.mobile_verify').on('click', function() {
-      window.location.href = '<?php echo e(url("Surveylancer_wants_to_know_your_opinion/$campaign_id_maz")); ?>'; //  j route e pathaba
+      window.location.href = '<?php echo e(url("question/$campaign_id_maz")); ?>'; //  j route e pathaba
     });
   });
 </script>
