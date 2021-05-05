@@ -13,7 +13,7 @@
         <meta name='og:url' content='https://surveylancer.com/'>
         <meta property="og:image" content="https://cms.surveylancer.com/{{ $title_image }}"/>
         <meta name='og:site_name' content='surveylancer'>
-        <meta name='og:description' content='Surveylancer'>
+        <meta name='og:description' content='Your opinion matters'>
 
 
     @include('frontend.partials.css')

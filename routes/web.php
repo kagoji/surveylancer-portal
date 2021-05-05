@@ -27,7 +27,7 @@ Route::get('/home','HomeController@home')->name('home');
 
 Route::get('resubmit/{camp_id}/{question_position}/{mbl}','HomeController@resubmit_question_show');
 Route::get('/question/{id}','HomeController@Visitor_question_show');
-#Route::get('/Surveylancer_wants_to_know_your_opinion/{id}','HomeController@Visitor_question_show');
+//#Route::get('/Surveylancer_wants_to_know_your_opinion/{id}','HomeController@Visitor_question_show');
 
 Route::get('/question/{camp_id}/{is_disclose}','HomeController@participate_question_show');
 Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@anonymous_question_show');
