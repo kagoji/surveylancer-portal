@@ -7,6 +7,14 @@
     <meta name="author" content="">
     <title>@yield('title') | SurveyLancer</title>
 
+        <meta name='fb:page_id' content='SurveyLancer'>
+        <meta name='og:title' content="Surveylancer wants to know your opinion">
+        <meta name='og:type' content='Survey'>
+        <meta name='og:url' content='https://surveylancer.com/'>
+        <meta property="og:image" content="https://cms.surveylancer.com/images/survey/campaign/small/telecom-of-bangladesh-1594728131-5522750.jpg"/>
+        <meta name='og:site_name' content='surveylancer'>
+        <meta name='og:description' content='Surveylancer'>
+
     @include('frontend.partials.css')
 
     @yield('css')

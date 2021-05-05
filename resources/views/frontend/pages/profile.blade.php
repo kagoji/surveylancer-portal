@@ -205,8 +205,7 @@
                             <div class="progress-bar bg-info" role="progressbar" style="width: {{isset($profile->profile_complete_percent) ? $profile->profile_complete_percent : ''}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
                         <p class="proComplete">
-                            Profile Complete {{isset($profile->profile_complete_percent)? $profile->profile_complete_percent : ''}}
-                        &nbsp;%</p>
+                            Profile Complete {{isset($profile->profile_complete_percent)? $profile->profile_complete_percent : ''}}%</p>
                         <div class="userInfoTab">
                             <ul class="nav nav-pills" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
