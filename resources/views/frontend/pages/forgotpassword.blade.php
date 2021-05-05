@@ -24,7 +24,8 @@
 </style>
 
 
-<div style="background-color: #F8F2F3;" class="container shadow p-3 mb-5 rounded">
+<div class="signInBody">
+  <div class="container">
 
   <div class="row">
       <div class="col-12">
@@ -64,25 +65,23 @@
       </div>
   </div>
         
-  <div class="row">
-
-
-    <div style="border-radius: 8px;" class="col-sm-6 bg-white text-center">
-      <div class="">
-        <h2><strong>&nbsp;</strong></h2>
-        <p>&nbsp;</p>
-        <h2 style="color: #333333;" class="text-left"><strong>Welcome!</strong></h2>
-        <h3 style="color: #444444;" class="text-left">Do Survey and Earn Money from <span style="color: #CE367F;">Survey Lancer</span></h3>
-        <img  style="width: 80%;" src="{{asset('frontend/image/group_bangladesh.png')}}"><br><br>
+    <div class="row">
+      <div class="col-sm-6 col-12 loginImg">
+        <div class="mainContent">
+          <h2 class="loginTitle">Welcome Back!</strong></h2>
+          <h3 class="loginSubTitle" class="text-left">Do Survey and Earn Money from <span style="color: #CE367F;">Survey Lancer</span></h3>
+          <div class="img">
+            <img class="img-fluid" src="{{asset('frontend/image/group_bangladesh.png')}}">
+          </div>
+        </div>
       </div>
-    </div>
 
-    <div style="background-color: #CE367F;border-radius: 8px;" class="col-sm-6">
+    <div class="col-sm-6 col-12 loginFormContent">
 
-      <div style="">
-        <br><br>
-        <h2 style="color: #ffffff;text-align: center;"><strong>Password Change</strong></h2>
-        <br><br><br>
+      <div>
+          <br><br><br><br>
+          <h2 style="color: #ffffff;text-align: center;"><strong>Password Change</strong></h2>
+          <br><br><br>
         
     <!-- Container containing all contents -->
              @if(Session::has('conf_msg'))
