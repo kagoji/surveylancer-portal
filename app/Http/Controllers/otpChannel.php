@@ -83,6 +83,19 @@ class otpChannel extends Controller
           return redirect('/404'); }
 
         $number_length=substr($request->user_mobile, -11);
+
+                  //Check Users
+            $check_info = json_encode(array(
+              "userinfo"  =>  array(
+              "surveyer_mobile" => $number_length,
+            )));
+
+            $user_infos= CurlApiSystem::getRequestApi('getSurveyerInfo', $check_info, $token_datas);
+            if(!$user_infos){
+                return redirect('surveyer_login')->with('errormessage', "You are not a registered user. Please sign up.");
+            }
+
+
         
         $prefix=substr($number_length, 0, -9);
         
