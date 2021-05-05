@@ -3,9 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
+    <!-- <meta name="description" content=""> -->
     <meta name="author" content="">
     <title>@yield('title') | SurveyLancer</title>
+
+    <link rel="icon" href="{{asset('frontend/image/favicon.png')}}"/>
 
         <meta name='fb:page_id' content='SurveyLancer'>
         <meta name='og:title' content="Surveylancer wants to know your opinion">
