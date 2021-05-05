@@ -181,7 +181,7 @@ class HomeController extends Controller
 
             $numOfQuestion_all=isset($data['participateQuestionInfo']->all_question)? $data['participateQuestionInfo']->all_question : '';
           $data['numOfQuestion']=count($numOfQuestion_all);
-          
+
           return view('frontend.pages.surveyquestion',$data);
         
         break;
@@ -1163,19 +1163,19 @@ class HomeController extends Controller
               "userinfo"  =>  array(
               "user_mobile" => $number_length,
             )));
-          //dd($otp_data);
-            $result_otp= CurlApiSystem::getRequestApi('otpSend', $otp_data, $token_datas);
-              
-            if(!$result_otp){
-                $data['user_mobile']=null;
-                $data['errormessage']='Invalid number. Please provide 11 digit mobile number.';
-                return view('frontend.pages.otp' , $data);
-            }
-
-
-
           
-        // $data['otp_send_mobile'] = $request->user_mobile;
+            $result_otp= CurlApiSystem::getRequestApi_with_false('otpSend', $otp_data, $token_datas);
+
+            if(property_exists($result_otp,'errors')){
+
+              $errormessage = isset($result_otp->errors->errorMessage)? $result_otp->errors->errorMessage : '';
+
+              $data['user_mobile']=$number_length;
+              $data['errormessage']=$errormessage;
+              return view('frontend.pages.otp' , $data);
+
+            }
+          
 
           Session::put('otp_send_mobile',$request->user_mobile);
 

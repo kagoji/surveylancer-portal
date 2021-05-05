@@ -92,6 +92,90 @@ class CurlApiSystem extends Model
         
     }
 
+
+    public static function getRequestApi_with_false($api, $data, $token){
+
+      try {
+          
+          if($data != null){
+
+              $curl = curl_init();
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => 'https://cms.surveylancer.com/api/v2/'.$api,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS =>$data,
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                "Authorization: Bearer ".$token
+                  ),
+                ));
+              
+              $pre_response = curl_exec($curl);
+
+                // if(curl_errno($curl)){
+                //   return false;
+                // }
+                curl_close($curl);
+              
+                $response=json_decode($pre_response,true);
+
+                // if(isset($response['errors'])){  
+                //     Session::put('token_datas',null);
+                //     return false;
+                // }
+              return json_decode($pre_response);
+
+          }else{
+              
+              $curl = curl_init();
+                curl_setopt_array($curl, array(
+                CURLOPT_URL => 'https://cms.surveylancer.com/api/v2/'.$api,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_HTTPHEADER => array(
+                  "Content-Type: application/json",
+                "Authorization: Bearer ".$token
+                  ),
+                ));
+
+              $pre_response = curl_exec($curl);
+                // if(curl_errno($curl)){
+                //   return false;
+                // }
+              curl_close($curl);
+            
+              $response=json_decode($pre_response,true);
+
+              // if(isset($response['errors'])){  
+              //     Session::put('token_datas',null);
+              //     return false;
+              // }
+            return json_decode($pre_response);
+
+          }
+
+      }
+
+      //catch exception
+      catch(Exception $e) {
+        
+        return view('frontend.pages.404');
+
+      }
+        
+    }
+
     public static function findByNameFromArray($datas, $name){
 
             $result = 0;

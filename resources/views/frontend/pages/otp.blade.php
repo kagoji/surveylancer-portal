@@ -98,7 +98,7 @@
               <div class="col-11 px-0">
                 <div class="inputField">
                   @php if(isset($errormessage)){ @endphp
-                     <p style="color: #ffffff;" >Invalid number. Please provide 11 digit mobile number.</p> 
+                     <p style="color: #ffffff;" >{{ $errormessage }}</p> 
                   @php }else{ @endphp
                     <p style="color: #ffffff;" >Enter Your 11 Digit Mobile Number</p>
                   @php } @endphp
@@ -132,7 +132,7 @@
                 <div class="inputField">
                   
                   @php if(isset($errormessage)){ @endphp
-                     <p style="color: #ffffff;" >Wrong OTP. Please try again.</p> 
+                     <p style="color: #ffffff;" >{{ $errormessage }}</p> 
                   @php }else{ @endphp
                     <p style="color: #ffffff;" >Enter 4 digit OTP</p>
                   @php } @endphp
