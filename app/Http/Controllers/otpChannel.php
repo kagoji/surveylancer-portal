@@ -91,7 +91,7 @@ class otpChannel extends Controller
             )));
 
             $user_infos= CurlApiSystem::getRequestApi_with_false('getSurveyerInfo', $check_info, $token_datas);
-            dd($user_infos);
+            //dd($user_infos);
             if(!$user_infos){
                 return redirect('surveyer_login')->with('errormessage', "You are not a registered user. Please sign up.");
             }
