@@ -63,7 +63,7 @@ class otpChannel extends Controller
 
         // $data['page_title'] = $this->page_title;
           $data['user_mobile'] =null;
-//dd(11);
+
         return view('frontend.pages.forgetPass' , $data);
     }
 
@@ -135,7 +135,7 @@ class otpChannel extends Controller
     public function ForgetPasswordOTP_send_view(Request $request)
     {
       $otp_send_mobile=Session::get('otp_send_mobile');
-      //dd($otp_send_mobile);
+      
       $data['user_mobile'] = $otp_send_mobile;
     
       return view('frontend.pages.forgetPass' , $data);

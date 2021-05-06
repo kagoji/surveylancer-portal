@@ -226,6 +226,9 @@ class HomeController extends Controller
             )));
 
           $questionInfo= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+          if(($questionInfo->select_campaign->campaign_status)!=1){
+        return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Sorry! No campaign found.');
+          }
           $data['questionInfo']=$questionInfo;
           $data['counter'] = 0;
 
@@ -286,6 +289,11 @@ class HomeController extends Controller
           )));
 
           $participateQuestionInfo_all= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+          
+          if(($participateQuestionInfo_all->select_campaign->campaign_status)!=1){
+            return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Sorry! No campaign found.');
+          }
+
           $data['participateQuestionInfo']=$participateQuestionInfo_all;
 
           $data['counter'] = 0;
@@ -1190,7 +1198,7 @@ class HomeController extends Controller
     {
 
       $otp_send_mobile=Session::get('otp_send_mobile');
-      //dd($otp_send_mobile);
+      
       $data['user_mobile'] = $otp_send_mobile;
     
     return view('frontend.pages.otp' , $data);
@@ -1228,7 +1236,7 @@ class HomeController extends Controller
             $data['user_mobile'] = $request->user_mobile;
             $data['page_title'] = $this->page_title;
             $data['errormessage']='wrong otp';
-           // dd($data);
+           
             return view('frontend.pages.otp' , $data);
 
           }
