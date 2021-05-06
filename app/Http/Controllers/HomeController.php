@@ -1139,15 +1139,14 @@ class HomeController extends Controller
           //Check Users
             $check_info = json_encode(array(
               "userinfo"  =>  array(
-              "surveyer_mobile" => $number_length,
+              "user_mobile" => $number_length,
             )));
 
-            $user_infos= CurlApiSystem::getRequestApi('getSurveyerInfo', $check_info, $token_datas);
+            $user_infos= CurlApiSystem::getRequestApi('userIndentify', $check_info, $token_datas);
             if($user_infos){
                 return redirect('surveyer_login')->with('errormessage', "You already have an account. Please login.");
             }
 
-        
         $prefix=substr($number_length, 0, -9);
         
         if ($prefix!=01) {
