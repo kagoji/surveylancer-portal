@@ -1142,7 +1142,7 @@ class HomeController extends Controller
               "surveyer_mobile" => $number_length,
             )));
 
-            $user_infos= CurlApiSystem::getRequestApi('getSurveyerInfo', $check_info, $token_datas);
+            $user_infos= CurlApiSystem::getRequestApi_with_false('getSurveyerInfo', $check_info, $token_datas);
             if($user_infos){
                 return redirect('surveyer_login')->with('errormessage', "You already have an account. Please login.");
             }
