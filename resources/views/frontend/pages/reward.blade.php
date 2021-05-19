@@ -277,8 +277,11 @@
                     @php
                     if(Session::get('hasLogin')== 'Yes'){
                     echo "Sorry Not enough points.";
-                    }else{
-                    echo "Please Login to purchase your gift.";
+                    }else{ 
+                    @endphp
+
+                    <p>Please <a style="color: #CE367F;" href="{{route('surveyer_login')}}">LOGIN</a> to purchase your gift.</p>
+                   @php
                     }
                     @endphp
                 </p>
