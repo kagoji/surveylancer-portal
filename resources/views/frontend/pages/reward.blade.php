@@ -242,7 +242,8 @@
                                                     @endforeach
                                                 @else
                                                     <div class="col-12">
-                                                        <p class="mb-5 note">You have no REWARD history.</p>
+                                                        <p class="mb-5 note">You have no REWARD history. Please <a href="{{route('surveyer_login')}}" class="loginBtn nav-lin"><button type="button" class="btn btn-warning">
+                                                        <span style="font-size: 14px;"> LOG IN</span></button></a> to continue.</p>
                                                     </div>
                                                 @endif
                                                 </div>
