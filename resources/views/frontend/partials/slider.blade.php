@@ -56,7 +56,7 @@
                                 <a href="{{url('visitor/bWF6XzU=')}}" type="button" class="btn">Take This Survey</a>
                                 @endif -->
 <!-- Surveylancer_wants_to_know_your_opinion/bWF6XzE2 -->
-                                <a href="/survey/Sports#SurveyCategoryWrap" type="button" class="btn" >Quiz has been ended.</a>
+                                <a href="/survey/Sports#SurveyCategoryWrap" type="button" class="btn" >Quiz ended.</a>
 
                                 @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
