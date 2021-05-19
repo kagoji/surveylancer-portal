@@ -226,6 +226,14 @@
                                 <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}_4" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_4 }}_4" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}_4"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_4}}</span></label></div>
                               </div>
 
+                              <!-- @php
+                              //}
+                              //if(isset($Questionary->question_option_5)){
+                              @endphp
+                              <div class="answer-option-cell">
+                                <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}_5" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_5 }}_5" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}_5"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_5}}</span></label></div>
+                              </div> -->
+
                               @php
                               }
                               @endphp

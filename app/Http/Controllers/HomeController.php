@@ -242,7 +242,7 @@ class HomeController extends Controller
 
           $numOfQuestion_all=isset($questionInfo->all_question)? $questionInfo->all_question : '';
           $data['numOfQuestion']=count($numOfQuestion_all);
-
+dd($data);
         return view('frontend.pages.visitorSurvey',$data);
     }
 
