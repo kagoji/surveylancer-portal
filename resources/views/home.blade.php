@@ -424,7 +424,7 @@
       <div class="col-sm-6 col-12">
         <div>
           <div class="coll2Action">
-            <h6 class="mstt" style="text-align: left;">OPEN FREELNCER ACCOUNT</h6>
+            <h6 class="mstt" style="text-align: left;">OPEN FREELANCER ACCOUNT</h6>
             <h4 class="mst"><strong>Want to make money<br>while staying at home?</strong></h4>
 
             <p class="callPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at home, at a restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!
