@@ -6,15 +6,16 @@
                 <li data-target="#indicators" data-slide-to="2"></li>
             </ol> -->
 
-
         <div class="carousel-inner" role="listbox">
             <!-- Slide One - Set the background image for this slide in the line below -->
-            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/sliderimg01.png')}}');">
+            @foreach($datas_slider->campaign_info as $data1)
+
+            <div class="carousel-item" style="background-image: url('http://cms.surveylancer.com/@php echo $data1->campaign_image @endphp');">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <small style="color: #FFB925;font-size: 20px;" class="display-6">Food</small>
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6">{{$data1->category_name}}</small>
                                 <h1 class="bannerTitle">Most emerging city of Bangladesh! <br> Chittagong or Dhaka?</h1>
                                 <!-- <h1 class="bannerTitle">We pay you for<br> your opinion</h1> -->
                                 <!-- <h6 style="color: #cccccc;" class="">Which one would you prefer? Fuchka or Pasta?<br> Restaurant or Street Food? Share your thaughts.</h6> -->
@@ -37,37 +38,9 @@
                         </div>
                     </div>
                 </div>
-            </div> <!-- Slide Two - Set the background image for this slide in the line below -->
-            <div class="carousel-item active" style="background-image: url('{{asset('frontend/image/sliderimg02.jpg')}}');">
-                <div class="carousel-cap">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-12">
-
-                                <h1 style="color: #3a97e6;" class="bannerTitle">Chattogram VS Rajshahi<span style="font-size: 22px;line-height: 20px;display:block;">Prediction Quiz</span></h1>
-                                <small style="color: #3a97e6;font-size: 20px;" class="display-6">WIN UP TO <br>10 GB MOBILE DATA!<br><br></small>
-                                <!-- <h6 style="color: #3a97e6;" class="">What's your opinion?</h6>
-                                <br> -->
-
-                                <!-- @if(Session::get('hasLogin')== 'Yes')
-                                <a href='{{url("question/bWF6XzU=/0")}}' type="button" class="btn">Take This Survey</a>
-
-                                @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href="{{url('visitor/bWF6XzU=')}}" type="button" class="btn">Take This Survey</a>
-                                @endif -->
-<!-- Surveylancer_wants_to_know_your_opinion/bWF6XzE2 -->
-                                <a href="/survey/Sports#SurveyCategoryWrap" type="button" class="btn" >Quiz ended.</a>
-
-                                @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-
-                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div> <!-- Slide Three - Set the background image for this slide in the line below -->
-            <div class="carousel-item" style="background-image: url('{{asset('frontend/image/sliderimg03.png')}}')">
+            </div>
+            @endforeach <!-- Slide Two - Set the background image for this slide in the line below -->
+            <div class="carousel-item active" style="background-image: url('{{asset('frontend/image/sliderimg03.png')}}')">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">

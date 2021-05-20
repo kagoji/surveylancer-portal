@@ -572,7 +572,9 @@ class HomeController extends Controller
 
           $data['datas_getCategoryInfo'] = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
 
-        #START SLIDER 
+        #START SLIDER
+       
+          $data['top_slider']=CurlApiSystem::getRequestApi('getCampaignSliderInfo',null, $token_datas);
           $data['datas_slider'] = CurlApiSystem::getRequestApi('getCampaignDetails',null, $token_datas);
         #END SLIDER 
 
@@ -617,7 +619,7 @@ class HomeController extends Controller
           }
           
           //////Campain List End
-
+//dd($data);
           $data['headerActive']='homeActive';
           $data['page_title'] = $this->page_title;
 
