@@ -32,7 +32,7 @@
                                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                     <div class="menuItemInner">
                                         <div class="megaMenuItem">
-                                            <p><small>Surveys</small></p>
+                                            <p class="mTitle"><small>Surveys</small></p>
                                             <ul>
                                                 <li>
                                                     <a href="#">
@@ -58,7 +58,7 @@
                                             </ul>
                                         </div>
                                         <div class="megaMenuItem">
-                                            <p><small>Surveys</small></p>
+                                            <p class="mTitle"><small>Surveys</small></p>
                                             <ul>
                                                 <li>
                                                     <a href="#">
@@ -84,7 +84,7 @@
                                             </ul>
                                         </div>
                                         <div class="megaMenuItem">
-                                            <p><small>Surveys</small></p>
+                                            <p class="mTitle"><small>Surveys</small></p>
                                             <ul>
                                                 <li>
                                                     <a href="#">
