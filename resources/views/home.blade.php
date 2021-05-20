@@ -93,7 +93,7 @@
   </div>
 
 
-  <div class="regClientWrap">
+<!--   <div class="regClientWrap">
     <div class="container text-center">
       <div class="row">
         <div class="col-sm-6 col-12">
@@ -116,11 +116,77 @@
         </div>
       </div>
     </div>
+  </div> -->
+
+<div class="call2ActionWrap">
+
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-sm-6 col-12">
+        <div class="">
+          <img class="img-fluid" src="{{asset('frontend/image/freelancer_illustration.png')}}">
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-12">
+        <div>
+          <div class="coll2Action">
+            <h6 class="mstt" style="text-align: left;">OPEN FREELANCER ACCOUNT</h6>
+            <h4 class="mst"><strong>Want to make money<br>while staying at home?</strong></h4>
+
+            <p class="callPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at home, at a restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!
+            </p>
+
+              @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                <p class="callPara">
+                  <b>Want to earn today?</b>
+                </p>
+                <a href='/otp'>FREELANCER REGISTER</a>
+              @endif
+          </div>
+
+        </div>
+      </div>
+    </div>
   </div>
 
 
 
-<div class="surveyMapWrap">
+  <div class="container">
+    <div class="row align-items-center rorevMb">
+
+      <div class="col-sm-6">
+
+        <div class="coll2Action">
+
+          <h6 class="mstt">OPEN CLIENT ACCOUNT</h6>
+          <h4 class="mst"><strong>Know your customer<br>Boost your business!</strong></h4>
+
+          <p class="callPara">Grow your business with a Customer Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.
+          </p>
+
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+            <p class="callPara">
+                <b>Know where to focus!</b>
+            </p>
+            <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a>
+          @endif
+        </div>
+
+      </div>
+
+      <div class="col-sm-6">
+        <div class="">
+          <img class="img-fluid" src="{{asset('frontend/image/client_illustration.png')}}">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- <div class="surveyMapWrap">
   <div class="container">
     <div class="row align-items-center">
       <div class="col-sm-6 col-12">
@@ -154,7 +220,7 @@
       </div>
     </div>
   </div>
-</div>
+</div> -->
 
 
 <br><br><br><br>
@@ -410,73 +476,7 @@
   </div>
 </div>
 
-<div class="call2ActionWrap">
 
-  <div class="container">
-    <div class="row align-items-center">
-
-      <div class="col-sm-6 col-12">
-        <div class="">
-          <img class="img-fluid" src="{{asset('frontend/image/freelancer_illustration.png')}}">
-        </div>
-      </div>
-
-      <div class="col-sm-6 col-12">
-        <div>
-          <div class="coll2Action">
-            <h6 class="mstt" style="text-align: left;">OPEN FREELANCER ACCOUNT</h6>
-            <h4 class="mst"><strong>Want to make money<br>while staying at home?</strong></h4>
-
-            <p class="callPara">You can work from your home or office computer. You can do it in your pajamas. You can take your portable computer with you and do it anywhere, at home, at a restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!
-            </p>
-
-              @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                <p class="callPara">
-                  <b>Want to earn today?</b>
-                </p>
-                <a href='/otp'>FREELANCER REGISTER</a>
-              @endif
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-
-  <div class="container">
-    <div class="row align-items-center rorevMb">
-
-      <div class="col-sm-6">
-
-        <div class="coll2Action">
-
-          <h6 class="mstt">OPEN CLIENT ACCOUNT</h6>
-          <h4 class="mst"><strong>Know your customer<br>Boost your business!</strong></h4>
-
-          <p class="callPara">Grow your business with a Customer Satisfaction Survey. Understand your target market with a Market Research Survey. With our large number of surveyors you can have actual data of what your customers really want from your product.
-          </p>
-
-          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-            <p class="callPara">
-                <b>Know where to focus!</b>
-            </p>
-            <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a>
-          @endif
-        </div>
-
-      </div>
-
-      <div class="col-sm-6">
-        <div class="">
-          <img class="img-fluid" src="{{asset('frontend/image/client_illustration.png')}}">
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div>
 
 <div class="teastemonialWrap">
   <div class="container text-center ourClientWrap">

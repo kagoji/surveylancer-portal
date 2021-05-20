@@ -605,9 +605,9 @@ class apiAuthController extends Controller
                   "mobile" => $request->mobile,
                   
                )));
-dd($profile_image_update);
+//dd($profile_image_update);
           $result_participate_signup= CurlApiSystem::getRequestApi('webUserImageUpload', $profile_image_update, $token_datas);
-          dd($result_participate_signup);
+         // dd($result_participate_signup);
 
 
 // "https://cms.surveylancer.com/api/v2/webUserImageUpload";
