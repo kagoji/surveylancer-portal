@@ -11,6 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=ABeeZee&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,700;1,400;1,700&display=swap"
       rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Yantramanav:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
 
 <!-- custom style -->
 <link rel="stylesheet" href="{{asset('frontend/css/main_css.css')}}">
@@ -27,8 +29,7 @@
 
     body {
         background: #F8F2F3;
-        font-family: 'ABeeZee', sans-serif;
-        /* font-family: 'ABeeZee', sans-serif */
+        font-family: 'Yantramanav', sans-serif;
         font-size: 16px;
         line-height: 24px;
         -webkit-overflow-scrolling: touch;
@@ -169,7 +170,7 @@
     }
 
     .regClientWrap .regBtnGlob {
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         font-size: 22px;
         line-height: 38px;
         color: #fff;
@@ -352,7 +353,7 @@
     }
 
     .carousel-item .carousel-cap .btn {
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         font-size: 16px;
         padding: 15px 20px;
         width: 188px;
@@ -478,7 +479,7 @@
     }
 
     .mmainNavBar .navbar-nav .nav-item .nav-lin {
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         font-size: 12px;
         font-weight: 400;
         display: block;
@@ -540,14 +541,14 @@
         line-height: 70px;
         color: #CE367F;
         font-weight: 600;
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
     }
 
     .SurOPRA {
         font-size: 20px;
         line-height: 36px;
         color: #616161;
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         font-weight: 400;
     }
 
@@ -642,7 +643,7 @@
     }
 
     .SurveyCategoryItemSliderItem p {
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         margin-bottom: 0;
         color: #212121;
         font-size: 20px;
@@ -715,7 +716,7 @@
         box-shadow: none;
         color: #fff;
         border-radius: 12px;
-        font-family: 'Nunito', 'solaimanlipinormal', "Font Awesome 5 Free", sans-serif;
+        font-family: 'Yantramanav', 'solaimanlipinormal', "Font Awesome 5 Free", sans-serif;
         font-size: 16px;
         line-height: 24px;
     }
@@ -908,7 +909,7 @@
 
     .coll2Action p {
         font-size: 16px;
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         line-height: 30px;
     }
 
@@ -1061,7 +1062,7 @@
     .surveyCatagoryItem .itemInner .surveyCatIcon .surveyCatTitle {
         font-size: 24px;
         color: #5C5974;
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         font-weight: 400;
         line-height: 34px;
     }
@@ -2628,7 +2629,7 @@
         color: #ce367f;
         height: 60px;
         border-radius: 12px;
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         transition: all 0.5s;
         outline: none;
         box-shadow: none;
@@ -2679,14 +2680,14 @@
 
     .loginTitle {
         font-weight: 500;
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         color: #5C5974;
         font-size: 30px;
     }
 
     .loginSubTitle {
         font-weight: 500;
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         color: #5C5974;
         font-size: 20px;
     }
@@ -2768,7 +2769,7 @@
 
     .topSecSurv .sliderText h3 {
         font-size: 24px;
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         font-weight: 400;
     }
 
@@ -3061,7 +3062,7 @@
         font-weight: 100;
         color: #5a5863;
         margin-bottom: 15px;
-        font-family: 'ABeeZee', sans-serif
+        font-family: 'Yantramanav', sans-serif
     }
 
     .questionAnswerStoreWrap .survey-page h4,
@@ -3070,7 +3071,7 @@
         font-weight: 100;
         color: #5a5863;
         margin-bottom: 15px;
-        font-family: 'ABeeZee', sans-serif
+        font-family: 'Yantramanav', sans-serif
     }
 
     .questionAnswerHTML .bannerWrap .bannerInner {
@@ -3107,7 +3108,7 @@
         font-size: 18px;
         font-weight: 400;
         color: #3c4858;
-        /* font-family: 'ABeeZee', sans-serif; */
+        /* font-family: 'Yantramanav', sans-serif; */
         margin: 0 0 30px;
         line-height: 28px;
     }
@@ -3178,7 +3179,7 @@
     line-height: 72px;
     color: #CE367F; */
 
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
     }
 
     .errorPageWrap {
@@ -3449,7 +3450,7 @@
         border: none;
         color: #ce367f;
         font-weight: 700;
-        font-family: 'ABeeZee', sans-serif;
+        font-family: 'Yantramanav', sans-serif;
         background: #fff;
         transition: all 0.5s;
     }
@@ -3490,11 +3491,15 @@
         display: block;
     }
 
+
     .menuItemInner ul li a h5 {
         font-size: 16px;
     }
     .menuItemInner ul li a p {
         font-size: 14px;
+    }
+    .menuItemInner ul li a:hover {
+
     }
 
     /*=============================================================================
