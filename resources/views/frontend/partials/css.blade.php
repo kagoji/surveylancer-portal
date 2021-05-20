@@ -12,7 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,700;1,400;1,700&display=swap"
       rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Yantramanav:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yantramanav:wght@100;300;400;500;700;900&display=swap"
+      rel="stylesheet">
 
 <!-- custom style -->
 <link rel="stylesheet" href="{{asset('frontend/css/main_css.css')}}">
@@ -3001,7 +3002,9 @@
 
     .questionAnswerStoreWrap input[type=radio]:checked + label:before {
         /* background: url("
-    {{asset('frontend/image/checked.png')}} ") no-repeat scroll center center / 18px auto; */
+
+
+    {{asset('frontend/image/checked.png')}}   ") no-repeat scroll center center / 18px auto; */
         border: 6px solid #ce367f;
     }
 
@@ -3474,6 +3477,7 @@
         background: #f7f8fa;
         box-shadow: 0 -2px 19px 0 rgb(51 62 72 / 10%), 0 12px 19px 0 rgb(51 62 72 / 30%);
     }
+
     .menus_itm li.dropdown .dropdown-menu:before {
         position: absolute;
         content: '';
@@ -3485,10 +3489,12 @@
         border-right: 10px solid transparent;
         border-left: 10px solid transparent;
     }
+
     .menus_itm li.dropdown .dropdown-toggle {
         text-transform: uppercase;
         color: #fff;
     }
+
     .menuItemInner ul li a {
         color: #333;
     }
@@ -3497,15 +3503,19 @@
         width: 300px;
         padding: 30px;
     }
+
     .megaMenuItem:nth-child(1) {
         background: #fff;
     }
+
     .menuItemInner {
         display: flex;
     }
+
     .menuItemInner .mTitle {
         margin: 0 20px;
     }
+
     .menuItemInner p small {
         border-bottom: 1px solid #d0d2d3;
         display: block;
@@ -3518,12 +3528,14 @@
     .menuItemInner ul li a {
         padding: 15px 20px;
         display: inline-block;
-        transition:  all 0.5s;
+        transition: all 0.5s;
         font-weight: 600;
     }
+
     .menuItemInner ul li a:hover {
         background: #edeeee;
     }
+
     .menuItemInner ul li a h5 {
         font-size: 16px;
         color: #007faa;
@@ -3531,6 +3543,7 @@
         line-height: 20px;
         font-weight: 600;
     }
+
     .menuItemInner ul li a p {
         font-size: 14px;
         margin-top: 4px;
@@ -3538,6 +3551,7 @@
         font-weight: 400;
         margin-bottom: 0;
     }
+
     .menuItemInner ul li a:hover {
 
     }
@@ -3565,6 +3579,30 @@
     }
 
     @media (max-width: 767px) {
+        .mmainNavBar .navbar-nav {
+            height: 250px;
+            overflow-x: hidden;
+            overflow-y: scroll;
+        }
+
+        .menus_itm li.dropdown .dropdown-menu:before {
+            top: 37px;
+            left: 20px;
+        }
+
+        .menuItemInner {
+            display: block;
+        }
+
+        .mmainNavBar .navbar-nav .nav-item .nav-lin {
+            display: inline-block;
+        }
+
+        .mmainNavBar .navbar-nav .nav-item .nav-lin.dropdown-toggle::after {
+            top: 20px;
+            right: 0;
+            position: absolute;
+        }
 
         .carousel-item .carousel-cap .btn {
             width: 170px;

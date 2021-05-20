@@ -25,9 +25,10 @@
                         <ul class="navbar-nav ml-auto menus_itm">
 
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                <a class="nav-lin dropdown-toggle" href="#" id="navbarDropdown" role="button"
                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    products
+                                    <span> <i
+                                            class="flaticon-user"></i> products &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
                                 </a>
                                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                     <div class="menuItemInner">
@@ -117,9 +118,10 @@
                                 </div>
                             </li>
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                <a class="nav-lin dropdown-toggle" href="#" id="navbarDropdown" role="button"
                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    Solutions
+                                    <span> <i
+                                            class="flaticon-user"></i> Solutions &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
                                 </a>
                                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                     <div class="menuItemInner">
