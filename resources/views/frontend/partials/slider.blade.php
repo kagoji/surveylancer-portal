@@ -8,15 +8,15 @@
 
         <div class="carousel-inner" role="listbox">
             <!-- Slide One - Set the background image for this slide in the line below -->
-            @foreach($datas_slider->campaign_info as $data1)
+            @foreach($top_slider->campaign_info as $data1)
 
             <div class="carousel-item" style="background-image: url('http://cms.surveylancer.com/@php echo $data1->campaign_image @endphp');">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <small style="color: #FFB925;font-size: 20px;" class="display-6">{{$data1->category_name}}</small>
-                                <h1 class="bannerTitle">Most emerging city of Bangladesh! <br> Chittagong or Dhaka?</h1>
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> {{ $data1->category_name }} </small>
+                                <h1 class="bannerTitle">{{ $data1->campaign_title }}</h1>
                                 <!-- <h1 class="bannerTitle">We pay you for<br> your opinion</h1> -->
                                 <!-- <h6 style="color: #cccccc;" class="">Which one would you prefer? Fuchka or Pasta?<br> Restaurant or Street Food? Share your thaughts.</h6> -->
                                 <br>
