@@ -3467,16 +3467,26 @@
         content: "\f070";
     }
 
+    .menus_itm li.dropdown .dropdown-menu {
+        top: 50px;
+        padding: 0;
+        background: #f7f8fa;
+        box-shadow: 0 -2px 19px 0 rgb(51 62 72 / 10%), 0 12px 19px 0 rgb(51 62 72 / 30%);
+    }
+    .menus_itm li.dropdown .dropdown-menu:before {
+        position: absolute;
+        content: '';
+        top: -10px;
+        left: 50px;
+        width: 0;
+        height: 0;
+        border-bottom: 10px solid #fff;
+        border-right: 10px solid transparent;
+        border-left: 10px solid transparent;
+    }
     .menus_itm li.dropdown .dropdown-toggle {
         text-transform: uppercase;
         color: #fff;
-    }
-
-    .menuItemInner ul li {
-        /*margin-bottom: 30px;*/
-    }
-    .menuItemInner ul li:last-child {
-        margin-bottom: 0;
     }
     .menuItemInner ul li a {
         color: #333;
@@ -3484,15 +3494,16 @@
 
     .megaMenuItem {
         width: 300px;
-        padding: 0 20px;
+        padding: 30px;
     }
-
+    .megaMenuItem:nth-child(1) {
+        background: #fff;
+    }
     .menuItemInner {
         display: flex;
-        padding: 10px;
     }
     .menuItemInner .mTitle {
-        margin: 0 30px;
+        margin: 0 20px;
     }
     .menuItemInner p small {
         border-bottom: 1px solid #d0d2d3;
@@ -3504,18 +3515,20 @@
 
 
     .menuItemInner ul li a {
-        padding: 15px 30px;
+        padding: 15px 20px;
         display: inline-block;
         transition:  all 0.5s;
+        font-weight: 600;
     }
     .menuItemInner ul li a:hover {
-        background: #ddd;
+        background: #edeeee;
     }
     .menuItemInner ul li a h5 {
         font-size: 16px;
         color: #007faa;
         margin-bottom: 8px;
         line-height: 20px;
+        font-weight: 600;
     }
     .menuItemInner ul li a p {
         font-size: 14px;
