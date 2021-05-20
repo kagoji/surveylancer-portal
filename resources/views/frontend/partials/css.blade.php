@@ -3487,16 +3487,25 @@
         padding: 10px;
     }
     .menuItemInner p small {
-        border-bottom: 1px solid #ccc;
+        border-bottom: 1px solid #d0d2d3;
         display: block;
+        font-size: 12px;
+        color: #333e48;
+        margin-bottom: 30px;
     }
 
 
     .menuItemInner ul li a h5 {
         font-size: 16px;
+        color: #007faa;
+        margin-bottom: 8px;
+        line-height: 20px;
     }
     .menuItemInner ul li a p {
         font-size: 14px;
+        margin-top: 4px;
+        color: #6b787f;
+        font-weight: 400;
     }
     .menuItemInner ul li a:hover {
 
