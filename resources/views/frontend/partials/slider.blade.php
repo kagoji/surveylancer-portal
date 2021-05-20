@@ -17,18 +17,21 @@
                             <div class="col-12">
                                 <small style="color: #FFB925;font-size: 20px;" class="display-6"> {{ $data1->category_name }} </small>
                                 <h1 class="bannerTitle">{{ $data1->campaign_title }}</h1>
-                                <!-- <h1 class="bannerTitle">We pay you for<br> your opinion</h1> -->
-                                <!-- <h6 style="color: #cccccc;" class="">Which one would you prefer? Fuchka or Pasta?<br> Restaurant or Street Food? Share your thaughts.</h6> -->
                                 <br>
 
-                                <!-- @if(Session::get('hasLogin')== 'Yes')
-                                        <a href='{{url("question/bWF6XzM=/0")}}' type="button" class="btn">Take This Survey</a>
+                          @php
+                              $campaign_id=$data1->campaign_id;
+                              $campaign_id=base64_encode('maz_'.$campaign_id);
+                          @endphp
 
-                                @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                        <a href="{{url('visitor/bWF6XzM=')}}" type="button" class="btn">Take This Survey</a>
-                                @endif -->
+                          @if(Session::get('hasLogin')== 'Yes')
 
-                                <a href="/survey/Telecom#SurveyCategoryWrap" type="button" class="btn">Survey</a>
+                            <a href='{{url("question/$campaign_id/0")}}' type="button" class="btn">Survey</a>
+
+                          @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                                <a href='{{url("question/$campaign_id")}}' type="button" class="btn">Survey</a>
+                          @endif
+
 
                                 @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
@@ -40,24 +43,19 @@
                 </div>
             </div>
             @endforeach <!-- Slide Two - Set the background image for this slide in the line below -->
-            <div class="carousel-item active" style="background-image: url('{{asset('frontend/image/sliderimg03.png')}}')">
+            <div class="carousel-item active" style="background-image: url('http://cms.surveylancer.com/images/survey/campaign/small/cricket-1607938456-7104855.png')">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <small style="color: #555555;font-size: 20px;" class="display-6">Bank</small>
-                                <h1 style="color: #555555" class="bannerTitle">We pay you <br>for your opinion</h1>
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> Cricket </small>
+                                <h1 class="bannerTitle">Twenty Twenty</h1>
+                                <br>
                                 <!-- <h6 style="color: #555555;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
                                 <br> -->
 
-                                <!-- @if(Session::get('hasLogin')== 'Yes')
-                                <a href='{{url("question/bWF6XzU=/0")}}' type="button" class="btn">Take This Survey</a>
 
-                                @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href="{{url('visitor/bWF6XzU=')}}" type="button" class="btn">Take This Survey</a>
-                                @endif -->
-
-                                <a href="/survey/Lifestyle#SurveyCategoryWrap" type="button" class="btn">Survey</a>
+                                <a href="/survey/Gaming#SurveyCategoryWrap" type="button" class="btn">Survey</a>
 
                                 @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
