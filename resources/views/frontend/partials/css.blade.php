@@ -3469,6 +3469,7 @@
 
     .menus_itm li.dropdown .dropdown-menu {
         top: 50px;
+        left: -300px;
         padding: 0;
         background: #f7f8fa;
         box-shadow: 0 -2px 19px 0 rgb(51 62 72 / 10%), 0 12px 19px 0 rgb(51 62 72 / 30%);
@@ -3477,7 +3478,7 @@
         position: absolute;
         content: '';
         top: -10px;
-        left: 50px;
+        left: 330px;
         width: 0;
         height: 0;
         border-bottom: 10px solid #fff;

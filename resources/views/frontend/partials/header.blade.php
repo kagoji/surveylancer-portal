@@ -43,20 +43,86 @@
                                                 </li>
                                                 <li>
                                                     <a href="#">
-                                                        <h5>SurveyLancer</h5>
-                                                        <p>Create & send surveys with the world’s leading online survey
-                                                            software</p>
+                                                        <h5>Enterprise</h5>
+                                                        <p>Empower your organization with our secure survey platform</p>
                                                     </a>
                                                 </li>
                                                 <li>
                                                     <a href="#">
-                                                        <h5>SurveyLancer</h5>
-                                                        <p>Create & send surveys with the world’s leading online survey
-                                                            software</p>
+                                                        <h5>Integrations & Plug-ins</h5>
+                                                        <p>Bring survey insights into your business apps</p>
                                                     </a>
                                                 </li>
                                             </ul>
                                         </div>
+                                        <div class="megaMenuItem">
+                                            <p class="mTitle"><small>Surveys</small></p>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>Audience</h5>
+                                                        <p>Collect survey responses from our global consumer panel</p>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>CX</h5>
+                                                        <p>Understand & improve customer experience (NPS®)</p>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>Engage</h5>
+                                                        <p>Understand & increase employee engagement</p>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>Usabilla</h5>
+                                                        <p>Get in-the-moment feedback across all digital channels</p>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="megaMenuItem">
+                                            <p class="mTitle"><small>Surveys</small></p>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>TechValidate</h5>
+                                                        <p>Create marketing content from customer feedback</p>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>Apply</h5>
+                                                        <p>Collect, review & manage applications online</p>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>Wufoo</h5>
+                                                        <p>Gather data & payments with online forms</p>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>GetFeedback</h5>
+                                                        <p>Customer feedback for Salesforce</p>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                   data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Solutions
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                    <div class="menuItemInner">
                                         <div class="megaMenuItem">
                                             <p class="mTitle"><small>Surveys</small></p>
                                             <ul>
@@ -69,16 +135,14 @@
                                                 </li>
                                                 <li>
                                                     <a href="#">
-                                                        <h5>SurveyLancer</h5>
-                                                        <p>Create & send surveys with the world’s leading online survey
-                                                            software</p>
+                                                        <h5>Enterprise</h5>
+                                                        <p>Empower your organization with our secure survey platform</p>
                                                     </a>
                                                 </li>
                                                 <li>
                                                     <a href="#">
-                                                        <h5>SurveyLancer</h5>
-                                                        <p>Create & send surveys with the world’s leading online survey
-                                                            software</p>
+                                                        <h5>Integrations & Plug-ins</h5>
+                                                        <p>Bring survey insights into your business apps</p>
                                                     </a>
                                                 </li>
                                             </ul>
@@ -88,23 +152,55 @@
                                             <ul>
                                                 <li>
                                                     <a href="#">
-                                                        <h5>SurveyLancer</h5>
-                                                        <p>Create & send surveys with the world’s leading online survey
-                                                            software</p>
+                                                        <h5>Audience</h5>
+                                                        <p>Collect survey responses from our global consumer panel</p>
                                                     </a>
                                                 </li>
                                                 <li>
                                                     <a href="#">
-                                                        <h5>SurveyLancer</h5>
-                                                        <p>Create & send surveys with the world’s leading online survey
-                                                            software</p>
+                                                        <h5>CX</h5>
+                                                        <p>Understand & improve customer experience (NPS®)</p>
                                                     </a>
                                                 </li>
                                                 <li>
                                                     <a href="#">
-                                                        <h5>SurveyLancer</h5>
-                                                        <p>Create & send surveys with the world’s leading online survey
-                                                            software</p>
+                                                        <h5>Engage</h5>
+                                                        <p>Understand & increase employee engagement</p>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>Usabilla</h5>
+                                                        <p>Get in-the-moment feedback across all digital channels</p>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="megaMenuItem">
+                                            <p class="mTitle"><small>Surveys</small></p>
+                                            <ul>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>TechValidate</h5>
+                                                        <p>Create marketing content from customer feedback</p>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>Apply</h5>
+                                                        <p>Collect, review & manage applications online</p>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>Wufoo</h5>
+                                                        <p>Gather data & payments with online forms</p>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <h5>GetFeedback</h5>
+                                                        <p>Customer feedback for Salesforce</p>
                                                     </a>
                                                 </li>
                                             </ul>
