@@ -48,7 +48,7 @@
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> Cricket </small>
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> Sports </small>
                                 <h1 class="bannerTitle">Twenty Twenty</h1>
                                 <br>
                                 <!-- <h6 style="color: #555555;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
