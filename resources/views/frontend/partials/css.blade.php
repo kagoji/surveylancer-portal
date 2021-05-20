@@ -3466,6 +3466,7 @@
     .loginForm .form-control[type="text"] + span.fa.fa-eye.toggle-password:before {
         content: "\f070";
     }
+
     .menus_itm li.dropdown .dropdown-toggle {
         text-transform: uppercase;
         color: #fff;
