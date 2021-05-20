@@ -3466,9 +3466,13 @@
     .loginForm .form-control[type="text"] + span.fa.fa-eye.toggle-password:before {
         content: "\f070";
     }
+    .menus_itm li.dropdown .dropdown-toggle {
+        text-transform: uppercase;
+        color: #fff;
+    }
 
     .menuItemInner ul li {
-        margin-bottom: 30px;
+        /*margin-bottom: 30px;*/
     }
     .menuItemInner ul li:last-child {
         margin-bottom: 0;
@@ -3478,13 +3482,16 @@
     }
 
     .megaMenuItem {
-        width: 250px;
-        padding: 0 30px;
+        width: 300px;
+        padding: 0 20px;
     }
 
     .menuItemInner {
         display: flex;
         padding: 10px;
+    }
+    .menuItemInner .mTitle {
+        margin: 0 30px;
     }
     .menuItemInner p small {
         border-bottom: 1px solid #d0d2d3;
@@ -3495,6 +3502,14 @@
     }
 
 
+    .menuItemInner ul li a {
+        padding: 15px 30px;
+        display: inline-block;
+        transition:  all 0.5s;
+    }
+    .menuItemInner ul li a:hover {
+        background: #ddd;
+    }
     .menuItemInner ul li a h5 {
         font-size: 16px;
         color: #007faa;
@@ -3506,6 +3521,7 @@
         margin-top: 4px;
         color: #6b787f;
         font-weight: 400;
+        margin-bottom: 0;
     }
     .menuItemInner ul li a:hover {
 
@@ -3921,7 +3937,7 @@
 
     .modal {
         position: fixed;
-        top: 110px;
+        top: 0;
         right: 0;
         bottom: 0;
         left: 0;
