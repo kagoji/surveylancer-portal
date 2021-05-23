@@ -1114,8 +1114,7 @@
     }
 
     .ourFeaturesWrap {
-        background: #fff;
-        padding: 60px 0 10px;
+        padding: 70px 0 10px;
         margin-bottom: 60px;
     }
 
@@ -2483,11 +2482,12 @@
 
 
     .surveyCatagory.secMarginBottom {
-        margin-bottom: 40px;
+        margin-bottom: 0px;
+        padding: 60px 0  40px;
+        background: #fff;
     }
 
     .mostTrendingWrap {
-        background: #fff;
         padding: 60px 0 20px;
     }
 
@@ -3554,6 +3554,12 @@
 
     .menuItemInner ul li a:hover {
 
+    }
+    .bgW {
+        background: #fff;
+    }
+    .ourFeatures_2 {
+        padding: 60px 0 10px;
     }
 
     /*=============================================================================

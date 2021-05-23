@@ -28,7 +28,7 @@
                                 <a class="nav-lin dropdown-toggle" href="#" id="navbarDropdown" role="button"
                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <span> <i
-                                            class="flaticon-user"></i> products &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+                                            class="flaticon-user"></i> products</span>
                                 </a>
                                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                     <div class="menuItemInner">
@@ -121,7 +121,7 @@
                                 <a class="nav-lin dropdown-toggle" href="#" id="navbarDropdown" role="button"
                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <span> <i
-                                            class="flaticon-user"></i> Solutions &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+                                            class="flaticon-user"></i> Solutions</span>
                                 </a>
                                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                     <div class="menuItemInner">
