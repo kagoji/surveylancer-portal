@@ -812,6 +812,7 @@
         font-weight: 600;
         color: #CE367F;
         text-align: left;
+        min-height: 72px;
     }
 
 
