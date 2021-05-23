@@ -175,8 +175,8 @@
                           </div>
                         </a>
                       @endforeach
-                  @endif            
-                @endif          
+                  @endif
+                @endif
               @endif
 
           </div>
@@ -206,7 +206,7 @@
                   $campaign_id_maz=$campaign_id;
 
                 @endphp
-              
+
               <div class="col-md-4 col-sm-6 col-12 catItem">
 
               @if(Session::get('hasLogin')== 'Yes')
@@ -299,7 +299,7 @@
 
             @foreach($result_slider as $data)
             <div class="col-12  mostTrendingSingleItem">
-              
+
               @php
                   $campaign_id=$data->campaign_id;
               @endphp
@@ -339,7 +339,6 @@
 </div>
  --}}
 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"></script>
 <!-- <script src="hide-show-fields-form.js"></script> -->
 
 @if(Session::get('hasLogin')== 'Yes' && $categoryContents)

@@ -30,7 +30,7 @@
                     {{ Session::get('message') }}
                 </div>
             @endif
-            
+
             @if(Session::has('success'))
                 <div class="alert alert-success" role="alert">
                     <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
@@ -47,7 +47,7 @@
 
         </div>
     </div>
-        
+
     <div class="historyTabContent">
       <div class="userTabInfo">
         <br>
@@ -99,7 +99,6 @@
 
 
 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"></script>
 <!-- <script src="hide-show-fields-form.js"></script> -->
 
 
