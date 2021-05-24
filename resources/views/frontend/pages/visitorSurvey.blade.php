@@ -46,11 +46,11 @@
         function click_id_function($length) {
             $key = '';
             $keys = array_merge(range(0, 9),range('a', 'z'),range(0, 9),range('A','Z'));
-            for ($i = 0; $i < $length; $i++) { $key .=$keys[array_rand($keys)]; } return $key; 
-        } 
+            for ($i = 0; $i < $length; $i++) { $key .=$keys[array_rand($keys)]; } return $key;
+        }
     }
 
- @endphp 
+ @endphp
 
 <div id="myModal" class="modal fade" role="dialog">
   <div class="modal-dialog modal-dialog-centered">
@@ -85,11 +85,11 @@
     <script>
         $(document).ready(function(){
           $("#myModal").modal("show");
-            
+
           $("#myBtn").click(function(){
             $("#myModal").modal("hide");
           });
-          
+
           $("#myModal").on('hide.bs.modal', function(){
             //alert('hi.');
             window.location.href = '{{url("AnonymousStore")}}';
@@ -162,7 +162,7 @@
                 <div class="topSecSurv">
                   @if($questionInfo->select_campaign)
                   <div class="sliderText">
-                    <h5>{{$questionInfo->select_campaign->category_name}} 
+                    <h5>{{$questionInfo->select_campaign->category_name}}
                     </h5>
                     <h3>{{ $questionInfo->select_campaign->campaign_title }}</h3>
                     <p>Duration: {{ $questionInfo->select_campaign->campaign_start_date}} <span>to</span> {{ $questionInfo->select_campaign->campaign_end_date}}</p>
@@ -195,11 +195,11 @@
 
 
                           <input hidden type="text" name="count" value="{{$Questionary->question_position}}">
-                          
+
                                 <!-- question_option_1{{$Questionary->id}} -->
-                                 <input hidden name="{{$Questionary->question_position}}[]" value="{{$Questionary->question_position}}" type="text"> 
-                                 <input hidden name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_title }}" type="text"> 
-                          
+                                 <input hidden name="{{$Questionary->question_position}}[]" value="{{$Questionary->question_position}}" type="text">
+                                 <input hidden name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_title }}" type="text">
+
                           <div class="question-body clearfix notranslate ">
                             <div class="answer-option-colanswer-option-col-2">
 
@@ -367,14 +367,44 @@
                 <!-- Default checked -->
                   @if($questionInfo->select_campaign)
 
-                <div class="answer-option-cell">
+                      <div class="checkBoxWrap">
+                          <div class="checkboxHeader">
+                              <div class="checkboxItem">
+                                  <input type="checkbox" id="item1">
+                                  <label for="item1">
+                                      Agree All
+                                  </label>
+                              </div>
+                          </div>
+                          <div class="checkboxBody">
+                              <div class="checkboxItem">
+                                  <input type="checkbox" id="item11">
+                                  <label for="item11">
+                                      I agree to the Privacy Policy and the Terms and Conditions
+                                  </label>
+                              </div>
+                              <div class="checkboxItem">
+                                  <input type="checkbox" id="item12">
+                                  <label for="item12">
+                                      I agree to the collection and sharing of data for research purpose
+                                  </label>
+                              </div>
+                              <div class="checkboxItem">
+                                  <input type="checkbox" id="item13">
+                                  <label for="item13">
+                                      I agree to the the use of third party cookies for research purposes
+                                  </label>
+                              </div>
+                          </div>
+                      </div>
+      {{--          <div class="answer-option-cell">
                     <div data-sm-checkbox class="checkbox-button-container ">
                       <input id="sub_4" name="permission_for_analysis" type="checkbox" class="checkbox-button-input " value="sub_4" checked />
-                      
+
                         <label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="sub_4">
-                        
+
                         <span class="checkbox-button-display "></span>
-                        
+
                         <span class="checkbox-button-label-text question-body-font-theme user-generated ">I agree to the Privacy Policy and the Terms and Conditions.</span>
 
                       </label>
@@ -383,11 +413,11 @@
                 <div class="answer-option-cell">
                     <div data-sm-checkbox class="checkbox-button-container ">
                       <input id="sub_4" name="permission_for_analysis" type="checkbox" class="checkbox-button-input " value="sub_4" checked />
-                      
+
                         <label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="sub_4">
-                        
+
                         <span class="checkbox-button-display "></span>
-                        
+
                         <span class="checkbox-button-label-text question-body-font-theme user-generated ">I agree to the collection and sharing of data for research purpose.</span>
 
                       </label>
@@ -396,17 +426,17 @@
                 <div class="answer-option-cell">
                     <div data-sm-checkbox class="checkbox-button-container ">
                       <input id="sub_4" name="permission_for_analysis" type="checkbox" class="checkbox-button-input " value="sub_4" checked />
-                      
+
                         <label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="sub_4">
-                        
+
                         <span class="checkbox-button-display "></span>
-                        
+
                         <span class="checkbox-button-label-text question-body-font-theme user-generated ">I agree to the the use of third party cookies for research purposes.</span>
 
                       </label>
                     </div>
                 </div>
-                
+--}}
                 <div class="survey-submit-actions center-text clearfix">
                   <button type="submit" data-submit-page-button class="btn small done-button survey-page-button user-generated notranslate">DONE</button>
                 </div>
@@ -425,6 +455,6 @@
     </div>
   </div>
   @endif
-  
+
 
   @endsection

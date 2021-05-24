@@ -1717,7 +1717,8 @@
         position: fixed;
         bottom: 20px;
         right: 20px;
-        z-index: 10; }
+        z-index: 10;
+    }
 
     .gotop a {
         width: 50px;
@@ -1734,7 +1735,8 @@
         -ms-flex-pack: center;
         justify-content: center;
         color: #fff;
-        font-size: 30px; }
+        font-size: 30px;
+    }
 
     /*  ==========================       bannerWrap       =====================  */
     .carousel-cap .h1,
@@ -2508,7 +2510,7 @@
 
     .surveyCatagory.secMarginBottom {
         margin-bottom: 0px;
-        padding: 60px 0  40px;
+        padding: 60px 0 40px;
         background: #fff;
     }
 
@@ -3029,7 +3031,9 @@
         /* background: url("
 
 
-    {{asset('frontend/image/checked.png')}}   ") no-repeat scroll center center / 18px auto; */
+
+
+    {{asset('frontend/image/checked.png')}}     ") no-repeat scroll center center / 18px auto; */
         border: 6px solid #ce367f;
     }
 
@@ -3095,11 +3099,41 @@
 
     .questionAnswerStoreWrap .survey-page h4,
     .questionAnswerStoreWrap .survey-page .h4 {
-        font-size: 20px;
-        font-weight: 100;
+        font-size: 16px;
+        font-weight: 400;
         color: #5a5863;
         margin-bottom: 15px;
         font-family: 'Yantramanav', sans-serif
+    }
+
+    .questionAnswerStoreWrap label {
+        cursor: pointer;
+        font-weight: 300;
+    }
+
+    .checkBoxWrap {
+        border: 1px solid #ccc;
+        background: #fff;
+        border-radius: 20px;
+        margin: 0 -25px;
+    }
+
+    .checkBoxWrap .checkboxItem label:before {
+        top: 0;
+    }
+    .checkboxBody {
+        padding: 20px 20px 5px;
+    }
+
+    .checkboxHeader {
+        padding: 20px 20px 5px;
+        background: #ccc;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .radio-button-label-text, .checkbox-button-label-text {
+        font-weight: 300;
+        font-size: 16px;
     }
 
     .questionAnswerHTML .bannerWrap .bannerInner {
@@ -3580,9 +3614,11 @@
     .menuItemInner ul li a:hover {
 
     }
+
     .bgW {
         background: #fff;
     }
+
     .ourFeatures_2 {
         padding: 60px 0 10px;
     }
