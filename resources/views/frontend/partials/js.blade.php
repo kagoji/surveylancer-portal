@@ -42,7 +42,15 @@
 
 <script>
     $(document).ready(function() {
+        $(window).on('scroll', function () {
+            var $scTop = $(window).scrollTop();
+            if ($scTop < 120) {
+                $('.gotop').hide(120);
+            } else {
+                $('.gotop').show(120);
+            }
 
+        });
 
         function scrollTopFixed(htOp) {
             var windowTop = $(window).scrollTop();
@@ -213,7 +221,7 @@
                 ]
             });
         }
-        //SurveyCategoryItemContentSlider(); 
+        //SurveyCategoryItemContentSlider();
 
         function bootstrapTabControl() {
             var i, items = $('.SurveyCategoryItemTab .nav-link'),
@@ -267,7 +275,7 @@
 </script>
 
 
-    <script> 
+    <script>
         setTimeout(function() {
             $('#mydivs').hide('fast');
         }, 6000);

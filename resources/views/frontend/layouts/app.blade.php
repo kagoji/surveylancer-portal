@@ -15,21 +15,21 @@
         <meta property="og:image" content="https://surveylancer.com/frontend/image/meta_tag_image.jpg"/>
         <meta name='og:site_name' content='surveylancer'>
         <meta name='og:description' content='Your opinion matters'>
-        
+
     @include('frontend.partials.css')
 
     @yield('css')
 
 </head>
 
-<body>
-    
+<body id="home">
+
         @include('frontend.partials.header')
         @include('frontend.partials.slider')
         @yield('content')
         @include('frontend.partials.footer')
 
-        
+
         @include('frontend.partials.js')
         @yield('js')
 
