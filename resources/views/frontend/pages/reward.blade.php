@@ -242,7 +242,12 @@
                                                     @endforeach
                                                 @else
                                                     <div class="col-12">
-                                                        <p class="mb-5 note">You have no REWARD history.</p><p style="margin-top: -37px;"  class="mb-5 note">Please <a style="color: #CE367F;" href='/otp'>SIGN UP or <a style="color: #CE367F;" href="{{route('surveyer_login')}}">LOG IN</a> to get exciting Gifts and Offers! </p>
+<p class="mb-5 note">You have no REWARD history.</p>
+<p style="margin-top: -37px;"  class="mb-5 note">
+    Please 
+    <a style="color: #CE367F;" href='/otp'>SIGN UP </a> or 
+    <a style="color: #CE367F;" href="{{route('surveyer_login')}}">LOG IN</a> 
+to get exciting Gifts and Offers! </p>
                                                     </div>
                                                 @endif
                                                 </div>

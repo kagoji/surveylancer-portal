@@ -120,8 +120,8 @@
           <h3 class="todoTitle">FIND OUT MORE ADVANTAGES</h3>
           <h4 class="todoSubtitle">Fun and Easy Work</h4>
           <p class="todoPara">Filling out paid online <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">surveys</a> consists of logging on, reading your e-mail, accepting the survey, then spending a <span style="color: #CE367F;">few minutes</span> at the computer screen checking boxes on a questionnaire. There are no right or wrong answers. They just want your honest opinion, how you see it, how does it strike you. Nothing hard about that!</p>
-          <h4 class="todoSubtitle">Prestige</h4>
-          <p class="todoPara">You get asked for your opinion, your view of things. Who isn’t flattered by that? Gives you a good feeling that your two cents’ worth is being taken into account, that your ideas are influencing the world!</p>
+          <!-- <h4 class="todoSubtitle">Prestige</h4>
+          <p class="todoPara">You get asked for your opinion, your view of things. Who isn’t flattered by that? Gives you a good feeling that your two cents’ worth is being taken into account, that your ideas are influencing the world!</p> -->
           <h4 class="todoSubtitle">Organize Your lifestyle</h4>
           <p class="todoPara">One of the biggest advantages of paid <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">surveys</a> is that you can share your opinion as per your own work schedule. So, You are free to schedule your spare time as your own priority and don’t need to miss out on any family party, sports events or your favorite Movie or TV serial.</p>
           <h4 class="todoSubtitle">Be Your Own Boss</h4>
@@ -131,7 +131,14 @@
           <h4 class="todoSubtitle">Make Your Opinion Count</h4>
           <p class="todoPara">When filling out online <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">surveys</a>, your opinion is taken into consideration by well-known brands. If there is anything you would like to change from the products you consume, now you have the chance to speak up and share your opinion.</p>
           <h4 class="todoSubtitle">WANT TO EARN TODAY?</h4>
-          <p class="todoPara">You just have to find a company that will pay you for doing online <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">surveys</a>, login, select the surveys you want to fill out and <span style="color: #CE367F;">get paid</span> for your time. We have a handpicked survey panels list for everyone, even you and they actually pay in cash.</p>
+          <p class="todoPara">You just have to find a company that will pay you for doing online <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">surveys</a>, login, select the surveys you want to fill out and <span style="color: #CE367F;">get paid</span> for your time. Join 
+
+
+          @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+            <a href="/otp" style="color: #CE367F;">SurveyLancer.</a>
+          @elseif(Session::get('hasLogin')== 'Yes') <span style="color: #CE367F;">SurveyLancer.</span> @endif
+
+        </p>
         </div>
       </div>
     </div>
