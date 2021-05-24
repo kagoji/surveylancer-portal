@@ -3112,7 +3112,7 @@
     }
 
     .checkBoxWrap {
-        border: 1px solid #ccc;
+        border: 1px solid #eee;
         background: #fff;
         border-radius: 20px;
         margin: 0 -25px;
@@ -3127,8 +3127,11 @@
 
     .checkboxHeader {
         padding: 20px 20px 5px;
-        background: #ccc;
+        background: #eee;
         border-radius: 20px 20px 0 0;
+    }
+    .checkBoxWrap .checkboxHeader .checkboxItem label {
+        color: #000;
     }
 
     .radio-button-label-text, .checkbox-button-label-text {
