@@ -809,7 +809,7 @@
     .ourFeatureItem p {
         margin-bottom: 0;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 400;
         color: #CE367F;
         text-align: left;
         min-height: 72px;
@@ -862,8 +862,8 @@
 
     .ourFeatureItem_2 p {
         margin-bottom: 0;
-        font-size: 14px;
-        font-weight: 600;
+        font-size: 16px;
+        font-weight: 400;
         color: #1f1c3a78;
     }
 
@@ -888,7 +888,7 @@
     }
 
     .coll2Action .callPara b {
-        font-weight: 500;
+        font-weight: 400;
     }
 
     .coll2Action a {
@@ -920,7 +920,7 @@
 
         font-size: 16px;
         line-height: 22px;
-        font-weight: 600;
+        font-weight: 400;
         color: #5C5974;
     }
 
@@ -1167,8 +1167,8 @@
     }
 
     .mostTrendingWrap .sliderItem .sliderText p {
-        font-weight: 600;
-        font-size: 14px;
+        font-weight: 400;
+        font-size: 16px;
         line-height: 22px;
         color: #363062;
     }
