@@ -124,9 +124,9 @@
 
     .sliderSingleItemInner .sliderItem .sliderText .catMainTitle {
         color: #363062;
-        font-size: 20px;
+        font-size: 16px;
         line-height: 26px;
-        font-weight: 600;
+        font-weight: 400;
         overflow: hidden;
         text-overflow: ellipsis;
         display: -webkit-box;
@@ -546,8 +546,8 @@
     }
 
     .SurOPRA {
-        font-size: 20px;
-        line-height: 36px;
+        font-size: 16px;
+        line-height: 26px;
         color: #616161;
         font-family: 'Yantramanav', sans-serif;
         font-weight: 400;
@@ -687,17 +687,16 @@
     }
 
     .surCatSingleItem .sliderItem .sliderText h5 {
-
         font-size: 16px;
         text-transform: uppercase;
-        font-weight: 600;
+        font-weight: 400;
     }
 
     .surCatSingleItem .sliderItem .sliderText h4 {
         margin-bottom: 5px;
         font-size: 20px;
         color: #212121;
-        font-weight: 700;
+        font-weight: 400;
     }
 
     .surCatSingleItem .sliderItem .sliderText p {
@@ -1155,7 +1154,7 @@
 
     .mostTrendingWrap .sliderItem .sliderText h4 {
         color: #363062;
-        font-size: 20px;
+        font-size: 16px;
         line-height: 26px;
         font-weight: 600;
         overflow: hidden;
@@ -2533,11 +2532,11 @@
     }
 
     .aboutPageTopImgWrap {
-        margin-bottom: 50px;
+        padding-bottom: 60px;
     }
 
     .abtTopContent {
-        padding-top: 30px;
+        padding-top: 60px;
     }
 
     .abtTopPara {
@@ -2575,8 +2574,11 @@
     }
 
     .ourStrategyWrap {
-        background: #fff;
         padding: 60px 0;
+    }
+
+    .ourMissionWrap {
+        background: #fff;
     }
 
     .ourStrategyContent {
@@ -3105,7 +3107,9 @@
         margin-bottom: 15px;
         font-family: 'Yantramanav', sans-serif
     }
-
+    .topSecSurv .sliderText p {
+        font-weight: 400;
+    }
     .questionAnswerStoreWrap label {
         cursor: pointer;
         font-weight: 300;
@@ -3116,6 +3120,7 @@
         background: #fff;
         border-radius: 20px;
         margin: 0 -25px;
+        margin-top: 50px;
     }
 
     .checkBoxWrap .checkboxItem label:before {
@@ -3170,7 +3175,7 @@
     }
 
     .todoSingleItem p {
-        font-size: 18px;
+        font-size: 16px;
         font-weight: 400;
         color: #3c4858;
         /* font-family: 'Yantramanav', sans-serif; */
@@ -3625,7 +3630,9 @@
     .ourFeatures_2 {
         padding: 60px 0 10px;
     }
-
+    .ourMissionWrap .surveyCatagory.secMarginBottom {
+        background: transparent;
+    }
     /*=============================================================================
                                       custom end
   =============================================================================*/
@@ -3733,8 +3740,8 @@
         }
 
         .SurOPRA {
-            font-size: 18px;
-            line-height: 30px;
+            font-size: 16px;
+            line-height: 26px;
             font-weight: 400;
         }
 

@@ -366,7 +366,7 @@
               @endif
                 <!-- Default checked -->
                   @if($questionInfo->select_campaign)
-
+                      <br>
                       <div class="checkBoxWrap">
                           <div class="checkboxHeader">
                               <div class="checkboxItem">

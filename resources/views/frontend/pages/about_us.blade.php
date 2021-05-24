@@ -2,7 +2,6 @@
 @section('title', 'About Us')
 @section('content')
 <!-- Page Content -->
-<br><br>
 
 <div class="aboutPageTopImgWrap">
 
@@ -36,8 +35,6 @@
   </div>
 </div>
 
-
-<br><br>
 <div class="ourMissionWrap">
   <div class="container text-left surveyCatagory secMarginBottom">
     <div class="row mb-3">
@@ -63,7 +60,7 @@
       <div class="col-12">
         <div class="collapse" id="ourVision"  data-parent=".surveyCatagory">
           <div class="card card-body">
-          To be the leading digital surveying, geomatics service and related data analyzing solutions providing Company in Bangladesh. We intend to provide best digital solution for customer and employee feedback that will allow our valued clients to have a clear view of their current scenario. 
+          To be the leading digital surveying, geomatics service and related data analyzing solutions providing Company in Bangladesh. We intend to provide best digital solution for customer and employee feedback that will allow our valued clients to have a clear view of their current scenario.
           </div>
         </div>
         <div class="collapse" id="ourValues"  data-parent=".surveyCatagory">
@@ -76,9 +73,9 @@
           <h6>
             <b>Trust</b>: We value your privecy, so your data is safe with us.
           <br>
-          
+
           <h6>
-            <b>Quality</b>: We prefer quality over quantity. Our team will bring out the authentic data directly from field. 
+            <b>Quality</b>: We prefer quality over quantity. Our team will bring out the authentic data directly from field.
           </div>
         </div>
       </div>
@@ -86,7 +83,6 @@
   </div>
 </div>
 
-<br><br>
 <div class="ourStrategyWrap">
   <div class="container">
     <div class="row">
@@ -126,9 +122,8 @@
   </div>
 </div>
 
-<br><br><br><br>
-<div class="ourTeamWrap">
-  <div class="container ourFeatures_2 secMarginBottom">
+<div class="ourTeamWrap bgW">
+  <div class="container ourFeatures_2">
     <h6 class="text-center mstt">OUR TEAM</h6>
     <h4 style="color: #666666;" class="text-center "><strong>We have a large number of dedicated members to have your survey done</strong></h4>
     <br> <br>
