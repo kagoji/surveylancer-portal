@@ -23,7 +23,7 @@
                     <!-- {{$typ=$user_role=Session::get('user_role')}} -->
 
                         <ul class="navbar-nav ml-auto menus_itm">
-                            
+
                             <li class="nav-item"><a href="/" class="nav-lin"><span
                                         class="{{ $headerActive=='homeActive' ? 'menus_itm_highlight' : '' }}"> <i
                                             class="flaticon-home"></i> HOME &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
@@ -122,7 +122,7 @@
                                     </div>
                                 </div>
                             </li>
-                            
+
                             <li class="nav-item dropdown">
                                 <a class="nav-lin dropdown-toggle" href="#" id="navbarDropdown" role="button"
                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -297,3 +297,11 @@
         </div>
     </div>
 </header>
+
+
+
+<div class="gotop">
+    <a href="#home">↑</a>
+</div>
+
+

@@ -894,7 +894,7 @@
     .coll2Action a {
         margin-top: 20px;
         display: inline-block;
-        border: 2px solid #CE367F;
+        border: 1px solid #CE367F;
         border-radius: 6px;
         padding: 7px 20px;
         font-size: 14px;
@@ -1711,6 +1711,30 @@
         bottom: -230px;
         right: -400px;
     }
+
+
+    .gotop {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 10; }
+
+    .gotop a {
+        width: 50px;
+        height: 50px;
+        background: #CE367F;
+        z-index: 1;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 30px; }
 
     /*  ==========================       bannerWrap       =====================  */
     .carousel-cap .h1,
