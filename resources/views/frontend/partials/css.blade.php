@@ -3154,7 +3154,7 @@
     }
 
     .todoSingleItem {
-        margin-bottom: 70px;
+        margin-bottom: 0px;
     }
 
     .todoSingleItem h3 {
