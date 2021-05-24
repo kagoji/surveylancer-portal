@@ -163,7 +163,7 @@
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Go Back</b></a></span>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Back</b></a></span>
               </div>
             </div>
           </form>
