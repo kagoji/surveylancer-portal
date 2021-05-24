@@ -134,7 +134,7 @@
                   @php if(isset($errormessage)){ @endphp
                      <p style="color: #ffffff;" >{{ $errormessage }}</p> 
                   @php }else{ @endphp
-                    <p style="color: #ffffff;" >Enter 4 digit OTP</p>
+                    <p style="color: #ffffff;" >Enter the 4 digit code we sent you.</p>
                   @php } @endphp
                   
                   <input name="otp" type="number" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
@@ -161,7 +161,7 @@
             </form>
 
             <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('surveyer_login')}}"><b><i class="flaticon-back"></i> Go Back</b></a></span>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('surveyer_login')}}"><b><i class="flaticon-back"></i> Back</b></a></span>
               </div>
             </div>
 
