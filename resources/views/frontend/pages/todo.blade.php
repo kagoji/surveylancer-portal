@@ -127,7 +127,7 @@
           <h4 class="todoSubtitle">Be Your Own Boss</h4>
           <p class="todoPara">Working from home has a big advantage, you are the one making the decisions. It’s time for you to show how <span style="color: #CE367F;">successful</span> you can be. No one will give you a deadline or a to-do list. But, watch out! The better boss you are, the more <span style="color: #CE367F;">money</span> you will <span style="color: #CE367F;">earn</span>.</p>
           <h4 class="todoSubtitle">Spend time with Family</h4>
-          <p class="todoPara">Working outside the home makes you lose precious time with your family and friends. Start spending your time with the people that make you happy. That will affect you <span style="color: #CE367F;">positively and increase</span> your everyday productivity.</p>
+          <p class="todoPara">Working outside the home makes you lose precious time with your family and friends. Start spending your time with the people who make you happy. That will affect you <span style="color: #CE367F;">positively and increase</span> your everyday productivity.</p>
           <h4 class="todoSubtitle">Make Your Opinion Count</h4>
           <p class="todoPara">When filling out online <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">surveys</a>, your opinion is taken into consideration by well-known brands. If there is anything you would like to change from the products you consume, now you have the chance to speak up and share your opinion.</p>
           <h4 class="todoSubtitle">WANT TO EARN TODAY?</h4>
