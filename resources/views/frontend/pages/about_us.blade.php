@@ -45,7 +45,7 @@
       </div> -->
       <div class="col-sm-4">
         <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourMission" role="button" aria-expanded="false" aria-controls="collapseExample">
-            <img style="border-radius: 10px;" src="{{asset('frontend/image/mission.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+            <img style="border-radius: 10px;" src="{{asset('frontend/image/our_mission.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
           </a>
         </div>
       </div><div class="col-sm-4">
