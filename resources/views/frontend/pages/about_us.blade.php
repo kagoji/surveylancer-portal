@@ -38,17 +38,18 @@
 <div class="ourMissionWrap">
   <div class="container text-left surveyCatagory secMarginBottom">
     <div class="row mb-3">
-      <!-- <div class="col-sm-4">
+      <div class="col-sm-4">
         <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/mission.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
         </div>
-      </div> -->
-      <div class="col-sm-4">
+      </div>
+      <!-- <div class="col-sm-4">
         <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourMission" role="button" aria-expanded="false" aria-controls="collapseExample">
             <img style="border-radius: 10px;" src="{{asset('frontend/image/our_mission.jpg')}}" class="img-fluid tendingSliderImg" alt="Image">
           </a>
         </div>
-      </div><div class="col-sm-4">
+      </div> -->
+      <div class="col-sm-4">
         <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourVision" role="button" aria-expanded="false" aria-controls="collapseExample">
             <img style="border-radius: 10px;" src="{{asset('frontend/image/vision.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
           </a>
