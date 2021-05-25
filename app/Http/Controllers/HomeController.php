@@ -845,6 +845,23 @@ class HomeController extends Controller
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.about_us' , $data);
     }
+
+    public function products(Request $request)
+    {
+      $data['id']=$request->pro_id;
+
+        $data['headerActive']='products_usActive';
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.products' , $data);
+    }
+    public function solutions(Request $request)
+    {
+      $data['id']=$request->sol_id;
+
+        $data['headerActive']='solutions_usActive';
+        $data['page_title'] = $this->page_title;
+        return view('frontend.pages.solutions' , $data);
+    }
     /**
      * Profile Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View

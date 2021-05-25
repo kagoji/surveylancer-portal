@@ -99,6 +99,12 @@ Route::post('/show-detailse','HomeController@show_detailse');
 
 Route::post('emailAdd','HomeController@emailAdd_function');
 
+
+
+Route::get('products/{pro_id}','HomeController@products');
+
+Route::get('solutions/{sol_id}','HomeController@solutions');
+
 Auth::routes();
 
 // <!-- Route::get('/home', 'HomeController@index')->name('home');
