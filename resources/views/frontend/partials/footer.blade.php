@@ -5,14 +5,14 @@
       <div class="col-sm-1 text-right">
         <img src="{{asset('frontend/image/number.png')}}" class="img-responsive" style="width:60px;" alt="Image">
       </div>
-      <div class="col-sm-2 text-left">
+      <div class="col-sm-3 text-left">
         <p>01847184424<br>info@live-technologies.net</p>
       </div>
-      <div class="col-sm-2 text-right">
+      <div class="col-sm-1 text-right">
         <img src="{{asset('frontend/image/location.png')}}" class="img-responsive" style="width:60px;" alt="Image">
       </div>
       <div class="col-sm-2 text-left">
-        <p>Panthapath<br>Dhaka.</p>
+        <p>Panthapath,&nbsp;Dhaka.</p>
       </div>
       <div class="col-sm-5">
         <form class="form-horizontal" role="form" method="POST" action="{{ url('emailAdd') }}">

@@ -41,20 +41,20 @@
                                             <p class="mTitle"><small>Surveys</small></p>
                                             <ul>
                                                 <li>
-                                                    <a href="/products/1">
+                                                    <a href="{{route('products-tour')}}">
                                                         <h5>SurveyLancer</h5>
                                                         <p>Create & send surveys with the world’s leading online survey
                                                             software</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="/products/2">
+                                                    <a href="{{route('enterprise')}}">
                                                         <h5>Enterprise</h5>
                                                         <p>Empower your organization with our secure survey platform</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="/products/3">
+                                                    <a href="{{route('integrations')}}">
                                                         <h5>Integrations & Plug-ins</h5>
                                                         <p>Bring survey insights into your business apps</p>
                                                     </a>
@@ -65,25 +65,25 @@
                                             <p class="mTitle"><small>Surveys</small></p>
                                             <ul>
                                                 <li>
-                                                    <a href="#">
+                                                    <a href="{{route('audience')}}">
                                                         <h5>Audience</h5>
                                                         <p>Collect survey responses from our global consumer panel</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
+                                                    <a href="{{route('cx')}}">
                                                         <h5>CX</h5>
                                                         <p>Understand & improve customer experience (NPS®)</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
+                                                    <a href="{{route('engage')}}">
                                                         <h5>Engage</h5>
                                                         <p>Understand & increase employee engagement</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
+                                                    <a href="{{route('usabilla')}}">
                                                         <h5>Usabilla</h5>
                                                         <p>Get in-the-moment feedback across all digital channels</p>
                                                     </a>
@@ -94,25 +94,25 @@
                                             <p class="mTitle"><small>Surveys</small></p>
                                             <ul>
                                                 <li>
-                                                    <a href="#">
+                                                    <a href="{{route('techValidate')}}">
                                                         <h5>TechValidate</h5>
                                                         <p>Create marketing content from customer feedback</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
+                                                    <a href="{{route('sub-menu-apply')}}">
                                                         <h5>Apply</h5>
                                                         <p>Collect, review & manage applications online</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
+                                                    <a href="{{route('wufoo')}}">
                                                         <h5>Wufoo</h5>
                                                         <p>Gather data & payments with online forms</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
+                                                    <a href="{{route('getfeedback')}}">
                                                         <h5>GetFeedback</h5>
                                                         <p>Customer feedback for Salesforce</p>
                                                     </a>

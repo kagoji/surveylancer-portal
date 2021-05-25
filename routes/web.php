@@ -99,12 +99,6 @@ Route::post('/show-detailse','HomeController@show_detailse');
 
 Route::post('emailAdd','HomeController@emailAdd_function');
 
-
-
-Route::get('products/{pro_id}','HomeController@products');
-
-Route::get('solutions/{sol_id}','HomeController@solutions');
-
 Auth::routes();
 
 // <!-- Route::get('/home', 'HomeController@index')->name('home');
@@ -148,4 +142,17 @@ Route::get('/hello',function (){
     return "Hello Testing";
 });
 
+
+//////sub-menu
+Route::get('products-tour','sub_menu@products_tour')->name('products-tour');
+Route::get('enterprise','sub_menu@enterprise')->name('enterprise');
+Route::get('integrations','sub_menu@integrations')->name('integrations');
+Route::get('audience','sub_menu@audience')->name('audience');
+Route::get('cx','sub_menu@cx')->name('cx');
+Route::get('engage','sub_menu@engage')->name('engage');
+Route::get('usabilla','sub_menu@usabilla')->name('usabilla');
+Route::get('techValidate','sub_menu@techValidate')->name('techValidate');
+Route::get('sub-menu-apply','sub_menu@sub_menu_apply')->name('sub-menu-apply');
+Route::get('wufoo','sub_menu@wufoo')->name('wufoo');
+Route::get('getfeedback','sub_menu@getfeedback')->name('getfeedback');
 
