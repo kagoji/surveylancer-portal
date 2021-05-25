@@ -17,15 +17,15 @@
         <meta name='og:description' content='Your opinion matters'>
 
 
-        
+
     @include('frontend.partials.css')
 
     @yield('css')
 
 </head>
 
-<body>
-    
+<body id="home">
+
         @include('frontend.partials.header')
     <div class="bannerWrap aboutBannerWrap">
    <!-- <div class="topLeft">
@@ -36,7 +36,7 @@
     </div> -->
    <!-- <div class="bottomRight">
          <img src="{{asset('frontend/image/Rectangle 145.png')}}" alt="img" class="img1">
-        <img src="{{asset('frontend/image/Rectangle 146.png')}}" alt="img" class="img2"> 
+        <img src="{{asset('frontend/image/Rectangle 146.png')}}" alt="img" class="img2">
         <img src="http://localhost/surveylancer_website/public/frontend/image/Rectangle 145.png" alt="img" class="img1">
         <img src="http://localhost/surveylancer_website/public/frontend/image/Rectangle 146.png" alt="img" class="img2">
     </div>-->
@@ -60,7 +60,7 @@
         @yield('content')
         @include('frontend.partials.footer')
 
-        
+
         @include('frontend.partials.js')
         @yield('js')
 

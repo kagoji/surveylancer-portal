@@ -20,7 +20,7 @@
 
 </head>
 
-<body>
+<body id="home">
 
 
     @yield('content')

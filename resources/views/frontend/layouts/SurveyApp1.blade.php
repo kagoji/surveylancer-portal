@@ -16,17 +16,17 @@
         <meta name='og:site_name' content='surveylancer'>
         <meta name='og:description' content='Your opinion matters'>
 
-        
+
     @include('frontend.partials.css')
 
     @yield('css')
 
 </head>
 
-<body>
+<body id="home">
 
     @include('frontend.partials.header')
-    
+
 
     @yield('content')
     @include('frontend.partials.footer')
