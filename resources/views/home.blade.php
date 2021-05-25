@@ -252,22 +252,22 @@
                 <div class="col-md-4 col-sm-6 col-12">
                     <div class="ourFeatureItem_2">
                         <div class="icon">
-                            <h2><strong style="color: #CE367F;">&nbsp;&nbsp;900<sup
+                            <h2><strong style="color: #CE367F;">&nbsp;&nbsp;10,000<sup
                                         style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span
                                     style="color: #737373;">USER</span></h2>
                         </div>
-                        <p>More than 900 active surveyors are participating in various categories of surveys
+                        <p>More than 10,000 active surveyors are participating in various categories of surveys
                             everyday.</p>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-6 col-12">
                     <div class="ourFeatureItem_2">
                         <div class="icon">
-                            <h2><strong style="color: #CE367F;">&nbsp;110<sup
+                            <h2><strong style="color: #CE367F;">&nbsp;150<sup
                                         style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span
                                     style="color: #737373;">CLIENT</span></h2>
                         </div>
-                        <p>We are serving more than 110 valuable clients in receiving their customer feedback, employee
+                        <p>We are serving more than 150 valuable clients in receiving their customer feedback, employee
                             satisfaction and customer loyalty.</p>
                     </div>
                 </div>
@@ -513,7 +513,7 @@
 
 
 
-    <div class="teastemonialWrap">
+<!--     <div class="teastemonialWrap">
         <div class="container text-center ourClientWrap">
             <h6 class="mstt">TESTEMONIALS</h6>
             <h3 class="mst"><strong>What Our Users Say!</strong></h3>
@@ -607,7 +607,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> -->
 
 
     <div class="surveyNwesSliderWrap">
