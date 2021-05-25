@@ -551,6 +551,7 @@
         color: #616161;
         font-family: 'Yantramanav', sans-serif;
         font-weight: 400;
+        margin-bottom: 30px;
     }
 
     .SurveyCategoryWrap {
@@ -2842,6 +2843,9 @@
     }
 
     .questionMainBody {
+    }
+    .historyInfoContent .sliderItem img {
+        margin-bottom: 10px;
     }
 
     .submitBtnWrap {
