@@ -38,12 +38,17 @@
 <div class="ourMissionWrap">
   <div class="container text-left surveyCatagory secMarginBottom">
     <div class="row mb-3">
-      <div class="col-sm-4">
+      <!-- <div class="col-sm-4">
         <div class="sliderItem">
           <img style="border-radius: 10px;" src="{{asset('frontend/image/mission.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
         </div>
-      </div>
+      </div> -->
       <div class="col-sm-4">
+        <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourMission" role="button" aria-expanded="false" aria-controls="collapseExample">
+            <img style="border-radius: 10px;" src="{{asset('frontend/image/mission.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
+          </a>
+        </div>
+      </div><div class="col-sm-4">
         <div class="sliderItem"><a class="itemInner" data-toggle="collapse" href="#ourVision" role="button" aria-expanded="false" aria-controls="collapseExample">
             <img style="border-radius: 10px;" src="{{asset('frontend/image/vision.JPG')}}" class="img-fluid tendingSliderImg" alt="Image">
           </a>
@@ -58,6 +63,11 @@
     </div>
     <div class="row collapseCOntent">
       <div class="col-12">
+        <div class="collapse" id="ourMission"  data-parent=".surveyCatagory">
+          <div class="card card-body">
+          Our team applies its wide-ranging experience to determining the strategies that will best enable our clients to achieve clear, long-team objectives.
+          </div>
+        </div>
         <div class="collapse" id="ourVision"  data-parent=".surveyCatagory">
           <div class="card card-body">
           To be the leading digital surveying, geomatics service and related data analyzing solutions providing Company in Bangladesh. We intend to provide best digital solution for customer and employee feedback that will allow our valued clients to have a clear view of their current scenario.
