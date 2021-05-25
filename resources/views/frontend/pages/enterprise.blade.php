@@ -1,5 +1,5 @@
 @extends('frontend.layouts.CommonApp')
-@section('title', 'Solutions')
+@section('title', 'Enterprise')
 @section('content')
 <!-- Page Content -->
 
