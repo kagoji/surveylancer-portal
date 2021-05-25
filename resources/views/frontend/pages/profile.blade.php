@@ -198,7 +198,7 @@
 
                         </form>
                     </div>
-                    <h3 class="userName">{{ $p_name }}</h3>
+                    <h3 class="userName">{{ ucfirst($p_name) }}</h3>
                     <p class="phone">{{ $p_mobile }}
                         <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
                         <div class="progress">
@@ -376,66 +376,74 @@
                                                                     </div>
                                                                     <div class="userInputField">
 
-                                                                        <select name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
-                                                                            <option value="">&nbsp;Select Occupation</option>
+                                                                    <select name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
+                                                                        <option value="">&nbsp;Select Occupation</option>
 
-                                                                                <option {{ ($p_job == 'Accountant')?'selected' :''}}  value="Accountant">Accountant</option>
-                                                                                <option {{ ($p_job == 'Actor')?'selected' :''}}  value="Actor">Actor</option>
-                                                                                <option {{ ($p_job == 'Architect')?'selected' :''}}  value="Architect">Architect</option>
-                                                                                <option {{ ($p_job == 'Artist')?'selected' :''}}  value="Artist">Artist</option>
-                                                                                <option {{ ($p_job == 'Banker')?'selected' :''}}  value="Banker">Banker</option>
-                                                                                <option {{ ($p_job == 'Beautician')?'selected' :''}}  value="Beautician">Beautician</option>
-                                                                                <option {{ ($p_job == 'Broker')?'selected' :''}}  value="Broker">Broker</option>
-                                                                                <option {{ ($p_job == 'Business')?'selected' :''}}  value="Business">Business</option>
-                                                                                <option {{ ($p_job == 'Chef')?'selected' :''}}  value="Chef">Chef</option>
-                                                                                <option {{ ($p_job == 'Copywriter')?'selected' :''}}  value="Copywriter">Copywriter</option>
-                                                                                <option {{ ($p_job == 'Customer_Care_Officer')?'selected' :''}}  value="Customer_Care_Officer">Customer Care Officer</option>
-                                                                                <option {{ ($p_job == 'Dancer')?'selected' :''}}  value="Dancer">Dancer</option>
-                                                                                <option {{ ($p_job == 'Dentist')?'selected' :''}}  value="Dentist">Dentist</option>
-                                                                                <option {{ ($p_job == 'Designer')?'selected' :''}}  value="Designer">Designer</option>
-                                                                                <option {{ ($p_job == 'Director')?'selected' :''}}  value="Director">Director</option>
-                                                                                <option {{ ($p_job == 'Doctor')?'selected' :''}}  value="Doctor">Doctor</option>
-                                                                                <option {{ ($p_job == 'Engineer')?'selected' :''}}  value="Engineer">Engineer</option>
-                                                                                <option {{ ($p_job == 'Event_Manager')?'selected' :''}}  value="Event_Manager">Event Manager</option>
-                                                                                <option {{ ($p_job == 'Fashion_Designer')?'selected' :''}}  value="Fashion_Designer">Fashion Designer</option>
-                                                                                <option {{ ($p_job == 'Freelancer')?'selected' :''}}  value="Freelancer">Freelancer</option>
-                                                                                <option {{ ($p_job == 'Govt_Service')?'selected' :''}}  value="Govt_Service">Govt Service</option>
-                                                                                <option {{ ($p_job == 'House_wife')?'selected' :''}}  value="House_wife">House wife</option>
-                                                                                <option {{ ($p_job == 'Instructor')?'selected' :''}}  value="Instructor">Instructor</option>
-                                                                                <option {{ ($p_job == 'IT_Specialist')?'selected' :''}}  value="IT_Specialist">IT Specialist</option>
-                                                                                <option {{ ($p_job == 'Journalist')?'selected' :''}}  value="Journalist">Journalist</option>
-                                                                                <option {{ ($p_job == 'Lawyer')?'selected' :''}}  value="Lawyer">Lawyer</option>
-                                                                                <option {{ ($p_job == 'Librarian')?'selected' :''}}  value="Librarian">Librarian</option>
-                                                                                <option {{ ($p_job == 'Mechanic')?'selected' :''}}  value="Mechanic">Mechanic</option>
-                                                                                <option {{ ($p_job == 'Merchandiser')?'selected' :''}}  value="Merchandiser">Merchandiser</option>
-                                                                                <option {{ ($p_job == 'Musician')?'selected' :''}}  value="Musician">Musician</option>
-                                                                                <option {{ ($p_job == 'News_Presenter')?'selected' :''}}  value="News_Presenter">News Presenter</option>
-                                                                                <option {{ ($p_job == 'NGO')?'selected' :''}}  value="NGO">NGO</option>
-                                                                                <option {{ ($p_job == 'Nurse')?'selected' :''}}  value="Nurse">Nurse</option>
-                                                                                <option {{ ($p_job == 'Pharmacist')?'selected' :''}}  value="Pharmacist">Pharmacist</option>
-                                                                                <option {{ ($p_job == 'Photographer')?'selected' :''}}  value="Photographer">Photographer</option>
-                                                                                <option {{ ($p_job == 'Plumber')?'selected' :''}}  value="Plumber">Plumber</option>
-                                                                                <option {{ ($p_job == 'Radio_Jockey')?'selected' :''}}  value="Radio_Jockey">Radio Jockey</option>
-                                                                                <option {{ ($p_job == 'Researcher')?'selected' :''}}  value="Researcher">Researcher</option>
-                                                                                <option {{ ($p_job == 'Sailor')?'selected' :''}}  value="Sailor">Sailor</option>
-                                                                                <option {{ ($p_job == 'Salesman')?'selected' :''}}  value="Salesman">Salesman</option>
-                                                                                <option {{ ($p_job == 'Scientist')?'selected' :''}}  value="Scientist">Scientist</option>
-                                                                                <option {{ ($p_job == 'Shopkeeper')?'selected' :''}}  value="Shopkeeper">Shopkeeper</option>
-                                                                                <option {{ ($p_job == 'Sports_Person')?'selected' :''}}  value="Sports_Person">Sports Person</option>
-                                                                                <option {{ ($p_job == 'student')?'selected' :''}}  value="student">Student</option>
-                                                                                <option {{ ($p_job == 'Teacher')?'selected' :''}}  value="Teacher">Teacher</option>
-                                                                                <option {{ ($p_job == 'Video_Jockey')?'selected' :''}}  value="Video_Jockey">Video Jockey</option>
-                                                                                <option {{ ($p_job == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
-                                                                                <option {{ ($p_job == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
+                                                                            <option {{ ($p_job == 'Accountant')?'selected' :''}}  value="Accountant">Accountant</option>
+                                                                            <option {{ ($p_job == 'Actor')?'selected' :''}}  value="Actor">Actor</option>
+                                                                            <option {{ ($p_job == 'Architect')?'selected' :''}}  value="Architect">Architect</option>
+                                                                            <option {{ ($p_job == 'Artist')?'selected' :''}}  value="Artist">Artist</option>
+                                                                            <option {{ ($p_job == 'Banker')?'selected' :''}}  value="Banker">Banker</option>
+                                                                            <option {{ ($p_job == 'Beautician')?'selected' :''}}  value="Beautician">Beautician</option>
+                                                                            <option {{ ($p_job == 'Broker')?'selected' :''}}  value="Broker">Broker</option>
+                                                                            <option {{ ($p_job == 'Business')?'selected' :''}}  value="Business">Business/Entrepreneure</option>
+                                                                            <option {{ ($p_job == 'Chef')?'selected' :''}}  value="Chef">Chef</option>
+                                                                            <option {{ ($p_job == 'Copywriter')?'selected' :''}}  value="Copywriter">Copywriter</option>
+                                                                            <option {{ ($p_job == 'Customer_Care_Officer')?'selected' :''}}  value="Customer_Care_Officer">Customer Care Officer</option>
+                                                                            <option {{ ($p_job == 'Dancer')?'selected' :''}}  value="Dancer">Dancer</option>
+                                                                            <option {{ ($p_job == 'Dentist')?'selected' :''}}  value="Dentist">Dentist</option>
+                                                                            <option {{ ($p_job == 'Designer')?'selected' :''}}  value="Designer">Designer</option>
+                                                                            <option {{ ($p_job == 'Director')?'selected' :''}}  value="Director">Director</option>
+                                                                            <option {{ ($p_job == 'Doctor')?'selected' :''}}  value="Doctor">Doctor</option>
+                                                                            <option {{ ($p_job == 'Engineer')?'selected' :''}}  value="Engineer">Engineer</option>
+                                                                            <option {{ ($p_job == 'Event_Manager')?'selected' :''}}  value="Event_Manager">Event Manager</option>
+                                                                            <option {{ ($p_job == 'Fashion_Designer')?'selected' :''}}  value="Fashion_Designer">Fashion Designer</option>
+                                                                            <option {{ ($p_job == 'Freelancer')?'selected' :''}}  value="Freelancer">Freelancer</option>
+                                                                            <option {{ ($p_job == 'Govt_Service')?'selected' :''}}  value="Govt_Service">Govt Service</option>
+                                                                            <option {{ ($p_job == 'House_wife')?'selected' :''}}  value="House_wife">House wife</option>
+                                                                            <option {{ ($p_job == 'Instructor')?'selected' :''}}  value="Instructor">Instructor</option>
+                                                                            <option {{ ($p_job == 'IT_Specialist')?'selected' :''}}  value="IT_Specialist">IT Specialist</option>
+                                                                            <option {{ ($p_job == 'Journalist')?'selected' :''}}  value="Journalist">Journalist</option>
+                                                                            <option {{ ($p_job == 'Lawyer')?'selected' :''}}  value="Lawyer">Lawyer</option>
+                                                                            <option {{ ($p_job == 'Librarian')?'selected' :''}}  value="Librarian">Librarian</option>
+                                                                            <option {{ ($p_job == 'Mechanic')?'selected' :''}}  value="Mechanic">Mechanic</option>
+                                                                            <option {{ ($p_job == 'Merchandiser')?'selected' :''}}  value="Merchandiser">Merchandiser</option>
+                                                                            <option {{ ($p_job == 'Musician')?'selected' :''}}  value="Musician">Musician</option>
+                                                                            <option {{ ($p_job == 'News_Presenter')?'selected' :''}}  value="News_Presenter">News Presenter</option>
+                                                                            <option {{ ($p_job == 'NGO')?'selected' :''}}  value="NGO">NGO</option>
+                                                                            <option {{ ($p_job == 'Nurse')?'selected' :''}}  value="Nurse">Nurse</option>
+                                                                            <option {{ ($p_job == 'Pharmacist')?'selected' :''}}  value="Pharmacist">Pharmacist</option>
+                                                                            <option {{ ($p_job == 'Photographer')?'selected' :''}}  value="Photographer">Photographer</option>
+                                                                            <option {{ ($p_job == 'Plumber')?'selected' :''}}  value="Plumber">Plumber</option>
+                                                                            <option {{ ($p_job == 'Radio_Jockey')?'selected' :''}}  value="Radio_Jockey">Radio Jockey</option>
+                                                                            <option {{ ($p_job == 'Researcher')?'selected' :''}}  value="Researcher">Researcher</option>
+                                                                            <option {{ ($p_job == 'Sailor')?'selected' :''}}  value="Sailor">Sailor</option>
+                                                                            <option {{ ($p_job == 'Salesman')?'selected' :''}}  value="Salesman">Salesman/Clerk</option>
+                                                                            <option {{ ($p_job == 'Scientist')?'selected' :''}}  value="Scientist">Scientist</option>
+                                                                            <option {{ ($p_job == 'Shopkeeper')?'selected' :''}}  value="Shopkeeper">Shopkeeper</option>
+                                                                            <option {{ ($p_job == 'Sports_Person')?'selected' :''}}  value="Sports_Person">Sports Person</option>
+                                                                            <option {{ ($p_job == 'student')?'selected' :''}}  value="student">Student</option>
+                                                                            <option {{ ($p_job == 'Teacher')?'selected' :''}}  value="Teacher">Teacher</option>
+                                                                            <option {{ ($p_job == 'Video_Jockey')?'selected' :''}}  value="Video_Jockey">Video Jockey</option>
+                                                                            <option {{ ($p_job == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
+                                                                            <option {{ ($p_job == 'Skilled_Worker')?'selected' :''}}  value="Skilled_Worker">Skilled Worker</option>
+                                                                            <option {{ ($p_job == 'Supervisor_Foreman')?'selected' :''}}  value="Supervisor_Foreman">Supervisor/Foreman</option>
+                                                                            <option {{ ($p_job == 'House_Land_Rent_income')?'selected' :''}}  value="House_Land_Rent_income">House/Land Rent income</option>
+                                                                            <option {{ ($p_job == 'Officer_Executive')?'selected' :''}}  value="Officer_Executive">Officer/Jr. Executive</option>
+                                                                            <option {{ ($p_job == 'Senior_Officer')?'selected' :''}}  value="Senior_Officer">Senior Officer</option>
+                                                                            <option {{ ($p_job == 'Management_High_Official')?'selected' :''}}  value="Management_High_Official">Management_High_Official</option>
+                                                                            <option {{ ($p_job == 'Government_Employee')?'selected' :''}}  value="Government_Employee">Government Employee</option>
+                                                                            <option {{ ($p_job == 'Self_Employed')?'selected' :''}}  value="Self_Employed">Self Employed (Doctor/Engineer/Lawyer)</option>
+                                                                            <option {{ ($p_job == 'Agricluture_Farming')?'selected' :''}}  value="Agricluture_Farming">Agricluture/Farming</option>
+                                                                            <option {{ ($p_job == 'Unemployed')?'selected' :''}}  value="Unemployed">Unemployed</option>
 
-
-                                                                        </select>
+                                                                    </select>
 
 
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-12 col-sm-12 col-12">
+                                                            <!-- <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
                                                                         NID
@@ -444,7 +452,7 @@
                                                                         <input class="userInput" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ $p_nid }}">
                                                                     </div>
                                                                 </div>
-                                                            </div>
+                                                            </div> -->
 
                                                         </div>
                                                     </div>
@@ -524,7 +532,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-12 col-sm-12 col-12">
+                                                            <!-- <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
                                                                         Address
@@ -535,7 +543,7 @@
 
                                                                     </div>
                                                                 </div>
-                                                            </div>
+                                                            </div> -->
                                                             <!-- <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
@@ -556,7 +564,7 @@
                                                                         School
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="{{ $p_school }}">
+                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst($p_school) }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -566,7 +574,7 @@
                                                                         College
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_collage" type="text" class="form-control border-info placeicon fas" value="{{ $p_college }}">
+                                                                        <input class="userInput" name="surveyer_collage" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst($p_college) }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -576,7 +584,7 @@
                                                                         University
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="{{ $p_versity }}">
+                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst($p_versity) }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -590,7 +598,7 @@
                                                                         Company Name
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="{{ $p_company }}">
+                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst($p_company) }}">
 
                                                                     </div>
                                                                 </div>
@@ -601,7 +609,7 @@
                                                                         Designation
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="{{ $p_employ}}">
+                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst($p_employ) }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -625,7 +633,7 @@
                                                                         Family details
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="{{ $p_details }}">
+                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst($p_details) }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
