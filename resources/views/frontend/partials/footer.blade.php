@@ -77,7 +77,7 @@
       <div class="col copyright">
         <p class="">
           <br>
-          <span class="text-white-50">© 2020 - Live Technologies Ltd. All Rights Reserved.</span><span class="text-white-50 float-right">
+          <span class="text-white-50">© <?php echo date("Y"); ?> - Live Technologies Ltd. All Rights Reserved.</span><span class="text-white-50 float-right">
             <!--Facebook-->
             <a style="color: #ffffff;" href="https://www.facebook.com/Surveylancer/" class="fb-ic mr-3" role="button"><i class="fab fa-lg fa-facebook-f"></i></a>
             <!--Twitter-->
