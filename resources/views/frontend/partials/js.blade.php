@@ -4,8 +4,8 @@
 <script type='text/javascript' src='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js'></script>
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
 <script>
-    $(function() {
-        $(document).scroll(function() {
+    $(function () {
+        $(document).scroll(function () {
             var $nav = $("#mainNavbar");
             $nav.toggleClass("scrolled", $(this).scrollTop() > $nav.height());
         });
@@ -41,7 +41,35 @@
 </script> -->
 
 <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
+        function agreeAll() {
+            $("#agreeAll:checkbox").change(function () {
+                var ischecked = $(this).is(':checked');
+                if (ischecked) {
+                    $('#item11,#item12,#item13').prop('checked', true); // Checks it
+                }
+                if (!ischecked) {
+                    $('#item11,#item12,#item13').prop('checked', false); // Checks it
+                }
+            });
+            $("#item11:checkbox,#item12:checkbox,#item13:checkbox").change(function () {
+                var ischecked = $(this).is(':checked');
+                if (!ischecked) {
+                    $('#agreeAll').prop('checked', false); // Checks it
+                }
+                var isItemChecked1 = $('#item11:checkbox').is(':checked');
+                var isItemChecked2 = $('#item12:checkbox').is(':checked');
+                var isItemChecked3 = $('#item13:checkbox').is(':checked');
+                if (isItemChecked1 === true && isItemChecked2 === true && isItemChecked3 === true) {
+                    $('#agreeAll').prop('checked', true); // Checks it
+                } else {
+                    $('#agreeAll').prop('checked', false); // Checks it
+                }
+            });
+        }
+
+        agreeAll();
+
         $(window).on('scroll', function () {
             var $scTop = $(window).scrollTop();
             if ($scTop < 120) {
@@ -60,9 +88,10 @@
                 htOp.removeClass('fixedMenu');
             }
         }
+
         var htOp = $('.mainHeader');
         scrollTopFixed(htOp);
-        $(window).scroll(function() {
+        $(window).scroll(function () {
             scrollTopFixed(htOp);
         })
 
@@ -78,14 +107,14 @@
                 autoplay: true,
                 autoplaySpeed: 2000,
                 responsive: [{
-                        breakpoint: 768,
-                        settings: {
-                            arrows: true,
-                            centerMode: true,
-                            centerPadding: '150px',
-                            slidesToShow: 2
-                        }
-                    },
+                    breakpoint: 768,
+                    settings: {
+                        arrows: true,
+                        centerMode: true,
+                        centerPadding: '150px',
+                        slidesToShow: 2
+                    }
+                },
                     {
                         breakpoint: 480,
                         settings: {
@@ -98,6 +127,7 @@
                 ]
             });
         }
+
         SurveyResultSlider();
 
         function clientSliderContent() {
@@ -113,11 +143,9 @@
                 focusOnSelect: true,
                 arrows: false,
                 responsive: [{
-                        breakpoint: 991,
-                        settings: {
-
-                        }
-                    },
+                    breakpoint: 991,
+                    settings: {}
+                },
                     {
                         breakpoint: 768,
                         settings: {
@@ -144,11 +172,9 @@
                 dots: false,
                 swipeToSlide: true,
                 responsive: [{
-                        breakpoint: 991,
-                        settings: {
-
-                        }
-                    },
+                    breakpoint: 991,
+                    settings: {}
+                },
                     {
                         breakpoint: 768,
                         settings: {
@@ -158,6 +184,7 @@
                 ]
             });
         }
+
         clientSliderContent();
 
         //js for SurveyCategoryItemSlider
@@ -174,11 +201,11 @@
                 focusOnSelect: false,
                 infinite: false,
                 responsive: [{
-                        breakpoint: 991,
-                        settings: {
-                            slidesToShow: 4,
-                        }
-                    },
+                    breakpoint: 991,
+                    settings: {
+                        slidesToShow: 4,
+                    }
+                },
                     {
                         breakpoint: 640,
                         settings: {
@@ -189,6 +216,7 @@
                 ]
             });
         }
+
         SurveyCategoryItemSlider();
 
         //js for SurveyCategoryItemContentSlider
@@ -206,11 +234,11 @@
                 infinite: false,
                 adaptiveHeight: true,
                 responsive: [{
-                        breakpoint: 991,
-                        settings: {
-                            dots: false,
-                        }
-                    },
+                    breakpoint: 991,
+                    settings: {
+                        dots: false,
+                    }
+                },
                     {
                         breakpoint: 640,
                         settings: {
@@ -221,6 +249,7 @@
                 ]
             });
         }
+
         //SurveyCategoryItemContentSlider();
 
         function bootstrapTabControl() {
@@ -236,7 +265,7 @@
             }
 
             // next
-            $('.nexttab').on('click', function() {
+            $('.nexttab').on('click', function () {
                 for (i = 0; i < items.length; i++) {
                     if ($(items[i]).hasClass('active') == true) {
                         break;
@@ -253,7 +282,7 @@
 
             });
             // Prev
-            $('.prevtab').on('click', function() {
+            $('.prevtab').on('click', function () {
                 for (i = 0; i < items.length; i++) {
                     if ($(items[i]).hasClass('active') == true) {
                         break;
@@ -269,14 +298,15 @@
                 }
             });
         }
+
         bootstrapTabControl();
 
     });
 </script>
 
 
-    <script>
-        setTimeout(function() {
-            $('#mydivs').hide('fast');
-        }, 6000);
-    </script>
+<script>
+    setTimeout(function () {
+        $('#mydivs').hide('fast');
+    }, 6000);
+</script>

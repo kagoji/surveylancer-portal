@@ -370,8 +370,8 @@
                       <div class="checkBoxWrap">
                           <div class="checkboxHeader">
                               <div class="checkboxItem">
-                                  <input type="checkbox" id="item1">
-                                  <label for="item1">
+                                  <input type="checkbox" id="agreeAll">
+                                  <label for="agreeAll">
                                       Agree All
                                   </label>
                               </div>
