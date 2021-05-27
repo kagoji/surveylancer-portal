@@ -132,83 +132,74 @@
                                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                     <div class="menuItemInner">
                                         <div class="megaMenuItem">
-                                            <p class="mTitle"><small>Surveys</small></p>
+                                            <p class="mTitle"><small>Survey Types</small></p>
                                             <ul>
                                                 <li>
-                                                    <a href="#">
-                                                        <h5>SurveyLancer</h5>
-                                                        <p>Create & send surveys with the world’s leading online survey
-                                                            software</p>
+                                                    <a href="/sustomer-satisfaction">Customer Satisfaction</a>
+                                                    <a href="/customer-loyalty">Customer Loyalty </a>
+                                                    <a href="/event-surveys">Event Surveys </a>
+                                                </li>
+                                                <li>
+                                                    <a href="/employee-engagement">Employee Engagement </a>
+                                                    <a href="/job-satisfaction">Job Satisfaction </a>
+                                                    <a href="/HR-surveys">HR Surveys </a>
+
+                                                </li>
+                                                <li>
+                                                    <a href="/market-research"> Market Research</a>
+                                                    <a href="/opinion-polls"> Opinion Polls</a>
+                                                    <a href="/concept-testing">Concept Testing </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="megaMenuItem">
+                                            <p class="mTitle"><small>People Powered Data for business</small></p>
+                                            <ul>
+                                                <li>
+                                                    <a href="{{route('customer-feedback')}}">
+                                                        <h5>Customers</h5>
+                                                        <p>Win more business with Customer Powered Data</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
-                                                        <h5>Enterprise</h5>
-                                                        <p>Empower your organization with our secure survey platform</p>
+                                                    <a href="{{route('employee-feedback')}}">
+                                                        <h5>Employees</h5>
+                                                        <p>Build a stronger workforce with Employee Powered Data</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
-                                                        <h5>Integrations & Plug-ins</h5>
-                                                        <p>Bring survey insights into your business apps</p>
+                                                    <a href="{{route('market-research')}}">
+                                                        <h5>Markets</h5>
+                                                        <p>Validate business strategy with Market Powered Data</p>
                                                     </a>
                                                 </li>
                                             </ul>
                                         </div>
                                         <div class="megaMenuItem">
-                                            <p class="mTitle"><small>Surveys</small></p>
+                                            <p class="mTitle"><small>Solutions for teams</small></p>
                                             <ul>
                                                 <li>
-                                                    <a href="#">
-                                                        <h5>Audience</h5>
-                                                        <p>Collect survey responses from our global consumer panel</p>
+                                                    <a href="{{route('customer-experience-solutions')}}">
+                                                        <h5>Customer Experience</h5>
+                                                        <p>Delight customers & increase loyalty through feedback</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
-                                                        <h5>CX</h5>
-                                                        <p>Understand & improve customer experience (NPS®)</p>
+                                                    <a href="{{route('hr-solutions')}}">
+                                                        <h5>Human Resources</h5>
+                                                        <p>Improve your employee experience, engagement & retention</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
-                                                        <h5>Engage</h5>
-                                                        <p>Understand & increase employee engagement</p>
+                                                    <a href="{{route('marketing-solutions')}}">
+                                                        <h5>Marketing</h5>
+                                                        <p>Create winning campaigns, boost ROI & drive growth</p>
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#">
-                                                        <h5>Usabilla</h5>
-                                                        <p>Get in-the-moment feedback across all digital channels</p>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="megaMenuItem">
-                                            <p class="mTitle"><small>Surveys</small></p>
-                                            <ul>
-                                                <li>
-                                                    <a href="#">
-                                                        <h5>TechValidate</h5>
-                                                        <p>Create marketing content from customer feedback</p>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">
-                                                        <h5>Apply</h5>
-                                                        <p>Collect, review & manage applications online</p>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">
-                                                        <h5>Wufoo</h5>
-                                                        <p>Gather data & payments with online forms</p>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">
-                                                        <h5>GetFeedback</h5>
-                                                        <p>Customer feedback for Salesforce</p>
+                                                    <a href="{{route('education-solutions')}}">
+                                                        <h5>Education</h5>
+                                                        <p>Elevate your student experience and become a data-driven institution</p>
                                                     </a>
                                                 </li>
                                             </ul>
