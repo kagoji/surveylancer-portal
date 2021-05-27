@@ -3820,11 +3820,20 @@
     }
 
     .businessLeftContent {
+
     }
 
     .businessLeftContent .leftSingleItem {
         margin-bottom: 30px;
         padding-right: 50px;
+    }
+    .cxList {
+        margin-top: 20px;
+        list-style: disc;
+        padding-left: 30px;
+    }
+    .cxList li {
+        margin-bottom: 30px;
     }
 
     /*=============================================================================
