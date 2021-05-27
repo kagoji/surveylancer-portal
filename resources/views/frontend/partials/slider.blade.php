@@ -8,59 +8,142 @@
 
         <div class="carousel-inner" role="listbox">
             <!-- Slide One - Set the background image for this slide in the line below -->
-            @foreach($top_slider->campaign_info as $data1)
+            
 
-            <div class="carousel-item" style="background-image: url('http://cms.surveylancer.com/@php echo $data1->campaign_image @endphp');">
+            <div class="carousel-item" style="background-image: url('http://192.168.88.47:8000/frontend/image/food.png');">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> {{ $data1->category_name }} </small>
-                                <h1 class="bannerTitle">{{ $data1->campaign_title }}</h1>
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> FOOD </small>
+                                <h1 class="bannerTitle">title</h1>
                                 <br>
 
-                          @php
-                              $campaign_id=$data1->campaign_id;
-                              $campaign_id=base64_encode('maz_'.$campaign_id);
-                          @endphp
+                            @if(Session::get('hasLogin')== 'Yes')
 
-                          @if(Session::get('hasLogin')== 'Yes')
+                                <a href='{{url("question/1/0")}}' type="button" class="btn">Survey</a>
 
-                            <a href='{{url("question/$campaign_id/0")}}' type="button" class="btn">Survey</a>
-
-                          @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href='{{url("question/$campaign_id")}}' type="button" class="btn">Survey</a>
-                          @endif
+                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                                <a href='{{url("question/1")}}' type="button" class="btn">Survey</a>
+                            @endif
 
 
-                                @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
                                 &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
-                                @endif
+                            @endif
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            @endforeach <!-- Slide Two - Set the background image for this slide in the line below -->
-            <div class="carousel-item active" style="background-image: url('http://cms.surveylancer.com/images/survey/campaign/small/cricket-1607938456-7104855.png')">
+            
+            <div class="carousel-item active" style="background-image: url('http://192.168.88.47:8000/frontend/image/hand_sanitizer.jpg')">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> Sports </small>
-                                <h1 class="bannerTitle">Twenty Twenty</h1>
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> na </small>
+                                <h1 class="bannerTitle">title</h1>
                                 <br>
-                                <!-- <h6 style="color: #555555;" class="">Earn money freely from the best servey site in Bangladesh,<br>just join the survey, answer it and earn money!</h6>
-                                <br> -->
+
+                            @if(Session::get('hasLogin')== 'Yes')
+
+                                <a href='{{url("question/1/0")}}' type="button" class="btn">Survey</a>
+
+                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                                <a href='{{url("question/1")}}' type="button" class="btn">Survey</a>
+                            @endif
 
 
-                                <a href="/survey/Gaming#SurveyCategoryWrap" type="button" class="btn">Survey</a>
-
-                                @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
 
                                 &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
-                                @endif
+                            @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item" style="background-image: url('http://192.168.88.47:8000/frontend/image/home_vs_office.png');">
+                <div class="carousel-cap">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12">
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> FOOD </small>
+                                <h1 class="bannerTitle">title</h1>
+                                <br>
+
+                            @if(Session::get('hasLogin')== 'Yes')
+
+                                <a href='{{url("question/1/0")}}' type="button" class="btn">Survey</a>
+
+                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                                <a href='{{url("question/1")}}' type="button" class="btn">Survey</a>
+                            @endif
+
+
+                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+
+                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                            @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item" style="background-image: url('http://192.168.88.47:8000/frontend/image/t20.jpg');">
+                <div class="carousel-cap">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12">
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> FOOD </small>
+                                <h1 class="bannerTitle">title</h1>
+                                <br>
+
+                            @if(Session::get('hasLogin')== 'Yes')
+
+                                <a href='{{url("question/1/0")}}' type="button" class="btn">Survey</a>
+
+                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                                <a href='{{url("question/1")}}' type="button" class="btn">Survey</a>
+                            @endif
+
+
+                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+
+                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                            @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item" style="background-image: url('http://192.168.88.47:8000/frontend/image/tiktok_1.jpg');">
+                <div class="carousel-cap">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12">
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> FOOD </small>
+                                <h1 class="bannerTitle">title</h1>
+                                <br>
+
+                            @if(Session::get('hasLogin')== 'Yes')
+
+                                <a href='{{url("question/1/0")}}' type="button" class="btn">Survey</a>
+
+                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                                <a href='{{url("question/1")}}' type="button" class="btn">Survey</a>
+                            @endif
+
+
+                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+
+                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                            @endif
                             </div>
                         </div>
                     </div>

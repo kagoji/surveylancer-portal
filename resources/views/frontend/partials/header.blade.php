@@ -62,7 +62,7 @@
                                             </ul>
                                         </div>
                                         <div class="megaMenuItem">
-                                            <p class="mTitle"><small>Surveys</small></p>
+                                            <p class="mTitle"><small>Specialized products</small></p>
                                             <ul>
                                                 <li>
                                                     <a href="{{route('audience')}}">
@@ -126,8 +126,7 @@
                             <li class="nav-item dropdown">
                                 <a class="nav-lin dropdown-toggle" href="#" id="navbarDropdown" role="button"
                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span> <i
-                                            class="flaticon-user"></i> Solutions</span>
+                                    <span> <i class="flaticon-user"></i> Solutions</span>
                                 </a>
                                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                     <div class="menuItemInner">
