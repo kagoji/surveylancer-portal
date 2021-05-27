@@ -835,7 +835,7 @@ article.quiz-results .question-row.overlay {
     opacity: 1;
 }
 @media only screen and (max-width: 505px) and (orientation: portrait) {
-    
+
     html.auto-scroll h3.page-subtitle,
     html.auto-scroll .h3.page-subtitle {
         margin: 0 0 270px 0 !important;
@@ -3677,7 +3677,7 @@ input[type="number"] {
 }
 .ie7 .survey-footer-title .survey-footer-link,
 .ie8 .survey-footer-title .survey-footer-link {
-    background-image: url("/assets/responseweb/smlib.surveytemplates/4.3.3/assets/surveymonkey_logo.png");
+    background-image: url("/assets/responseweb/smlib.surveytemplates/4.3.3/assets/SurveyLancer_logo.png");
     width: 207px;
     height: 29px;
     margin: 0 auto 7px;

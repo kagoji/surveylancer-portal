@@ -3047,7 +3047,9 @@
 
 
 
-    {{asset('frontend/image/checked.png')}}            ") no-repeat scroll center center / 18px auto; */
+
+
+    {{asset('frontend/image/checked.png')}}              ") no-repeat scroll center center / 18px auto; */
         border: 6px solid #ce367f;
     }
 
@@ -3651,7 +3653,9 @@
         background: transparent;
     }
 
-    .chooseFormWrap {}
+    .chooseFormWrap {
+    }
+
     .secPad {
         padding: 60px 0 100px;
     }
@@ -3687,6 +3691,7 @@
     .priceTableSingleItem.priceTableSingleItem1:before {
         background: #00bf6f;
     }
+
     .priceTableSingleItem:before {
         position: absolute;
         content: "";
@@ -3750,8 +3755,76 @@
     .priceTableSingleItem.priceTableSingleItem2:before {
         background: #05467e;
     }
+
     .priceTableSingleItem.priceTableSingleItem3:before {
         background: #671e75;
+    }
+
+    .enterpriseWrap .secTop {
+        margin-bottom: 60px;
+    }
+
+    .enterpriseWrap {
+
+    }
+
+    .enterpriseItem {
+        padding: 0 20px;
+    }
+
+    .enterItemInner {
+    }
+
+    .enterItemInner .icon {
+        margin-bottom: 30px;
+    }
+
+    .enterItemInner h6 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .enterItemInner p {
+        margin-bottom: 20px;
+    }
+
+    .enterItemInner .readMore a {
+        position: relative;
+        display: inline-block;
+        color: #CE367F;
+        line-height: 20px;
+    }
+
+    .enterItemInner .readMore a:before {
+        position: absolute;
+        content: "";
+        right: 0;
+        height: 1px;
+        width: 0;
+        background: #CE367F;
+        transition: all 0.5s;
+        opacity: 0;
+        bottom: 0;
+    }
+
+    .enterItemInner .readMore a:hover:before {
+        right: auto;
+        left: 0;
+        width: 100%;
+        opacity: 1;
+    }
+
+    .BusinessProblemWrap {
+
+    }
+
+    .businessLeftContent {
+    }
+
+    .businessLeftContent .leftSingleItem {
+        margin-bottom: 30px;
+        padding-right: 50px;
     }
 
     /*=============================================================================
