@@ -1625,6 +1625,7 @@
         font-size: 44px;
         text-align: center;
         margin-bottom: 30px;
+        text-transform: capitalize;
     }
 
     .bannerWrap .bannerInner .bannerContent .breadcrumb {
