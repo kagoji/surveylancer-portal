@@ -85,7 +85,7 @@
                                             </ul>
                                         </div>
                                         <div class="megaMenuItem">
-                                            <p class="mTitle"><small>Surveys</small></p>
+                                            <p class="mTitle"><small>&nbsp;</small></p>
                                             <ul>
                                                 <li>
                                                     <a href="{{route('techValidate')}}">
