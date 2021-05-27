@@ -10,21 +10,21 @@
             <!-- Slide One - Set the background image for this slide in the line below -->
             
 
-            <div class="carousel-item" style="background-image: url('http://192.168.88.47:8000/frontend/image/food.png');">
+            <div class="carousel-item" style="background-image: url('https://surveylancer.com/frontend/image/food.png');">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
                                 <small style="color: #FFB925;font-size: 20px;" class="display-6"> FOOD </small>
-                                <h1 class="bannerTitle">title</h1>
+                                <h1 class="bannerTitle">স্ট্রিটফুড নাকি রেস্টুরেন্ট এর খাবার?</h1>
                                 <br>
 
                             @if(Session::get('hasLogin')== 'Yes')
 
-                                <a href='{{url("question/1/0")}}' type="button" class="btn">Survey</a>
+                                <a href='{{url("question/bWF6XzIx/0")}}' type="button" class="btn">Survey</a>
 
                             @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href='{{url("question/1")}}' type="button" class="btn">Survey</a>
+                                <a href='{{url("question/bWF6XzIx")}}' type="button" class="btn">Survey</a>
                             @endif
 
 
@@ -38,21 +38,21 @@
                 </div>
             </div>
             
-            <div class="carousel-item active" style="background-image: url('http://192.168.88.47:8000/frontend/image/hand_sanitizer.jpg')">
+            <div class="carousel-item active" style="background-image: url('https://surveylancer.com/frontend/image/hand_sanitizer.jpg')">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> na </small>
-                                <h1 class="bannerTitle">title</h1>
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6">HEALTH CARE</small>
+                                <h1 class="bannerTitle">আপনার পছন্দের স্যানিটাইজার</h1>
                                 <br>
 
                             @if(Session::get('hasLogin')== 'Yes')
 
-                                <a href='{{url("question/1/0")}}' type="button" class="btn">Survey</a>
+                                <a href='{{url("question/bWF6XzMx/0")}}' type="button" class="btn">Survey</a>
 
                             @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href='{{url("question/1")}}' type="button" class="btn">Survey</a>
+                                <a href='{{url("question/bWF6XzMx")}}' type="button" class="btn">Survey</a>
                             @endif
 
 
@@ -66,21 +66,21 @@
                 </div>
             </div>
 
-            <div class="carousel-item" style="background-image: url('http://192.168.88.47:8000/frontend/image/home_vs_office.png');">
+            <div class="carousel-item" style="background-image: url('https://surveylancer.com/frontend/image/tiktok_1.jpg');">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> FOOD </small>
-                                <h1 class="bannerTitle">title</h1>
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> SOCIAL </small>
+                                <h1 class="bannerTitle">টিকটক নিয়ে আপনার মতামত</h1>
                                 <br>
 
                             @if(Session::get('hasLogin')== 'Yes')
 
-                                <a href='{{url("question/1/0")}}' type="button" class="btn">Survey</a>
+                                <a href='{{url("question/bWF6XzIy/0")}}' type="button" class="btn">Survey</a>
 
                             @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href='{{url("question/1")}}' type="button" class="btn">Survey</a>
+                                <a href='{{url("question/bWF6XzIy")}}' type="button" class="btn">Survey</a>
                             @endif
 
 
@@ -94,21 +94,21 @@
                 </div>
             </div>
 
-            <div class="carousel-item" style="background-image: url('http://192.168.88.47:8000/frontend/image/t20.jpg');">
+            <div class="carousel-item" style="background-image: url('https://surveylancer.com/frontend/image/home_vs_office.png');">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> FOOD </small>
-                                <h1 class="bannerTitle">title</h1>
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> FUN </small>
+                                <h1 class="bannerTitle">হোম অফিস? নাকি অফিস?</h1>
                                 <br>
 
                             @if(Session::get('hasLogin')== 'Yes')
 
-                                <a href='{{url("question/bWF6XzE=/0")}}' type="button" class="btn">Survey</a>
+                                <a href='{{url("question/bWF6XzI0/0")}}' type="button" class="btn">Survey</a>
 
                             @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href='{{url("question/1")}}' type="button" class="btn">Survey</a>
+                                <a href='{{url("question/bWF6XzI0")}}' type="button" class="btn">Survey</a>
                             @endif
 
 
@@ -122,21 +122,21 @@
                 </div>
             </div>
 
-            <div class="carousel-item" style="background-image: url('http://192.168.88.47:8000/frontend/image/tiktok_1.jpg');">
+            <div class="carousel-item" style="background-image: url('https://surveylancer.com/frontend/image/t20.jpg');">
                 <div class="carousel-cap">
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> FOOD </small>
-                                <h1 class="bannerTitle">title</h1>
+                                <small style="color: #FFB925;font-size: 20px;" class="display-6"> SPORTS </small>
+                                <h1 class="bannerTitle">টি টুয়েন্টি? নাকি ওয়ানডে?</h1>
                                 <br>
 
                             @if(Session::get('hasLogin')== 'Yes')
 
-                                <a href='{{url("question/1/0")}}' type="button" class="btn">Survey</a>
+                                <a href='{{url("question/bWF6XzI3/0")}}' type="button" class="btn">Survey</a>
 
                             @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href='{{url("question/1")}}' type="button" class="btn">Survey</a>
+                                <a href='{{url("question/bWF6XzI3")}}' type="button" class="btn">Survey</a>
                             @endif
 
 
@@ -149,6 +149,8 @@
                     </div>
                 </div>
             </div>
+
+            
         </div>
         <div class="container controlarPoint">
             <div class="row">
