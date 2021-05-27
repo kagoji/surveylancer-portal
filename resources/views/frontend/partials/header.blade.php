@@ -53,12 +53,12 @@
                                                         <p>Empower your organization with our secure survey platform</p>
                                                     </a>
                                                 </li>
-                                                <li>
+                                                {{--<li>
                                                     <a href="{{route('integrations')}}">
                                                         <h5>Integrations & Plug-ins</h5>
                                                         <p>Bring survey insights into your business apps</p>
                                                     </a>
-                                                </li>
+                                                </li>--}}
                                             </ul>
                                         </div>
                                         <div class="megaMenuItem">
@@ -82,12 +82,6 @@
                                                         <p>Understand & increase employee engagement</p>
                                                     </a>
                                                 </li>
-                                                <li>
-                                                    <a href="{{route('usabilla')}}">
-                                                        <h5>Usabilla</h5>
-                                                        <p>Get in-the-moment feedback across all digital channels</p>
-                                                    </a>
-                                                </li>
                                             </ul>
                                         </div>
                                         <div class="megaMenuItem">
@@ -106,7 +100,13 @@
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="{{route('wufoo')}}">
+                                                    <a href="{{route('usabilla')}}">
+                                                        <h5>Usabilla</h5>
+                                                        <p>Get in-the-moment feedback across all digital channels</p>
+                                                    </a>
+                                                </li>
+                                               {{--
+                                                <li>  <a href="{{route('wufoo')}}">
                                                         <h5>Wufoo</h5>
                                                         <p>Gather data & payments with online forms</p>
                                                     </a>
@@ -116,7 +116,7 @@
                                                         <h5>GetFeedback</h5>
                                                         <p>Customer feedback for Salesforce</p>
                                                     </a>
-                                                </li>
+                                                </li>--}}
                                             </ul>
                                         </div>
                                     </div>
