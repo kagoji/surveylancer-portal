@@ -8,7 +8,6 @@
 
         <div class="carousel-inner" role="listbox">
             <!-- Slide One - Set the background image for this slide in the line below -->
-            
 
             <div class="carousel-item" style="background-image: url('https://surveylancer.com/frontend/image/food.png');">
                 <div class="carousel-cap">
