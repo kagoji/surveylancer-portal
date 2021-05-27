@@ -2844,6 +2844,7 @@
 
     .questionMainBody {
     }
+
     .historyInfoContent .sliderItem img {
         margin-bottom: 10px;
     }
@@ -3039,7 +3040,14 @@
 
 
 
-    {{asset('frontend/image/checked.png')}}     ") no-repeat scroll center center / 18px auto; */
+
+
+
+
+
+
+
+    {{asset('frontend/image/checked.png')}}            ") no-repeat scroll center center / 18px auto; */
         border: 6px solid #ce367f;
     }
 
@@ -3111,9 +3119,11 @@
         margin-bottom: 15px;
         font-family: 'Yantramanav', sans-serif
     }
+
     .topSecSurv .sliderText p {
         font-weight: 400;
     }
+
     .questionAnswerStoreWrap label {
         cursor: pointer;
         font-weight: 300;
@@ -3130,6 +3140,7 @@
     .checkBoxWrap .checkboxItem label:before {
         top: 0;
     }
+
     .checkboxBody {
         padding: 20px 20px 5px;
     }
@@ -3139,6 +3150,7 @@
         background: #eee;
         border-radius: 20px 20px 0 0;
     }
+
     .checkBoxWrap .checkboxHeader .checkboxItem label {
         color: #000;
     }
@@ -3634,9 +3646,114 @@
     .ourFeatures_2 {
         padding: 60px 0 10px;
     }
+
     .ourMissionWrap .surveyCatagory.secMarginBottom {
         background: transparent;
     }
+
+    .chooseFormWrap {}
+    .secPad {
+        padding: 60px 0 100px;
+    }
+
+    .secTop {
+    }
+
+    .secTop .mstt {
+    }
+
+    .secTop .mst {
+        margin-bottom: 20px;
+    }
+
+    .secTop p {
+        margin-bottom: 50px;
+    }
+
+    .pricingTableWrap {
+    }
+
+    .priceTableSingleItem {
+        position: relative;
+        box-shadow: 0 12px 16px 0 rgb(51 62 72 / 10%);
+        min-height: 400px;
+        border-radius: 5px;
+        overflow: hidden;
+        text-decoration: none;
+        text-align: center;
+        padding: 20px 30px;
+    }
+
+    .priceTableSingleItem.priceTableSingleItem1:before {
+        background: #00bf6f;
+    }
+    .priceTableSingleItem:before {
+        position: absolute;
+        content: "";
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 110px;
+        z-index: -1;
+        background: #f00;
+    }
+
+    .priceTableSingleItem:after {
+        position: absolute;
+        top: 80px;
+        content: "";
+        width: 200%;
+        height: 100%;
+        border-radius: 50%;
+        background: #fff;
+        z-index: -1;
+        left: -50%;
+    }
+
+    .priceTableSingleItem .PriceItemInner {
+    }
+
+    .priceTableSingleItem .PriceItemInner .priceType {
+        font-size: 20px;
+        line-height: 1.4;
+        padding: 0 0 65px;
+        color: #fff
+    }
+
+    .priceTableSingleItem .PriceItemInner .price {
+        margin: 0;
+        font-size: 44px;
+        font-width: 700;
+    }
+
+    .priceTableSingleItem .PriceItemInner p {
+        margin-bottom: 0;
+    }
+
+    .priceTableSingleItem .PriceItemInner p small {
+        margin-bottom: 30px;
+        display: block;
+    }
+
+    .priceTableSingleItem .PriceItemInner .priceBtn {
+        margin-bottom: 20px;
+    }
+
+    .priceTableSingleItem .PriceItemInner .priceBtn .btn {
+    }
+
+
+    .priceTableSingleItem.priceTableSingleItem1:before {
+        background: #00bf6f;
+    }
+
+    .priceTableSingleItem.priceTableSingleItem2:before {
+        background: #05467e;
+    }
+    .priceTableSingleItem.priceTableSingleItem3:before {
+        background: #671e75;
+    }
+
     /*=============================================================================
                                       custom end
   =============================================================================*/
