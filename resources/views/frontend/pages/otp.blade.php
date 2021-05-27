@@ -71,7 +71,7 @@
     </div>
 
     <div class="row justify-content-center">
-      <div class="col-sm-6">
+      <div class="col-sm-5">
       <div class="loginFormContent loginImg" style="border-radius: 12px;">
 
         <div class="col">

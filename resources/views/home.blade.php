@@ -177,8 +177,17 @@
                             <p class="callPara">
                                 <b>Know where to focus!</b>
                             </p>
-                            <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a>
+                            <!-- <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a> -->
+                            <a class="itemInner" data-toggle="collapse" href="#ourVision" role="button" aria-expanded="false" aria-controls="collapseExample">CLIENT REGISTER</a>
                         @endif
+
+
+                        <div class="collapse" id="ourVision"  data-parent=".surveyCatagory">
+                            <div class="card card-body">
+                                <p>Please contact to <b>+88018-47184424</b> 
+                                <br>or email us to <b>info@live-technologies.net</b> </p>
+                            </div>
+                        </div>
                     </div>
 
                 </div>

@@ -213,14 +213,16 @@
                               </div>
                               @php
                               if(isset($Questionary->question_option_3)){
+                                if($Questionary->question_option_3!=''){
                               @endphp
                               <div class="answer-option-cell">
                                 <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}_3" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_3 }}_3" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}_3"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_3}}</span></label></div>
                               </div>
 
                               @php
-                              }
+                              } }
                               if(isset($Questionary->question_option_4)){
+                                if($Questionary->question_option_4!=''){
                               @endphp
                               <div class="answer-option-cell">
                                 <div data-sm-checkbox class="checkbox-button-container "><input id="{{ $Questionary->question_position}}_4" name="{{ $Questionary->question_position}}[]" type="checkbox" class="checkbox-button-input " value="{{ $Questionary->question_option_4 }}_4" /><label class="answer-label checkbox-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}_4"><span class="checkbox-button-display "></span><span class="checkbox-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_4}}</span></label></div>
@@ -235,7 +237,7 @@
                               </div> -->
 
                               @php
-                              }
+                              } }
                               @endphp
 
                               <!-- <div class="answer-option-cell">
@@ -293,14 +295,16 @@
                               </div>
                               @php
                               if(isset($Questionary->question_option_3)){
+                                if($Questionary->question_option_3!=''){
                               @endphp
                               <div class="answer-option-cell">
                                 <div data-sm-radio-button class="radio-button-container " aria-labelledby="question-title-617913915"><input name="{{ $Questionary->question_position}}[]" value="{{ $Questionary->question_option_3}}_3" id="{{ $Questionary->question_position}}617913915_7160658933" aria-labelledby="617913915_7160658933_label" type="radio" role="radio" class="radio-button-input " aria-checked="{}" /><label data-sm-radio-button-label id="617913915_7160658933_label" class="answer-label radio-button-label no-touch touch-sensitive clearfix" for="{{ $Questionary->question_position}}617913915_7160658933"><span class="radio-button-label-text question-body-font-theme user-generated ">{{ $Questionary->question_option_3}}</span></label></div>
                               </div>
                             </div>
                             @php
-                            }
+                            } }
                             if(isset($Questionary->question_option_4)){
+                              if($Questionary->question_option_4!=''){
                             @endphp
                             <div class="answer-option-colanswer-option-col-2">
                               <div class="answer-option-cell">
@@ -308,7 +312,7 @@
                               </div>
                             </div>
                             @php
-                            }
+                            } }
                             @endphp
                           </div>
                         </fieldset>
