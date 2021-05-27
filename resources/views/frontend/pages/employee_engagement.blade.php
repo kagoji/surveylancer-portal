@@ -28,7 +28,7 @@
                     <h3>Improve productivity and morale</h3>
                     <p>You’ll make better decisions, improve organizational health, and have a happier workplace when
                         you listen to your employees. Identifying areas of improvement can improve retention, too.
-                        Designed by professional survey methodologists, SurveyMonkey’s workplace, employee, and training
+                        Designed by professional survey methodologists, SurveyLancer’s workplace, employee, and training
                         templates can help you get started fast. You can use our surveys as they are or customize them
                         to ask more specific questions about your team. You can also keep your online questionnaires on
                         brand by inserting your logo and choosing company colors.

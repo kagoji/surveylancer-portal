@@ -31,7 +31,7 @@
                     <div class="audienceContent">
                         <div class="audienceContentInner pl-3">
                             <h4>Spend your time focusing on what matters most</h4>
-                            <p>Integrate SurveyMonkey Apply into the way you work, automate the repetitive,
+                            <p>Integrate SurveyLancer Apply into the way you work, automate the repetitive,
                                 time-consuming tasks in your application and review process, and free up your time for
                                 the things that matter most.</p>
                         </div>

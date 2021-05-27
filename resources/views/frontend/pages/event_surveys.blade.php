@@ -20,7 +20,7 @@
                     <br>
                     <h3>Take the stress out of event planning</h3>
                     <p>Send a survey to invitees to get an accurate headcount and tailor your event according to their
-                        preferences. With SurveyMonkey, you can even accept payments in your surveys.
+                        preferences. With SurveyLancer, you can even accept payments in your surveys.
                     </p>
                     <p>Do you plan fundraisers, conferences, parties, or weddings? Whether casual or fancy, business or
                         personal, you know it takes a lot of work. There’s the venue to book, speakers or entertainment

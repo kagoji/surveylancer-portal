@@ -16,7 +16,7 @@
                         surveys help you make a meaningful connection between employees’ criteria for job satisfaction
                         and your business goals, so you can engage your workforce in a truly satisfying way.
                     </p>
-                    <p>SurveyMonkey makes it easy to learn from your employees. Create a custom job satisfaction survey,
+                    <p>SurveyLancer makes it easy to learn from your employees. Create a custom job satisfaction survey,
                         or get a jumpstart with an employee satisfaction survey template from our expert methodologists.
                         We’ll even help you collect answers and analyze the results.
                     </p>

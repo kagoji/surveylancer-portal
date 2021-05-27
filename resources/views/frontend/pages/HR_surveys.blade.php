@@ -23,7 +23,7 @@
                     <br>
                     <h3>What do you get when you survey employees?
                     </h3>
-                    <p>You get better decision making and a happier workplace. This means overall better performance and increased revenue. The results of any human resources survey will reveal areas of improvement that can lead to a more productive workforce. SurveyMonkey’s workplace, employee, and training templates get you started fast. You can use our surveys as they are, or customize them to create a continuous brand experience. Insert your logo, choose your own themes and colors, and design a survey that matches the look and feel of your organization.
+                    <p>You get better decision making and a happier workplace. This means overall better performance and increased revenue. The results of any human resources survey will reveal areas of improvement that can lead to a more productive workforce. SurveyLancer’s workplace, employee, and training templates get you started fast. You can use our surveys as they are, or customize them to create a continuous brand experience. Insert your logo, choose your own themes and colors, and design a survey that matches the look and feel of your organization.
                     </p>
                     <p>All workplace, employee, and training survey template questions are written by professional survey methodologists and can be customized to fit your needs.
                     </p>

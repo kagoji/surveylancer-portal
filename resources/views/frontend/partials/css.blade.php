@@ -3837,6 +3837,22 @@
         margin-bottom: 30px;
     }
 
+    .menuItemInner .listItem {
+        margin-bottom: 50px;
+        padding: 0 20px;
+    }
+
+    .menuItemInner .listItem li a {
+        color: #007faa;
+        font-size: 14px;
+        padding: 2px 0;
+        font-weight: 100;
+        background: transparent !important;
+    }
+    .menuItemInner .listItem li a:hover {
+        text-decoration: underline;
+    }
+
     /*=============================================================================
                                       custom end
   =============================================================================*/

@@ -133,19 +133,16 @@
                                     <div class="menuItemInner">
                                         <div class="megaMenuItem">
                                             <p class="mTitle"><small>Survey Types</small></p>
-                                            <ul>
-                                                <li>
-                                                    <a href="/sustomer-satisfaction">Customer Satisfaction</a>
-                                                    <a href="/customer-loyalty">Customer Loyalty </a>
-                                                    <a href="/event-surveys">Event Surveys </a>
-                                                </li>
-                                                <li>
-                                                    <a href="/employee-engagement">Employee Engagement </a>
-                                                    <a href="/job-satisfaction">Job Satisfaction </a>
-                                                    <a href="/HR-surveys">HR Surveys </a>
-                                                    <a href="/market-research"> Market Research</a>
-
-                                                </li>
+                                            <ul class="listItem">
+                                                <li><a href="/sustomer-satisfaction">Customer Satisfaction</a></li>
+                                                <li><a href="/customer-loyalty">Customer Loyalty </a></li>
+                                                <li><a href="/event-surveys">Event Surveys </a></li>
+                                            </ul>
+                                            <ul class="listItem">
+                                                <li><a href="/employee-engagement">Employee Engagement </a></li>
+                                                <li><a href="/job-satisfaction">Job Satisfaction </a></li>
+                                                <li><a href="/HR-surveys">HR Surveys </a></li>
+                                                <li><a href="/market-research"> Market Research</a></li>
                                             </ul>
                                         </div>
                                         <div class="megaMenuItem">
@@ -192,12 +189,12 @@
                                                         <p>Create winning campaigns, boost ROI & drive growth</p>
                                                     </a>
                                                 </li>
-                                                <li>
+                                                {{--<li>
                                                     <a href="{{route('education-solutions')}}">
                                                         <h5>Education</h5>
                                                         <p>Elevate your student experience and become a data-driven institution</p>
                                                     </a>
-                                                </li>
+                                                </li>--}}
                                             </ul>
                                         </div>
                                     </div>
