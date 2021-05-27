@@ -156,19 +156,18 @@ Route::get('sub-menu-apply','sub_menu@sub_menu_apply')->name('sub-menu-apply');
 Route::get('wufoo','sub_menu@wufoo')->name('wufoo');
 Route::get('getfeedback','sub_menu@getfeedback')->name('getfeedback');
 
-Route::get('sustomer-satisfaction','sub_menu@sustomer_satisfaction');
+Route::get('sustomer-satisfaction','sub_menu@customer_satisfaction');
 Route::get('customer-loyalty','sub_menu@customer_loyalty');
 Route::get('event-surveys','sub_menu@event_surveys');
-
 
 Route::get('employee-engagement','sub_menu@employee_engagement');
 Route::get('job-satisfaction','sub_menu@job_satisfaction');
 Route::get('HR-surveys','sub_menu@HR_surveys');
 
 
-Route::get('sustomer-satisfaction','sub_menu@sustomer_satisfaction');
-Route::get('sustomer-satisfaction','sub_menu@sustomer_satisfaction');
-Route::get('sustomer-satisfaction','sub_menu@sustomer_satisfaction');
+Route::get('market-research','sub_menu@market_researchs');
+Route::get('opinion-polls','sub_menu@opinion_polls');
+Route::get('concept-testing','sub_menu@concept_testing');
 
 Route::get('customer-feedback','sub_menu@customer_feedback')->name('customer-feedback');
 Route::get('employee-feedback','sub_menu@employee_feedback')->name('employee-feedback');
