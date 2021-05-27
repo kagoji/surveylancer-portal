@@ -75,7 +75,7 @@
       <div class="loginFormContent loginImg" style="border-radius: 12px;">
 
         <div class="col">
-          <h2 style="color: #ffffff;text-align: center;"><strong>OTP Verification</strong></h2>
+          <h2 style="color: #ffffff;text-align: center;"><strong>Verification</strong></h2>
           <br>
 
           <!-- Container containing all contents -->
@@ -154,7 +154,7 @@
                 <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{$user_mobile}}" hidden>
             
                 <div class="form-group row justify-content-center px-3">
-                  <div class="col-12 px-0 text-center"> <button type="submit" name="" class="resendOtp">Resend OTP</button>
+                  <div class="col-12 px-0 text-center"> <button type="submit" name="" class="resendOtp">Resend CODE</button>
                   </div>
                 </div>
 

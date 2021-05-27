@@ -75,7 +75,7 @@
       <div class="loginFormContent loginImg" style="border-radius: 12px;">
 
         <div class="col">
-          <h2 style="color: #ffffff;text-align: center;"><strong>OTP Verification</strong></h2>
+          <h2 style="color: #ffffff;text-align: center;"><strong>Verification</strong></h2>
           <br>
 
           <!-- Container containing all contents -->
@@ -133,9 +133,9 @@
                 <div class="inputField">
                                     
                   @php if(isset($errormessage)){ @endphp
-                     <p style="color: #ffffff;" >Wrong OTP. Please try again.</p> 
+                     <p style="color: #ffffff;" >Wrong CODE. Please try again.</p> 
                   @php }else{ @endphp
-                    <p style="color: #ffffff;" >Enter 4 digit OTP</p>
+                    <p style="color: #ffffff;" >Enter the 4 digit code we sent you.</p>
                   @php } @endphp
                   
                   <input name="otp" type="number" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
@@ -157,7 +157,7 @@
             <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{$user_mobile}}" hidden>
 
             <div class="form-group row justify-content-center px-3">
-                <div class="col-12 px-0 text-center"> <button type="submit" name="" class="resendOtp">Resend OTP</button>
+                <div class="col-12 px-0 text-center"> <button type="submit" name="" class="resendOtp">Resend CODE</button>
                 </div>
             </div>
           </form>
