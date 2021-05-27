@@ -443,7 +443,9 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <!-- <div class="col-md-12 col-sm-12 col-12">
+
+                                                            @if(Session::get('user_role')=='surveyer')
+                                                            <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
                                                                         NID
@@ -452,7 +454,8 @@
                                                                         <input class="userInput" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ $p_nid }}">
                                                                     </div>
                                                                 </div>
-                                                            </div> -->
+                                                            </div>
+                                                            @endif
 
                                                         </div>
                                                     </div>
@@ -518,7 +521,7 @@
                                                                         Upazila
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_zone" type="text" class="form-control border-info placeicon fas" value="{{ $p_zone }}" readonly>
+                                                                        <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ $p_address }}" readonly>
                                                                     </div>
                                                                 </div>
                                                             </div>

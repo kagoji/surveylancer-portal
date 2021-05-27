@@ -76,7 +76,7 @@ class ApiZipCondeController extends Controller
                 <div class="inputField">
                     <label class="inputTitle">Upazila</label>
 
-                    <select name="surveyer_zone" id="postal_code_select"
+                    <select name="surveyer_address" id="postal_code_select"
                             class="form-control border-info fas" required onchange="getZipCode(this.value)">
                         <?php foreach ($items as $item) { ?>
                             <option value="<?php echo $item; ?>"><?php echo $item ?></option>
@@ -109,7 +109,7 @@ class ApiZipCondeController extends Controller
                         Upazila
                     </div>
                     <div class="userInputField">
-                        <select name="surveyer_zone" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
+                        <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
 
                           <?php foreach ($items as $item) { ?>
                             <option value="<?php echo $item; ?>"><?php echo $item ?></option>

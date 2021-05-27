@@ -370,7 +370,7 @@
                       <div class="checkBoxWrap">
                           <div class="checkboxHeader">
                               <div class="checkboxItem">
-                                  <input type="checkbox" id="agreeAll">
+                                  <input type="checkbox" id="agreeAll" checked>
                                   <label for="agreeAll">
                                       Agree All
                                   </label>
@@ -378,19 +378,19 @@
                           </div>
                           <div class="checkboxBody">
                               <div class="checkboxItem">
-                                  <input type="checkbox" id="item11">
+                                  <input type="checkbox" id="item11" checked  name="permission_for_analysis">
                                   <label for="item11">
                                       I agree to the Privacy Policy and the Terms and Conditions
                                   </label>
                               </div>
                               <div class="checkboxItem">
-                                  <input type="checkbox" id="item12">
+                                  <input type="checkbox" id="item12" checked>
                                   <label for="item12">
                                       I agree to the collection and sharing of data for research purpose
                                   </label>
                               </div>
                               <div class="checkboxItem">
-                                  <input type="checkbox" id="item13">
+                                  <input type="checkbox" id="item13" checked>
                                   <label for="item13">
                                       I agree to the the use of third party cookies for research purposes
                                   </label>

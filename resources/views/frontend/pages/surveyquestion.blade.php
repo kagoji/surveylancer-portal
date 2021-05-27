@@ -287,6 +287,40 @@
               </div>
 
                   @if($participateQuestionInfo->select_campaign)
+
+                  <br>
+                      <div class="checkBoxWrap">
+                          <div class="checkboxHeader">
+                              <div class="checkboxItem">
+                                  <input type="checkbox" id="agreeAll" checked>
+                                  <label for="agreeAll">
+                                      Agree All
+                                  </label>
+                              </div>
+                          </div>
+                          <div class="checkboxBody">
+                              <div class="checkboxItem">
+                                  <input type="checkbox" id="item11" name="permission_for_analysis" checked>
+                                  <label for="item11">
+                                      I agree to the Privacy Policy and the Terms and Conditions
+                                  </label>
+                              </div>
+                              <div class="checkboxItem">
+                                  <input type="checkbox" id="item12" checked>
+                                  <label for="item12">
+                                      I agree to the collection and sharing of data for research purpose
+                                  </label>
+                              </div>
+                              <div class="checkboxItem">
+                                  <input type="checkbox" id="item13" checked>
+                                  <label for="item13">
+                                      I agree to the the use of third party cookies for research purposes
+                                  </label>
+                              </div>
+                          </div>
+                      </div>
+
+            {{--
               <div class="answer-option-cell">
                     <div data-sm-checkbox class="checkbox-button-container ">
                       <input id="sub_4" name="permission_for_analysis" type="checkbox" class="checkbox-button-input " value="sub_4" checked />
@@ -300,6 +334,7 @@
                       </label>
                     </div>
               </div>
+            --}}
 
 
               <div class="survey-submit-actions center-text clearfix"><button type="submit" data-submit-page-button class="btn small done-button survey-page-button user-generated notranslate">DONE</button>
