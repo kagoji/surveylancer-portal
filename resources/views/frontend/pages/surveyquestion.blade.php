@@ -318,7 +318,7 @@
                               <div class="checkboxItem">
                                   <input type="checkbox" id="item13" checked>
                                   <label for="item13">
-                                      I agree to the the use of third party cookies for research purposes
+                                      I agree to the use of third party cookies for research purposes
                                   </label>
                               </div>
                           </div>
