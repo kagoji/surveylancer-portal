@@ -124,7 +124,9 @@
 
                                         @if(is_object($rewardInfo))
                                         @if(isset($rewardInfo->gift_info)? $rewardInfo->gift_info : '')
-                                            @if(count($rewardInfo->gift_info)>0)
+
+
+                                        @if(isset($rewardInfo->gift_info) && count($rewardInfo->gift_info)>0)
                                                 @foreach($rewardInfo->gift_info as $data2)
 
                                                 <div class="col-lg-4 col-md-6 col-sm-6 col-12">
