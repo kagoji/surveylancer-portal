@@ -74,7 +74,7 @@
       <div class="col-sm-6 col-12 loginImg">
         <div class="mainContent">
           <h2 class="loginTitle">Welcome Back!</strong></h2>
-          <h3 class="loginSubTitle" class="text-left">Do Survey and Earn Money from <span style="color: #CE367F;">Survey Lancer</span></h3>
+          <h3 class="loginSubTitle" class="text-left">Do Survey and Earn Money from <a href="/"><span style="color: #CE367F;">Survey Lancer</span> </a> </h3>
           <div class="img">
             <img class="img-fluid" src="{{asset('frontend/image/group_bangladesh.png')}}">
           </div>
