@@ -3070,7 +3070,7 @@
         margin: 100px 0 0 !important;
     }
 
-    .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix .btn {
+    .questionAnswerStoreWrap .survey-submit-actions.clearfix .btn {
         justify-content: center;
         color: #CE367F;
         background: #fff;
@@ -3083,9 +3083,10 @@
         border-radius: 8px;
         border: 2px solid #CE367F;
         box-shadow: none;
+        margin: 0 auto;
     }
 
-    .questionAnswerStoreWrap .survey-submit-actions.center-text.clearfix .btn:hover {
+    .questionAnswerStoreWrap .survey-submit-actions.clearfix .btn:hover {
         transform: translateY(-5px);
         background-color: #CE367F;
         color: #ffffff;
