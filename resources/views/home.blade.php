@@ -286,7 +286,7 @@
     <div class="ourFeaturesWrap">
         <div class="container ourFeatures">
             <h6 class="text-center mstt">OUR FEATURES</h6>
-            <h3 style="color: #CE367F;" class="text-center mst"><strong>Earn Money<br>Boost Your Business</strong></h3>
+            <h3 style="color: #CE367F;" class="text-center mst"><strong>Earn Money&nbsp;<br>Boost Your Business</strong></h3>
             <br><br>
 
             <div class="row" style=" text-align: justify;text-justify: inter-word;">
