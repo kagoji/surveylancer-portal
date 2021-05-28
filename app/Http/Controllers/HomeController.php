@@ -1182,7 +1182,7 @@ class HomeController extends Controller
           
             $result_otp= CurlApiSystem::getRequestApi_with_false('otpSend', $otp_data, $token_datas);
 
-            if(property_exists($result_otp,'errors')){
+            if(isset($result_otp->errors)){
 
               $errormessage = isset($result_otp->errors->errorMessage)? $result_otp->errors->errorMessage : '';
 
