@@ -231,8 +231,8 @@ class HomeController extends Controller
             )));
 
           $questionInfo= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
-          if(($questionInfo->select_campaign->campaign_status)!=1){
-        return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Sorry! No campaign found.');
+          if(!isset($questionInfo->select_campaign->campaign_status) && ($questionInfo->select_campaign->campaign_status!=1)){
+            return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Sorry! No campaign found.');
           }
           $data['questionInfo']=$questionInfo;
           $data['counter'] = 0;
