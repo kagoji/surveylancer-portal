@@ -592,7 +592,7 @@ class HomeController extends Controller
           ]);
           $data['datas_news'] = CurlApiSystem::getRequestApi('getNewsInfo',$data_news, $token_datas);
         #END NEWS
-
+         $is_visited=[];
         #START: Campain List
           if ($surveyer_mobile!='') {
 
@@ -603,28 +603,29 @@ class HomeController extends Controller
 
               $participateInfos = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCamp, $token_datas);
 
+             
+
               if (is_object($participateInfos)) {
 
-              if (isset($participateInfos->campaign_participate_info) && is_array($participateInfos->campaign_participate_info)) {
-                
-                    $is_visited=[];
-                    if(count($participateInfos->campaign_participate_info)>0){
+                if (isset($participateInfos->campaign_participate_info) && is_array($participateInfos->campaign_participate_info)) {
+                  
+                      
+                      if(count($participateInfos->campaign_participate_info)>0){
 
-                        foreach ($participateInfos->campaign_participate_info as $key) {
-                            array_push( $is_visited, $key->campaign_id);
-                        }
-                        $data['is_visited'] = $is_visited;
-                    }else{ $data['is_visited'] = array("0"); }
-                
-                }else{
-                    $data['is_visited'] = array("0");
-                }
+                          foreach ($participateInfos->campaign_participate_info as $key) {
+                              array_push( $is_visited, $key->campaign_id);
+                          }
+                          
+                      }
+                  
+                  }
 
               }
           }
           
           //////Campain List End
 //dd($data);
+          $data['is_visited'] = $is_visited;
           $data['headerActive']='homeActive';
           $data['page_title'] = $this->page_title;
 
