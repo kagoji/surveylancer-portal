@@ -296,7 +296,7 @@ class HomeController extends Controller
           $participateQuestionInfo_all= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
           Log::info('ParticipanteCampaign: '.json_encode($participateQuestionInfo_all));
           
-          if(!isset($participateQuestionInfo_all->select_campaign->campaign_status) && ($participateQuestionInfo_all->select_campaign->campaign_status!=1)){
+          if(!isset($participateQuestionInfo_all->select_campaign->campaign_status) && ($participateQuestionInfo_all->select_campaign->campaign_status!=1)) {
             return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Sorry! No campaign found.');
           }
 
@@ -663,13 +663,13 @@ class HomeController extends Controller
       #START: Category Count
           $category_content= CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
           
-          if ($category_content) {
+          if (isset($category_content->categoryinfo) && count($category_content->categoryinfo)>0) {
             $data['category_content']= $category_content;
             $categories = isset($category_content->categoryinfo)? $category_content->categoryinfo : '';
       #END: Category Count
 
       #START:  Campain Info Based On category ID
-              if(!$categoryName){
+              if(!empty($categoryName)){
 
                 $data_Telec = json_encode(array(
                   "categoryinfo"  =>  array(
@@ -685,6 +685,7 @@ class HomeController extends Controller
 
               $data['categoryContents']= CurlApiSystem::getRequestApi('getCategoryCampaignInfo', $data_Telec, $token_datas);
           }else{
+            Log::info('SurveyPage: '.json_encode($category_content));
             return view('frontend.pages.404');
           }
       #END:  Campain Info Based On category ID
