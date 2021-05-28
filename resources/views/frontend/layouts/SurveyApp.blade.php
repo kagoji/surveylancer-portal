@@ -37,11 +37,11 @@
         <img src="http://localhost/surveylancer_website/public/frontend/image/Rectangle 145.png" alt="img" class="img1">
         <img src="http://localhost/surveylancer_website/public/frontend/image/Rectangle 146.png" alt="img" class="img2">
     </div>-->
-    <!-- <div class="bannerInner">
+    <div class="bannerInner">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-12">
-                    <div class="bannerContent"> -->
+                    <div class="bannerContent">
                         
 
                         <!-- <h1 class="bannerTitle">@yield('title')</h1>
@@ -52,11 +52,11 @@
                     
 
 
-          <!--           </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div> -->
+    </div>
 
 
     
