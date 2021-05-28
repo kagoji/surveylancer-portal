@@ -3050,7 +3050,8 @@
 
 
 
-    {{asset('frontend/image/checked.png')}}              ") no-repeat scroll center center / 18px auto; */
+
+    {{asset('frontend/image/checked.png')}}               ") no-repeat scroll center center / 18px auto; */
         border: 6px solid #ce367f;
     }
 
@@ -3829,11 +3830,13 @@
         margin-bottom: 30px;
         padding-right: 50px;
     }
+
     .cxList {
         margin-top: 20px;
         list-style: disc;
         padding-left: 30px;
     }
+
     .cxList li {
         margin-bottom: 30px;
     }
@@ -3850,6 +3853,7 @@
         font-weight: 100;
         background: transparent !important;
     }
+
     .menuItemInner .listItem li a:hover {
         text-decoration: underline;
     }
@@ -4342,8 +4346,23 @@
         .signInBody {
             height: auto;
         }
+
         .checkBoxWrap {
             margin: 0 0 50px;
+        }
+
+        .bannerWrap {
+            background: #885528;
+        }
+
+        .TOdoAppPage .bannerWrap .bannerInner {
+            height: 140px;
+            min-height: 140px;
+        }
+
+        .questionAnswerHTML .bannerWrap .bannerInner {
+            height: 80px;
+            min-height: 80px;
         }
     }
 
