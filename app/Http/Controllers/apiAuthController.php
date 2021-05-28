@@ -67,7 +67,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
 
         $data = json_encode(array(
@@ -118,7 +118,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
         $user_type = $request->user_type;
         $mobile = $request->mobile;
@@ -273,7 +273,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
           if ($request->surveyer_type=='yes') {
               
@@ -438,7 +438,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
 
           $pass_match=strcmp("$request->password","$request->confirm_password");
@@ -496,7 +496,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
          $mobile=$request->surveyer_mobile;
          $user_role=$request->surveyer_type;
@@ -595,7 +595,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
          //$mobile=$request->surveyer_mobile;
 
@@ -628,7 +628,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
           $surveyer_mobile=$request->surveyer_mobile;
           $participate_mobile=$request->participate_mobile;
@@ -821,7 +821,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
 
         if ($request->question_optn) {
@@ -953,7 +953,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
         $campaign_id=$request->campaign_id;
       
@@ -1118,7 +1118,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
 
         ////  Start submit
@@ -1191,7 +1191,7 @@ class apiAuthController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
       $sessionData = session::get('question_array');
 

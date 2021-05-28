@@ -92,7 +92,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
         switch($request->submitbutton) {
 
@@ -201,7 +201,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
         if (Session::get('user_mobile')) {
            
@@ -262,7 +262,7 @@ class HomeController extends Controller
               $token_datas = Session::get('token_datas');
           }
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
         #End: Token Section
 
         if (!Session::get('user_mobile')) {
@@ -326,7 +326,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
             $participate_mbl=$mbl;
 
@@ -369,7 +369,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
             $data_campaign_id = json_encode(array(
                   "campaigninfo"  =>  array(
@@ -411,7 +411,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
          if (!$user_role || !$mobile) {
             $data['page_title'] = $this->page_title;
@@ -485,7 +485,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
 
       $user_mobile = $request->mobile;
@@ -568,7 +568,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
           $data['datas_getCategoryInfo'] = CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
 
@@ -650,7 +650,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
       #END: Token Collece
 
       #START: Category Count
@@ -747,7 +747,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
         $email_data = json_encode([
               "userinfo"=>[
@@ -810,7 +810,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
       try{
           $data_news = json_encode([
@@ -870,7 +870,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
         $mobile=Session::get('user_mobile');
         $user_role=Session::get('user_role');
@@ -935,7 +935,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
       try{
           
@@ -1010,7 +1010,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
       try{
          $mbl=$mbl;
@@ -1055,7 +1055,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
         # Category START
           $data_var = json_encode(array(
@@ -1119,7 +1119,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
         $data['page_title'] = $this->page_title;
           $data['user_mobile'] =null;
@@ -1140,7 +1140,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
 
         $number_length=substr($request->user_mobile, -11);
@@ -1219,7 +1219,7 @@ class HomeController extends Controller
           }
 
           if ($token_datas == null || $token_datas == 'false'){
-          return redirect('/404'); }
+          $token_datas = $this->getToken(); }
 
       try{
 
