@@ -4342,6 +4342,9 @@
         .signInBody {
             height: auto;
         }
+        .checkBoxWrap {
+            margin: 0 0 50px;
+        }
     }
 
 
