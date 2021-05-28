@@ -129,13 +129,13 @@ class apiAuthController extends Controller
        $loginVal = json_decode($loginValRaw);
        
 
-      // if (!$loginVal) {
-      //     return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
-      // }       
-      // if(is_object($loginVal)){}else{
-      //     Session::put('token_datas',null);
-      //     return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
-      // }
+      if (!$loginVal) {
+          return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
+      }       
+      if(is_object($loginVal)){}else{
+          Session::put('token_datas',null);
+          return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
+      }
 
       if(property_exists($loginVal,'success')){
           $user = json_encode(array(
