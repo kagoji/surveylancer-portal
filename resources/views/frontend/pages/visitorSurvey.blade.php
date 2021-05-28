@@ -182,8 +182,8 @@
                                                 <div class="alert alert-danger"> Campaign Not Found !</div>
                                             @endif
                                         </div>
-
-                                        @if(count($questionInfo->all_question) > 0)
+                                            
+                                            @if(isset($questionInfo->all_question) && count($questionInfo->all_question)>0)
                                             <div class="questions clearfix">
                                                 @foreach($questionInfo->all_question as $Questionary)
 
