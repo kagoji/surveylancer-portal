@@ -192,7 +192,7 @@
 
         @if(is_object($category_content))
         @if(isset($category_content->categoryinfo)? $category_content->categoryinfo : '')
-          @if(count($categoryContents->campaign_info)>0)
+          @if(isset($categoryContents->campaign_info) && count($categoryContents->campaign_info)>0)
             @foreach($categoryContents->campaign_info as $data)
 
                 @php
