@@ -135,7 +135,7 @@
                   @php if(isset($errormessage)){ @endphp
                      <p style="color: #ffffff;" >Wrong CODE. Please try again.</p> 
                   @php }else{ @endphp
-                    <p style="color: #ffffff;" >Enter the 4 digit c o d e we sent you.</p>
+                    <p style="color: #ffffff;" >Enter the 4 digit code we sent you.</p>
                   @php } @endphp
                   
                   <input name="otp" type="number" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
