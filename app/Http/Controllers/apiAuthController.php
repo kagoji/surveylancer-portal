@@ -41,11 +41,15 @@ class apiAuthController extends Controller
               curl_close($curl);
               $token_data = json_decode($response);
 
-              $token_datas=$token_data->token;
 
-            Session::put('token_datas',$token_datas);
+              Log::info('APiAuthTokenCheck: '.json_encode($token_data));
+              $token_datas=isset($token_data->token)?$token_data->token:'';
 
-            return $token_datas;
+              if(empty($token_datas))
+                return "false";
+              
+              Session::put('token_datas',$token_datas);
+              return $token_datas;
 
         }catch(Exception $e){
 

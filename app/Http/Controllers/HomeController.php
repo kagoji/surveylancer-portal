@@ -6,6 +6,7 @@ use App\CurlApiSystem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Session;
+use Illuminate\Support\Facades\Log;
 
 class HomeController extends Controller
 {
@@ -46,10 +47,14 @@ class HomeController extends Controller
               curl_close($curl);
               $token_data = json_decode($response);
 
-            $token_datas=$token_data->token;
+            Log::info('HomeTokenCheck: '.json_encode($token_data));
+
+            $token_datas=isset($token_data->token)?$token_data->token:'';
+
+            if(empty($token_datas))
+              return "false";
 
             Session::put('token_datas',$token_datas);
-
             return $token_datas;
 
         }catch(Exception $e){
