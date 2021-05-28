@@ -310,3 +310,30 @@
         $('#mydivs').hide('fast');
     }, 6000);
 </script>
+
+<!-- start:Rezuan vai -->
+
+    <!-- The core Firebase JS SDK is always required and must be listed first -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.3/firebase-app.js"></script>
+
+    <!-- TODO: Add SDKs for Firebase products that you want to use
+         https://firebase.google.com/docs/web/setup#available-libraries -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.3/firebase-analytics.js"></script>
+
+    <script>
+      // Your web app's Firebase configuration
+      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+      var firebaseConfig = {
+        apiKey: "AIzaSyBiUAdJiDq5E-1jPaF22Y62SjWA2q8iyZY",
+        authDomain: "surveylancer-a56ec.firebaseapp.com",
+        projectId: "surveylancer-a56ec",
+        storageBucket: "surveylancer-a56ec.appspot.com",
+        messagingSenderId: "747027316857",
+        appId: "1:747027316857:web:d2268d4e761c3d523914a8",
+        measurementId: "G-7W0TKTYGQP"
+      };
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      firebase.analytics();
+    </script>
+<!-- end: rezuan vai -->
