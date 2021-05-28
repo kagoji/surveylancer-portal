@@ -29,7 +29,7 @@
                                             class="flaticon-home"></i> HOME &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
-                            <li class="nav-item dropdown">
+                            <!-- <li class="nav-item dropdown">
                                 <a class="nav-lin dropdown-toggle" href="#" id="navbarDropdown" role="button"
                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <span> <i
@@ -198,7 +198,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </li>
+                            </li> -->
 
                             <!-- Survey Page Start -->
 
