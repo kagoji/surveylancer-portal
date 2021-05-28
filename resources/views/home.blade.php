@@ -135,7 +135,7 @@
                         <div>
                             <div class="coll2Action">
                                 <h6 class="mstt" style="text-align: left;">OPEN FREELANCER ACCOUNT</h6>
-                                <h4 class="mst"><strong>Want to make money<br>while staying at home?</strong></h4>
+                                <h4 class="mst"><strong>Want to make money&nbsp;<br>while staying at home?</strong></h4>
 
                                 <p class="callPara">You can work from your home or office computer. You can do it in
                                     your
@@ -166,7 +166,7 @@
                     <div class="coll2Action">
 
                         <h6 class="mstt">OPEN CLIENT ACCOUNT</h6>
-                        <h4 class="mst"><strong>Know your customer<br>Boost your business!</strong></h4>
+                        <h4 class="mst"><strong>Know your customer&nbsp;<br>Boost your business!</strong></h4>
 
                         <p class="callPara">Grow your business with a Customer Satisfaction Survey. Understand your
                             target market with a Market Research Survey. With our large number of surveyors you can
