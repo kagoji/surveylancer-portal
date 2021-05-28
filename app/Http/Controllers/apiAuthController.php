@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Session;
 use Exception;
 use Cookie;
-
+use Illuminate\Support\Facades\Log;
 
 class apiAuthController extends Controller
 {
@@ -127,17 +127,18 @@ class apiAuthController extends Controller
 
        $loginValRaw = $this->checkLogin($mobile,$password);
        $loginVal = json_decode($loginValRaw);
+
+     //  dd($loginVal);
        
 
-      if (!$loginVal) {
+      if (!isset($loginVal->success)) {
+          Log::info('LoginObjectCheck: '.json_encode($loginVal));
           return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
       }       
-      if(is_object($loginVal)){}else{
-          Session::put('token_datas',null);
-          return redirect('surveyer_login')->with('errormessage', "Something went wrong.");
-      }
+      
 
       if(property_exists($loginVal,'success')){
+        Log::info('LoginSuccess: '.json_encode($loginVal));
           $user = json_encode(array(
              "user_type"  =>  $user_type,
              "mobile"  =>  $mobile 
@@ -236,6 +237,7 @@ class apiAuthController extends Controller
 
             Session::put('token_datas',null);
             $errormessage = isset($loginVal->errors->errorMessage)? $loginVal->errors->errorMessage : '';
+            Log::info('LoginFailed: '.json_encode($loginVal));
             return redirect('surveyer_login')->with('errormessage', $errormessage);
       }
 
