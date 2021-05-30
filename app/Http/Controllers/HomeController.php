@@ -249,7 +249,7 @@ class HomeController extends Controller
 
           $numOfQuestion_all=isset($questionInfo->all_question)? $questionInfo->all_question : '';
           $data['numOfQuestion']=count($numOfQuestion_all);
-//dd($data);
+
         return view('frontend.pages.visitorSurvey',$data);
     }
 
@@ -641,7 +641,9 @@ class HomeController extends Controller
 
     public function survey_index_login(Request $request)
     {
-
+          $categoryName = $request->category_name;
+          $data['categoryName'] = $categoryName;
+          
           $surveyer_mobile=Session::get('user_mobile');
           $user_role=Session::get('user_role');
 
@@ -667,11 +669,9 @@ class HomeController extends Controller
       #END: Category Count
 
       #START:  Campain Info Based On category ID
-              $categoryName = $request->category_name;
-              $data['categoryName'] = $categoryName;
 
-               if(!empty($categoryName)){
 
+               if(!$categoryName){
                 $data_Telec = json_encode(array(
                   "categoryinfo"  =>  array(
                   "category_id" => $categories[0]->id,
@@ -683,7 +683,6 @@ class HomeController extends Controller
                     "category_id" => CurlApiSystem::findByNameFromArray($categories, $categoryName),
                   )));
               }
-
               $data['categoryContents']= CurlApiSystem::getRequestApi('getCategoryCampaignInfo', $data_Telec, $token_datas);
           }else{
             Log::info('SurveyPage: '.json_encode($category_content));
