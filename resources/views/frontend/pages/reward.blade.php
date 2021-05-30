@@ -59,7 +59,7 @@
                     <div class="rewardsImg">
                         <img src="{{asset('frontend/image/reward_icon.png')}}" alt="img" class="img-fluid">
                     </div>
-                    @if($data_Level)
+                    @if(isset($data_Level))
                     <!-- {{Session::get('user_mobile')}} -->
                     <p class="rewardPoints text-center">Reward Points : {{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
 
@@ -77,7 +77,7 @@
                             <span>Available Points</span> <span>:</span> <span>{{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</span>
                         </span>
                     </p>
-                    @elseif(!$data_Level)
+                    @else
 
                     <!-- {{Session::get('user_mobile')}} -->
                     <p class="rewardPoints text-center">Reward Points: 0</p>
@@ -122,7 +122,7 @@
                                         <div class="rewardItemWrap">
                                             <div class="row">
 
-                                        @if(is_object($rewardInfo))
+                                        @if(isset($rewardInfo) && is_object($rewardInfo))
                                         @if(isset($rewardInfo->gift_info)? $rewardInfo->gift_info : '')
 
 
@@ -187,7 +187,7 @@
                                             </div>
                                             <div class="rewardItemWrap">
                                                 <div class="row">
-                                                @if(is_object($reward_history))
+                                                @if(isset($reward_history) && is_object($reward_history))
 
                                                     @foreach($reward_history->gift_history_info->data as $data1)
 

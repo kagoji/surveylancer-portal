@@ -40,7 +40,7 @@
                 <div class="container text-left surveyCatagory secMarginBottom">
                   <div class="row">
 
-                  @if(is_object($task_assign))
+                  @if(isset($task_assign) && is_object($task_assign))
                     @if(count($task_assign->all_content)>0)
 
                       @foreach($task_assign->all_content as $data)
@@ -157,10 +157,10 @@
       <div class="row">
         <div class="col-12">
           <div class="SurveyCategoryItemSlider">
-              @if(is_object($category_content))
-                @if(isset($category_content->categoryinfo)? $category_content->categoryinfo : '')
-                  @if(count($category_content->categoryinfo)>0)
-                      @foreach($category_content->categoryinfo as $data)
+              @if(isset($all_category) && is_object($all_category))
+                @if(isset($all_category->categoryinfo)? $all_category->categoryinfo : '')
+                  @if(count($all_category->categoryinfo)>0)
+                      @foreach($all_category->categoryinfo as $data)
                         <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
                           <div class="{{($categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
                             <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
@@ -168,7 +168,7 @@
                         </a>
                       @endforeach
                   @else
-                      @foreach($category_content->categoryinfo as $data)
+                      @foreach($all_category->categoryinfo as $data)
                         <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
                           <div class="SurveyCategoryItemSliderItem">
                             <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
@@ -190,8 +190,7 @@
         <div class="container">
           <div class="row catRow">
 
-        @if(is_object($category_content))
-        @if(isset($category_content->categoryinfo)? $category_content->categoryinfo : '')
+
           @if(isset($categoryContents->campaign_info) && count($categoryContents->campaign_info)>0)
             @foreach($categoryContents->campaign_info as $data)
 
@@ -268,8 +267,7 @@
                   No campain available.
               </div>
           @endif
-        @endif
-        @endif
+
           </div>
         </div>
       </div>
@@ -341,7 +339,7 @@
 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
 <!-- <script src="hide-show-fields-form.js"></script> -->
 
-@if(Session::get('hasLogin')== 'Yes' && $categoryContents)
+@if(Session::get('hasLogin')== 'Yes' && isset($categoryContents))
 <script>
   $(document).ready(function() {
     $('.mobile_verify').on('click', function() {
@@ -351,7 +349,7 @@
 </script>
 
 
-@elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL) && $categoryContents)
+@elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL) && isset($categoryContents))
 <script>
   $(document).ready(function() {
     $('.mobile_verify').on('click', function() {

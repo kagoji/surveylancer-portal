@@ -231,9 +231,11 @@ class HomeController extends Controller
             )));
 
           $questionInfo= CurlApiSystem::getRequestApi('getCampaignQuestionInfo', $data_campaign_id, $token_datas);
+          
           if(!isset($questionInfo->select_campaign->campaign_status) && ($questionInfo->select_campaign->campaign_status!=1)){
             return redirect('survey/Telecom#SurveyCategoryWrap')->with('errormessage', 'Sorry! No campaign found.');
           }
+
           $data['questionInfo']=$questionInfo;
           $data['counter'] = 0;
 
@@ -435,7 +437,7 @@ class HomeController extends Controller
           $data['profile']= CurlApiSystem::getRequestApi('getSurveyerInfo', $dataSurveyer, $token_datas);
 
           if (!$data['profile']) {
-            return view('frontend.pages.404');
+            $data['profile']=null;
           }
 
         #Surveyer Assigned Campain History
@@ -443,7 +445,6 @@ class HomeController extends Controller
 
           if (!$data['assign_history']) {
               $data['assign_history']=null;
-              //return view('frontend.pages.404');
           }
       }
 
@@ -456,10 +457,10 @@ class HomeController extends Controller
               ]
           ]);
 
-          $data['profile']= CurlApiSystem::getRequestApi('getParticipateInfo', $dataParticipate, $token_datas);
-          if (!$data['profile']) {
-            return view('frontend.pages.404');
-          }
+         $data['profile']= CurlApiSystem::getRequestApi('getParticipateInfo', $dataParticipate, $token_datas);
+         if (!$data['profile']) {
+          $data['profile']=null;
+         }
       }
       #END: Participate Profile Section
 
@@ -616,6 +617,7 @@ class HomeController extends Controller
                           foreach ($participateInfos->campaign_participate_info as $key) {
                               array_push( $is_visited, $key->campaign_id);
                           }
+                          $data['is_visited'] = $is_visited;
                           
                       }
                   
@@ -625,8 +627,7 @@ class HomeController extends Controller
           }
           
           //////Campain List End
-//dd($data);
-          $data['is_visited'] = $is_visited;
+          
           $data['headerActive']='homeActive';
           $data['page_title'] = $this->page_title;
 
@@ -641,11 +642,8 @@ class HomeController extends Controller
     public function survey_index_login(Request $request)
     {
 
-          $categoryName = $request->category_name;
-          $data['categoryName'] = $categoryName;
           $surveyer_mobile=Session::get('user_mobile');
           $user_role=Session::get('user_role');
-
 
       #START: Token Collece
           $token_datas = '';
@@ -661,15 +659,18 @@ class HomeController extends Controller
       #END: Token Collece
 
       #START: Category Count
-          $category_content= CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
-          
-          if (isset($category_content->categoryinfo) && count($category_content->categoryinfo)>0) {
-            $data['category_content']= $category_content;
-            $categories = isset($category_content->categoryinfo)? $category_content->categoryinfo : '';
+          $all_category= CurlApiSystem::getRequestApi('getCategoryInfo',null, $token_datas);
+          if (isset($all_category->categoryinfo) && count($all_category->categoryinfo)>0) {
+            
+            $data['all_category']= $all_category;
+            $categories = isset($all_category->categoryinfo)? $all_category->categoryinfo : '';
       #END: Category Count
 
       #START:  Campain Info Based On category ID
-              if(!empty($categoryName)){
+              $categoryName = $request->category_name;
+              $data['categoryName'] = $categoryName;
+
+               if(!empty($categoryName)){
 
                 $data_Telec = json_encode(array(
                   "categoryinfo"  =>  array(
@@ -703,6 +704,7 @@ class HomeController extends Controller
       #END: Surveyere Assign Campain--->TO-DO Category
 
       #START: Campain List
+          $data['is_visited'] = array("0");
           if ($surveyer_mobile) {
           
             $data_getCampa = json_encode(array(
@@ -711,9 +713,6 @@ class HomeController extends Controller
             )));
 
             $participateInformation = CurlApiSystem::getRequestApi('getCampaignParticipateInfo',$data_getCampa, $token_datas);
-
-             //$participateInfos=gettype($participateInfors->campaign_participate_info);
-              //$data['result_ParticipateInfo'] = $result_ParticipateInfo;
 
               if (is_object($participateInformation)) {
 
@@ -726,10 +725,7 @@ class HomeController extends Controller
                             array_push( $is_visited, $key->campaign_id);
                         }
                         $data['is_visited'] = $is_visited;
-                    }else{ $data['is_visited'] = array("0"); }
-                
-                }else{
-                    $data['is_visited'] = array("0");
+                    }
                 }
               }
           }
@@ -737,10 +733,7 @@ class HomeController extends Controller
 
         $data['headerActive']='surveyActive';
         $data['page_title'] = $this->page_title;
-        $data['length']=count($data);
-
         return view('frontend.pages.survey', $data);
-
     }
 
     public function emailAdd_function(Request $request)
@@ -820,7 +813,6 @@ class HomeController extends Controller
           if ($token_datas == null || $token_datas == 'false'){
           $token_datas = $this->getToken(); }
 
-      try{
           $data_news = json_encode([
               "accessinfo"=>[
                 "imei_no"=>"532334",
@@ -835,11 +827,6 @@ class HomeController extends Controller
         $data['page_title'] = $this->page_title;
 
         return view('frontend.pages.news' , $data);
-      
-      }catch(Exception $e){
-
-            return view('frontend.pages.404');
-        }
 
     }
     /**
@@ -876,38 +863,34 @@ class HomeController extends Controller
           } else {
               $token_datas = Session::get('token_datas');
           }
-
           if ($token_datas == null || $token_datas == 'false'){
           $token_datas = $this->getToken(); }
 
         $mobile=Session::get('user_mobile');
         $user_role=Session::get('user_role');
 
-
         #START: Reward Information
         if(!is_null($mobile)){
           
-          $data_reward = json_encode(array(
-            "userinfo"  =>  array(
-            "participate_mobile" => $mobile,
-          )));
+            $data_reward = json_encode(array(
+              "userinfo"  =>  array(
+              "participate_mobile" => $mobile,
+            )));
 
-          #START: Reward History
+            #START: Reward History
+            $data['reward_history']=null;
             $data['reward_history'] = CurlApiSystem::getRequestApi('getParticipateGiftHistory', $data_reward, $token_datas);
-            if (!$data['reward_history']) {
-                $data['reward_history']=null;
-            }
-          #END: Reward History
+            #END: Reward History
 
-          $data_Tele= CurlApiSystem::getRequestApi('getParticipateLevel', $data_reward, $token_datas);
+            $data_Tele= CurlApiSystem::getRequestApi('getParticipateLevel', $data_reward, $token_datas);
 
-          $data['data_Tele']=$data_Tele;
-            if (!$data['data_Tele']) {
-                $data['data_Tele']=null;
-                $data['data_Level']=null;
-            }else{
-              $data['data_Level']=isset($data_Tele->participate_info)? $data_Tele->participate_info : '';
-            }
+            $data['data_Tele']=$data_Tele;
+                if (!$data['data_Tele']) {
+                    $data['data_Tele']=null;
+                    $data['data_Level']=null;
+                }else{
+                  $data['data_Level']=isset($data_Tele->participate_info)? $data_Tele->participate_info : '';
+                }
         }else{
           $data['reward_history']=null;
           $data['data_Level']=null;
@@ -917,7 +900,6 @@ class HomeController extends Controller
         #START: Reward Ponits
           $data['rewardInfo']= CurlApiSystem::getRequestApi('getGiftInfo', NULL, $token_datas);
         #END: Reward Ponits
-
 
         $data['headerActive']='rewardActive';
         return view('frontend.pages.reward' , $data);
@@ -929,7 +911,6 @@ class HomeController extends Controller
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.surveydetails' , $data);
     }
-
 
 
     public function surveynewsdetails_index($id)
@@ -944,8 +925,6 @@ class HomeController extends Controller
 
           if ($token_datas == null || $token_datas == 'false'){
           $token_datas = $this->getToken(); }
-
-      try{
           
           $data_news = json_encode([
             "accessinfo"=>[
@@ -962,11 +941,6 @@ class HomeController extends Controller
 
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.surveynewsdetails' , $data);
-
-      }catch(Exception $e){
-
-            return view('frontend.pages.404');
-        }
     }
 
 
@@ -1020,11 +994,10 @@ class HomeController extends Controller
           if ($token_datas == null || $token_datas == 'false'){
           $token_datas = $this->getToken(); }
 
-      try{
          $mbl=$mbl;
          $gift_id=$gift_id;
 
-              $data_q = json_encode(array(
+          $data_q = json_encode(array(
               "userinfo"  =>  array(
               "participate_mobile" => $mbl,
               "request_gift_id" => $gift_id,
@@ -1042,11 +1015,6 @@ class HomeController extends Controller
               $errormessage = isset($result_giftClaim->errors->errorMessage)? $result_giftClaim->errors->errorMessage : '';
               return redirect('reward')->with('errormessage', $errormessage);
           }
-
-      }catch(Exception $e){
-
-            return view('frontend.pages.404');
-        }
 
     }
 
@@ -1307,7 +1275,6 @@ class HomeController extends Controller
         }
           
     }
-
 
     public function test01(Request $request)
     {

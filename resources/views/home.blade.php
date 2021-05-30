@@ -414,7 +414,8 @@
             </div>
 
             <div class="row justify-content-center">
-                @if(is_object($datas_getCategoryInfo))
+
+                @if(isset($datas_getCategoryInfo) && is_object($datas_getCategoryInfo))
                     @if(property_exists($datas_getCategoryInfo,'success'))
                         @if(count($datas_getCategoryInfo->categoryinfo) >0)
                             @foreach($datas_getCategoryInfo->categoryinfo as $data)
@@ -455,7 +456,7 @@
             <div class="SurveyResultSliderWrap">
                 <div class="SurveyResultSlider row">
 
-                    @if(is_object($datas_slider))
+                    @if(isset($datas_slider) && is_object($datas_slider))
                         @if(isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '')
                             @foreach($datas_slider->campaign_info as $data)
                                 <div class="col-12 mostTrendingSingleItem">
@@ -627,7 +628,7 @@
             <div class="SurveyResultSliderWrap">
                 <div class="SurveyResultSlider row">
 
-                    @if(is_object($datas_slider))
+                    @if(isset($datas_slider) && is_object($datas_slider))
                         @if(isset($datas_news->news_info)? $datas_news->news_info : '')
                             @if(count($datas_news->news_info) >0)
                                 @foreach($datas_news->news_info as $data)
