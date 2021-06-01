@@ -1,5 +1,12 @@
 <?php
 
+
+/*################
+# Portal Home
+##################*/
+
+Route::get('/','HomeController@homePage')->name('homePage');
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -21,8 +28,8 @@ return 'DONE'; //Return anything
 });
 //END: Cache CLEAR 
 
-Route::get('/','HomeController@home')->name('home');
-Route::get('/home','HomeController@home')->name('home');
+//Route::get('/','HomeController@home')->name('home');
+//Route::get('/home','HomeController@home')->name('home');
 
 
 Route::get('resubmit/{camp_id}/{question_position}/{mbl}','HomeController@resubmit_question_show');

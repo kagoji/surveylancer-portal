@@ -104,19 +104,19 @@
           <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client
               </a>
             @endif
-        </div>
-        <div class="col-sm-6 col-12">
-            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+            </div>
+            <div class="col-sm-6 col-12">
+@if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
         <a href='/otp/' class="regfreeLanBtn regBtnGlob">
           <div class="shapeLt"></div>
           <div class="shapeRt"></div>
           <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer
               </a>
             @endif
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </div> -->
+      </div> -->
 
 
     <div class="call2ActionWrap">
@@ -178,14 +178,15 @@
                                 <b>Know where to focus!</b>
                             </p>
                             <!-- <a href="https://cms.surveylancer.com/login">CLIENT REGISTER</a> -->
-                            <a class="itemInner" data-toggle="collapse" href="#ourVision" role="button" aria-expanded="false" aria-controls="collapseExample">CLIENT REGISTER</a>
+                            <a class="itemInner" data-toggle="collapse" href="#ourVision" role="button"
+                               aria-expanded="false" aria-controls="collapseExample">CLIENT REGISTER</a>
                         @endif
 
 
-                        <div class="collapse" id="ourVision"  data-parent=".surveyCatagory">
+                        <div class="collapse" id="ourVision" data-parent=".surveyCatagory">
                             <div class="card card-body">
-                                <p>Please contact to <b>+88018-47184424</b> 
-                                <br>or email us to <b>info@live-technologies.net</b> </p>
+                                <p>Please contact to <b>+88018-47184424</b>
+                                    <br>or email us to <b>info@live-technologies.net</b></p>
                             </div>
                         </div>
                     </div>
@@ -251,8 +252,8 @@
                     <div class="ourFeatureItem_2">
                         <div class="icon">
                             <h2><strong style="color: #CE367F;">&nbsp;500<sup
-                                        style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span
-                                    style="color: #737373;">SURVEY</span></h2>
+                                            style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span
+                                        style="color: #737373;">SURVEY</span></h2>
                         </div>
                         <p>We have conducted more than 500 Surveys so far about various categories of products and
                             services.</p>
@@ -262,8 +263,8 @@
                     <div class="ourFeatureItem_2">
                         <div class="icon">
                             <h2><strong style="color: #CE367F;">&nbsp;&nbsp;10,000<sup
-                                        style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span
-                                    style="color: #737373;">USER</span></h2>
+                                            style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span
+                                        style="color: #737373;">USER</span></h2>
                         </div>
                         <p>More than 10,000 active surveyors are participating in various categories of surveys
                             everyday.</p>
@@ -273,8 +274,8 @@
                     <div class="ourFeatureItem_2">
                         <div class="icon">
                             <h2><strong style="color: #CE367F;">&nbsp;150<sup
-                                        style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span
-                                    style="color: #737373;">CLIENT</span></h2>
+                                            style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span
+                                        style="color: #737373;">CLIENT</span></h2>
                         </div>
                         <p>We are serving more than 150 valuable clients in receiving their customer feedback, employee
                             satisfaction and customer loyalty.</p>
@@ -286,7 +287,8 @@
     <div class="ourFeaturesWrap">
         <div class="container ourFeatures">
             <h6 class="text-center mstt">OUR FEATURES</h6>
-            <h3 style="color: #CE367F;" class="text-center mst"><strong>Earn Money&nbsp;<br>Boost Your Business</strong></h3>
+            <h3 style="color: #CE367F;" class="text-center mst"><strong>Earn Money&nbsp;<br>Boost Your Business</strong>
+            </h3>
             <br><br>
 
             <div class="row" style=" text-align: justify;text-justify: inter-word;">
@@ -416,26 +418,24 @@
             <div class="row justify-content-center">
 
                 @if(isset($datas_getCategoryInfo) && is_object($datas_getCategoryInfo))
-                    @if(property_exists($datas_getCategoryInfo,'success'))
-                        @if(count($datas_getCategoryInfo->categoryinfo) >0)
-                            @foreach($datas_getCategoryInfo->categoryinfo as $data)
-                                <div class="col-md-3 col-sm-6 col-12 surveyCatagoryItem">
-                                    <a href="survey/{{$data->category_name}}/#SurveyCategoryWrap" class="itemInner">
+                    @if(count($datas_getCategoryInfo)>0)
+                        @foreach($datas_getCategoryInfo as $data)
+                            <div class="col-md-3 col-sm-6 col-12 surveyCatagoryItem">
+                                <a href="survey/{{$data->category_name}}/#SurveyCategoryWrap" class="itemInner">
 
-                                        <div class="surveyCatIcon">
-                                            <div class="icon">
-                                                <img src="http://cms.surveylancer.com/{{$data->category_image}}"
-                                                     alt="img" class="img-fluid">
-                                            </div>
-                                            <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
+                                    <div class="surveyCatIcon">
+                                        <div class="icon">
+                                            <img src="http://cms.surveylancer.com/{{$data->category_image}}"
+                                                 alt="img" class="img-fluid">
                                         </div>
-                                        <div class="catShapeRb"></div>
-                                        <div class="catShapeRt"></div>
-                                        <div class="catShapeLt"></div>
-                                    </a>
-                                </div>
-                            @endforeach
-                        @endif
+                                        <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
+                                    </div>
+                                    <div class="catShapeRb"></div>
+                                    <div class="catShapeRt"></div>
+                                    <div class="catShapeLt"></div>
+                                </a>
+                            </div>
+                        @endforeach
                     @endif
                 @endif
 
@@ -456,60 +456,64 @@
             <div class="SurveyResultSliderWrap">
                 <div class="SurveyResultSlider row">
 
-                    @if(isset($datas_slider) && is_object($datas_slider))
-                        @if(isset($datas_slider->campaign_info)? $datas_slider->campaign_info : '')
-                            @foreach($datas_slider->campaign_info as $data)
+
+                    @if(isset($datas_slider))
+                        @if(isset($datas_slider['campaign_info'])? $datas_slider['campaign_info'] : '')
+                            <?php //var_dump($datas_slider['campaign_info']);?>
+                            @foreach($datas_slider['campaign_info'] as $data)
                                 <div class="col-12 mostTrendingSingleItem">
 
                                     @php
+
+                                        //var_dump($data);
                                         $campaign_id=$data->campaign_id;
                                         $campaign_id=base64_encode('maz_'.$campaign_id);
                                     @endphp
 
-                                    @if(Session::get('hasLogin')== 'Yes')
+                                    @if(\Auth::check())
 
                                         @if(in_array($data->campaign_id, $is_visited))
 
                                             <a class="surCatSingleItem complete" style="text-decoration: none;"
                                                href="#">
-                                                @else
+                                        @else
 
-                                                    <a class="surCatSingleItem" style="text-decoration: none;"
+                                            <a class="surCatSingleItem" style="text-decoration: none;"
                                                        href='{{url("question/$campaign_id/0")}}'>
 
-                                                        @endif
+                                        @endif
 
-                                                        @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                                    @else
 
-                                                            <a class="mostTrendingSingleItemInner"
-                                                               href='{{url("question/$campaign_id")}}'>
-                                                                @endif
+                                        <a class="mostTrendingSingleItemInner"
+                                           href='{{url("question/$campaign_id")}}'>
+                                    @endif
 
-                                                                <div class="sliderItem">
-                                                                    <div class="surImg">
-                                                                        <img style="border-radius: 10px;"
-                                                                             src="http://cms.surveylancer.com/{{ $data->campaign_image }}"
-                                                                             class="img-fluid" alt="Image">
-                                                                        <div class="comIcon">
-                                                                            <div class="comIconInner">
-                                                                                <i class="fas fa-award"></i>
-                                                                                <p>Completed</p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
+                                        <div class="sliderItem">
+                                            <div class="surImg">
+                                                <img style="border-radius: 10px;"
+                                                     src="http://cms.surveylancer.com/{{ $data->campaign_image }}"
+                                                     class="img-fluid" alt="Image">
+                                                <div class="comIcon">
+                                                    <div class="comIconInner">
+                                                        <i class="fas fa-award"></i>
+                                                        <p>Completed</p>
+                                                    </div>
+                                                </div>
+                                            </div>
 
-                                                                    <div class="sliderText">
-                                                                        <h4>{{$data->campaign_title}} <span
-                                                                                class="float-right rightText"> {{$data->campaign_target_user}} </span>
-                                                                        </h4>
-                                                                        <p><span
-                                                                                class="start">Start: {{$data->campaign_start_date}} </span>
-                                                                            <span
-                                                                                class="end">End: {{$data->campaign_end_date}}</span>
-                                                                        </p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
+                                            <div class="sliderText">
+                                                <h4>{{$data->campaign_title}} <span
+                                                            class="float-right rightText"> {{$data->campaign_target_user}} </span>
+                                                </h4>
+                                                <p><span
+                                                            class="start">Start: {{$data->campaign_start_date}} </span>
+                                                    <span
+                                                            class="end">End: {{$data->campaign_end_date}}</span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
                                 </div>
                             @endforeach
                         @endif
@@ -521,105 +525,6 @@
         </div>
     </div>
 
-
-
-<!--     <div class="teastemonialWrap">
-        <div class="container text-center ourClientWrap">
-            <h6 class="mstt">TESTEMONIALS</h6>
-            <h3 class="mst"><strong>What Our Users Say!</strong></h3>
-            <br>
-
-            <div class="row ourClientSliderWrap">
-                <div class="col-12">
-                    <div class="clientImgSlider">
-                        <div class="sliderItem">
-                            <div class="imgBox"><img src="{{asset('frontend/image/testemonials01.jpg')}}" alt=""></div>
-                        </div>
-                        <div class="sliderItem">
-                            <div class="imgBox"><img src="{{asset('frontend/image/testemonials04.jpg')}}" alt=""></div>
-                        </div>
-                        <div class="sliderItem">
-                            <div class="imgBox"><img src="{{asset('frontend/image/testemonials03.jpg')}}" alt=""></div>
-                        </div>
-                        <div class="sliderItem">
-                            <div class="imgBox"><img src="{{asset('frontend/image/testemonials04.jpg')}}" alt=""></div>
-                        </div>
-                    </div>
-                    <div class="clientTextSlider">
-                        <div class="sliderItem">
-                            <div class="sliderText">
-                                <p class="testimonial">&nbsp;In marketing, things are moving so fast that we need a tool
-                                    to be up to date with the market. And I found Survey Lancer is the best platform to
-                                    analyze market data and turn the data into important information so that we can
-                                    understand the market and satisfy our customers. Thank you Survey Lancer.</p>
-                                <h5 class="name">Mazharul Haq</h5>
-                                <p class="type">Freelancer</p>
-                            </div>
-                        </div>
-                        <div class="sliderItem">
-                            <div class="sliderText">
-                                <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id
-                                    lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan
-                                    tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa.
-                                    Etiam hendrerit dolor eget rutrum.</p>
-                                <h5 class="name">Michael Holz</h5>
-                                <p class="type">Freelancer</p>
-                            </div>
-                        </div>
-                        <div class="sliderItem">
-                            <div class="sliderText">
-                                <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id
-                                    lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan
-                                    tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa.
-                                    Etiam hendrerit dolor eget rutrum.</p>
-                                <h5 class="name">Michael Holz</h5>
-                                <p class="type">Freelancer</p>
-                            </div>
-                        </div>
-                        <div class="sliderItem">
-                            <div class="sliderText">
-                                <p class="testimonial">Phasellus vitae suscipit justo. Mauris pharetra feugiat ante id
-                                    lacinia. Etiam faucibus mauris id tempor egestas. Duis luctus turpis at accumsan
-                                    tincidunt. Phasellus risus risus, volutpat vel tellus ac, tincidunt fringilla massa.
-                                    Etiam hendrerit dolor eget rutrum.</p>
-                                <h5 class="name">Michael Holz</h5>
-                                <p class="type">Freelancer</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="clientLogoWrap">
-        <div class="container text-center">
-            <div class="row align-items-center">
-                <div class="col-sm-3 col-12">
-                    <div class="clientLogo">
-                        <img src="{{asset('frontend/image/client_icon_3.png')}}" class="img-fluid" alt="Image">
-                    </div>
-                </div>
-                <div class="col-sm-3 col-12">
-                    <div class="clientLogo">
-                        <img src="{{asset('frontend/image/client_icon_2.png')}}" class="img-fluid" alt="Image">
-                    </div>
-                </div>
-                <div class="col-sm-3 col-12">
-                    <div class="clientLogo">
-                        <img src="{{asset('frontend/image/client_icon_1.png')}}" class="img-fluid" alt="Image">
-                    </div>
-                </div>
-                <div class="col-sm-3 col-12">
-                    <div class="clientLogo">
-                        <img src="{{asset('frontend/image/client_icon_4.png')}}" class="img-fluid" alt="Image">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> -->
-
-
     <div class="surveyNwesSliderWrap">
         <div class="container-fluid seeTrending">
             <h6 class="text-center mstt">NEWS</h6>
@@ -628,10 +533,10 @@
             <div class="SurveyResultSliderWrap">
                 <div class="SurveyResultSlider row">
 
-                    @if(isset($datas_slider) && is_object($datas_slider))
-                        @if(isset($datas_news->news_info)? $datas_news->news_info : '')
-                            @if(count($datas_news->news_info) >0)
-                                @foreach($datas_news->news_info as $data)
+                    @if(isset($datas_news))
+                        @if(isset($datas_news['news_info'])? $datas_news['news_info'] : '')
+                            @if(count($datas_news['news_info']) >0)
+                                @foreach($datas_news['news_info'] as $data)
                                     <div class="col-12 sliderSingleItem">
                                         <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
                                             <div class="sliderItem">
@@ -641,7 +546,8 @@
                                                 </div>
                                                 <div class="sliderText">
                                                     <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span
-                                                            class="float-right date">{{$data->news_date}}</span></h6>
+                                                                class="float-right date">{{$data->news_date}}</span>
+                                                    </h6>
                                                     <h4 class="catMainTitle">{{($data->news_title)}}</h4>
                                                 </div>
                                             </div>

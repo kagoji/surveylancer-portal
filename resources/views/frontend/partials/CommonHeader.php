@@ -10,7 +10,7 @@
               </ul> -->
 
             <ul style="font-size: 13px;margin-top: 15px;font-family: 'Yantramanav';" class="navbar-nav ml-auto menus_itm">
-              <li class="nav-item"> <a href="{{route('home')}}" class="nav-lin"><span class="{{ Request::is('home') ? 'menus_itm_highlight' : '' }}">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
+              <li class="nav-item"> <a href="{{route('homePage')}}" class="nav-lin"><span class="{{ Request::is('homePage') ? 'menus_itm_highlight' : '' }}">HOME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></a> </li>
 
 
 

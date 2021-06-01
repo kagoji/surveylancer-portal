@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Model;
 use Session;
 
 use Dotenv\Regex\Result;
