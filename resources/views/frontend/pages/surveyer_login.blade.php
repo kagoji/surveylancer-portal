@@ -73,10 +73,10 @@
     <div class="row">
       <div class="col-sm-6 col-12 loginImg">
         <div class="mainContent">
-          <h2 class="loginTitle">Welcome Back!</strong></h2>
+          <h2 class="loginTitle"><strong>Welcome Back22!</strong></h2>
           <h3 class="loginSubTitle" class="text-left">Do Survey and Earn Money from <a href="/"><span style="color: #CE367F;">Survey Lancer</span> </a> </h3>
           <div class="img">
-            <img class="img-fluid" src="{{asset('frontend/image/group_bangladesh.png')}}">
+            <img class="img-fluid" src="{{asset('/frontend/image/group_bangladesh.png')}}">
           </div>
         </div>
       </div>
@@ -101,7 +101,7 @@
           @endif
 
 <!-- autocomplete="off" -->
-          <form class="form-horizontal" role="form" method="POST" action="{{ url('apilogin') }}">
+          <form class="form-horizontal" role="form" method="POST" action="{{ route('survey-login') }}">
             <!-- Select Items -->
             {{ csrf_field() }}
             <!-- <div class="form-group row justify-content-center px-3">
@@ -139,7 +139,7 @@
             <div class="form-group row justify-content-center px-3">
               <div class="col-11">
                 <div class="row">
-                  <div class="col-12 px-0 text-right"> <span class="donThave"><a href='/ForgetPasswordOTP' class="text-white">Forgot Password?</a></span>
+                  <div class="col-12 px-0 text-right"> <span class="donThave"><a href='{{url('/ForgetPasswordOTP')}}' class="text-white">Forgot Password?</a></span>
                   </div>
                 </div>
               </div>

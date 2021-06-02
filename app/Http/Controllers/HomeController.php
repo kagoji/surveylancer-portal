@@ -6,6 +6,7 @@ use App\Model\CampaignParticipate;
 use App\Model\Campaign;
 use App\Model\Common;
 use App\Model\CurlApiSystem;
+use App\Model\Gift;
 use App\Model\News;
 use App\Model\System;
 use App\Model\Category;
@@ -192,5 +193,138 @@ class HomeController extends Controller
             return redirect('/404')->with('error_message', $message);
         }
 
+    }
+
+    /**
+     * News Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function newsPage()
+    {
+        try {
+
+            $page = isset($_REQUEST['page']) && !empty($_REQUEST['page']) ? $_REQUEST['page'] : 1;
+
+            $get_news_info = Cache::remember('home_news_list_' . $page, 30, function () {
+
+                $all_news_data = News::orderBy('updated_at', 'DESC')->paginate(9);
+                $all_news_data->setPath(url('/news'));
+                $pagination = $all_news_data->render();
+                $response['perPage'] = $all_news_data->perPage();
+                $response['pagination'] = $pagination;
+                $response['news_info'] = $all_news_data;
+
+                return $response;
+            });
+
+            $data['result_news'] = $get_news_info;
+            $data['page_title'] = $this->page_title;
+
+            return view('frontend.pages.news', $data);
+
+
+        } catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+
+    }
+
+    /**
+     * How To Learn Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function howToLearnPage()
+    {
+        try {
+
+            $data['page_title'] = $this->page_title;
+            return view('frontend.pages.todo', $data);
+        } catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+
+    }
+
+
+    /**
+     * About Us Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function aboutUsPage()
+    {
+        try {
+
+            $data['page_title'] = $this->page_title;
+            return view('frontend.pages.about_us', $data);
+        } catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+    }
+
+    /**
+     * Reward Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function rewardPage()
+    {
+        try {
+
+
+            #RewardInfo
+            $portal_gift_info = Cache::remember('portal_gift_info', 30, function () {
+
+                $all_content= Gift::where('gift_status',1)
+                    ->where('gift_campaign_id', NULL)
+                    ->select('id AS gift_id','gift_name','gift_points','gift_amount','gift_image','gift_details','gift_get')
+                    ->orderBy('id','DESC')
+                    ->get();
+                $response["gift_info"]=$all_content;
+                return $response;
+            });
+
+            #RewardInfo
+            if(\Auth::check()){
+                $participate_info=\DB::table('participate_tbl')->where('participate_mobile','LIKE',\Auth::user()->user_mobile)->first();
+                $data['data_Level']=$participate_info;
+
+                $portal_gift_history = Cache::remember('portal_gift_history_'.\Auth::user()->user_mobile, 30, function () {
+
+                    $gift_history =\DB::table('earn_paid_tbl')
+                        ->where('earn_paid_tbl.earn_paid_user_type', 'participate')
+                        ->where('earn_paid_tbl.earn_paid_participate_mobile', 'LIKE',\Auth::user()->user_mobile)
+                        ->join('gift_tbl', 'gift_tbl.id', '=', 'earn_paid_tbl.request_gift_id')
+                        ->select('earn_paid_tbl.id','earn_paid_tbl.earn_paid_user_type','earn_paid_tbl.earn_paid_participate_mobile','earn_paid_tbl.request_gift_id','earn_paid_tbl.participate_paid_points','earn_paid_tbl.earn_paid_payment_type','earn_paid_tbl.earn_paid_description','earn_paid_tbl.earn_paid_date','earn_paid_tbl.earn_paid_status','gift_tbl.gift_name','gift_tbl.gift_points','gift_tbl.gift_amount','gift_tbl.gift_image','gift_tbl.gift_get','gift_tbl.gift_campaign_id')
+                        ->where('gift_campaign_id', NULL)
+                        ->orderBy('earn_paid_tbl.id','DESC')
+                        ->get();
+
+                    return $gift_history;
+                });
+                $data['reward_history']=$portal_gift_history;
+
+
+            }else{
+                $data['data_Level']=null;
+                $data['reward_history']=null;
+            }
+
+            $data['rewardInfo'] = $portal_gift_info;
+            $data['page_title'] = $this->page_title;
+            return view('frontend.pages.reward' , $data);
+        } catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
     }
 }

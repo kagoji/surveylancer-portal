@@ -63,27 +63,25 @@
         <div class="container">
           <div class="row catRow">
 
+            @if(isset($result_news['news_info'])&& count($result_news['news_info'])>0)
+                @foreach($result_news['news_info'] as $data)
 
-            @if(isset($result_news))
-            @foreach($result_news as $data)
+                <div class="col-md-4 col-sm-6 col-12 catItem">
 
-            <div class="col-md-4 col-sm-6 col-12 catItem">
+                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("/news/details/$data->id")}}'>
 
-              <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("surveynewsdetails/$data->id")}}'>
+                      <!-- <a class="surCatSingleItem" href='#'> -->
+                      <div class="sliderItem">
+                        <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                        <div class="sliderText">
+                          <h5><span>{{ucfirst($data->news_type)}}</span> <span class="float-right "> {{$data->news_date}} </span> </h5>
+                          <h4>{{str_limit(($data->news_title), 20)}}</h4>
+                        </div>
+                      </div>
+                    </a>
+                </div>
 
-                  <!-- <a class="surCatSingleItem" href='#'> -->
-                  <div class="sliderItem">
-                    <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
-                    <div class="sliderText">
-                      <h5><span>{{ucfirst($data->news_type)}}</span> <span class="float-right "> {{$data->news_date}} </span> </h5>
-                      <h4>{{str_limit(($data->news_title), 20)}}</h4>
-                    </div>
-                  </div>
-                </a>
-
-            </div>
-
-            @endforeach
+                @endforeach
             @endif
           </div>
         </div>

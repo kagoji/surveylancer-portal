@@ -59,46 +59,44 @@
                     <div class="rewardsImg">
                         <img src="{{asset('frontend/image/reward_icon.png')}}" alt="img" class="img-fluid">
                     </div>
-                    @if(isset($data_Level))
-                    <!-- {{Session::get('user_mobile')}} -->
-                    <p class="rewardPoints text-center">Reward Points : {{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
+                    @if(\Auth::check() && isset($data_Level->participate_total_earn_points))
+                        <p class="rewardPoints text-center">Reward Points : {{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
 
-                    <p class="surveyAttended text-center">
-                        <span class="sItem">
-                            <span>Survey Attended</span> <span>:</span> <span>{{ $data_Tele->total_participate_campaign }}</span>
-                        </span>
-                        <span class="sItem">
-                            <span>Total Earn</span> <span>:</span> <span>{{ $data_Level->participate_total_earn_points }}</span>
-                        </span>
-                        <span class="sItem">
-                            <span>Purchase Gift</span> <span>:</span> <span>{{ $data_Level->participate_total_paid_points }}</span>
-                        </span>
-                        <span class="sItem">
-                            <span>Available Points</span> <span>:</span> <span>{{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</span>
-                        </span>
-                    </p>
+                        <p class="surveyAttended text-center">
+                            <span class="sItem">
+                                <span>Survey Attended</span> <span>:</span> <span>{{ $data_Tele->total_participate_campaign }}</span>
+                            </span>
+                            <span class="sItem">
+                                <span>Total Earn</span> <span>:</span> <span>{{ $data_Level->participate_total_earn_points }}</span>
+                            </span>
+                            <span class="sItem">
+                                <span>Purchase Gift</span> <span>:</span> <span>{{ $data_Level->participate_total_paid_points }}</span>
+                            </span>
+                            <span class="sItem">
+                                <span>Available Points</span> <span>:</span> <span>{{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</span>
+                            </span>
+                        </p>
                     @else
 
-                    <!-- {{Session::get('user_mobile')}} -->
-                    <p class="rewardPoints text-center">Reward Points: 0</p>
+                        <p class="rewardPoints text-center">Reward Points: 0</p>
 
-                    <p class="surveyAttended text-center">
-                        <span class="sItem">
-                            <span>Survey Attended</span> <span>:</span> <span>0</span>
-                        </span>
-                        <span class="sItem">
-                            <span>Total Earn</span> <span>:</span> <span>0</span>
-                        </span>
-                        <span class="sItem">
-                            <span>Purchase Gift</span> <span>:</span> <span>0</span>
-                        </span>
-                    </p>
+                        <p class="surveyAttended text-center">
+                            <span class="sItem">
+                                <span>Survey Attended</span> <span>:</span> <span>0</span>
+                            </span>
+                            <span class="sItem">
+                                <span>Total Earn</span> <span>:</span> <span>0</span>
+                            </span>
+                            <span class="sItem">
+                                <span>Purchase Gift</span> <span>:</span> <span>0</span>
+                            </span>
+                        </p>
                     @endif
 
                     <div class="userInfoTab">
                         <ul class="my nav nav-pills" id="pills-tab" role="tablist">
                             <li class="nav-item">
-                                <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="fas fa-award"></i> Reward</a>
+                                <a class="nav-link " id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="fas fa-award"></i> Reward</a>
                             </li>
 
                             <li class="nav-item">
@@ -122,12 +120,8 @@
                                         <div class="rewardItemWrap">
                                             <div class="row">
 
-                                        @if(isset($rewardInfo) && is_object($rewardInfo))
-                                        @if(isset($rewardInfo->gift_info)? $rewardInfo->gift_info : '')
-
-
-                                        @if(isset($rewardInfo->gift_info) && count($rewardInfo->gift_info)>0)
-                                                @foreach($rewardInfo->gift_info as $data2)
+                                        @if(isset($rewardInfo['gift_info']) && count($rewardInfo['gift_info'])>0)
+                                                @foreach($rewardInfo['gift_info'] as $data2)
 
                                                 <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                                     <div class="rewardItem">
@@ -136,38 +130,19 @@
                                                         </div>
                                                         <p class="text-center">{{ $data2->gift_name }}</p>
                                                         <p class="text-center"> <span class="rightText"> {{ $gift_point=$data2->gift_points }} </span></p>
-                                                        @php
-                                                        $mbl=Session::get('user_mobile');
-                                                        $gift_id=$data2->gift_id;
-                                                        $typ=$user_role=Session::get('user_role');
-                                                        if($data_Level){
-                                                        if(Session::get('user_mobile') && ($rewards_point>=$gift_point)){
-                                                        @endphp
 
-                                                        <a href='{{url("giftClaim/$mbl/$gift_id/$typ")}}' class="claim" type="button" class="btn btn-primary">Claim</a>
-
-                                                        @php
-
-                                                        }else{
-
-                                                        @endphp
-                                                        <a href="#" class="claim" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Claim</a>
-
-                                                        @php
-                                                        }
-                                                        }else{
-                                                        @endphp
-                                                        <a href="#" class="claim" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Claim</a>
-                                                        @php
-                                                        } @endphp
+                                                        @if(\Auth::check() && ($rewards_point>=$gift_point))
+                                                            <a href='{{url("/giftClaim/".\Auth::user()->user_mobile."/".$data2->gift_id."/".\Auth::user()->user_role)}}' class="claim" type="button" class="btn btn-primary">Claim</a>
+                                                        @else
+                                                            <a href="#" class="claim" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Claim</a>
+                                                        @endif
 
                                                     </div>
                                                 </div>
 
                                                 @endforeach
                                             @endif
-                                        @endif
-                                        @endif
+
                                             </div>
                                         </div>
                                     </div>
@@ -187,9 +162,9 @@
                                             </div>
                                             <div class="rewardItemWrap">
                                                 <div class="row">
-                                                @if(isset($reward_history) && is_object($reward_history))
+                                                @if(isset($reward_history) && count($reward_history)>0)
 
-                                                    @foreach($reward_history->gift_history_info->data as $data1)
+                                                    @foreach($reward_history as $data1)
 
                                                     <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                                                         <div class="rewardItem">
@@ -198,16 +173,9 @@
                                                             </div>
                                                             <p class="text-center">{{ $data1->gift_name }}</p>
                                                             <p class="text-center"> <span class="rightText"> {{ $gift_point=$data1->participate_paid_points }} </span></p>
-                                                            @php
-                                                            $mbl=Session::get('user_mobile');
-                                                            $gift_id=$data1->gift_name;
-                                                            $earn_paid_status=isset($data1->earn_paid_status) ? $data1->earn_paid_status : '';
-                                                            $typ=$user_role=Session::get('user_role');
-                                                            if(Session::get('user_mobile')){
-                                                            // if($rewards_point>$gift_point){ }
-                                                            @endphp
 
-                                                            @if(($earn_paid_status == 1))
+
+                                                            @if(($data1->earn_paid_status == 1))
                                                             <a class="claim" type="button" class="btn btn-primary">Received</a>
                                                             @else
                                                             <!-- <a class="claim" type="button" class="btn btn-primary">Pending</a> -->
@@ -223,21 +191,6 @@
                                                                 </span>
                                                             </p>
                                                             @endif
-
-                                                            @php
-
-                                                            }else{
-
-                                                            @endphp
-                                                            @if(($earn_paid_status == '1'))
-                                                            <a href="#">Received</a>
-                                                            @else
-                                                            <a href="#">Pending</a>
-                                                            @endif
-
-                                                            @php
-                                                            }
-                                                            @endphp
                                                         </div>
                                                     </div>
 
@@ -246,7 +199,7 @@
                                                     <div class="col-12">
                                                         <p class="mb-5 note">You have no REWARD history.</p>
 
-                                                        @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                                                        @if(!\Auth::check())
                                                             <p style="margin-top: -37px;"  class="mb-5 note">
                                                                 Please 
                                                                 <a style="color: #CE367F;" href='/otp'>SIGN UP </a> or 
@@ -286,16 +239,11 @@
             <div class="modal-body">
                 <!--  -->
                 <p style="text-align: center;">
-                    @php
-                    if(Session::get('hasLogin')== 'Yes'){
-                    echo "Sorry Not enough points.";
-                    }else{ 
-                    @endphp
-
+                   @if(\Auth::check())
+                        Sorry Not enough points.
+                   @else
                     <p>Please <a style="color: #CE367F;" href="{{route('surveyer_login')}}">LOG IN</a> to purchase your gift.</p>
-                   @php
-                    }
-                    @endphp
+                   @endif
                 </p>
             </div>
 

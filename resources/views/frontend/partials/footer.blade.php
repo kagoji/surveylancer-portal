@@ -49,7 +49,7 @@
         <ul class="m-0 p-0">
           <li> <a href="/survey/Telecom#SurveyCategoryWrap">Freelancer</a></li>
           <li> <a href="https://cms.surveylancer.com/login">Clients</a></li>
-          <li> <a href="{{route('surveyer_login')}}">Employee</a></li>
+          <li> <a href="{{route('survey-login')}}">Employee</a></li>
           <li> <a href="{{route('about_us')}}">Business Boost</a></li>
         </ul>
       </div>

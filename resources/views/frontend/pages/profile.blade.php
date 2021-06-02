@@ -3,65 +3,58 @@
 @section('content')
 <!-- Page Content -->
 
-@if(isset($profile) && is_object($profile))
     @if(isset($profile))
-        @if(Session::get('user_role')=='surveyer')
+        @if( \Auth::check()&& \Auth::user()->user_role=='surveyer')
             @php
 
-                $p_image=    $profile->surveyerinfo->surveyer_profile_image;
-                $p_name=     $profile->surveyerinfo->surveyer_name;
-                $p_mobile=   $profile->surveyerinfo->surveyer_mobile;
-                $p_gender=   $profile->surveyerinfo->participate_gender;
-                $p_age=      $profile->surveyerinfo->participate_age;
-                $p_religion= $profile->surveyerinfo->participate_religion;
-                $p_job=      $profile->surveyerinfo->participate_occupation;
-                $p_email=    $profile->surveyerinfo->surveyer_email;
-                $p_district= $profile->surveyerinfo->surveyer_district;
-                $p_nid=      $profile->surveyerinfo->surveyer_nid;
-                $p_postCode= $profile->surveyerinfo->surveyer_post_code;
-                $p_address=  $profile->surveyerinfo->surveyer_address;
-                $p_zone=     $profile->surveyerinfo->surveyer_zone;
-                $p_school=   $profile->surveyerinfo->participate_school;
-                $p_college=  $profile->surveyerinfo->participate_collage;
-                $p_versity=  $profile->surveyerinfo->participate_university;
-                $p_company=  $profile->surveyerinfo->participate_company;
-                $p_employ=   $profile->surveyerinfo->participate_designation;
-                $p_member=   $profile->surveyerinfo->participate_family_member;
-                $p_details=  $profile->surveyerinfo->participate_family_details; 
+                $p_image=    $profile['surveyerinfo']->surveyer_profile_image;
+                $p_name=     $profile['surveyerinfo']->surveyer_name;
+                $p_mobile=   $profile['surveyerinfo']->surveyer_mobile;
+                $p_gender=   $profile['surveyerinfo']->participate_gender;
+                $p_age=      $profile['surveyerinfo']->participate_age;
+                $p_religion= $profile['surveyerinfo']->participate_religion;
+                $p_job=      $profile['surveyerinfo']->participate_occupation;
+                $p_email=    $profile['surveyerinfo']->surveyer_email;
+                $p_district= $profile['surveyerinfo']->surveyer_district;
+                $p_nid=      $profile['surveyerinfo']->surveyer_nid;
+                $p_postCode= $profile['surveyerinfo']->surveyer_post_code;
+                $p_address=  $profile['surveyerinfo']->surveyer_address;
+                $p_zone=     $profile['surveyerinfo']->surveyer_zone;
+                $p_school=   $profile['surveyerinfo']->participate_school;
+                $p_college=  $profile['surveyerinfo']->participate_collage;
+                $p_versity=  $profile['surveyerinfo']->participate_university;
+                $p_company=  $profile['surveyerinfo']->participate_company;
+                $p_employ=   $profile['surveyerinfo']->participate_designation;
+                $p_member=   $profile['surveyerinfo']->participate_family_member;
+                $p_details=  $profile['surveyerinfo']->participate_family_details; 
             @endphp
         @else
 
             @php
-                $p_image=    $profile->participateinfo->participate_profile_image;
-                $p_name=     $profile->participateinfo->participate_name;
-                $p_mobile=   $profile->participateinfo->participate_mobile;
-                $p_gender=   $profile->participateinfo->participate_gender;
-                $p_age=      $profile->participateinfo->participate_date_of_birth;
-                $p_religion= $profile->participateinfo->participate_religion;
-                $p_job=      $profile->participateinfo->participate_occupation;
-                $p_email=    $profile->participateinfo->participate_email;
-                $p_district= $profile->participateinfo->participate_district;
-                $p_nid=      $profile->participateinfo->participate_nid;
-                $p_postCode= $profile->participateinfo->participate_post_code;
-                $p_address=  $profile->participateinfo->participate_address;
-                $p_zone=     $profile->participateinfo->participate_zone;
-                $p_school=   $profile->participateinfo->participate_school;
-                $p_college=  $profile->participateinfo->participate_collage;
-                $p_versity=  $profile->participateinfo->participate_university;
-                $p_company=  $profile->participateinfo->participate_company;
-                $p_employ=   $profile->participateinfo->participate_designation; 
-                $p_member=   $profile->participateinfo->participate_family_member; 
-                $p_details=  $profile->participateinfo->participate_family_details; 
+                $p_image=    $profile['participateinfo']->participate_profile_image;
+                $p_name=     $profile['participateinfo']->participate_name;
+                $p_mobile=   $profile['participateinfo']->participate_mobile;
+                $p_gender=   $profile['participateinfo']->participate_gender;
+                $p_age=      $profile['participateinfo']->participate_date_of_birth;
+                $p_religion= $profile['participateinfo']->participate_religion;
+                $p_job=      $profile['participateinfo']->participate_occupation;
+                $p_email=    $profile['participateinfo']->participate_email;
+                $p_district= $profile['participateinfo']->participate_district;
+                $p_nid=      $profile['participateinfo']->participate_nid;
+                $p_postCode= $profile['participateinfo']->participate_post_code;
+                $p_address=  $profile['participateinfo']->participate_address;
+                $p_zone=     $profile['participateinfo']->participate_zone;
+                $p_school=   $profile['participateinfo']->participate_school;
+                $p_college=  $profile['participateinfo']->participate_collage;
+                $p_versity=  $profile['participateinfo']->participate_university;
+                $p_company=  $profile['participateinfo']->participate_company;
+                $p_employ=   $profile['participateinfo']->participate_designation; 
+                $p_member=   $profile['participateinfo']->participate_family_member; 
+                $p_details=  $profile['participateinfo']->participate_family_details; 
             @endphp
         @endif    
 
     @endif
-@else
- @php
-        //header("Location: " . URL::to('/'), true, 302);
-        //exit();
-    @endphp
-@endif
 
 
 <!-- ////////////MODAL////////////// -->

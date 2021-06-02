@@ -12,6 +12,28 @@ Route::get('/','HomeController@homePage')->name('homePage');
 Route::get('/survey','HomeController@surveyListPage')->name('surveyListPage');
 Route::get('/survey/{category_name}','HomeController@surveyListPage');
 
+#NewsPage
+Route::get('/news','HomeController@newsPage')->name('news');
+
+#howtolearn
+Route::get('/how-to-learn','HomeController@howToLearnPage')->name('how_to_learn');
+
+#about_us aboutUsPage
+Route::get('/about-us','HomeController@aboutUsPage')->name('about_us');
+
+#Reward
+Route::get('/reward','HomeController@rewardPage')->name('reward');
+
+#404Page
+Route::get('/404','HomeController@index_404')->name('404');
+
+#LoginPage
+Route::get('/survey-login','AuthController@loginPage')->name('survey-login');
+Route::post('/survey-login','AuthController@authLoginSubmit')->name('survey-login');
+Route::get('survey-logout','AuthController@authLogout')->name('survey_logout');
+
+#Profile
+Route::get('/profile','AuthController@profilePage')->name('profile');
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -54,11 +76,11 @@ Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_A
 
 Route::POST('/ParticipateAddAndAssign','HomeController@ParticipateAddAndAssign');
 
-Route::get('profile','HomeController@profile')->name('profile');
-Route::get('reward','HomeController@reward_page')->name('reward');
+//Route::get('profile','HomeController@profile')->name('profile');
+//Route::get('reward','HomeController@reward_page')->name('reward');
 
-Route::get('news','HomeController@news_index')->name('news');
-Route::get('about_us','HomeController@about_us_index')->name('about_us');
+//Route::get('news','HomeController@news_index')->name('news');
+//Route::get('about_us','HomeController@about_us_index')->name('about_us');
 
 Route::get('surveydetails','HomeController@surveydetails_index')->name('surveydetails');
 
@@ -66,7 +88,7 @@ Route::get('surveydetails','HomeController@surveydetails_index')->name('surveyde
 Route::get('surveyquestion','HomeController@surveyquestion_index')->name('surveyquestion');
 
 Route::get('surveynewsdetails/{id}','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
-Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
+//Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
 
 Route::get('surveyer_signUp/{mobile?}','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
 
@@ -82,7 +104,7 @@ Route::get('forgotpassword/{mobile?}','HomeController@forgotpassword')->name('fo
 
 
 Route::POST('apilogin','apiAuthController@index');
-Route::get('surveyer_logout','apiAuthController@logout')->name('surveyer_logout');
+//Route::get('surveyer_logout','apiAuthController@logout')->name('surveyer_logout');
 
 Route::POST('apipasswordchange','apiAuthController@api_passwordchange_index');
 

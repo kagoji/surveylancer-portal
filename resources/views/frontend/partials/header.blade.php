@@ -211,68 +211,54 @@
 
 
                             <li class="nav-item"><a href="{{route('news')}}" class="nav-lin"><span
-                                        class="{{ isset($page_title) && $page_title=='newsActive' ? 'menus_itm_highlight' : ''  }}"> <i
+                                        class="{{ isset($page_title) && $page_title=='news' ? 'menus_itm_highlight' : ''  }}"> <i
                                             class="flaticon-newspaper"></i> NEWS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
-                            <li class="nav-item"><a href="{{route('todo')}}" class="nav-lin"><span
-                                        class="{{ isset($page_title) && $page_title=='todoActive' ? 'menus_itm_highlight' : ''  }}"> <i
+                            <li class="nav-item"><a href="{{route('how_to_learn')}}" class="nav-lin"><span
+                                        class="{{ isset($page_title) && $page_title=='how_to_learn' ? 'menus_itm_highlight' : ''  }}"> <i
                                             class="flaticon-money"></i> HOW TO EARN &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
                             <li class="nav-item"><a href="{{route('about_us')}}" class="nav-lin"><span
-                                        class="{{ isset($page_title) && $page_title=='about_usActive' ? 'menus_itm_highlight' : '' }}"> <i
+                                        class="{{ isset($page_title) && $page_title=='about_us' ? 'menus_itm_highlight' : '' }}"> <i
                                             class="flaticon-information-button"></i> ABOUT US &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
 
-                        <!-- {{$mbl=Session::get('user_mobile')}} -->
-                        <!-- {{$typ=$user_role=Session::get('user_role')}} -->
-                        @if(Session::get('hasLogin')== 'Yes')
-                            <!-- {{$mbl=Session::get('user_mobile')}} -->
-                            <!-- {{$typ=$user_role=Session::get('user_role')}} -->
-                            <!-- {{$campaign_id=1}} -->
+                            @if(\Auth::check())
+
                                 <li class="nav-item"><a href="{{route('profile')}}" class="nav-lin"><span
-                                            class="{{ isset($page_title) && $page_title=='profileActive' ? 'menus_itm_highlight' : '' }}"> <i
+                                            class="{{ isset($page_title) && $page_title=='profile' ? 'menus_itm_highlight' : '' }}"> <i
                                                 class="flaticon-user"></i> PROFILE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                                 </li>
-                        @endif
-
-                        @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                            <!-- <li class="nav-item"> <a href="{{route('surveyer_login')}}" class="nav-lin">PROFILE</a> </li> -->
-                            <!-- <span class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}"></span> -->
-                            @endif
+                             @endif
 
 
-                            <li class="nav-item"><a href="{{route('reward')}}" class="nav-lin"><span
-                                        class="{{ isset($page_title) && $page_title=='rewardActive' ? 'menus_itm_highlight' : '' }}"> <i
-                                            class="flaticon-ribbon"></i> REWARD &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
-                            </li>
 
 
-                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <li class="nav-item"><a href="{{route('surveyer_login')}}" class="loginBtn nav-lin">
+                                <li class="nav-item"><a href="{{route('reward')}}" class="nav-lin"><span
+                                            class="{{ isset($page_title) && $page_title=='rewardActive' ? 'menus_itm_highlight' : '' }}"> <i
+                                                class="flaticon-ribbon"></i> REWARD &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
+                                </li>
+
+                            @if(\Auth::check())
+                                <li class="nav-item"><a href="{{route('survey_logout')}}" class="loginBtn nav-lin">
+                                        <button type="button" class="btn btn-warning"><span
+                                                class="menus_itm_highlight"> <i
+                                                    class="flaticon-logout"></i> LOG OUT</span></button>
+                                    </a>
+                                </li>
+                            @else
+                                <li class="nav-item"><a href="{{route('survey-login')}}" class="loginBtn nav-lin">
                                         <button type="button" class="btn btn-warning">
                                             <span style="font-size: 12px;"
-                                                  class="{{ isset($page_title) && $page_title=='loginActive' ? 'menus_itm_highlight' : '' }}"> <i
-                                                    class="flaticon-enter"></i> LOG IN</span></button>
-                                    </a></li>
+                                                  class="menus_itm_highlight"> <i
+                                                        class="flaticon-enter"></i> LOG IN</span></button>
+                                    </a>
+                                </li>
                             @endif
 
-                            @if(Session::get('hasLogin')== 'Yes')
-                                <li class="nav-item"><a href="{{route('surveyer_logout')}}" class="loginBtn nav-lin">
-                                        <button type="button" class="btn btn-warning"><span
-                                                class="{{ isset($page_title) && $page_title=='logoutActive' ? 'menus_itm_highlight' : '' }}"> <i
-                                                    class="flaticon-logout"></i> LOG OUT</span></button>
-                                    </a></li>
-                        @endif
-
-
-
-                        <!-- <li class="nav-item menus_itm"> <a href="" class="nav-lin"><i class="fas fa-search"></i></a> </li>
-
-
-              <li class="nav-item  menus_itm"> <a href="" class="nav-lin"><i class="fas fa-bars"></i></a> </li> -->
                         </ul>
                     </div>
                 </nav>
