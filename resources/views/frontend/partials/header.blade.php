@@ -25,7 +25,7 @@
                         <ul class="navbar-nav ml-auto menus_itm">
 
                             <li class="nav-item"><a href="/" class="nav-lin"><span
-                                        class="{{ $headerActive=='homeActive' ? 'menus_itm_highlight' : '' }}"> <i
+                                        class="{{ isset($page_title) && $page_title =='homePage' ? 'menus_itm_highlight' : '' }}"> <i
                                             class="flaticon-home"></i> HOME &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
@@ -202,8 +202,8 @@
 
                             <!-- Survey Page Start -->
 
-                            <li class="nav-item"><a href="/survey/Telecom#SurveyCategoryWrap" class="nav-lin"><span
-                                        class="{{ $headerActive=='surveyActive' ? 'menus_itm_highlight' : '' }}"> <i
+                            <li class="nav-item"><a href="{{route('surveyListPage')}}" class="nav-lin"><span
+                                        class="{{ isset($page_title) && $page_title=='surveyListPage' ? 'menus_itm_highlight' : '' }}"> <i
                                             class="flaticon-question"></i> SURVEY &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
@@ -211,17 +211,17 @@
 
 
                             <li class="nav-item"><a href="{{route('news')}}" class="nav-lin"><span
-                                        class="{{ $headerActive=='newsActive' ? 'menus_itm_highlight' : ''  }}"> <i
+                                        class="{{ isset($page_title) && $page_title=='newsActive' ? 'menus_itm_highlight' : ''  }}"> <i
                                             class="flaticon-newspaper"></i> NEWS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
                             <li class="nav-item"><a href="{{route('todo')}}" class="nav-lin"><span
-                                        class="{{ $headerActive=='todoActive' ? 'menus_itm_highlight' : ''  }}"> <i
+                                        class="{{ isset($page_title) && $page_title=='todoActive' ? 'menus_itm_highlight' : ''  }}"> <i
                                             class="flaticon-money"></i> HOW TO EARN &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
                             <li class="nav-item"><a href="{{route('about_us')}}" class="nav-lin"><span
-                                        class="{{ $headerActive=='about_usActive' ? 'menus_itm_highlight' : '' }}"> <i
+                                        class="{{ isset($page_title) && $page_title=='about_usActive' ? 'menus_itm_highlight' : '' }}"> <i
                                             class="flaticon-information-button"></i> ABOUT US &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
@@ -233,7 +233,7 @@
                             <!-- {{$typ=$user_role=Session::get('user_role')}} -->
                             <!-- {{$campaign_id=1}} -->
                                 <li class="nav-item"><a href="{{route('profile')}}" class="nav-lin"><span
-                                            class="{{ $headerActive=='profileActive' ? 'menus_itm_highlight' : '' }}"> <i
+                                            class="{{ isset($page_title) && $page_title=='profileActive' ? 'menus_itm_highlight' : '' }}"> <i
                                                 class="flaticon-user"></i> PROFILE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                                 </li>
                         @endif
@@ -245,7 +245,7 @@
 
 
                             <li class="nav-item"><a href="{{route('reward')}}" class="nav-lin"><span
-                                        class="{{ $headerActive=='rewardActive' ? 'menus_itm_highlight' : '' }}"> <i
+                                        class="{{ isset($page_title) && $page_title=='rewardActive' ? 'menus_itm_highlight' : '' }}"> <i
                                             class="flaticon-ribbon"></i> REWARD &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
@@ -254,7 +254,7 @@
                                 <li class="nav-item"><a href="{{route('surveyer_login')}}" class="loginBtn nav-lin">
                                         <button type="button" class="btn btn-warning">
                                             <span style="font-size: 12px;"
-                                                  class="{{ $headerActive=='loginActive' ? 'menus_itm_highlight' : '' }}"> <i
+                                                  class="{{ isset($page_title) && $page_title=='loginActive' ? 'menus_itm_highlight' : '' }}"> <i
                                                     class="flaticon-enter"></i> LOG IN</span></button>
                                     </a></li>
                             @endif
@@ -262,7 +262,7 @@
                             @if(Session::get('hasLogin')== 'Yes')
                                 <li class="nav-item"><a href="{{route('surveyer_logout')}}" class="loginBtn nav-lin">
                                         <button type="button" class="btn btn-warning"><span
-                                                class="{{ $headerActive=='logoutActive' ? 'menus_itm_highlight' : '' }}"> <i
+                                                class="{{ isset($page_title) && $page_title=='logoutActive' ? 'menus_itm_highlight' : '' }}"> <i
                                                     class="flaticon-logout"></i> LOG OUT</span></button>
                                     </a></li>
                         @endif

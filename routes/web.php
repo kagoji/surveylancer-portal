@@ -5,7 +5,12 @@
 # Portal Home
 ##################*/
 
+#HomePage
 Route::get('/','HomeController@homePage')->name('homePage');
+
+#SurveyListByCategory
+Route::get('/survey','HomeController@surveyListPage')->name('surveyListPage');
+Route::get('/survey/{category_name}','HomeController@surveyListPage');
 
 /*
 |--------------------------------------------------------------------------
@@ -42,8 +47,8 @@ Route::get('/anonymous/{camp_id_ano}/{is_disclose}/{mobile}','HomeController@ano
 Route::get('todo','HomeController@todo_index')->name('todo');
 Route::get('404','HomeController@index_404')->name('404');
 
-Route::get('survey','HomeController@survey_index_login')->name('survey');
-Route::get('survey/{category_name}','HomeController@survey_index_login');
+//Route::get('survey','HomeController@survey_index_login')->name('survey');
+//Route::get('survey/{category_name}','HomeController@survey_index_login');
 
 Route::get('/ParticipateAdd_Assign/{survey_id}','HomeController@ParticipateAdd_Assign');
 

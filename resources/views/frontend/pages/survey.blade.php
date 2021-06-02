@@ -6,9 +6,6 @@
 @php
   $camp_id_ano=0;
   $campaign_id_maz=1;
-
-  $mbl=Session::get('user_mobile');
-  $user_role=Session::get('user_role');
 @endphp
 
 
@@ -154,34 +151,23 @@
         </div>
       </div>
 
-      <div class="row">
-        <div class="col-12">
-          <div class="SurveyCategoryItemSlider">
-              @if(isset($all_category) && is_object($all_category))
-                @if(isset($all_category->categoryinfo)? $all_category->categoryinfo : '')
-                  @if(count($all_category->categoryinfo)>0)
-                      @foreach($all_category->categoryinfo as $data)
-                        <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
-                          <div class="{{($categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
-                            <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
-                          </div>
-                        </a>
-                      @endforeach
-                  @else
-                      @foreach($all_category->categoryinfo as $data)
-                        <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
-                          <div class="SurveyCategoryItemSliderItem">
-                            <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
-                          </div>
-                        </a>
-                      @endforeach
-                  @endif
-                @endif
-              @endif
-
+      @if(isset($all_category) && count($all_category)>0)
+        <div class="row">
+          <div class="col-12">
+            <div class="SurveyCategoryItemSlider">
+              @foreach($all_category as $key => $data)
+                <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
+                  <div class="{{(isset($categoryName) && $categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
+                    <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
+                  </div>
+                </a>
+              @endforeach
+            </div>
           </div>
         </div>
-    </div>
+      @endif
+
+
   </div>
   </div>
   <div class="SurveyCategoryItemsContent">
@@ -191,8 +177,8 @@
           <div class="row catRow">
 
 
-          @if(isset($categoryContents->campaign_info) && count($categoryContents->campaign_info)>0)
-            @foreach($categoryContents->campaign_info as $data)
+          @if(isset($categoryContents) && count($categoryContents)>0)
+            @foreach($categoryContents as $data)
 
                 @php
 
@@ -208,7 +194,7 @@
 
               <div class="col-md-4 col-sm-6 col-12 catItem">
 
-              @if(Session::get('hasLogin')== 'Yes')
+              @if(\Auth::check())
 
                   @if(in_array($data->campaign_id, $is_visited))
                       <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
@@ -216,7 +202,7 @@
                       <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
                   @endif
 
-              @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
+              @else
 
                   <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
 
@@ -242,12 +228,15 @@
                       </div>
                     </div>
                   </a>
+
+                  <input type="hidden" class="campaign_id_maz" value="{{$campaign_id_maz}}">
                   @if($data->is_disclose==1)
+
                       @php
                           $camp_id_ano=$data->campaign_id;
                       @endphp
 
-                      @if(Session::get('hasLogin')== 'Yes')
+                      @if(\Auth::check())
                           @if(in_array($data->campaign_id, $is_visited))
                               <input type="checkbox" id="vehicle1" class="">
                           @else
@@ -256,7 +245,9 @@
                       @else
                           <input type="checkbox" id="vehicle1" class="mobile_verify">
                       @endif
-                          <label>Survey As Anonymous</label>
+
+
+                    <label>Survey As Anonymous</label>
 
                   @endif
               </div>
@@ -339,21 +330,26 @@
 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
 <!-- <script src="hide-show-fields-form.js"></script> -->
 
-@if(Session::get('hasLogin')== 'Yes' && isset($categoryContents))
+@if(\Auth::check() && isset($categoryContents))
 <script>
   $(document).ready(function() {
     $('.mobile_verify').on('click', function() {
-      window.location.href = '<?php echo e(url("question/$campaign_id_maz/1")); ?>'; //  j route e pathaba
+        var site_url = '<?php echo e(url('/')); ?>';
+        var campaign_id_maz = $('.campaign_id_maz').val();
+        window.location.href = site_url+'/question/'+campaign_id_maz+'/1'; //  j route e pathaba
     });
   });
 </script>
 
 
-@elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL) && isset($categoryContents))
+@else
 <script>
   $(document).ready(function() {
     $('.mobile_verify').on('click', function() {
-      window.location.href = '<?php echo e(url("question/$campaign_id_maz")); ?>'; //  j route e pathaba
+
+        var site_url = '<?php echo e(url('/')); ?>';
+        var campaign_id_maz = $('.campaign_id_maz').val();
+        window.location.href = site_url+'/question/'+campaign_id_maz;
     });
   });
 </script>
