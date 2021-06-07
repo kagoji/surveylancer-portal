@@ -56,7 +56,7 @@ class CampaignParticipate extends Model
     public static function getAllParticipate($assign_campaign_id, $assign_surveyer_mobile)
     {
 
-        $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
+        $total_participate =  CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
             ->where('campaign_participate_surveyer_mobile', $assign_surveyer_mobile)
             ->count();
         return $total_participate;
@@ -73,7 +73,7 @@ class CampaignParticipate extends Model
     public static function getAllValidParticipate($assign_campaign_id, $assign_surveyer_mobile)
     {
 
-        $total_valid_participate =  \App\CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
+        $total_valid_participate =  CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
             ->where('campaign_participate_surveyer_mobile', $assign_surveyer_mobile)
             ->where('complete_participation', "1")
             ->count();
@@ -91,7 +91,7 @@ class CampaignParticipate extends Model
     public static function getAllAnonymousParticipate($assign_campaign_id, $assign_surveyer_mobile)
     {
 
-        $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
+        $total_participate =  CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
             ->where('campaign_participate_surveyer_mobile', $assign_surveyer_mobile)
             ->where('campaign_participate_mobile', NULL)
             ->count();
@@ -109,7 +109,7 @@ class CampaignParticipate extends Model
     public static function getAllVerifiedParticipate($assign_campaign_id, $assign_surveyer_mobile)
     {
 
-        $total_participate =  \App\CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
+        $total_participate =  CampaignParticipate::where('participate_campaign_id', $assign_campaign_id)
             ->where('campaign_participate_surveyer_mobile', $assign_surveyer_mobile)
             ->where('campaign_participate_mobile','!=', NULL)
             ->count();
@@ -126,16 +126,14 @@ class CampaignParticipate extends Model
     {
         try {
 
-            System::CustomLogWritter('temp','received_log',json_encode($survey_question_received));
-
             $now = date("Y-m-d H:is:s");
 
-            $all_question_id = $survey_question_received->answer_question_id;
-            $all_question_answer_title = $survey_question_received->question_answer_title;
-            $all_question_answer_type = $survey_question_received->question_answer_type;
-            $answer_campaign_id = $survey_question_received->campaign_id;
-            $answer_campaign_title = $survey_question_received->campaign_title;
-            $all_question_earn_points = $survey_question_received->question_points;
+            $all_question_id = $survey_question_received['answer_question_id'];
+            $all_question_answer_title = $survey_question_received['question_answer_title'];
+            $all_question_answer_type = $survey_question_received['question_answer_type'];
+            $answer_campaign_id = $survey_question_received['campaign_id'];
+            $answer_campaign_title = $survey_question_received['campaign_title'];
+            $all_question_earn_points = $survey_question_received['question_points'];
             $campaign_participate_anonymous = System::DeviceMacAddress();
 
             $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_mobile',\Auth::user()->user_mobile)->first();
@@ -156,7 +154,7 @@ class CampaignParticipate extends Model
                     #GetAnswerOption
                     $question_answer_array = 'question_'.$question;
 
-                    if(isset($survey_question_received->$question_answer_array)&& count($survey_question_received->$question_answer_array)>0){
+                    if(isset($survey_question_received[$question_answer_array])&& count($survey_question_received[$question_answer_array])>0){
 
                         $total_earn_points = $total_earn_points+$all_question_earn_points[$key];
 
@@ -175,7 +173,7 @@ class CampaignParticipate extends Model
                         $question_answer_data['question_answer_status']=0;
                         $question_answer_data['updated_at']=$now;
 
-                        foreach ($survey_question_received->$question_answer_array as $node => $answer){
+                        foreach ($survey_question_received[$question_answer_array] as $node => $answer){
                             $temp = explode('_',$answer);
                             $option_key= end($temp);
                             $option_name = 'question_answer_option_'.$option_key;
@@ -201,7 +199,7 @@ class CampaignParticipate extends Model
                 $campaign_participate_data['complete_participation']=count($all_question_answer_data)==count($all_question_id)?1:0;
                 $campaign_participate_data['participate_prize_amount']=$total_earn_points;
                 $campaign_participate_data['updated_at']=$now;
-                $campaign_participate_data['permission_for_analysis']= isset($survey_question_received->permission_for_analysis) && ($survey_question_received->permission_for_analysis == 'yes') ? 1 : 0;
+                $campaign_participate_data['permission_for_analysis']= isset($survey_question_received['permission_for_analysis']) && ($survey_question_received['permission_for_analysis'] == 'yes') ? 1 : 0;
                 $campaign_participate_data['created_at']=$now;
 
 
@@ -215,7 +213,7 @@ class CampaignParticipate extends Model
                     $campaign_participate_data['campaign_participate_post_code']=$participate_info->participate_post_code;
                     $campaign_participate_data['campaign_participate_zone']=$participate_info->participate_zone;
                     $campaign_participate_data['campaign_participate_address']=$participate_info->participate_address;
-                    $campaign_participate_data['disclose_name']=$survey_question_received->disclose_name;
+                    $campaign_participate_data['disclose_name']=$survey_question_received['disclose_name'];
 
                     $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
                         [
@@ -252,6 +250,7 @@ class CampaignParticipate extends Model
 
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
+            \Session::flush('errormessage',$e->getMessage());
             return 0;
         }
 

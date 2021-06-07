@@ -65,8 +65,9 @@
           <p class="todoPara">In Home Page you will find a 
             
           @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-            <a href="{{route('surveyer_login')}}" style="color: #CE367F;">Login</a>
-          @elseif(Session::get('hasLogin')== 'Yes') <span style="color: #CE367F;">Login</span> @endif
+            <a href="{{route('survey-login')}}" style="color: #CE367F;">Login</a>
+          @elseif(Session::get('hasLogin')== 'Yes') <span style="color: #CE367F;">Login</span>
+            @endif
              button on top right corner. Press the login button. If you already don’t have an account click 
 
           @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)

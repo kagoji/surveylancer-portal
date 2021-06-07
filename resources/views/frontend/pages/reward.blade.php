@@ -59,21 +59,21 @@
                     <div class="rewardsImg">
                         <img src="{{asset('frontend/image/reward_icon.png')}}" alt="img" class="img-fluid">
                     </div>
-                    @if(\Auth::check() && isset($data_Level->participate_total_earn_points))
-                        <p class="rewardPoints text-center">Reward Points : {{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</p>
+                    @if(\Auth::check() && isset($data_Level['participate_info']->participate_total_earn_points))
+                        <p class="rewardPoints text-center">Reward Points : {{$rewards_point=$data_Level['participate_info']->participate_total_earn_points-$data_Level['participate_info']->participate_total_paid_points}}</p>
 
                         <p class="surveyAttended text-center">
                             <span class="sItem">
-                                <span>Survey Attended</span> <span>:</span> <span>{{ $data_Tele->total_participate_campaign }}</span>
+                                <span>Survey Attended</span> <span>:</span> <span>{{ isset($data_Level['total_participate_campaign'])?$data_Level['total_participate_campaign']:'' }}</span>
                             </span>
                             <span class="sItem">
-                                <span>Total Earn</span> <span>:</span> <span>{{ $data_Level->participate_total_earn_points }}</span>
+                                <span>Total Earn</span> <span>:</span> <span>{{ $data_Level['participate_info']->participate_total_earn_points }}</span>
                             </span>
                             <span class="sItem">
-                                <span>Purchase Gift</span> <span>:</span> <span>{{ $data_Level->participate_total_paid_points }}</span>
+                                <span>Purchase Gift</span> <span>:</span> <span>{{ $data_Level['participate_info']->participate_total_paid_points }}</span>
                             </span>
                             <span class="sItem">
-                                <span>Available Points</span> <span>:</span> <span>{{$rewards_point=$data_Level->participate_total_earn_points-$data_Level->participate_total_paid_points}}</span>
+                                <span>Available Points</span> <span>:</span> <span>{{$rewards_point=$data_Level['participate_info']->participate_total_earn_points-$data_Level['participate_info']->participate_total_paid_points}}</span>
                             </span>
                         </p>
                     @else

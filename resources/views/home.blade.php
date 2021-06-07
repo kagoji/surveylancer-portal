@@ -538,7 +538,7 @@
                             @if(count($datas_news['news_info']) >0)
                                 @foreach($datas_news['news_info'] as $data)
                                     <div class="col-12 sliderSingleItem">
-                                        <a class="sliderSingleItemInner" href='{{url("surveynewsdetails/$data->id")}}'>
+                                        <a class="sliderSingleItemInner" href='{{url("/survey-news-details/$data->id")}}'>
                                             <div class="sliderItem">
                                                 <div class="sliderImg">
                                                     <img src="http://cms.surveylancer.com/{{$data->news_web_image}}"

@@ -295,6 +295,7 @@ class HomeController extends Controller
 
             #RewardInfo
             if(\Auth::check()){
+
                 $participate_info=\DB::table('participate_tbl')->where('participate_mobile','LIKE',\Auth::user()->user_mobile)->first();
                 $data['data_Level']=$participate_info;
 
@@ -313,12 +314,71 @@ class HomeController extends Controller
                 });
                 $data['reward_history']=$portal_gift_history;
 
+                $portal_participate_history = Cache::remember('portal_participate_history_'.\Auth::user()->user_mobile, 30, function () {
 
-            }else{
-                $data['data_Level']=null;
-                $data['reward_history']=null;
+                    $participate_campaign_info= \DB::table('campaign_participate_tbl')
+                        ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+                        ->where('campaign_participate_tbl.campaign_participate_mobile','LIKE',\Auth::user()->user_mobile)
+                        ->select('campaign_tbl.*','campaign_participate_tbl.campaign_participate_mobile')
+                        ->orderby('campaign_tbl.id', 'ASC')
+                        ->get();
+
+                    if(!empty($participate_campaign_info)  && (count($participate_campaign_info) > 0)){
+
+
+                        foreach ($participate_campaign_info as $key => $campaign) {
+
+                            $all_select_campaign[] = $campaign->id;
+
+                        }
+
+                        $total_campaign_question = \DB::table('question_tbl')
+                            ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                            ->whereIn('question_tbl.question_campaign_id', $all_select_campaign)
+                            ->select('question_tbl.*','campaign_tbl.campaign_name')
+                            ->count();
+
+
+                        $total_participate_question = \DB::table('question_tbl')
+                            ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                            ->join('question_answer_tbl', 'question_answer_tbl.answer_question_id', '=', 'question_tbl.id')
+                            ->where('question_answer_tbl.answer_participate_mobile','LIKE',\Auth::user()->user_mobile)
+                            ->select(
+                                'campaign_tbl.campaign_name',
+                                'question_tbl.*',
+                                'question_answer_tbl.answer_participate_mobile',
+                                'question_answer_tbl.answer_participate_anonymous',
+                                'question_answer_tbl.question_answer_option_1',
+                                'question_answer_tbl.question_answer_option_2',
+                                'question_answer_tbl.question_answer_option_3',
+                                'question_answer_tbl.question_answer_option_4',
+                                'question_answer_tbl.question_answer_option_5',
+                                'question_answer_tbl.question_answer_option_6',
+                                'question_answer_tbl.question_answer_option_7',
+                                'question_answer_tbl.question_answer_option_8',
+                                'question_answer_tbl.question_answer_option_9',
+                                'question_answer_tbl.question_answer_option_10',
+                                'question_answer_tbl.question_answer_option_11',
+                                'question_answer_tbl.question_answer_text_value'
+                            )
+                            ->count();
+
+                        $response["total_participate_campaign"]=isset($participate_campaign_info)? count($participate_campaign_info) : 0;
+
+                        $response["total_campaign_question"]=$total_campaign_question;
+
+                        $response["total_participate_question"]=$total_participate_question;
+
+                        return $response;
+                    }
+
+
+                });
+
+
             }
-
+            $portal_participate_history["participate_info"]=$participate_info;
+            $data['data_Level']=$portal_participate_history;
             $data['rewardInfo'] = $portal_gift_info;
             $data['page_title'] = $this->page_title;
             return view('frontend.pages.reward' , $data);
@@ -340,5 +400,48 @@ class HomeController extends Controller
         $data['page_title'] = $this->page_title;
 
         return view('frontend.pages.404', $data);
+    }
+
+    /**
+     * News Details Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function newsDetailsPage($news_id)
+    {
+        try {
+
+            $get_news_info = Cache::remember('portal_news_details_'. $news_id, 30, function () use($news_id) {
+                $news_data = News::where('id',$news_id)->first();
+                return $news_data;
+            });
+
+            $get_news_list = Cache::remember('home_news_details_list', 30, function () {
+
+                $all_news_data = News::orderBy('updated_at', 'DESC')->paginate(12);
+                $all_news_data->setPath(url('/news'));
+                $pagination = $all_news_data->render();
+                $response['perPage'] = $all_news_data->perPage();
+                $response['pagination'] = $pagination;
+                $response['news_info'] = $all_news_data;
+
+                return $response;
+            });
+
+            $data['result_news'] = $get_news_list;
+
+            $data['news_info'] = $get_news_info;
+            $data['page_title'] = $this->page_title;
+
+
+           return view('frontend.pages.survey-news-details', $data);
+
+
+        } catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+
     }
 }

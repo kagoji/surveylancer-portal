@@ -18,6 +18,7 @@ Route::get('/survey/{category_name}','HomeController@surveyListPage');
 
 #NewsPage
 Route::get('/news','HomeController@newsPage')->name('news');
+Route::get('/survey-news-details/{news_id}','HomeController@newsDetailsPage')->name('NewsDetails');
 
 #howtolearn
 Route::get('/how-to-learn','HomeController@howToLearnPage')->name('how_to_learn');
@@ -35,11 +36,15 @@ Route::get('/404','HomeController@index_404')->name('404');
 Route::get('/survey-login','AuthController@loginPage')->name('survey-login');
 Route::post('/survey-login','AuthController@authLoginSubmit')->name('survey-login');
 Route::get('survey-logout','AuthController@authLogout')->name('survey_logout');
-
-Route::get('/survey-otp', 'HomeController@otp')->name('survey-otp');
+Route::get('/survey-otp', 'AuthController@OtpPage')->name('survey-otp');
+Route::post('/survey-otp-send', 'AuthController@OtpSendRequest')->name('survey-otp-send');
+Route::post('/survey-otp-verify', 'AuthController@OtpVerifyRequest')->name('survey-otp-verify');
 
 #Profile
 Route::get('/profile','AuthController@profilePage')->name('profile');
+Route::post('/profile','AuthController@profileUpdateSubmit')->name('profile');
+Route::post('/profile/image/upload','AuthController@profileImageUploadPage')->name('profileImage');
+Route::post('/survey/show-details','AuthController@surveyShowDetailsPage');
 
 
 #QuestionPage
@@ -68,11 +73,11 @@ $exitCode = Artisan::call('config:cache');*/
 
 //\Session::put('survey_question_received','121212');
     //session()->put('email', 'jai@gmail.com');
-/*if(\Session::has('survey_question_received')){
+if(\Session::has('survey_question_received')){
     print_r(\Session::get('survey_question_received'));
-}else echo "@SSS";*/
+}else echo "@SSS";
 
-    $is_visited = \App\Model\CampaignParticipate::where('campaign_participate_mobile', \Auth::user()->user_mobile)
+    /*$is_visited = \App\Model\CampaignParticipate::where('campaign_participate_mobile', \Auth::user()->user_mobile)
         ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
         ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
         ->orderBy('campaign_participate_tbl.id', 'DESC')
@@ -85,7 +90,7 @@ $exitCode = Artisan::call('config:cache');*/
 
     echo \App\Model\System::MultiArraySearchForValue(1,$is_visited);
 
-    echo "</pre>";
+    echo "</pre>";*/
 
 
 return 'DONE'; //Return anything
@@ -124,7 +129,7 @@ Route::get('surveydetails','HomeController@surveydetails_index')->name('surveyde
 //Not use
 Route::get('surveyquestion','HomeController@surveyquestion_index')->name('surveyquestion');
 
-Route::get('surveynewsdetails/{id}','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
+//Route::get('surveynewsdetails/{id}','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
 //Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
 
 Route::get('surveyer_signUp/{mobile?}','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
@@ -159,9 +164,9 @@ Route::get('/AnonymousStore','apiAuthController@AnonymousStoreFunction');
 
 #//Route::POST('/AnonymousQuestionAnswerStore','apiAuthController@AnonymousQuestionAnswerStore');
 
-Route::POST('profileUpdate','apiAuthController@profileUpdate');
+//Route::POST('profileUpdate','apiAuthController@profileUpdate');
 
-Route::POST('profileImageUpdated', 'apiAuthController@profileImageUpdated');
+//Route::POST('profileImageUpdated', 'apiAuthController@profileImageUpdated');
 
 
 Route::get('/giftClaim/{mbl}/{gift_id}/{typ}','HomeController@giftClaim');

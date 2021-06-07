@@ -68,7 +68,7 @@
 
                 <div class="col-md-4 col-sm-6 col-12 catItem">
 
-                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("/news/details/$data->id")}}'>
+                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("/survey-news-details/$data->id")}}'>
 
                       <!-- <a class="surCatSingleItem" href='#'> -->
                       <div class="sliderItem">

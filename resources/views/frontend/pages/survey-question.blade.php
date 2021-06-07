@@ -372,7 +372,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <!-- Modal content-->
             <div class="modal-content">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button type="button" class="close close2" data-dismiss="modal">&times;</button>
                 <div class="modal-body">
 
                     <h3 style="text-align: center;"><b>Dear User</b></h3>
@@ -393,7 +393,7 @@
 
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default close" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default close2" data-dismiss="modal">Close</button>
                 </div>
             </div>
 
@@ -419,11 +419,11 @@
                 surveyFormSubmit(action_url,redirect_url);
             });*/
 
-            $('.close').click(function() {
+            $('.close2').click(function() {
                 //Code to be executed when close is clicked
                 console.log('close');
                 var action_url = '{{url('/question/answer/anonymous')}}';
-                var redirect_url = '{{url('/home')}}';
+                var redirect_url = '{{url('/')}}';
                 surveyFormSubmit(action_url,redirect_url);
             });
             // Ajax for our form
@@ -477,7 +477,7 @@
 
                     success: function (data) {
                         console.log(data);
-                        //window.location.href = redirect_url;
+                        window.location.href = redirect_url;
 
                     },
 

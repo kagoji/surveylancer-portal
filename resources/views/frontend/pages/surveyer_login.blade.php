@@ -156,7 +156,7 @@
               <div class="col-11">
                 <div class="row">
                   <div class="col-12 px-0 text-center">
-                    <span class="donThave">Don't have an account?&nbsp;&nbsp;<!-- <a href='/otp/verification'> --><a href='/otp'><b>Sign Up</b></a></span>
+                    <span class="donThave">Don't have an account?&nbsp;&nbsp <a href='{{url('/survey-otp')}}'><b>Sign Up</b></a></span>
 
                   </div>
                 </div>

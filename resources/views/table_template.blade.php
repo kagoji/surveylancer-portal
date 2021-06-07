@@ -1,7 +1,7 @@
 
 <div class="container">
   @php
-  if($role=='12') {
+  if($view_type=='history') {
   @endphp
   @if(isset($LancerHistory_details))
 
@@ -43,7 +43,7 @@
 
 
   @php
-  if($role=='11') {
+  if($view_type=='assign-history') {
 
   @endphp
 

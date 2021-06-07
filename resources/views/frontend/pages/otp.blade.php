@@ -90,9 +90,9 @@
           </div>
           @endif
 
-      @if($user_mobile==null)
+      @if(!\Session::has('user_otp_mobile'))
 
-          <form class="form-horizontal" role="form" method="POST" action="{{ url('otp_send') }}" autocomplete="off">
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('/survey-otp-send') }}" autocomplete="off">
             {{ csrf_field() }}
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
@@ -112,20 +112,17 @@
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('surveyer_login')}}"><b><i class="flaticon-back"></i> Go Back</b></a></span>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('survey-login')}}"><b><i class="flaticon-back"></i> Go Back</b></a></span>
               </div>
             </div>
           </form>
-@endif
 
-@if($user_mobile)
-          <form class="form-horizontal" role="form" method="POST" action="{{ url('otp_verefy') }}">
+    @else
+          <form class="form-horizontal" role="form" method="POST" action="{{ url('/survey-otp-verify') }}">
             {{ csrf_field() }}
             
 
-            <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{$user_mobile}}" hidden>
-
-
+            <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{\Session::has('user_otp_mobile')?\Session::get('user_otp_mobile'):''}}" hidden>
 
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
@@ -148,10 +145,10 @@
             </div>
           </form>
 
-            <form class="form-horizontal" role="form" method="POST" action="{{ url('otp_send') }}" autocomplete="off">
+            <form class="form-horizontal" role="form" method="POST" action="{{ url('/survey-otp-send') }}" autocomplete="off">
             {{ csrf_field() }}
 
-                <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{$user_mobile}}" hidden>
+                <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{\Session::has('user_otp_mobile')?\Session::get('user_otp_mobile'):''}}" hidden>
             
                 <div class="form-group row justify-content-center px-3">
                   <div class="col-12 px-0 text-center"> <button type="submit" name="" class="resendOtp">Resend CODE</button>
@@ -161,7 +158,7 @@
             </form>
 
             <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('surveyer_login')}}"><b><i class="flaticon-back"></i> Back</b></a></span>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('survey-login')}}"><b><i class="flaticon-back"></i> Back</b></a></span>
               </div>
             </div>
 

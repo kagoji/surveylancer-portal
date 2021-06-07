@@ -139,10 +139,10 @@
                     <!-- <img class="img-fluid" id="image_preview_postal_img_large" src="https://via.placeholder.com/1920x1200.png" alt="preview image" style="max-height: 150px;"> -->
 
 <!-- doubleSecondBracket #url('profileImageUpdated') doubleSecondBracket -->
-                        <form class="form-horizontal" role="form" method="POST" action="https://cms.surveylancer.com/api/v2/webUserImageUpload" enctype="multipart/form-data">
+                        <form class="form-horizontal" role="form" method="POST" action="{{url('/profile/image/upload')}}" enctype="multipart/form-data">
                             {{ csrf_field() }}
                             <div class="imgBox">
-                                @if((Session::get('user_role')=='surveyer') || (Session::get('user_role')=='participate') )
+                                @if(\Auth::check() )
 
                                     @if(isset($p_image))
                                     <img id="image_preview_postal_img_large" src="{{ $p_image }}" alt="img">
@@ -154,10 +154,10 @@
                                 <label for="postal_img_large" class="uploadImg">
                                     <i id="file" class="fa fa-camera"></i>
 
-                           <div id="hide"></div>
-                                    <input id="postal_img_large" type="file" name="user_image" required=""></input>
+                                    <div id="hide"></div>
+                                    <input id="postal_img_large" type="file" name="image_url" required=""></input>
 
-                                    <script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>
+                                    {{--<script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>--}}
                                     <script type="text/javascript">
                                         var wrapper = $('<div/>').css({
                                             height: 0,
@@ -195,22 +195,22 @@
                     </div>
                     <h3 class="userName">{{ ucfirst(isset($p_name) ? $p_name: '') }}</h3>
                     <p class="phone">{{ isset($p_mobile) ? $p_mobile: '' }}
-                        <!-- <br> {{Session::get('user_mobile')}} {{Session::get('user_role')}}</p> -->
+
                         <div class="progress">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: {{isset($profile->profile_complete_percent) ? $profile->profile_complete_percent : ''}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                            <div class="progress-bar bg-info" role="progressbar" style="width: {{\Auth::check() && isset(\Auth::user()->profile_complete_percent)? \Auth::user()->profile_complete_percent : ''}}%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
                         <p class="proComplete">
-                            Profile Complete {{isset($profile->profile_complete_percent)? $profile->profile_complete_percent : ''}}%</p>
+                            Profile Complete {{\Auth::check() && isset(\Auth::user()->profile_complete_percent)? \Auth::user()->profile_complete_percent : ''}}%</p>
                         <div class="userInfoTab">
                             <ul class="nav nav-pills" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="far fa-user-circle"></i> Profile</a>
                                 </li>
-                                @if(Session::get('user_role')=='surveyer')
+                                @if(\Auth::check() && \Auth::user()->user_role=='surveyer')
 
-                                <li class="nav-item" role="presentation">
-                                    <a class="nav-link" id="pills-history-tab" data-toggle="pill" href="#pills-history" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-history"></i> History-ToDo</a>
-                                </li>
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link" id="pills-history-tab" data-toggle="pill" href="#pills-history" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-history"></i> History-ToDo</a>
+                                    </li>
                                 @endif
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link" id="pills-rewards-tab" data-toggle="pill" href="#pills-rewards" role="tab" aria-controls="pills-profile" aria-selected="false"><i class="fa fa-gift"></i> History</a>
@@ -227,7 +227,7 @@
                     <div class="userTabMainContent">
                         <div class="tab-content" id="pills-tabContent">
                             <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
-                                <form class="form-horizontal" role="form" method="POST" action="{{ url('profileUpdate') }}">
+                                <form class="form-horizontal" role="form" method="POST" action="{{ url('/profile') }}">
                                     {{ csrf_field() }}
                                     <div class="historyTabContent">
                                         <div class="userTabInfo">
@@ -289,8 +289,6 @@
 
                                             <div class="historyInfoContent">
                                                 <div class="tab-content" id="pills-tabContent">
-
-                                                    <input type="hidden" name="surveyer_type" value="{{Session::get('user_role')}}">
 
                                                     <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                                         <div class="row">
@@ -651,9 +649,9 @@
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
                                         
-                                        @if(count($assign_history->all_content)>0)
+                                        @if(count($assign_history)>0)
 
-                                            @foreach($assign_history->all_content as $datas)
+                                            @foreach($assign_history as $datas)
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
@@ -667,7 +665,7 @@
                                                             <h6> Category: <span style="color: #FFB925;">{{ $datas->category_name }}</span> </h6>
                                                             <h6> Submission Date: {{ $datas->campaign_start_date }} </h6>
                                                             <div class="viewBtn">
-                                                                <button type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$datas->id}}" data-role="11" class="btn myModalBtn">View Details</button>
+                                                                <button type="button" data-mobile="{{\Auth::check()?\Auth::user()->user_mobile:''}}" data-campain="{{$datas->id}}" data-view_type="assign-history" class="btn myModalBtn">View Details</button>
                                                             </div>
 
                                                         </div>
@@ -690,9 +688,9 @@
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
 
-                                        @if($History->campaign_participate_info!='There are no participate campaign info')
+                                        @if(count($History)>0)
 
-                                            @foreach($History->campaign_participate_info as $data)
+                                            @foreach($History as $data)
                                             <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
@@ -705,7 +703,7 @@
                                                             <h6> Category: <span style="color: #FFB925;">{{ $data->category_name }}</span> </h6>
                                                             <h6> Submission Date: {{ $data->updated_at }}</h6>
                                                             <div class="viewBtn">
-                                                                <button  type="button" data-mobile="{{Session::get('user_mobile')}}" data-campain="{{$data->campaign_id}}" data-role="12" class="btn myModalBtn">View Details</button>
+                                                                <button  type="button" data-mobile="{{\Auth::check()?\Auth::user()->user_mobile:''}}" data-campain="{{$data->campaign_id}}" data-view_type="history" class="btn myModalBtn">View Details</button>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -747,11 +745,11 @@
     $(document).ready(function() {
         $(".myModalBtn").click(function() {
             var mobile = jQuery(this).data('mobile');
-            var campain = jQuery(this).data('campain');
-            var role = jQuery(this).data('role');
+            var campaign = jQuery(this).data('campain');
+            var view_type = jQuery(this).data('view_type');
 
             $.ajax({
-                url: '/show-detailse',
+                url: '{{url('/survey/show-details')}}',
                 type: "POST",
                 // dataType: 'json',
                 headers: {
@@ -759,8 +757,8 @@
                 },
                 data: {
                     mobile: mobile,
-                    campain: campain,
-                    role: role
+                    campaign: campaign,
+                    view_type: view_type
                 },
                 success: function(response) {
                     //alert('hi');
