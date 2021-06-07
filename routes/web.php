@@ -39,6 +39,9 @@ Route::get('survey-logout','AuthController@authLogout')->name('survey_logout');
 Route::get('/survey-otp', 'AuthController@OtpPage')->name('survey-otp');
 Route::post('/survey-otp-send', 'AuthController@OtpSendRequest')->name('survey-otp-send');
 Route::post('/survey-otp-verify', 'AuthController@OtpVerifyRequest')->name('survey-otp-verify');
+Route::get('/survey-sign-up/{mobile}','AuthController@surveySignUpPage')->name('survey-signUp');
+Route::post('/survey-sign-up/participate/{mobile}','AuthController@surveySignUpParticipate');
+Route::post('/survey-sign-up/surveyer/{mobile}','AuthController@surveySignUpSurveyer');
 
 #Profile
 Route::get('/profile','AuthController@profilePage')->name('profile');
@@ -67,9 +70,9 @@ Route::post('/question/answer/process','SurveyController@surveyQuestionAnswerRec
 
 //START: Cache CLEAR 
 Route::get('/all', function() {
-/*$exitCode = Artisan::call('config:clear');
+$exitCode = Artisan::call('config:clear');
 $exitCode = Artisan::call('cache:clear');
-$exitCode = Artisan::call('config:cache');*/
+$exitCode = Artisan::call('config:cache');
 
 //\Session::put('survey_question_received','121212');
     //session()->put('email', 'jai@gmail.com');
@@ -132,7 +135,7 @@ Route::get('surveyquestion','HomeController@surveyquestion_index')->name('survey
 //Route::get('surveynewsdetails/{id}','HomeController@surveynewsdetails_index')->name('surveynewsdetails');
 //Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
 
-Route::get('surveyer_signUp/{mobile?}','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
+//Route::get('surveyer_signUp/{mobile?}','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
 
 //Zip Code for SignUp
 Route::get('get-upozila/{id}','ApiZipCondeController@getUpojilaCodeByDistrictId');

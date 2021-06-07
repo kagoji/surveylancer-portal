@@ -3,24 +3,6 @@
 @section('content')
     <!-- Page Content -->
 
-    @php
-        $mobile=str_replace("+88","","$mobile");
-        $mobile=base64_decode($mobile);
-
-        $str_count=strlen($mobile);
-
-        if($str_count==14){
-
-        $mobile=substr($mobile, -11);
-
-        }else{
-
-        //header("Location: https://surveylancer.com/");
-        // exit();
-        }
-    @endphp
-
-                                        
     <style>
         input[type="text"]::placeholder {
 
@@ -127,17 +109,9 @@
                                      aria-labelledby="Freelancer-tab">
 
                                     <form class="form-horizontal signUpForm" role="form" method="POST"
-                                          action="{{ url('apisignup') }}">
+                                          action="{{ url('/survey-sign-up/participate/'.base64_encode($mobile)) }}">
                                         <!-- Select Items -->
                                         {{ csrf_field() }}
-
-
-                                        <select name="surveyer_type" id="seeAnotherFieldGroup"
-                                                class="form-control border-info fas" required="" hidden="">
-                                            <option value="no">Freelancer</option>
-                                            <!-- <option value="yes">Surveyer</option> -->
-                                        </select>
-
 
                                         <div class="form-group row justify-content-center px-3 loginForm">
                                             <div class="col-11 px-0">
@@ -175,12 +149,6 @@
                                                 </div>
                                             </div>
                                         </div>
-
-
-                                        <input hidden name="surveyer_join_date" type="date"
-                                               placeholder="&#xf073; &nbsp; Join Date"
-                                               class="form-control border-info placeicon fas">
-
 
                                         <!-- Password Input -->
                                         <div class="form-group row justify-content-center px-3 loginForm">
@@ -220,7 +188,7 @@
                                             <div class="col-11">
                                                 <div class="row">
                                                     <div class="col-12 px-0 text-center"><span class="donThave">Already have an account?&nbsp;&nbsp;<a
-                                                                href="{{route('surveyer_login')}}"><b>Sign In</b></a></span>
+                                                                href="{{route('survey-login')}}"><b>Sign In</b></a></span>
 
                                                     </div>
                                                 </div>
@@ -238,17 +206,9 @@
 
                                 <div class="tab-pane fade" id="Surveyer" role="tabpanel" aria-labelledby="Surveyer-tab">
                                     <form class="form-horizontal signUpForm" role="form" method="POST"
-                                          action="{{ url('apisignup') }}" autocomplete="off">
+                                          action="{{ url('/survey-sign-up/surveyer/'.base64_encode($mobile)) }}" autocomplete="off">
                                         <!-- Select Items -->
                                         {{ csrf_field() }}
-
-                                        
-
-                                        <select name="surveyer_type" id="seeAnotherFieldGroup"
-                                                class="form-control border-info fas" required="" hidden="">
-                                            <!-- <option value="no">Freelancer</option> -->
-                                            <option value="yes">Surveyer</option>
-                                        </select>
 
                                         <div class="form-group row justify-content-center px-3 loginForm">
                                             <div class="col-11 px-0">
@@ -309,9 +269,6 @@
                                             </div>
                                         </div>
 
-                                        <input hidden name="surveyer_join_date" type="date"
-                                               placeholder="&#xf073; &nbsp; Join Date"
-                                               class="form-control border-info placeicon fas">
 
                                         <div class="form-group row justify-content-center px-3 loginForm">
                                             <div class="col-11 px-0">
@@ -322,13 +279,6 @@
                                                             onchange="getSubDistrictCode(this.value)"
                                                             class="form-control border-info fas" required>
                                                         <option value="">Select District</option>
-
-                                                        <!-- @if(!empty($districts))
-                                                            @foreach($districts as $district)
-                                                                <option
-                                                                    value="{{$district->id}}">{{$district->name}}</option>
-                                                            @endforeach
-                                                        @endif -->
 
                                                         @if(!empty($all_district))
                                                         @foreach($all_district as $key =>$list)
@@ -543,7 +493,7 @@
                                             <div class="col-11">
                                                 <div class="row">
                                                     <div class="col-12 px-0 text-center"><span class="donThave">Already have an account?&nbsp;&nbsp;<a
-                                                                href="{{route('surveyer_login')}}"><b>Sign In</b></a></span>
+                                                                href="{{route('survey-login')}}"><b>Sign In</b></a></span>
 
                                                     </div>
                                                 </div>
