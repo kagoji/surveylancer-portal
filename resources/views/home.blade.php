@@ -472,14 +472,14 @@
 
                                     @if(\Auth::check())
 
-                                        @if(in_array($data->campaign_id, $is_visited))
+                                        @if(\App\Model\System::MultiArraySearchForValue($data->campaign_id, $is_visited))
 
                                             <a class="surCatSingleItem complete" style="text-decoration: none;"
                                                href="#">
                                         @else
 
                                             <a class="surCatSingleItem" style="text-decoration: none;"
-                                                       href='{{url("question/$campaign_id/0")}}'>
+                                                       href='{{url("question/$campaign_id")}}'>
 
                                         @endif
 

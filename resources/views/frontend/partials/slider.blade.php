@@ -18,18 +18,18 @@
                                 <h1 class="bannerTitle">স্ট্রিটফুড নাকি রেস্টুরেন্ট এর খাবার?</h1>
                                 <br>
 
-                            @if(Session::get('hasLogin')== 'Yes')
+                            @if(\Auth::check())
 
                                 <a href='{{url("question/bWF6XzIx/0")}}' type="button" class="btn">Survey</a>
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @else
                                 <a href='{{url("question/bWF6XzIx")}}' type="button" class="btn">Survey</a>
                             @endif
 
 
-                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @if(!\Auth::check())
 
-                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('survey-login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
                             @endif
                             </div>
                         </div>
@@ -46,18 +46,18 @@
                                 <h1 class="bannerTitle">আপনার পছন্দের স্যানিটাইজার</h1>
                                 <br>
 
-                            @if(Session::get('hasLogin')== 'Yes')
+                            @if(\Auth::check())
 
                                 <a href='{{url("question/bWF6XzMx/0")}}' type="button" class="btn">Survey</a>
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @else
                                 <a href='{{url("question/bWF6XzMx")}}' type="button" class="btn">Survey</a>
                             @endif
 
 
-                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @if(!\Auth::check())
 
-                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('survey-login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
                             @endif
                             </div>
                         </div>
@@ -74,18 +74,18 @@
                                 <h1 class="bannerTitle">টিকটক নিয়ে আপনার মতামত</h1>
                                 <br>
 
-                            @if(Session::get('hasLogin')== 'Yes')
+                            @if(\Auth::check())
 
                                 <a href='{{url("question/bWF6XzIy/0")}}' type="button" class="btn">Survey</a>
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @else
                                 <a href='{{url("question/bWF6XzIy")}}' type="button" class="btn">Survey</a>
                             @endif
 
 
-                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @if(!\Auth::check())
 
-                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('survey-login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
                             @endif
                             </div>
                         </div>
@@ -102,18 +102,18 @@
                                 <h1 class="bannerTitle">হোম অফিস? নাকি অফিস?</h1>
                                 <br>
 
-                            @if(Session::get('hasLogin')== 'Yes')
+                            @if(\Auth::check())
 
                                 <a href='{{url("question/bWF6XzI0/0")}}' type="button" class="btn">Survey</a>
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @else
                                 <a href='{{url("question/bWF6XzI0")}}' type="button" class="btn">Survey</a>
                             @endif
 
 
-                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @if(!\Auth::check())
 
-                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('survey-login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
                             @endif
                             </div>
                         </div>
@@ -130,18 +130,18 @@
                                 <h1 class="bannerTitle">টি টুয়েন্টি? নাকি ওয়ানডে?</h1>
                                 <br>
 
-                            @if(Session::get('hasLogin')== 'Yes')
+                            @if(\Auth::check())
 
                                 <a href='{{url("question/bWF6XzI3/0")}}' type="button" class="btn">Survey</a>
 
-                            @elseif(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @else
                                 <a href='{{url("question/bWF6XzI3")}}' type="button" class="btn">Survey</a>
                             @endif
 
 
-                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @if(!\Auth::check())
 
-                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('surveyer_login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{route('survey-login')}}" class="btn">&nbsp;&nbsp;Log&nbsp;In&nbsp;&nbsp;</a>
                             @endif
                             </div>
                         </div>

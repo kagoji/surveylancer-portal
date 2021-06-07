@@ -62,7 +62,7 @@ class HomeController extends Controller
             $data['top_slider'] = $get_top_slider_info;
 
             #DataSlider
-            $get_campaign_details = Cache::remember('home_campaign_detail', 30, function () {
+            $home_campaign_slider_detail = Cache::remember('home_campaign_slider_detail', 30, function () {
 
                 $all_content = Campaign::where('campaign_status', 1)
                     ->where('campaign_tbl.is_kiosk', 0)
@@ -80,7 +80,8 @@ class HomeController extends Controller
             });
 
 
-            $data['datas_slider'] = $get_campaign_details;
+            $data['datas_slider'] = $home_campaign_slider_detail;
+
 
             #NewsInfo
             $get_news_info = Cache::remember('home_news_info', 30, function () {
@@ -182,6 +183,7 @@ class HomeController extends Controller
             $data['all_category'] = $survey_category_list_with_count;
             $data['categoryContents'] = $survey_category_campaign;
             $data['page_title'] = $this->page_title;
+
 
             return view('frontend.pages.survey', $data);
 
@@ -326,5 +328,17 @@ class HomeController extends Controller
             System::ErrorLogWrite($message);
             return redirect('/404')->with('error_message', $message);
         }
+    }
+    /**
+     * 404 Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function index_404(Request $request)
+    {
+
+        $data['headerActive']='404';
+        $data['page_title'] = $this->page_title;
+
+        return view('frontend.pages.404', $data);
     }
 }

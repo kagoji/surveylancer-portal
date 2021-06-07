@@ -6,7 +6,11 @@
 ##################*/
 
 #HomePage
+
 Route::get('/','HomeController@homePage')->name('homePage');
+
+#404
+Route::get('/404','HomeController@index_404')->name('404');
 
 #SurveyListByCategory
 Route::get('/survey','HomeController@surveyListPage')->name('surveyListPage');
@@ -32,8 +36,18 @@ Route::get('/survey-login','AuthController@loginPage')->name('survey-login');
 Route::post('/survey-login','AuthController@authLoginSubmit')->name('survey-login');
 Route::get('survey-logout','AuthController@authLogout')->name('survey_logout');
 
+Route::get('/survey-otp', 'HomeController@otp')->name('survey-otp');
+
 #Profile
 Route::get('/profile','AuthController@profilePage')->name('profile');
+
+
+#QuestionPage
+Route::get('/question/{campaign_id}','SurveyController@surveyQuestionPage');
+Route::post('/question/answer/anonymous','SurveyController@surveyQuestionSubmitForAnonymous');
+Route::post('/question/answer/participate','SurveyController@surveyQuestionSubmitForParticipate');
+Route::post('/question/answer/process','SurveyController@surveyQuestionAnswerReceived');
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -48,11 +62,34 @@ Route::get('/profile','AuthController@profilePage')->name('profile');
 
 //START: Cache CLEAR 
 Route::get('/all', function() {
-$exitCode = Artisan::call('config:clear');
+/*$exitCode = Artisan::call('config:clear');
 $exitCode = Artisan::call('cache:clear');
-$exitCode = Artisan::call('config:cache');
+$exitCode = Artisan::call('config:cache');*/
+
+//\Session::put('survey_question_received','121212');
+    //session()->put('email', 'jai@gmail.com');
+/*if(\Session::has('survey_question_received')){
+    print_r(\Session::get('survey_question_received'));
+}else echo "@SSS";*/
+
+    $is_visited = \App\Model\CampaignParticipate::where('campaign_participate_mobile', \Auth::user()->user_mobile)
+        ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+        ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+        ->orderBy('campaign_participate_tbl.id', 'DESC')
+        ->pluck('campaign_tbl.id AS campaign_id');
+
+    echo "<pre>";
+    print_r($is_visited);
+    foreach ($is_visited as $visited)
+        echo($visited);
+
+    echo \App\Model\System::MultiArraySearchForValue(1,$is_visited);
+
+    echo "</pre>";
+
+
 return 'DONE'; //Return anything
-});
+})->middleware('web');
 //END: Cache CLEAR 
 
 //Route::get('/','HomeController@home')->name('home');
@@ -60,7 +97,7 @@ return 'DONE'; //Return anything
 
 
 Route::get('resubmit/{camp_id}/{question_position}/{mbl}','HomeController@resubmit_question_show');
-Route::get('/question/{id}','HomeController@Visitor_question_show');
+//Route::get('/question/{id}','HomeController@Visitor_question_show');
 //#Route::get('/Surveylancer_wants_to_know_your_opinion/{id}','HomeController@Visitor_question_show');
 
 Route::get('/question/{camp_id}/{is_disclose}','HomeController@participate_question_show');

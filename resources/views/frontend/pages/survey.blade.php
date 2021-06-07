@@ -196,10 +196,10 @@
 
               @if(\Auth::check())
 
-                  @if(in_array($data->campaign_id, $is_visited))
+                @if(\App\Model\System::MultiArraySearchForValue($data->campaign_id, $is_visited))
                       <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
                   @else
-                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id/0")}}'>
+                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
                   @endif
 
               @else
@@ -242,13 +242,8 @@
                           @else
                             <input type="checkbox" id="vehicle1" class="mobile_verify">
                           @endif
-                      @else
-                          <input type="checkbox" id="vehicle1" class="mobile_verify">
+                            <label>Survey As Anonymous</label>
                       @endif
-
-
-                    <label>Survey As Anonymous</label>
-
                   @endif
               </div>
 
@@ -336,24 +331,10 @@
     $('.mobile_verify').on('click', function() {
         var site_url = '<?php echo e(url('/')); ?>';
         var campaign_id_maz = $('.campaign_id_maz').val();
-        window.location.href = site_url+'/question/'+campaign_id_maz+'/1'; //  j route e pathaba
+        window.location.href = site_url+'/question/'+campaign_id_maz+'?is_disclose=1'; //  j route e pathaba
     });
   });
 </script>
-
-
-@else
-<script>
-  $(document).ready(function() {
-    $('.mobile_verify').on('click', function() {
-
-        var site_url = '<?php echo e(url('/')); ?>';
-        var campaign_id_maz = $('.campaign_id_maz').val();
-        window.location.href = site_url+'/question/'+campaign_id_maz;
-    });
-  });
-</script>
-
 @endif
 
 

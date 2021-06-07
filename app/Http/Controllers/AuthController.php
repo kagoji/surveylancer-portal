@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Model\CampaignParticipate;
 use App\Model\Common;
 use App\Model\System;
 use Illuminate\Http\Request;
@@ -115,6 +116,12 @@ class AuthController extends Controller
                         ->first();
 
                     $data['profile']["participateinfo"] = $participate_info;
+                }
+
+                if(\Session::has('survey_question_received')){
+
+                    $survey_question_received = \Session::get('survey_question_received');
+                    CampaignParticipate::getSessionSubmitQuestionAnswer($survey_question_received);
                 }
 
                 $data['assign_history']=null;

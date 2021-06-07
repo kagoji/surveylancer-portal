@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="icon" href="{{asset('frontend/image/favicon.png')}}"/>
     <meta name="author" content="">
-    <title>@yield('title') | SurveyLancer</title>
+    <title>@yield('title') | SurveyLancer </title>
 
 
         <meta name='fb:page_id' content='SurveyLancer'>

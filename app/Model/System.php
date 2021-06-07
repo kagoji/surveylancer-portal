@@ -625,6 +625,18 @@ class System extends Model
         return -1;
     }
 
+    /**********************************************************
+    ## MultiArraySerach
+     *************************************************************/
+
+    public static function MultiArraySearchForValue($search,$array){
+        foreach ($array as $value) {
+            if($value==$search)
+                return true;
+        }
+        return false;
+    }
+
 
     /**********************************************************
     ## NumberHide
@@ -714,6 +726,18 @@ class System extends Model
             $time = $months." month ago";
 
         return $time;
+    }
+
+    public static function DeviceMacAddress(){
+
+        $mac='UNKNOWN';
+        foreach(explode("\n",str_replace(' ','',trim(`getmac`,"\n"))) as $i){
+            // echo '<br>'.$i;
+            if(strpos($i,'Tcpip')>-1){
+                $mac=substr($i,0,17);
+            }
+        }
+        return $mac;
     }
 
 

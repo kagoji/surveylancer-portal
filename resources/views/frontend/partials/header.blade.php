@@ -19,12 +19,10 @@
                               <li class="nav-item"> <a href="" class="nav-link">CONTACTS</a> </li>
                           </ul> -->
 
-                    <!-- {{$mbl=Session::get('user_mobile')}} -->
-                    <!-- {{$typ=$user_role=Session::get('user_role')}} -->
 
                         <ul class="navbar-nav ml-auto menus_itm">
 
-                            <li class="nav-item"><a href="/" class="nav-lin"><span
+                            <li class="nav-item"><a href="{{url('/')}}" class="nav-lin"><span
                                         class="{{ isset($page_title) && $page_title =='homePage' ? 'menus_itm_highlight' : '' }}"> <i
                                             class="flaticon-home"></i> HOME &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
