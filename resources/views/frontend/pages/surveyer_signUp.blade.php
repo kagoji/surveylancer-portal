@@ -531,10 +531,12 @@
 
             console.log(value);
 
-            let district = document.getElementById('district').value;
+            var site_url = '{{url('/')}}';
+
+            var district = document.getElementById('district').value;
 
 
-            axios.get(`/get-zip-code/${value}/${district}`)
+            axios.get(site_url+'/get-zip-code/'+value+'/'+district)
                 .then(function (response) {
                     // handle success
                     if(response){
@@ -558,9 +560,8 @@
 
             console.log(value);
             document.getElementById('district');
-
-
-            axios.get(`/get-upozila/${value}`)
+            var site_url = '{{url('/')}}';
+            axios.get(site_url+'/get-upozila/'+value)
                 .then(function (response) {
                     // handle success
                     if(response){

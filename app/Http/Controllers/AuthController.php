@@ -84,11 +84,6 @@ class AuthController extends Controller
 
         if (\Auth::attempt($credentials)) {
 
-            /*if (\Session::has('pre_login_url') ) {
-                $url = \Session::get('pre_login_url');
-                \Session::forget('pre_login_url');
-                return redirect($url);
-            }else*/
             if ((\Auth::user()->user_role == "surveyer" || \Auth::user()->user_role == "participate")) {
 
                 return redirect('/profile')->with('success', 'Logged in successfully!!');
@@ -119,6 +114,8 @@ class AuthController extends Controller
                         ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'surveyer_tbl.surveyer_mobile')
                         ->select('surveyer_tbl.*', 'participate_tbl.participate_age', 'participate_tbl.participate_gender', 'participate_tbl.participate_religion', 'participate_tbl.participate_occupation', 'participate_tbl.participate_school', 'participate_tbl.participate_collage', 'participate_tbl.participate_university', 'participate_tbl.participate_family_member', 'participate_tbl.participate_family_details', 'participate_tbl.participate_company', 'participate_tbl.participate_designation')
                         ->first();
+                    if(!isset($surveyer_info->id))
+                        throw new \Exception('Surveyer profile not found. Please contact with Help center.');
 
                     $data['profile']["surveyerinfo"] = $surveyer_info;
 
@@ -141,11 +138,12 @@ class AuthController extends Controller
                             ->get();
 
                     } else {
-                        $all_content = '';
+                        $all_content = [];
                     }
 
 
                     $total_participate = array();
+                    $campaign_participate=[];
 
                     if (isset($all_content) && count($all_content) > 0) {
                         foreach ($all_content as $key => $list) {
@@ -175,6 +173,10 @@ class AuthController extends Controller
                         ->where('participate_mobile', 'LIKE', \Auth::user()->user_mobile)
                         ->first();
 
+                    if(!isset($surveyer_info->id))
+                        throw new \Exception('Profile not found. Please contact with Help center.');
+
+
                     $data['profile']["participateinfo"] = $participate_info;
 
 
@@ -187,12 +189,8 @@ class AuthController extends Controller
                     ->orderBy('campaign_participate_tbl.id', 'DESC')->get();
                 $data['History'] = $history;
 
-                /*echo "<pre>";
-                print_r($data['History']);
 
-                echo "</pre>";*/
-
-
+                #Non Auth Surevey RedirectPage
                 if (\Session::has('survey_question_received')) {
                     $survey_question_received = \Session::get('survey_question_received');
                     CampaignParticipate::getSessionSubmitQuestionAnswer($survey_question_received);
@@ -201,7 +199,7 @@ class AuthController extends Controller
 
 
                 $data['all_district'] = Common::AllDistrict();
-                return view('frontend.pages.profile', $data);
+               return view('frontend.pages.profile', $data);
 
             } else {
                 return redirect('/survey-login')->with('errormessage', "Please Log In to continue.");
@@ -567,6 +565,9 @@ class AuthController extends Controller
      */
     public function OtpPage(Request $request)
     {
+        if (\Auth::check())
+            return redirect('/profile')->with('errormessage', 'Something wrong happened!');
+
         $data['page_title'] = $this->page_title;
         return view('frontend.pages.otp', $data);
     }
@@ -579,6 +580,9 @@ class AuthController extends Controller
     public function OtpSendRequest(Request $request)
     {
         try {
+
+            if (\Auth::check())
+                return redirect('/profile')->with('errormessage', 'Something wrong happened!');
 
             $now = date('Y-m-d h:i:s');
             $user_mobile = substr($request->user_mobile, -11);
@@ -627,7 +631,7 @@ class AuthController extends Controller
 
                 \Session::put('user_otp_mobile', $user_mobile);
 
-                return redirect('/survey-otp')->with('success', "Now submit confirmation code for varify your mobile number:.".$user_mobile);
+                return redirect('/survey-otp')->with('success', "Now submit confirmation code for varify your mobile number:." . $user_mobile);
 
             } else {
                 return redirect('/survey-otp')->with('errormessage', "Today limit is over, try tomorrow.");
@@ -648,6 +652,11 @@ class AuthController extends Controller
     public function OtpVerifyRequest(Request $request)
     {
         try {
+
+            if (\Auth::check())
+                return redirect('/profile')->with('errormessage', 'Something wrong happened!');
+
+
             $now = date('Y-m-d H:i:s');
             $today = date('Y-m-d');
 
@@ -717,13 +726,13 @@ class AuthController extends Controller
 
                         });
 
-                        return redirect('/survey-sign-up/'.base64_encode($user_mobile))->with('success', 'OTP Verified successfully.');
+                        return redirect('/survey-sign-up/' . base64_encode($user_mobile))->with('success', 'OTP Verified successfully.');
 
-                    }else return redirect('/survey-login')->with('errormessage', "You have already registered.");
+                    } else return redirect('/survey-login')->with('errormessage', "You have already registered.");
 
-                }else return redirect('/survey-otp')->with('errormessage', "Invalid Mobile OTP");
+                } else return redirect('/survey-otp')->with('errormessage', "Invalid Mobile OTP");
 
-            }else return redirect('/survey-otp')->with('errormessage', "Invalid Mobile No");
+            } else return redirect('/survey-otp')->with('errormessage', "Invalid Mobile No");
 
 
         } catch (\Exception $e) {
@@ -743,10 +752,14 @@ class AuthController extends Controller
     {
 
         try {
+
+            if (\Auth::check())
+                return redirect('/profile')->with('errormessage', 'Something wrong happened!');
+
             $data['mobile'] = base64_decode($mobile);
 
 
-            if(!is_numeric($data['mobile']) || strlen($data['mobile']) != 11)
+            if (!is_numeric($data['mobile']) || strlen($data['mobile']) != 11)
                 throw new \Exception('Invalid request');
 
             $data['mobile'] = substr($data['mobile'], -11);
@@ -780,7 +793,7 @@ class AuthController extends Controller
             $v = \Validator::make(\Request::all(), $rules);
 
             if ($v->fails()) {
-                return redirect('/survey-sign-up/'.$mobile)
+                return redirect('/survey-sign-up/' . $mobile)
                     ->withErrors($v)
                     ->withInput();
             }
@@ -829,7 +842,7 @@ class AuthController extends Controller
             $update_point = 0;
 
             foreach ($profile_update_participate as $node => $participate) {
-                if (isset($participate_info->$node) && (!empty($profile_update_participate[$node]))){
+                if (!empty($profile_update_participate[$node])) {
                     if (isset($participate_points_data[$node]))
                         $update_point = $update_point + $participate_points_data[$node];
                 }
@@ -841,7 +854,7 @@ class AuthController extends Controller
             $profile_update_participate['participate_total_earn_points'] = $total_update_points;
             $update_participate = Participate::where('participate_mobile', $user_mobile)->update($profile_update_participate);
 
-            System::EventLogWrite('Sign up Participate complete.',json_encode($profile_update_participate));
+            System::EventLogWrite('Sign up Participate complete.', json_encode($profile_update_participate));
 
             #User
             $user_data['profile_complete_percent'] = $login_data_info->profile_complete_percent + $update_point;
@@ -850,12 +863,13 @@ class AuthController extends Controller
 
             $user_data['name'] = ucwords($request->surveyer_name);
             $user_data['name_slug'] = $surveyer_name_slug;
+            $user_data['email'] = $request->surveyer_email;
             $user_data['password'] = bcrypt($request->password);
             $user_data['plain_password'] = $request->password;
             $user_data['updated_at'] = $now;
 
             $update_participate = User::where('user_mobile', $user_mobile)->update($user_data);
-            System::EventLogWrite('Sign up User complete.',json_encode($profile_update_participate));
+            System::EventLogWrite('Sign up User complete.', json_encode($profile_update_participate));
 
 
             $credentials = [
@@ -882,137 +896,161 @@ class AuthController extends Controller
      * Surveyor SignUp Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function surveySignUpSurveyer(Request $request)
+    public function surveySignUpSurveyer(Request $request,$mobile)
     {
         try {
+
+            $rules = array(
+                'surveyer_name' => 'required|max:30',
+                'surveyer_email' => 'required|email',
+                'surveyer_age' => 'required',
+                'surveyer_district' => 'required',
+                'surveyer_zone' => 'required',
+                'surveyer_post_code' => 'required',
+                'surveyer_address' => 'required',
+                'surveyer_nid' => 'required|numeric|unique:surveyer_tbl',
+                'surveyer_gender' => 'required',
+                'surveyer_religion' => 'required',
+                'surveyer_occupation' => 'required',
+                'password' => 'required|min:4',
+            );
+
+            $v = \Validator::make(\Request::all(), $rules);
+
+            if ($v->fails()) {
+                return redirect('/survey-sign-up/' . $mobile)
+                    ->withErrors($v)
+                    ->withInput();
+            }
+
+
             $now = date('Y-m-d h:i:s');
-            if (\Auth::check()) {
+            $user_mobile = base64_decode($mobile);
 
-                $participate_points_data = array(
-                    "participate_mobile" => 10,
-                    "participate_name" => 10,
-                    "participate_email" => 10,
-                    "participate_district" => 10,
-                    "participate_post_code" => 5,
-                    "participate_address" => 10,
-                    "participate_nid" => 5,
-                    "participate_gender" => 10,
-                    "participate_religion" => 10,
-                    "participate_zone" => 10,
-                    "participate_age" => 10,
-                );
+            $participate_points_data = array(
+                "participate_mobile" => 10,
+                "participate_name" => 10,
+                "participate_email" => 10,
+                "participate_district" => 10,
+                "participate_post_code" => 5,
+                "participate_address" => 10,
+                "participate_nid" => 5,
+                "participate_gender" => 10,
+                "participate_religion" => 10,
+                "participate_zone" => 10,
+                "participate_age" => 10,
+            );
 
-                $survey_points_data = array(
-                    "surveyer_mobile" => 10,
-                    "surveyer_name" => 10,
-                    "surveyer_email" => 10,
-                    "surveyer_district" => 10,
-                    "surveyer_post_code" => 5,
-                    "surveyer_address" => 10,
-                    "surveyer_nid" => 5,
-                    "surveyer_zone" => 10,
+            $survey_points_data = array(
+                "surveyer_mobile" => 10,
+                "surveyer_name" => 10,
+                "surveyer_email" => 10,
+                "surveyer_district" => 10,
+                "surveyer_post_code" => 5,
+                "surveyer_address" => 10,
+                "surveyer_nid" => 5,
+                "surveyer_zone" => 10,
 
-                );
+            );
 
-                $participate_info = Participate::where('participate_mobile', \Auth::user()->user_mobile)->first();
-                $login_data_info = User::where('user_mobile', \Auth::user()->user_mobile)->first();
-                $surveyer_info = Surveyer::where('surveyer_mobile', \Auth::user()->user_mobile)->first();
+            $participate_info = Participate::where('participate_mobile', 'LIKE',$user_mobile)->first();
+            $login_data_info = User::where('user_mobile', 'LIKE',$user_mobile)->first();
 
-                $profile_update_surveyer =
-                    [
-                        "surveyer_name" => $request->surveyer_name,
-                        "surveyer_email" => $request->surveyer_email,
-                        "surveyer_district" => $request->surveyer_district,
-                        "surveyer_post_code" => $request->surveyer_post_code,
-                        "surveyer_address" => $request->surveyer_address,
-                        "surveyer_nid" => $request->surveyer_nid,
-                        "surveyer_zone" => $request->surveyer_zone,
-                        'updated_at' => $now,
-                    ];
-
-                $slug = explode(' ', strtolower($profile_update_surveyer['surveyer_name']));
-                $surveyer_name_slug = implode('-', $slug);
-                $profile_update_surveyer['surveyer_name_slug'] = $surveyer_name_slug;
-
-
-                $profile_update_participate = [
-                    "participate_name" => $request->surveyer_name,
-                    "participate_name_slug" => $surveyer_name_slug,
-                    // "participate_mobile" => $request->surveyer_mobile,
-                    "participate_email" => $request->surveyer_email,
-                    "participate_age" => $request->surveyer_age,
-                    "participate_date_of_birth" => $request->surveyer_age,
-                    "participate_district" => $request->surveyer_district,
-                    "participate_post_code" => $request->surveyer_post_code,
-                    "participate_address" => $request->surveyer_address,
-                    "participate_nid" => $request->surveyer_nid,
-                    "participate_gender" => $request->surveyer_gender,
-                    "participate_religion" => $request->surveyer_religion,
-                    "participate_occupation" => $request->surveyer_occupation,
-                    "participate_zone" => $request->surveyer_zone,
-                    "participate_school" => $request->surveyer_school,
-                    "participate_collage" => $request->surveyer_collage,
-                    "participate_university" => $request->surveyer_university,
-                    "participate_company" => $request->surveyer_company_name,
-                    "participate_designation" => $request->surveyer_company_designation,
-                    "participate_family_member" => $request->surveyer_family_member,
-                    "participate_family_details" => $request->surveyer_family_details,
-                    'updated_at' => $now,
-
+            $profile_update_surveyer =
+                [
+                    "surveyer_name" => $request->surveyer_name,
+                    "surveyer_email" => $request->surveyer_email,
+                    "surveyer_mobile" => $user_mobile,
+                    "surveyer_district" => $request->surveyer_district,
+                    "surveyer_post_code" => $request->surveyer_post_code,
+                    "surveyer_address" => $request->surveyer_address,
+                    "surveyer_nid" => $request->surveyer_nid,
+                    "surveyer_zone" => $request->surveyer_zone,
+                    "surveyer_join_date" => date('Y-m-d'),
+                    'created_at' => $now,
                 ];
 
-                \DB::beginTransaction();
-                #Profile Update Point Calculate
-                $update_point = 0;
-                if (\Auth::user()->user_role == 'surveyer') {
+            $slug = explode(' ', strtolower($profile_update_surveyer['surveyer_name']));
+            $surveyer_name_slug = implode('-', $slug);
+            $profile_update_surveyer['surveyer_name_slug'] = $surveyer_name_slug;
 
-                    foreach ($profile_update_surveyer as $key => $sureveyer) {
-                        if (isset($surveyer_info->$key) && (empty($surveyer_info->$key) && !empty($profile_update_surveyer[$key]))) {
-                            if (isset($survey_points_data[$key]))
-                                $update_point = $update_point + $survey_points_data[$key];
-                        }
-                    }
 
-                    #UpdatSurveyer
-                    $update_surveyer = Surveyer::where('surveyer_mobile', \Auth::user()->user_mobile)->update($profile_update_surveyer);
+            $profile_update_participate = [
+                "participate_name" => $request->surveyer_name,
+                "participate_name_slug" => $surveyer_name_slug,
+                "participate_email" => $request->surveyer_email,
+                "participate_join_date" => date('Y-m-d'),
+                "participate_age" => $request->surveyer_age,
+                "participate_district" => $request->surveyer_district,
+                "participate_post_code" => $request->surveyer_post_code,
+                "participate_address" => $request->surveyer_address,
+                "participate_nid" => $request->surveyer_nid,
+                "participate_gender" => $request->surveyer_gender,
+                "participate_religion" => $request->surveyer_religion,
+                "participate_occupation" => $request->surveyer_occupation,
+                "participate_zone" => $request->surveyer_zone,
+                'updated_at' => $now,
 
-                } else {
-                    foreach ($profile_update_participate as $node => $participate) {
-                        if (isset($participate_info->$node) && (empty($participate_info->$node) && !empty($profile_update_participate[$node]))) {
-                            if (isset($participate_points_data[$node]))
-                                $update_point = $update_point + $participate_points_data[$node];
-                        }
-                    }
+            ];
+
+            \DB::beginTransaction();
+            #Profile Update Point Calculate
+            $update_point = 0;
+
+
+            foreach ($profile_update_surveyer as $key => $sureveyer) {
+                if (!empty($profile_update_surveyer[$key])) {
+                    if (isset($survey_points_data[$key]))
+                        $update_point = $update_point + $survey_points_data[$key];
                 }
+            }
 
-                #UpdateParticipate
-                $total_update_points = $update_point + $participate_info->participate_total_earn_points;
-                $profile_update_participate['participate_total_earn_points'] = $total_update_points;
-                $update_participate = Participate::where('participate_mobile', \Auth::user()->user_mobile)->update($profile_update_participate);
-
-                #User
-                $user_data['profile_complete_percent'] = $login_data_info->profile_complete_percent + $update_point;
-                if ($user_data['profile_complete_percent'] >= 100)
-                    $user_data['profile_complete_status'] = 1;
-
-                $user_data['name'] = ucwords($request->surveyer_name);
-                $user_data['name_slug'] = $surveyer_name_slug;
-                $user_data['updated_at'] = $now;
-                $update_participate = User::where('user_mobile', \Auth::user()->user_mobile)->update($user_data);
+            #UpdatSurveyer
+            $update_surveyer = Surveyer::where('surveyer_mobile', 'LIKE',$user_mobile)->insert($profile_update_surveyer);
+            System::EventLogWrite('Insert.Sign up Surveyer complete.', json_encode($profile_update_surveyer));
 
 
+            #UpdateParticipate
+            $total_update_points = $update_point + $participate_info->participate_total_earn_points;
+            $profile_update_participate['participate_total_earn_points'] = $total_update_points;
+            $update_participate = Participate::where('participate_mobile','LIKE',$user_mobile)->update($profile_update_participate);
+            System::EventLogWrite('Update.Sign up for surveyer-Participate complete.', json_encode($profile_update_participate));
+
+
+            #User
+            $user_data['profile_complete_percent'] = $login_data_info->profile_complete_percent + $update_point;
+            if ($user_data['profile_complete_percent'] >= 100)
+                $user_data['profile_complete_status'] = 1;
+
+            $user_data['name'] = ucwords($request->surveyer_name);
+            $user_data['name_slug'] = $surveyer_name_slug;
+            $user_data['email'] = $request->surveyer_email;
+            $user_data['password'] = bcrypt($request->password);
+            $user_data['plain_password'] = $request->password;
+            $user_data['user_role'] = 'surveyer';
+            $user_data['updated_at'] = $now;
+
+            $update_participate = User::where('user_mobile', 'LIKE',$user_mobile)->update($user_data);
+            System::EventLogWrite('Update.Sign up for surveyer-User complete.', json_encode($user_data));
+
+
+            $credentials = [
+                'user_mobile' => $user_mobile,
+                'password' => $request->password,
+                'status' => "active"
+            ];
+
+            if (\Auth::attempt($credentials)) {
                 \DB::commit();
                 return redirect('/profile')->with('success', "Profile update successfully");
-
-            } else {
-                return redirect('/survey-login')->with('errormessage', "Please Log In to continue.");
             }
+
 
         } catch (\Exception $e) {
             \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            return redirect('/404')->with('error_message', $message);
+            return redirect('/survey-sign-up/'.$mobile)->with('error_message', $message);
         }
     }
 

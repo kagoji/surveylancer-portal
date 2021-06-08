@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use App\Model\System;
 use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 
@@ -51,7 +52,9 @@ class Handler extends ExceptionHandler
     public function render($request, Exception $exception)
     {
         if(!empty($exception->getMessage())){
+
             $message = "Message : ".$exception->getMessage().", File : ".$exception->getFile().", Line : ".$exception->getLine();
+            System::ErrorLogWrite($message);
         }
         // return \View::make('pages.error.404');
         //return \Redirect::to('/404');

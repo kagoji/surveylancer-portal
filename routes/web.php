@@ -56,6 +56,10 @@ Route::post('/question/answer/anonymous','SurveyController@surveyQuestionSubmitF
 Route::post('/question/answer/participate','SurveyController@surveyQuestionSubmitForParticipate');
 Route::post('/question/answer/process','SurveyController@surveyQuestionAnswerReceived');
 
+#Zip Code for SignUp
+Route::get('get-upozila/{id}','ApiZipCondeController@getUpojilaCodeByDistrictId');
+Route::get('get-zip-code/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrictId');
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -136,10 +140,6 @@ Route::get('surveyquestion','HomeController@surveyquestion_index')->name('survey
 //Route::get('surveyer_login','HomeController@surveyer_login_index')->name('surveyer_login');
 
 //Route::get('surveyer_signUp/{mobile?}','HomeController@surveyer_signUp_index')->name('surveyer_signUp');
-
-//Zip Code for SignUp
-Route::get('get-upozila/{id}','ApiZipCondeController@getUpojilaCodeByDistrictId');
-Route::get('get-zip-code/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrictId');
 
 //Zip Code for Profile
 Route::get('get-upozila-ForProfile/{id}','ApiZipCondeController@getUpojilaCodeByDistrictIdForProfile');

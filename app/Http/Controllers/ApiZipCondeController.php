@@ -2,17 +2,29 @@
 
 namespace App\Http\Controllers;
 
+use App\Model\Common;
+use App\Model\System;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class ApiZipCondeController extends Controller
 {
+
+    public function __construct(Request $request)
+    {
+
+        $this->page_title = $request->route()->getName();
+        $description = \Request::route()->getAction();
+        $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
+        System::AccessLogWrite();
+    }
+
     public function getZipCodeByDistrictId(Request $request)
     {
 
         try {
             
-           $result=\App\Common::singlePostcodeInfo($request->id1,$request->id);
+           $result= Common::singlePostcodeInfo($request->id1,$request->id);
 
 
             ?>
@@ -42,7 +54,7 @@ class ApiZipCondeController extends Controller
 
         try {
             
-           $result=\App\Common::singlePostcodeInfo($request->id1,$request->id);
+           $result= Common::singlePostcodeInfo($request->id1,$request->id);
             ?>
 
                 <div class="formInfo d-flex align-items-center">
@@ -68,7 +80,7 @@ class ApiZipCondeController extends Controller
 
         try {
             
-           $items=\App\Common::upzillaInfo($request->id);
+           $items= Common::upzillaInfo($request->id);
 
 
             ?>
@@ -76,7 +88,7 @@ class ApiZipCondeController extends Controller
                 <div class="inputField">
                     <label class="inputTitle">Upazila</label>
 
-                    <select name="surveyer_address" id="postal_code_select"
+                    <select name="surveyer_zone" id="postal_code_select"
                             class="form-control border-info fas" required onchange="getZipCode(this.value)">
                         <?php foreach ($items as $item) { ?>
                             <option value="<?php echo $item; ?>"><?php echo $item ?></option>
@@ -99,7 +111,7 @@ class ApiZipCondeController extends Controller
 
         try {
             
-           $items=\App\Common::upzillaInfo($request->id);
+           $items= Common::upzillaInfo($request->id);
 
 
             ?>

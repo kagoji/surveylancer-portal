@@ -203,7 +203,7 @@
                                                             <p style="margin-top: -37px;"  class="mb-5 note">
                                                                 Please 
                                                                 <a style="color: #CE367F;" href='/otp'>SIGN UP </a> or 
-                                                                <a style="color: #CE367F;" href="{{route('surveyer_login')}}">LOG IN</a> 
+                                                                <a style="color: #CE367F;" href="{{route('survey-login')}}">LOG IN</a>
                                                             to get exciting Gifts and Offers! </p>
                                                         @endif
 
