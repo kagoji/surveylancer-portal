@@ -92,33 +92,6 @@
         </div>
     </div>
 
-
-    <!--   <div class="regClientWrap">
-    <div class="container text-center">
-      <div class="row">
-        <div class="col-sm-6 col-12">
-            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-        <a href="https://cms.surveylancer.com/login" class="regclientBtn regBtnGlob">
-          <div class="shapeLt"></div>
-          <div class="shapeRt"></div>
-          <img class="regImg" src="{{asset('frontend/image/hands-icon.png')}}" /> Register as a Corporate Client
-              </a>
-            @endif
-            </div>
-            <div class="col-sm-6 col-12">
-@if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-        <a href='/otp/' class="regfreeLanBtn regBtnGlob">
-          <div class="shapeLt"></div>
-          <div class="shapeRt"></div>
-          <img class="regImg" src="{{asset('frontend/image/member-icon.png')}}" /> Register as a Freelancer
-              </a>
-            @endif
-            </div>
-          </div>
-        </div>
-      </div> -->
-
-
     <div class="call2ActionWrap">
 
         <div class="bgW">
@@ -144,11 +117,11 @@
                                     restaurant, anywhere. Anyone can earn Talk Time, Data Pack etc and it’s fun!
                                 </p>
 
-                                @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                                @if(!\Auth::check())
                                     <p class="callPara">
                                         <b>Want to earn today?</b>
                                     </p>
-                                    <a href='/otp'>FREELANCER REGISTER</a>
+                                    <a href='{{url('/survey-otp')}}'>FREELANCER REGISTER</a>
                                 @endif
                             </div>
 
@@ -173,7 +146,7 @@
                             have actual data of what your customers really want from your product.
                         </p>
 
-                        @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                        @if(!\Auth::check())
                             <p class="callPara">
                                 <b>Know where to focus!</b>
                             </p>
@@ -201,42 +174,6 @@
             </div>
         </div>
     </div>
-
-    <!-- <div class="surveyMapWrap">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-sm-6 col-12">
-        <div class="innerDiv">
-          <p class="BestsecSubTitle">WELCOME TO</p>
-          <h1 class="BestsecTitle">Best <span>Survey Site</span> of Bangladesh</h1>
-
-          <span>Survey Accuricy</span><span class="float-right">90%</span>
-          <div class="progress" style="margin-bottom: 12px;">
-            <div class="progress-bar bg-warning" style="width:90%"></div>
-          </div>
-
-          <span>Team Work</span><span class="float-right">86%</span>
-          <div class="progress" style="margin-bottom: 12px;">
-            <div class="progress-bar bg-warning" style="width:86%"></div>
-          </div>
-
-          <span>Realistic Data</span><span class="float-right">92%</span>
-          <div class="progress">
-            <div class="progress-bar bg-warning" style="width:92%"></div>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="col-sm-6 col-12">
-        <div class="bnMapImg">
-          <img class="img-fluid" src="{{asset('frontend/image/map_bangladesh.png')}}" />
-        </div>
-      </div>
-    </div>
-  </div>
-</div> -->
 
 
     <br>
@@ -337,70 +274,6 @@
             </div>
         </div>
     </div>
-
-
-    <!-- <div class="container">
-  <div class="row">
-    <div class="col-lg-6 float-left">
-      <img class="float-left" src="{{asset('frontend/image/Group 936.png')}}" class="img-responsive" style="" alt="Image">
-    </div>
-    <div class="col-lg-6 float-right">
-      <img src="{{asset('frontend/image/Group 936.png')}}" class="img-responsive" style="" alt="Image">
-    </div>
-  </div>
-</div> -->
-
-    <!-- <div class="container-fluid teamWrap">
-  <div class="row">
-
-    <div class="col-sm-6 float-left" style="">
-      <img class="" src="{{asset('frontend/image/Group-936.png')}}" class="img-responsive" style="width: 130%;height: auto;margin-left: -28%;" alt="Image">
-    </div>
-
-    <div class="col-sm-6" style="margin-left: -16px;">
-      <br>
-      <div style="height: 750px;background-color: #332D5E;border-bottom-left-radius: 20px;margin-right: -30px;">
-
-        <table style="height: 450px;" class="table borderless float-right" align="center">
-          <tr>
-            <td style="text-align: left;color: #ffffff;" colspan="2">
-              <br><br>
-              <h6>Our Team</h6>
-              <h4>We have a large number of effective and <br>dedicated members to have your survey done</h4>
-            </td>
-          </tr>
-          <tr style="height: 2px;">
-            <td></td>
-          </tr>
-          <tr>
-            <td style="text-align: center;">
-              <h2><strong style="color: #CE367F;">500<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">SURVEY</span></h2>
-            </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">We have conducted more than 500 Surveys so far <br>about various categories of products and services.</td>
-          </tr>
-          <tr style="height: 2px;">
-            <td></td>
-          </tr>
-          <tr>
-            <td style="text-align: center;">
-              <h2><strong style="color: #CE367F;">900<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">USER</span></h2>
-            </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;">More than 900 active surveyors are participating in<br>various categories of surveys everyday.</td>
-          </tr>
-          <tr style="height: 2px;">
-            <td></td>
-          </tr>
-          <tr>
-            <td style="text-align: center;">
-              <h2><strong style="color: #CE367F;">110<sup style="color: #FFB925;font-size: 35px;">+</sup></strong><br><span style="color: #737373;">CLIENT</span></h2>
-            </td>
-            <td style="border-left: 1px solid #737373; text-align: left;color: #ffffff;text-align: justify;text-justify: inter-word;">We are serving more than 110 valuable clients in<br>receiving their customer feedback, employee satisfaction <br>and customer loyalty.</td>
-          </tr>
-        </table>
-      </div>
-    </div>
-  </div>
-</div> -->
 
 
 

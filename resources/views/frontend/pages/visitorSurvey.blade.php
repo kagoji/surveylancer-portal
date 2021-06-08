@@ -70,7 +70,7 @@
                         <br>
                         <h5 style="text-align: center;">
                             <span style="font-size: 14px; display: block;">Don't have an account?</span><br>
-                            <a href='/otp' type="button"
+                            <a href='{{url('/survey-otp')}}' type="button"
                                style="background-color: #CE367F;color: #ffffff;height: 40px;width: 200px;" class="btn ">Sign
                                 Up</a>
                         </h5>
