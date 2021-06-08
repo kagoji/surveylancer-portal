@@ -181,6 +181,8 @@ class CampaignParticipate extends Model
                         }
 
                         $all_question_answer_data[]= $question_answer_data;
+                        $question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                        System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_data));
                     }
 
                 }
@@ -189,8 +191,7 @@ class CampaignParticipate extends Model
             #AnswerSubmit
             if(count($all_question_answer_data)>0){
 
-                $question_answer_submit = QuestionAnswer::insert($all_question_answer_data);
-                System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_submit));
+
 
                 #CampaingParticaipateInsert
                 $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;

@@ -361,7 +361,7 @@ class AuthController extends Controller
                 if (\Auth::user()->user_role == 'surveyer') {
 
                     foreach ($profile_update_surveyer as $key => $sureveyer) {
-                        if (isset($surveyer_info->$key) && (empty($surveyer_info->$key) && !empty($profile_update_surveyer[$key]))) {
+                        if (isset($surveyer_info->$key) && (empty($surveyer_info->$key) && !empty($profile_update_surveyer[$key]) && !empty($sureveyer))) {
                             if (isset($survey_points_data[$key]))
                                 $update_point = $update_point + $survey_points_data[$key];
                         }
@@ -370,9 +370,9 @@ class AuthController extends Controller
                     #UpdatSurveyer
                     $update_surveyer = Surveyer::where('surveyer_mobile', \Auth::user()->user_mobile)->update($profile_update_surveyer);
 
-                } else {
+                }else {
                     foreach ($profile_update_participate as $node => $participate) {
-                        if (isset($participate_info->$node) && (empty($participate_info->$node) && !empty($profile_update_participate[$node]))) {
+                        if (isset($participate_info->$node) && (empty($participate_info->$node) && !empty($profile_update_participate[$node])&& !empty($sureveyer))) {
                             if (isset($participate_points_data[$node]))
                                 $update_point = $update_point + $participate_points_data[$node];
                         }
@@ -380,14 +380,18 @@ class AuthController extends Controller
                 }
 
                 #UpdateParticipate
-                $total_update_points = $update_point + $participate_info->participate_total_earn_points;
-                $profile_update_participate['participate_total_earn_points'] = $total_update_points;
-                $update_participate = Participate::where('participate_mobile', \Auth::user()->user_mobile)->update($profile_update_participate);
+                if(isset($login_data_info->profile_complete_percent) && $login_data_info->profile_complete_percent<100){
 
-                #User
-                $user_data['profile_complete_percent'] = $login_data_info->profile_complete_percent + $update_point;
-                if ($user_data['profile_complete_percent'] >= 100)
-                    $user_data['profile_complete_status'] = 1;
+                    $total_update_points = $update_point + $participate_info->participate_total_earn_points;
+                    $profile_update_participate['participate_total_earn_points'] = $total_update_points;
+                    $update_participate = Participate::where('participate_mobile', \Auth::user()->user_mobile)->update($profile_update_participate);
+
+                    #User
+                    $user_data['profile_complete_percent'] = $login_data_info->profile_complete_percent + $update_point;
+                    if ($user_data['profile_complete_percent'] >= 100)
+                        $user_data['profile_complete_status'] = 1;
+                }
+
 
                 $user_data['name'] = ucwords($request->surveyer_name);
                 $user_data['name_slug'] = $surveyer_name_slug;

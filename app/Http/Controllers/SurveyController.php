@@ -109,8 +109,7 @@ class SurveyController extends Controller
 
 
             if(isset($campaign_check->id)){
-                \Session::flush('errormessage','You Have already participate');
-                 return -1;
+                throw new \Exception('You Have already participate');
             }
 
 
@@ -118,6 +117,7 @@ class SurveyController extends Controller
 
             $all_question_answer_data = [];
             $total_earn_points =0;
+            \DB::beginTransaction();
             if(count($all_question_id)>0){
 
                 foreach ($all_question_id as $key => $question ){
@@ -147,16 +147,18 @@ class SurveyController extends Controller
                         }
 
                         $all_question_answer_data[]= $question_answer_data;
+                        $question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                        System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_data));
                     }
 
                 }
+
+                System::CustomLogWritter('temp','question_log_check',json_encode($all_question_answer_data));
             }
 
             #AnswerSubmit
             if(count($all_question_answer_data)>0){
 
-                $question_answer_submit = QuestionAnswer::insert($all_question_answer_data);
-                System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_submit));
 
                 #CampaingParticaipateInsert
                 $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
@@ -177,6 +179,8 @@ class SurveyController extends Controller
                     $campaign_participate_data
                 );
                 System::EventLogWrite('Insert.CampaginParticiapte Table',json_encode($campaign_participate_insertOrUpdate));
+
+                \DB::commit();
             }
 
             \Session::flush('success','Successfully completed');
@@ -184,10 +188,9 @@ class SurveyController extends Controller
 
 
         } catch (\Exception $e) {
-
+            \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            \Session::flush('errormessage','Something wrong happened');
             return 0;
         }
     }
@@ -220,6 +223,8 @@ class SurveyController extends Controller
 
             $all_question_answer_data = [];
             $total_earn_points =0;
+
+            \DB::beginTransaction();
             if(count($all_question_id)>0){
 
                 foreach ($all_question_id as $key => $question ){
@@ -255,6 +260,8 @@ class SurveyController extends Controller
                         }
 
                         $all_question_answer_data[]= $question_answer_data;
+                        $question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                        System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_data));
                     }
 
                 }
@@ -263,8 +270,6 @@ class SurveyController extends Controller
             #AnswerSubmit
             if(count($all_question_answer_data)>0){
 
-                $question_answer_submit = QuestionAnswer::insert($all_question_answer_data);
-                System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_submit));
 
                 #CampaingParticaipateInsert
                 $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
@@ -316,12 +321,12 @@ class SurveyController extends Controller
 
             }
 
-
+            \DB::commit();
             return redirect('/profile')->with('success',"Successfully completed");
 
 
         } catch (\Exception $e) {
-
+            \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             return redirect('/profile')->with('errormessage','Something wrong happened');
