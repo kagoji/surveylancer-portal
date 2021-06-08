@@ -8,6 +8,7 @@ use App\Model\Common;
 use App\Model\CurlApiSystem;
 use App\Model\Gift;
 use App\Model\News;
+use App\Model\SurveyerAssign;
 use App\Model\System;
 use App\Model\Category;
 use App\Model\Zone;
@@ -177,6 +178,9 @@ class HomeController extends Controller
 
             });
 
+            #SurveyAssignTaskList
+            if(\Auth::check() && \Auth::user()->user_role=='surveyer')
+              $data['task_assign'] = SurveyerAssign::getSurveyerTaskAssignList(\Auth::user()->user_mobile);
 
             $data['categoryName'] = $categoryName;
             $data['is_visited'] = $is_visited;

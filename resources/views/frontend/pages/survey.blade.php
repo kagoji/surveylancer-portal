@@ -21,80 +21,7 @@
 </style>
 
 
-  @if(Session::get('user_role')=='surveyer')
-    <div class="container text-center ourFeatures secMarginBottom">
-      <div class="historyTabContent">
-        <div class="userTabInfo">
-          <br><br><br>
-          <div class="infoTab">
-            <h4 style="color: #CE367F;">Task Assign Info</h4>
-          </div>
-          <div class="historyInfoContent">
-            <div class="tab-content" id="pills-tabContent">
-              <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
-                <!-- <div class="row"> -->
 
-                <div class="container text-left surveyCatagory secMarginBottom">
-                  <div class="row">
-
-                  @if(isset($task_assign) && is_object($task_assign))
-                    @if(count($task_assign->all_content)>0)
-
-                      @foreach($task_assign->all_content as $data)
-
-                        <div class="col-sm-4">
-
-                          @if(Session::get('hasLogin')== 'Yes')
-                          <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->id}}">
-
-
-                            @elseif((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
-
-                            @php
-                            $campaign_category=$data->campaign_category;
-
-                            @endphp
-                            <a style="text-decoration: none;" href='{{url("question/$campaign_category")}}'>
-                              @endif
-                              <div class="sliderItem">
-                                <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
-
-                                <div class="sliderText">
-                                  <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->surveyer_prize_amount }} </span> </h5>
-                                  <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
-                                  <p style="color: #666666;"> Date: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }} <br>Duration: {{ $data->campaign_num_of_days}}<br>Task's Pending:
-
-                                    @if(count($task_assign->campaign_participate)>0)
-
-                                      @foreach($task_assign->campaign_participate as $pending_data)
-                                        @if($data->id==$pending_data->id)
-                                            {{ $pending_data->total_participate}}
-                                        @endif
-                                      @endforeach
-
-                                    @endif
-
-                                    /&nbsp;{{ $data->assign_target}}</p>
-                                </div>
-                              </div>
-                            </a>
-                        </div>
-
-                      @endforeach
-                    @else
-                    <div class="alert alert-danger">No task assigned.</div>
-                    @endif
-                  @endif
-
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  @endif
 
 
 <!-- Survey Category  -->
@@ -270,6 +197,65 @@
 
 
 </div>
+
+@if(\Auth::check() && \Auth::user()->user_role=='surveyer')
+  <div class="container text-center ourFeatures secMarginBottom">
+    <div class="historyTabContent">
+      <div class="userTabInfo">
+        <br><br><br>
+        <div class="infoTab">
+          <h4 style="color: #CE367F;">Task Assign Info</h4>
+        </div>
+        <div class="historyInfoContent">
+          <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
+              <!-- <div class="row"> -->
+
+              <div class="container text-left surveyCatagory secMarginBottom">
+                <div class="row">
+
+                  @if(isset($task_assign['all_content']) && count($task_assign['all_content'])>0)
+                      @foreach($task_assign['all_content'] as $data)
+                        <div class="col-sm-4">
+                            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->id}}">
+                              <div class="sliderItem">
+                                <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
+                                <div class="sliderText">
+                                  <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->surveyer_prize_amount }} </span> </h5>
+                                  <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
+                                  <p style="color: #666666;"> Date: {{ $data->campaign_start_date }} to {{ $data->campaign_end_date }} <br>Duration: {{ $data->campaign_num_of_days}}<br>Task's Pending:
+
+                                    @if(isset($task_assign['campaign_participate'])&&count($task_assign['campaign_participate'])>0)
+
+                                      @foreach($task_assign['campaign_participate'] as $pending_data)
+                                        @if($data->id==$pending_data['id'])
+                                          {{ $pending_data['total_participate']}}
+                                        @endif
+                                      @endforeach
+
+                                    @endif
+
+                                    /&nbsp;{{ $data->assign_target}}</p>
+                                </div>
+                              </div>
+                            </a>
+                        </div>
+
+                      @endforeach
+                    @else
+                      <div class="alert alert-danger">No task assigned.</div>
+
+                  @endif
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+@endif
 {{--
 <div class="mostTrendingWrap">
   <div class="container-fluid mostTrending">

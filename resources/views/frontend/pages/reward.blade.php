@@ -132,7 +132,7 @@
                                                         <p class="text-center"> <span class="rightText"> {{ $gift_point=$data2->gift_points }} </span></p>
 
                                                         @if(\Auth::check() && ($rewards_point>=$gift_point))
-                                                            <a href='{{url("/giftClaim/".\Auth::user()->user_mobile."/".$data2->gift_id."/".\Auth::user()->user_role)}}' class="claim" type="button" class="btn btn-primary">Claim</a>
+                                                            <a href='{{url("/survey/giftClaim/".base64_encode(\Auth::user()->user_mobile)."/".$data2->gift_id)}}' class="claim" type="button" class="btn btn-primary">Claim</a>
                                                         @else
                                                             <a href="#" class="claim" type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Claim</a>
                                                         @endif

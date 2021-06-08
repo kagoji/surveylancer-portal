@@ -60,6 +60,8 @@ Route::post('/question/answer/process','SurveyController@surveyQuestionAnswerRec
 Route::get('get-upozila/{id}','ApiZipCondeController@getUpojilaCodeByDistrictId');
 Route::get('get-zip-code/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrictId');
 
+#GiftClaim
+Route::get('/survey/giftClaim/{mobile}/{gift_id}','SurveyController@giftClaimRequestSubmit');
 /*
 |--------------------------------------------------------------------------
 | Web Routes

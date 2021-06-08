@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Model\CampaignParticipate;
+use App\Model\Gift;
 use App\Model\QuestionAnswer;
 use App\Model\System;
 use Illuminate\Http\Request;
@@ -348,6 +349,87 @@ class SurveyController extends Controller
             System::ErrorLogWrite($message);
             \Session::flush('errormessage','Something wrong happened');
             return 0;
+        }
+    }
+
+    /**
+     * Gift claim request
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function giftClaimRequestSubmit(Request $request,$mobile,$gift_id)
+    {
+        try {
+
+            $now = date("Y-m-d H:is:s");
+            $user_mobile = base64_decode($mobile);
+
+            $participate_mobile = base64_decode($mobile);
+            $request_gift_id = $gift_id;
+
+            $existing_participate_info=\DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->first();
+            $gift_info= Gift::where('gift_status',1)->where('id', $request_gift_id)->where('gift_campaign_id', NULL)->first();
+
+
+            if(!is_numeric($participate_mobile) || strlen($participate_mobile) != 11)
+                throw new \Exception('Empty or Invalid Mobile Number');
+
+            if(!isset($existing_participate_info->id) && !isset($gift_info->id))
+                throw new \Exception("Invalid participate or gift info");
+
+
+
+                $gift_points= $gift_info->gift_points;
+                $participate_earn_points= $existing_participate_info->participate_total_earn_points;
+                $participate_paid_points= $existing_participate_info->participate_total_paid_points;
+                $participate_points= $participate_earn_points - $participate_paid_points;
+
+                if($participate_points >= $gift_points){
+
+                    \DB::beginTransaction();
+                    #GitfEarnTblInsert
+                    $data['earn_paid_user_type']='participate';
+                    $data['earn_paid_participate_id']=$existing_participate_info->id;
+                    $data['earn_paid_participate_mobile']=$participate_mobile;
+                    $data['participate_paid_points']=$gift_info->gift_points;
+                    $data['earn_paid_date']=date('Y-m-d');
+                    $data['earn_paid_payment_type']='gift';
+                    $data['request_gift_id']=$request_gift_id;
+                    $data['earn_paid_amount']=!empty($gift_info->gift_amount)? $gift_info->gift_amount : 0;
+                    $data['earn_paid_status']= 0;
+                    $data['earn_paid_created_by'] = \Auth::user()->id;
+                    $data['earn_paid_updated_by'] = \Auth::user()->id;
+                    $data['created_at'] = $now;
+
+                    $insert=\DB::table('earn_paid_tbl')->insert($data);
+                    System::EventLogWrite('Insert.earn_paid_tbl',json_encode($data));
+
+                    #ParticiapteUpdate
+                    $participate_data['participate_total_paid_points']=($existing_participate_info->participate_total_paid_points) + ($data['participate_paid_points']);
+
+                    $participate_data['participate_updated_by'] = \Auth::user()->id;
+
+                    $participate_update=\DB::table('participate_tbl')->where('id', $existing_participate_info->id)->update($participate_data);
+                    System::EventLogWrite('update.participate_tbl',json_encode($participate_data));
+
+                    \DB::commit();
+
+                    #GiftHistoryRemove
+                    \Cache::forget('portal_gift_history_'.\Auth::user()->user_mobile);
+                    \Cache::forget('portal_participate_history_'.\Auth::user()->user_mobile);
+
+
+                    $success_message = "Congratulations!  You have successfully claimed ".(isset($gift_info->gift_name)? $gift_info->gift_name : '').". ".(isset($gift_info->gift_points)? $gift_info->gift_points : '') ." Points have been deducted from your account. Typically it requires " .(isset($gift_info->gift_get)? $gift_info->gift_get : '') . " days to get the gift. Keep in touch.";
+                    return redirect('/reward')->with('success', $success_message);
+
+
+                }else return redirect('/reward')->with('error_message', 'You do not have sufficient points.');
+
+
+        } catch (\Exception $e) {
+            \DB::rollback();
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/reward')->with('error_message', $e->getMessage());
         }
     }
 }
