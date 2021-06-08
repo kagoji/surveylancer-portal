@@ -164,7 +164,7 @@
                       @endphp
 
                       @if(\Auth::check())
-                          @if(in_array($data->campaign_id, $is_visited))
+                          @if(\App\Model\System::MultiArraySearchForValue($data->campaign_id, $is_visited))
                               <input type="checkbox" id="vehicle1" class="">
                           @else
                             <input type="checkbox" id="vehicle1" class="mobile_verify">
