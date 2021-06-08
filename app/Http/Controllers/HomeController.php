@@ -379,10 +379,11 @@ class HomeController extends Controller
 
                 });
 
-
+                $portal_participate_history["participate_info"]=$participate_info;
+                $data['data_Level']=$portal_participate_history;
             }
-            $portal_participate_history["participate_info"]=$participate_info;
-            $data['data_Level']=$portal_participate_history;
+
+
             $data['rewardInfo'] = $portal_gift_info;
             $data['page_title'] = $this->page_title;
             return view('frontend.pages.reward' , $data);
