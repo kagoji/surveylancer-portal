@@ -44,8 +44,8 @@
               @endif
 
               @if((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
-              <li class="nav-item"> <a href="{{route('surveyer_login')}}" class="nav-lin">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
-              <!-- <span class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}"></span> -->
+              <li class="nav-item"> <a href="{{route('survey-login')}}" class="nav-lin">PROFILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a> </li>
+              <!-- <span class="{{ Request::is('survey-login') ? 'menus_itm_highlight' : '' }}"></span> -->
               @endif
               
 
@@ -60,8 +60,8 @@
               <li>&nbsp;</li>
 
               @if((Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL))
-              <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('surveyer_login')}}" class="nav-lin"><button type="button" class="btn btn-warning">
-                <span style="font-size: 13px;" class="{{ Request::is('surveyer_login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+              <li class="nav-item" style="margin-top: -7px;"> <a href="{{route('survey-login')}}" class="nav-lin"><button type="button" class="btn btn-warning">
+                <span style="font-size: 13px;" class="{{ Request::is('survey-login') ? 'menus_itm_highlight' : '' }}">LOG IN</span></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
               @endif
 
               @if(Session::get('hasLogin')== 'Yes')

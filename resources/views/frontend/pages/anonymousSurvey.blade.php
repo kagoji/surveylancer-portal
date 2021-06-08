@@ -36,7 +36,7 @@
           
           <br>
           <p style="text-align: center;">
-            Already have an account?<br><a href="{{route('surveyer_login')}}" type="button" style="color: #CE367F;height: 45px;width: 200px;" class="btn "><b>Sign In</b></a>
+            Already have an account?<br><a href="{{route('survey-login')}}" type="button" style="color: #CE367F;height: 45px;width: 200px;" class="btn "><b>Sign In</b></a>
           </p>
 
       </div>

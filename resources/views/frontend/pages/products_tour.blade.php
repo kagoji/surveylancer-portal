@@ -79,7 +79,7 @@
                         <h3 class="todoTitle">Sign Up</h3>
                         <p class="todoPara">In Home Page you will find a
 
-                            <a href="/surveyer_login" style="color: #CE367F;">Login</a>
+                            <a href="/survey-login" style="color: #CE367F;">Login</a>
                             button on top right corner. Press the login button. If you already don’t have an account
                             click
 

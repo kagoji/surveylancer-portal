@@ -113,7 +113,7 @@
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('surveyer_login')}}"><b><i class="flaticon-back"></i> Go Back</b></a></span>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('survey-login')}}"><b><i class="flaticon-back"></i> Go Back</b></a></span>
               </div>
             </div>
           </form>
@@ -163,7 +163,7 @@
           </form>
 
             <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('surveyer_login')}}"><b><i class="flaticon-back"></i> Go Back</b></a></span>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{route('survey-login')}}"><b><i class="flaticon-back"></i> Go Back</b></a></span>
               </div>
             </div>
 

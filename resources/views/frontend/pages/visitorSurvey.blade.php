@@ -62,7 +62,7 @@
                     <h5 style="text-align: center;"><b>Dear User</b></h3>
                         <p style="text-align: center;">You have to login for exciting gifts & offers.</p>
                         <p style="text-align: center;">
-                            <a href="{{route('surveyer_login')}}" type="button"
+                            <a href="{{route('survey-login')}}" type="button"
                                style="color: #ffffff;height: 40px;width: 200px;background-color: green;"
                                class="btn "><b>Sign In</b></a>
                         </p>

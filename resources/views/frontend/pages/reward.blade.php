@@ -242,7 +242,7 @@
                    @if(\Auth::check())
                         Sorry Not enough points.
                    @else
-                    <p>Please <a style="color: #CE367F;" href="{{route('surveyer_login')}}">LOG IN</a> to purchase your gift.</p>
+                    <p>Please <a style="color: #CE367F;" href="{{route('survey-login')}}">LOG IN</a> to purchase your gift.</p>
                    @endif
                 </p>
             </div>

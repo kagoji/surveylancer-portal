@@ -73,7 +73,7 @@
                                     </div>
                                     <p class="text-center">{{ $data->gift_name }}</p>
                                     <p class="text-center"> <span class="rightText"> {{ $data->gift_points }} </span></p>
-                                    <a href="{{route('surveyer_login')}}" class="claim">Claim</a>
+                                    <a href="{{route('survey-login')}}" class="claim">Claim</a>
                                 </div>
                             </div>
 
