@@ -8,12 +8,6 @@
 
     text-align: right;
   }
-
-  /*input[type="Password"]::placeholder {  
-                  
-                text-align: right; 
-            }*/
-
   .field-icon {
     float: right;
     margin-left: -25px;
@@ -22,12 +16,6 @@
     z-index: 2;
   }
 </style>
-
-@php
-
-\Session::put('pre_login_url',\URL::previous());
-
-@endphp
 
 <div class="signInBody">
   <div class="container">

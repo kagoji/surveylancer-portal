@@ -139,7 +139,7 @@
             <div class="form-group row justify-content-center px-3">
               <div class="col-11">
                 <div class="row">
-                  <div class="col-12 px-0 text-right"> <span class="donThave"><a href='{{url('/ForgetPasswordOTP')}}' class="text-white">Forgot Password?</a></span>
+                  <div class="col-12 px-0 text-right"> <span class="donThave"><a href='{{url('/survey-forget-otp')}}' class="text-white">Forgot Password?</a></span>
                   </div>
                 </div>
               </div>

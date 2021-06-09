@@ -588,14 +588,13 @@ class AuthController extends Controller
             if (\Auth::check())
                 return redirect('/profile')->with('errormessage', 'Something wrong happened!');
 
-            $now = date('Y-m-d h:i:s');
             $user_mobile = substr($request->user_mobile, -11);
             $current_user_info = \DB::table('users')->where('user_mobile', $user_mobile)->first();
 
             if (isset($current_user_info->id))
                 return redirect('/survey-login')->with('errormessage', 'You have already have an account. Please log in to continue');
             if (!is_numeric($user_mobile) || strlen($user_mobile) != 11)
-                return redirect('/survey-login')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
+                return redirect('/survey-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
 
 
             #OTP Send Request
@@ -1057,6 +1056,7 @@ class AuthController extends Controller
             return redirect('/survey-sign-up/'.$mobile)->with('error_message', $message);
         }
     }
+
 
 
 }

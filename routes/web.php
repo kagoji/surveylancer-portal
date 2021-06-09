@@ -43,6 +43,14 @@ Route::get('/survey-sign-up/{mobile}','AuthController@surveySignUpPage')->name('
 Route::post('/survey-sign-up/participate/{mobile}','AuthController@surveySignUpParticipate');
 Route::post('/survey-sign-up/surveyer/{mobile}','AuthController@surveySignUpSurveyer');
 
+#ForgetOTP
+Route::get('/survey-forget-otp', 'ForgetAuthController@forgetOtpPage');
+Route::post('/survey-forget-otp-send', 'ForgetAuthController@forgetOtpSendRequest');
+Route::post('/survey-forget-otp-verify', 'ForgetAuthController@forgetOtpVerifyRequest');
+Route::get('/survey-forget-change-password', 'ForgetAuthController@forgetChangePasswordPage');
+Route::post('/survey-forget-change-password', 'ForgetAuthController@forgetChangePasswordSubmit');
+
+
 #Profile
 Route::get('/profile','AuthController@profilePage')->name('profile');
 Route::post('/profile','AuthController@profileUpdateSubmit')->name('profile');
@@ -82,9 +90,11 @@ $exitCode = Artisan::call('config:cache');
 
 //\Session::put('survey_question_received','121212');
     //session()->put('email', 'jai@gmail.com');
-if(\Session::has('survey_question_received')){
-    print_r(\Session::get('survey_question_received'));
-}else echo "@SSS";
+    \Session::forget('user_forget_otp_mobile');
+    \Session::flush();
+/*if(\Session::has('user_forget_otp_mobile')){
+    print_r(\Session::get('user_forget_otp_mobile'));
+}else echo "@SSS";*/
 
     /*$is_visited = \App\Model\CampaignParticipate::where('campaign_participate_mobile', \Auth::user()->user_mobile)
         ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
