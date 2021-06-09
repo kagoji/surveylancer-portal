@@ -71,6 +71,15 @@ Route::get('get-zip-code/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrict
 
 #GiftClaim
 Route::get('/survey/giftClaim/{mobile}/{gift_id}','SurveyController@giftClaimRequestSubmit');
+
+#SurveyAssign Project
+Route::get('/survey/participate-assign/{campaign_id}/add','SurveyController@surveyParticipateAssignPage');
+Route::post('/survey/participate-assign/{campaign_id}/add','SurveyController@surveyParticipateAssignSubmit');
+Route::get('/survey/participate-question/{campaign_id}/{participate_type}','SurveyController@surveyParticipateQuestionPage');
+Route::post('/survey/participate-assign/question/answer/anonymous','SurveyController@surveyParticipateAssignQuestionSubmitForAnonymous');
+Route::post('/survey/participate-assign/question/answer/participate','SurveyController@surveyParticipateAssignQuestionSubmitForParticipate');
+
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes

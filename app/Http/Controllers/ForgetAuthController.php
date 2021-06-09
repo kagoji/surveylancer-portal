@@ -172,7 +172,7 @@ class ForgetAuthController extends Controller
 
             $validator = \Validator::make($request->all(), [
                 'password' => 'required|min:4',
-                'user_mobile' => 'required|numeric',
+                'user_mobile' => 'required|numeric|digits:11',
                 'confirm_password' => 'required|same:password',
             ]);
             if ($validator->fails()) {

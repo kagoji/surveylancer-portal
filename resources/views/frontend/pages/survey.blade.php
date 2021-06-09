@@ -217,7 +217,10 @@
                   @if(isset($task_assign['all_content']) && count($task_assign['all_content'])>0)
                       @foreach($task_assign['all_content'] as $data)
                         <div class="col-sm-4">
-                            <a style="text-decoration: none;" href="/ParticipateAdd_Assign/{{$data->id}}">
+                          @php
+                            $campaign_id_maz=base64_encode('maz_'.$data->id);
+                          @endphp
+                            <a style="text-decoration: none;" href="{{url('/survey/participate-assign/'.$campaign_id_maz.'/add')}}">
                               <div class="sliderItem">
                                 <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
                                 <div class="sliderText">

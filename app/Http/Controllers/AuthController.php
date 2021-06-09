@@ -70,7 +70,7 @@ class AuthController extends Controller
     public function authLoginSubmit(Request $request)
     {
         $validator = \Validator::make($request->all(), [
-            'mobile' => 'required|min:11',
+            'mobile' => 'required|digits:11',
             'password' => 'required',
         ]);
 

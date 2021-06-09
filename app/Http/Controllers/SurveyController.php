@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Model\CampaignParticipate;
 use App\Model\Gift;
+use App\Model\ParticipateJoinPoint;
 use App\Model\QuestionAnswer;
+use App\Model\SurveyerAssign;
 use App\Model\System;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 
 class SurveyController extends Controller
 {
@@ -32,17 +35,17 @@ class SurveyController extends Controller
             $campaign_id = base64_decode($campaign_id);
 
             if (!strpos($campaign_id, "_")) {
-                return redirect('/404')->with('error_message', 'Invalid Campaign');
+                throw new \Exception( 'Invalid Campaign');
             } else {
                 $campaign_id = explode("_", $campaign_id)[1];
             }
 
             #Checking
             if (\Auth::check()) {
-                $campaign_check = CampaignParticipate::where('participate_campaign_id',$campaign_id)->where('campaign_participate_mobile',\Auth::user()->user_mobile)->first();
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_mobile', \Auth::user()->user_mobile)->first();
 
-                if(isset($campaign_check->id))
-                    return redirect()->back()->with('errormessage','You have already completed the survey');
+                if (isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
 
             }
 
@@ -67,7 +70,7 @@ class SurveyController extends Controller
             });
 
             if (!isset($portal_campaign_info['campaign_info']->id))
-                return redirect('/404')->with('error_message', 'Invalid Campaign2');
+                throw new \Exception('Invalid Campaign');
 
 
             $data['survey_campaign_info'] = $portal_campaign_info;
@@ -78,11 +81,9 @@ class SurveyController extends Controller
             return view('frontend.pages.survey-question', $data);
 
         } catch (\Exception $e) {
-
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-
-            return redirect('/404')->with('error_message', $message);
+            return redirect('/survey')->with('errormessage', $e->getMessage());
         }
 
     }
@@ -105,72 +106,70 @@ class SurveyController extends Controller
             $all_question_earn_points = $request->question_points;
             $campaign_participate_anonymous = System::DeviceMacAddress();
 
-            $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_anonymous',$campaign_participate_anonymous)->first();
+            $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id', $answer_campaign_id)->where('campaign_participate_anonymous', $campaign_participate_anonymous)->first();
 
 
-            if(isset($campaign_check->id)){
+            if (isset($campaign_check->id)) {
                 throw new \Exception('You Have already participate');
             }
 
 
-
-
             $all_question_answer_data = [];
-            $total_earn_points =0;
+            $total_earn_points = 0;
             \DB::beginTransaction();
-            if(count($all_question_id)>0){
+            if (count($all_question_id) > 0) {
 
-                foreach ($all_question_id as $key => $question ){
+                foreach ($all_question_id as $key => $question) {
 
                     $question_answer_data = [];
                     #GetAnswerOption
-                    $question_answer_array = 'question_'.$question;
+                    $question_answer_array = 'question_' . $question;
 
-                    if(isset($request->$question_answer_array)&& count($request->$question_answer_array)>0){
+                    if (isset($request->$question_answer_array) && count($request->$question_answer_array) > 0) {
 
-                        $total_earn_points = $total_earn_points+$all_question_earn_points[$key];
+                        $total_earn_points = $total_earn_points + $all_question_earn_points[$key];
 
-                        $question_answer_data['answer_campaign_id']=$answer_campaign_id;
-                        $question_answer_data['answer_question_id']=$question;
-                        $question_answer_data['answer_participate_anonymous']=$campaign_participate_anonymous; #new
-                        $question_answer_data['question_answer_type']=isset($all_question_answer_type[$key])?$all_question_answer_type[$key]:'';
-                        $question_answer_data['question_answer_title']= isset($all_question_answer_title[$key])?$all_question_answer_title[$key]:'';
+                        $question_answer_data['answer_campaign_id'] = $answer_campaign_id;
+                        $question_answer_data['answer_question_id'] = $question;
+                        $question_answer_data['answer_participate_anonymous'] = $campaign_participate_anonymous; #new
+                        $question_answer_data['question_answer_type'] = isset($all_question_answer_type[$key]) ? $all_question_answer_type[$key] : '';
+                        $question_answer_data['question_answer_title'] = isset($all_question_answer_title[$key]) ? $all_question_answer_title[$key] : '';
 
-                        $question_answer_data['question_answer_status']=0;
-                        $question_answer_data['updated_at']=$now;
+                        $question_answer_data['question_answer_status'] = 0;
+                        $question_answer_data['updated_at'] = $now;
 
-                        foreach ($request->$question_answer_array as $node => $answer){
-                            $temp = explode('_',$answer);
-                            $option_key= end($temp);
-                            $option_name = 'question_answer_option_'.$option_key;
-                            $question_answer_data[$option_name]= isset($temp[0])?$temp[0]:'';
+                        foreach ($request->$question_answer_array as $node => $answer) {
+                            $temp = explode('_', $answer);
+                            $option_key = end($temp);
+                            $option_name = 'question_answer_option_' . $option_key;
+                            $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
                         }
 
-                        $all_question_answer_data[]= $question_answer_data;
+                        $all_question_answer_data[] = $question_answer_data;
                         $question_answer_submit = QuestionAnswer::insert($question_answer_data);
-                        System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_data));
+                        System::EventLogWrite('Insert.QuestionAnswer Table', json_encode($question_answer_data));
                     }
 
                 }
 
-                System::CustomLogWritter('temp','question_log_check',json_encode($all_question_answer_data));
+                System::CustomLogWritter('temp', 'question_log_check', json_encode($all_question_answer_data));
             }
 
             #AnswerSubmit
-            if(count($all_question_answer_data)>0){
+            if (count($all_question_answer_data) > 0) {
 
 
                 #CampaingParticaipateInsert
-                $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
-                $campaign_participate_data['participate_campaign_name']=$answer_campaign_title;
-                $campaign_participate_data['campaign_participate_anonymous']=$campaign_participate_anonymous;
-                $campaign_participate_data['disclose_name']=1;
-                $campaign_participate_data['campaign_participate_status']=1;
-                $campaign_participate_data['complete_participation']=count($all_question_answer_data)==count($all_question_id)?1:0;
-                $campaign_participate_data['participate_prize_amount']=$total_earn_points;
-                $campaign_participate_data['updated_at']=$now;
-                $campaign_participate_data['permission_for_analysis']= isset($request->permission_for_analysis) && ($request->permission_for_analysis == 'yes') ? 1 : 0;
-                $campaign_participate_data['created_at']=$now;
+                $campaign_participate_data['participate_campaign_id'] = $answer_campaign_id;
+                $campaign_participate_data['participate_campaign_name'] = $answer_campaign_title;
+                $campaign_participate_data['campaign_participate_anonymous'] = $campaign_participate_anonymous;
+                $campaign_participate_data['disclose_name'] = 1;
+                $campaign_participate_data['campaign_participate_status'] = 1;
+                $campaign_participate_data['complete_participation'] = count($all_question_answer_data) == count($all_question_id) ? 1 : 0;
+                $campaign_participate_data['participate_prize_amount'] = $total_earn_points;
+                $campaign_participate_data['updated_at'] = $now;
+                $campaign_participate_data['permission_for_analysis'] = isset($request->permission_for_analysis) && ($request->permission_for_analysis == 'yes') ? 1 : 0;
+                $campaign_participate_data['created_at'] = $now;
                 $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
                     [
                         'campaign_participate_anonymous' => $campaign_participate_anonymous,
@@ -178,13 +177,13 @@ class SurveyController extends Controller
                     ],
                     $campaign_participate_data
                 );
-                System::EventLogWrite('Insert.CampaginParticiapte Table',json_encode($campaign_participate_insertOrUpdate));
+                System::EventLogWrite('Insert.CampaginParticiapte Table', json_encode($campaign_participate_insertOrUpdate));
 
 
                 \DB::commit();
             }
 
-            \Session::flush('success','Successfully completed');
+            \Session::flush('success', 'Successfully completed');
             return 1;
 
 
@@ -214,86 +213,85 @@ class SurveyController extends Controller
             $all_question_earn_points = $request->question_points;
             $campaign_participate_anonymous = System::DeviceMacAddress();
 
-            $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_mobile',\Auth::user()->user_mobile)->first();
+            $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id', $answer_campaign_id)->where('campaign_participate_mobile', \Auth::user()->user_mobile)->first();
 
-            $anonymous=0;
-            if(isset($campaign_check->id))
-                $anonymous=1;
+            $anonymous = 0;
+            if (isset($campaign_check->id))
+                $anonymous = 1;
 
-            $participate_info = \DB::table('participate_tbl')->where('participate_mobile',\Auth::user()->user_mobile)->first();
+            $participate_info = \DB::table('participate_tbl')->where('participate_mobile', \Auth::user()->user_mobile)->first();
 
             $all_question_answer_data = [];
-            $total_earn_points =0;
+            $total_earn_points = 0;
 
             \DB::beginTransaction();
-            if(count($all_question_id)>0){
+            if (count($all_question_id) > 0) {
 
-                foreach ($all_question_id as $key => $question ){
+                foreach ($all_question_id as $key => $question) {
 
                     $question_answer_data = [];
                     #GetAnswerOption
-                    $question_answer_array = 'question_'.$question;
+                    $question_answer_array = 'question_' . $question;
 
-                    if(isset($request->$question_answer_array)&& count($request->$question_answer_array)>0){
+                    if (isset($request->$question_answer_array) && count($request->$question_answer_array) > 0) {
 
-                        $total_earn_points = $total_earn_points+$all_question_earn_points[$key];
+                        $total_earn_points = $total_earn_points + $all_question_earn_points[$key];
 
-                        $question_answer_data['answer_campaign_id']=$answer_campaign_id;
-                        $question_answer_data['answer_question_id']=$question;
+                        $question_answer_data['answer_campaign_id'] = $answer_campaign_id;
+                        $question_answer_data['answer_question_id'] = $question;
 
-                        if($anonymous==0)
-                            $question_answer_data['answer_participate_mobile']=\Auth::user()->user_mobile;
+                        if ($anonymous == 0)
+                            $question_answer_data['answer_participate_mobile'] = \Auth::user()->user_mobile;
                         else
-                            $campaign_participate_data['answer_participate_anonymous']=$campaign_participate_anonymous;
+                            $campaign_participate_data['answer_participate_anonymous'] = $campaign_participate_anonymous;
 
 
-                        $question_answer_data['question_answer_type']=isset($all_question_answer_type[$key])?$all_question_answer_type[$key]:'';
-                        $question_answer_data['question_answer_title']= isset($all_question_answer_title[$key])?$all_question_answer_title[$key]:'';
+                        $question_answer_data['question_answer_type'] = isset($all_question_answer_type[$key]) ? $all_question_answer_type[$key] : '';
+                        $question_answer_data['question_answer_title'] = isset($all_question_answer_title[$key]) ? $all_question_answer_title[$key] : '';
 
-                        $question_answer_data['question_answer_status']=0;
-                        $question_answer_data['updated_at']=$now;
+                        $question_answer_data['question_answer_status'] = 0;
+                        $question_answer_data['updated_at'] = $now;
 
-                        foreach ($request->$question_answer_array as $node => $answer){
-                            $temp = explode('_',$answer);
-                            $option_key= end($temp);
-                            $option_name = 'question_answer_option_'.$option_key;
-                            $question_answer_data[$option_name]= isset($temp[0])?$temp[0]:'';
+                        foreach ($request->$question_answer_array as $node => $answer) {
+                            $temp = explode('_', $answer);
+                            $option_key = end($temp);
+                            $option_name = 'question_answer_option_' . $option_key;
+                            $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
                         }
 
-                        $all_question_answer_data[]= $question_answer_data;
+                        $all_question_answer_data[] = $question_answer_data;
                         $question_answer_submit = QuestionAnswer::insert($question_answer_data);
-                        System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_data));
+                        System::EventLogWrite('Insert.QuestionAnswer Table', json_encode($question_answer_data));
                     }
 
                 }
             }
 
             #AnswerSubmit
-            if(count($all_question_answer_data)>0){
+            if (count($all_question_answer_data) > 0) {
 
 
                 #CampaingParticaipateInsert
-                $campaign_participate_data['participate_campaign_id']=$answer_campaign_id;
-                $campaign_participate_data['participate_campaign_name']=$answer_campaign_title;
-                $campaign_participate_data['campaign_participate_status']=1;
-                $campaign_participate_data['complete_participation']=count($all_question_answer_data)==count($all_question_id)?1:0;
-                $campaign_participate_data['participate_prize_amount']=$total_earn_points;
-                $campaign_participate_data['updated_at']=$now;
-                $campaign_participate_data['permission_for_analysis']= isset($request->permission_for_analysis) && ($request->permission_for_analysis == 'yes') ? 1 : 0;
-                $campaign_participate_data['created_at']=$now;
+                $campaign_participate_data['participate_campaign_id'] = $answer_campaign_id;
+                $campaign_participate_data['participate_campaign_name'] = $answer_campaign_title;
+                $campaign_participate_data['campaign_participate_status'] = 1;
+                $campaign_participate_data['complete_participation'] = count($all_question_answer_data) == count($all_question_id) ? 1 : 0;
+                $campaign_participate_data['participate_prize_amount'] = $total_earn_points;
+                $campaign_participate_data['updated_at'] = $now;
+                $campaign_participate_data['permission_for_analysis'] = isset($request->permission_for_analysis) && ($request->permission_for_analysis == 'yes') ? 1 : 0;
+                $campaign_participate_data['created_at'] = $now;
 
 
+                if ($anonymous == 0) {
 
-                if($anonymous==0){
-
-                    $campaign_participate_data['campaign_participate_mobile']=\Auth::user()->user_mobile;
-                    $campaign_participate_data['campaign_participate_occupation']=$participate_info->participate_occupation;
-                    $campaign_participate_data['campaign_participate_age']=$participate_info->participate_age;
-                    $campaign_participate_data['campaign_participate_district']=$participate_info->participate_district;
-                    $campaign_participate_data['campaign_participate_post_code']=$participate_info->participate_post_code;
-                    $campaign_participate_data['campaign_participate_zone']=$participate_info->participate_zone;
-                    $campaign_participate_data['campaign_participate_address']=$participate_info->participate_address;
-                    $campaign_participate_data['disclose_name']=$request->disclose_name;
+                    $campaign_participate_data['campaign_participate_mobile'] = \Auth::user()->user_mobile;
+                    $campaign_participate_data['campaign_participate_occupation'] = $participate_info->participate_occupation;
+                    $campaign_participate_data['campaign_participate_age'] = $participate_info->participate_age;
+                    $campaign_participate_data['campaign_participate_district'] = $participate_info->participate_district;
+                    $campaign_participate_data['campaign_participate_post_code'] = $participate_info->participate_post_code;
+                    $campaign_participate_data['campaign_participate_zone'] = $participate_info->participate_zone;
+                    $campaign_participate_data['campaign_participate_address'] = $participate_info->participate_address;
+                    $campaign_participate_data['disclose_name'] = $request->disclose_name;
 
                     $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
                         [
@@ -304,17 +302,16 @@ class SurveyController extends Controller
                     );
 
                     #QuestionPointUpdate
-                    $participate_points=($participate_info->participate_total_earn_points)+($total_earn_points);
-                    $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',\Auth::user()->user_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
+                    $participate_points = ($participate_info->participate_total_earn_points) + ($total_earn_points);
+                    $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile', \Auth::user()->user_mobile)->update(array('participate_total_earn_points' => $participate_points));
 
-                    System::EventLogWrite('Update.Participate Points',$participate_points);
+                    System::EventLogWrite('Update.Participate Points', $participate_points);
 
 
+                } else {
 
-                }else{
-
-                    $campaign_participate_data['campaign_participate_anonymous']=$campaign_participate_anonymous;
-                    $campaign_participate_data['disclose_name']=1;
+                    $campaign_participate_data['campaign_participate_anonymous'] = $campaign_participate_anonymous;
+                    $campaign_participate_data['disclose_name'] = 1;
                     $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
                         [
                             'campaign_participate_anonymous' => $campaign_participate_anonymous,
@@ -325,25 +322,24 @@ class SurveyController extends Controller
 
                 }
 
-                System::EventLogWrite('Insert.CampaginParticiapte Table',json_encode($campaign_participate_insertOrUpdate));
+                System::EventLogWrite('Insert.CampaginParticiapte Table', json_encode($campaign_participate_insertOrUpdate));
 
             }
 
             #RewardPageCacheRemove
-            \Cache::forget('portal_gift_history_'.\Auth::user()->user_mobile);
-            \Cache::forget('portal_participate_history_'.\Auth::user()->user_mobile);
-
+            \Cache::forget('portal_gift_history_' . \Auth::user()->user_mobile);
+            \Cache::forget('portal_participate_history_' . \Auth::user()->user_mobile);
 
 
             \DB::commit();
-            return redirect('/survey')->with('success',"Successfully completed");
+            return redirect('/survey')->with('success', "Successfully completed");
 
 
         } catch (\Exception $e) {
             \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            return redirect('/survey')->with('errormessage','Something wrong happened');
+            return redirect('/survey')->with('errormessage', 'Something wrong happened');
         }
     }
 
@@ -358,15 +354,15 @@ class SurveyController extends Controller
 
             $now = date("Y-m-d H:is:s");
             $received_data = $request->all();
-            Session::put('survey_question_received',$received_data);
-            System::EventLogWrite('Insert.SessionLog',json_encode($received_data));
+            Session::put('survey_question_received', $received_data);
+            System::EventLogWrite('Insert.SessionLog', json_encode($received_data));
             return 1;
 
         } catch (\Exception $e) {
 
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            \Session::flush('errormessage','Something wrong happened');
+            \Session::flush('errormessage', 'Something wrong happened');
             return 0;
         }
     }
@@ -375,7 +371,7 @@ class SurveyController extends Controller
      * Gift claim request
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function giftClaimRequestSubmit(Request $request,$mobile,$gift_id)
+    public function giftClaimRequestSubmit(Request $request, $mobile, $gift_id)
     {
         try {
 
@@ -385,70 +381,603 @@ class SurveyController extends Controller
             $participate_mobile = base64_decode($mobile);
             $request_gift_id = $gift_id;
 
-            $existing_participate_info=\DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->first();
-            $gift_info= Gift::where('gift_status',1)->where('id', $request_gift_id)->where('gift_campaign_id', NULL)->first();
+            $existing_participate_info = \DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->first();
+            $gift_info = Gift::where('gift_status', 1)->where('id', $request_gift_id)->where('gift_campaign_id', NULL)->first();
 
 
-            if(!is_numeric($participate_mobile) || strlen($participate_mobile) != 11)
+            if (!is_numeric($participate_mobile) || strlen($participate_mobile) != 11)
                 throw new \Exception('Empty or Invalid Mobile Number');
 
-            if(!isset($existing_participate_info->id) && !isset($gift_info->id))
+            if (!isset($existing_participate_info->id) && !isset($gift_info->id))
                 throw new \Exception("Invalid participate or gift info");
 
 
+            $gift_points = $gift_info->gift_points;
+            $participate_earn_points = $existing_participate_info->participate_total_earn_points;
+            $participate_paid_points = $existing_participate_info->participate_total_paid_points;
+            $participate_points = $participate_earn_points - $participate_paid_points;
 
-                $gift_points= $gift_info->gift_points;
-                $participate_earn_points= $existing_participate_info->participate_total_earn_points;
-                $participate_paid_points= $existing_participate_info->participate_total_paid_points;
-                $participate_points= $participate_earn_points - $participate_paid_points;
+            if ($participate_points >= $gift_points) {
 
-                if($participate_points >= $gift_points){
+                \DB::beginTransaction();
+                #GitfEarnTblInsert
+                $data['earn_paid_user_type'] = 'participate';
+                $data['earn_paid_participate_id'] = $existing_participate_info->id;
+                $data['earn_paid_participate_mobile'] = $participate_mobile;
+                $data['participate_paid_points'] = $gift_info->gift_points;
+                $data['earn_paid_date'] = date('Y-m-d');
+                $data['earn_paid_payment_type'] = 'gift';
+                $data['request_gift_id'] = $request_gift_id;
+                $data['earn_paid_amount'] = !empty($gift_info->gift_amount) ? $gift_info->gift_amount : 0;
+                $data['earn_paid_status'] = 0;
+                $data['earn_paid_created_by'] = \Auth::user()->id;
+                $data['earn_paid_updated_by'] = \Auth::user()->id;
+                $data['created_at'] = $now;
 
-                    \DB::beginTransaction();
-                    #GitfEarnTblInsert
-                    $data['earn_paid_user_type']='participate';
-                    $data['earn_paid_participate_id']=$existing_participate_info->id;
-                    $data['earn_paid_participate_mobile']=$participate_mobile;
-                    $data['participate_paid_points']=$gift_info->gift_points;
-                    $data['earn_paid_date']=date('Y-m-d');
-                    $data['earn_paid_payment_type']='gift';
-                    $data['request_gift_id']=$request_gift_id;
-                    $data['earn_paid_amount']=!empty($gift_info->gift_amount)? $gift_info->gift_amount : 0;
-                    $data['earn_paid_status']= 0;
-                    $data['earn_paid_created_by'] = \Auth::user()->id;
-                    $data['earn_paid_updated_by'] = \Auth::user()->id;
-                    $data['created_at'] = $now;
+                $insert = \DB::table('earn_paid_tbl')->insert($data);
+                System::EventLogWrite('Insert.earn_paid_tbl', json_encode($data));
 
-                    $insert=\DB::table('earn_paid_tbl')->insert($data);
-                    System::EventLogWrite('Insert.earn_paid_tbl',json_encode($data));
+                #ParticiapteUpdate
+                $participate_data['participate_total_paid_points'] = ($existing_participate_info->participate_total_paid_points) + ($data['participate_paid_points']);
 
-                    #ParticiapteUpdate
-                    $participate_data['participate_total_paid_points']=($existing_participate_info->participate_total_paid_points) + ($data['participate_paid_points']);
+                $participate_data['participate_updated_by'] = \Auth::user()->id;
 
-                    $participate_data['participate_updated_by'] = \Auth::user()->id;
+                $participate_update = \DB::table('participate_tbl')->where('id', $existing_participate_info->id)->update($participate_data);
+                System::EventLogWrite('update.participate_tbl', json_encode($participate_data));
 
-                    $participate_update=\DB::table('participate_tbl')->where('id', $existing_participate_info->id)->update($participate_data);
-                    System::EventLogWrite('update.participate_tbl',json_encode($participate_data));
+                \DB::commit();
 
-                    \DB::commit();
-
-                    #GiftHistoryRemove
-                    \Cache::forget('portal_gift_history_'.\Auth::user()->user_mobile);
-                    \Cache::forget('portal_participate_history_'.\Auth::user()->user_mobile);
-
-
-                    $success_message = "Congratulations!  You have successfully claimed ".(isset($gift_info->gift_name)? $gift_info->gift_name : '').". ".(isset($gift_info->gift_points)? $gift_info->gift_points : '') ." Points have been deducted from your account. Typically it requires " .(isset($gift_info->gift_get)? $gift_info->gift_get : '') . " days to get the gift. Keep in touch.";
-                    return redirect('/reward')->with('success', $success_message);
+                #GiftHistoryRemove
+                \Cache::forget('portal_gift_history_' . \Auth::user()->user_mobile);
+                \Cache::forget('portal_participate_history_' . \Auth::user()->user_mobile);
 
 
-                }else return redirect('/reward')->with('error_message', 'You do not have sufficient points.');
+                $success_message = "Congratulations!  You have successfully claimed " . (isset($gift_info->gift_name) ? $gift_info->gift_name : '') . ". " . (isset($gift_info->gift_points) ? $gift_info->gift_points : '') . " Points have been deducted from your account. Typically it requires " . (isset($gift_info->gift_get) ? $gift_info->gift_get : '') . " days to get the gift. Keep in touch.";
+                return redirect('/reward')->with('success', $success_message);
+
+
+            } else return redirect('/reward')->with('errormessage', 'You do not have sufficient points.');
 
 
         } catch (\Exception $e) {
             \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            return redirect('/reward')->with('error_message', $e->getMessage());
+            return redirect('/reward')->with('errormessage', $e->getMessage());
+        }
+    }
+
+    /**
+     * Surveyer Participate Assign Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyParticipateAssignPage($campaign_id)
+    {
+        try {
+
+            $now = date("Y-m-d H:is:s");
+            if (\Auth::check() && (\Auth::user()->user_role != 'surveyer'))
+                throw new \Exception('You are not authorized user');
+
+            $campaign_id = base64_decode($campaign_id);
+
+            if (!strpos($campaign_id, "_")) {
+                throw new \Exception( 'Invalid Campaign');
+            } else {
+                $campaign_id = explode("_", $campaign_id)[1];
+            }
+
+
+
+            #CampaingFisibilityCheck
+            $select_campaign = \DB::table('campaign_tbl')->where('id', $campaign_id)->where('campaign_status', '1')->orderby('id', 'desc')->first();
+            if (!isset($select_campaign->id))
+                throw new \Exception("Campaign is not available");
+
+            #CampaingLimit Check
+            $campaign_participate_count = \DB::table('campaign_participate_tbl')->where('participate_campaign_id', $campaign_id)->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)->where('campaign_participate_mobile', '!=', NULL)->count();
+
+            $assign_surveyer_info = SurveyerAssign::where('assign_campaign_id', $campaign_id)->where('assign_surveyer_mobile', \Auth::user()->user_mobile)->first();
+
+            $paid_campaign = isset($select_campaign->is_paid_campaign) ? $select_campaign->is_paid_campaign : 0;
+            $campaign_target = isset($select_campaign->campaign_target_user) ? $select_campaign->campaign_target_user : 0;
+            $surveyer_target = isset($assign_surveyer_info->assign_target) ? $assign_surveyer_info->assign_target : 0;
+
+            if (($surveyer_target <= $campaign_participate_count))
+                throw new \Exception("Your target data has been full filled. Count: " . $campaign_participate_count);
+
+
+            $data['campaign_id'] = $campaign_id;
+            $data['paid_campaign'] = $paid_campaign;
+            $data['page_title'] = $this->page_title;
+
+            return view('frontend.pages.participate-assign', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/survey')->with('errormessage', $e->getMessage());
+        }
+    }
+
+    /**
+     * Surveyer Participate Assign Submit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyParticipateAssignSubmit(Request $request, $campaign_id)
+    {
+        try {
+            if($request->paid_campaign==1){
+                $validator = \Validator::make($request->all(), [
+                    'paid_campaign' => 'required',
+                    'participate_mobile' => 'required|numeric|digits:11',
+                    'participate_name' => 'required|max:30',
+                    'participate_gender' => 'required',
+                ]);
+
+            }else{
+
+                $validator = \Validator::make($request->all(), [
+                    'paid_campaign' => 'required',
+                    'participate_name' => 'required|max:30',
+                    'participate_gender' => 'required',
+                ]);
+            }
+
+
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            if (\Auth::check() && (\Auth::user()->user_role != 'surveyer'))
+                throw new \Exception('You are not authorized user');
+
+
+            $now = date("Y-m-d H:i:s");
+            $campaign_maz_id = $campaign_id;
+            $campaign_id = base64_decode($campaign_id);
+
+            if (!strpos($campaign_id, "_")) {
+                throw new \Exception('Invalid Campaign');
+            } else {
+                $campaign_id = explode("_", $campaign_id)[1];
+            }
+            $participate_mobile = $request->participate_mobile;
+            $participate_name = $request->participate_name;
+            $participate_gender = $request->participate_gender;
+
+
+
+
+            #CampaingFisibilityCheck
+            $select_campaign = \DB::table('campaign_tbl')->where('id', $campaign_id)->where('campaign_status', '1')->orderby('id', 'desc')->first();
+            if (!isset($select_campaign->id))
+                throw new \Exception("Campaign is not available");
+
+            #CampaingLimit Check
+            $campaign_participate_count = \DB::table('campaign_participate_tbl')->where('participate_campaign_id', $campaign_id)->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)->where('campaign_participate_mobile', '!=', NULL)->count();
+
+            $assign_surveyer_info = SurveyerAssign::where('assign_campaign_id', $campaign_id)->where('assign_surveyer_mobile', \Auth::user()->user_mobile)->first();
+
+            $paid_campaign = isset($select_campaign->is_paid_campaign) ? $select_campaign->is_paid_campaign : 0;
+            $campaign_target = isset($select_campaign->campaign_target_user) ? $select_campaign->campaign_target_user : 0;
+            $surveyer_target = isset($assign_surveyer_info->assign_target) ? $assign_surveyer_info->assign_target : 0;
+
+            if (($surveyer_target <= $campaign_participate_count))
+                throw new \Exception("Your target data has been full filled. Count: " . $campaign_participate_count);
+
+            if (($paid_campaign == 1) && empty($participate_mobile))
+                throw new \Exception("Participate Mobile Number is required");
+
+
+
+            #CheckingParticipateMobileForCampaign
+            if (!empty($participate_mobile)) {
+                $campaign_participate_info = \DB::table('campaign_participate_tbl')
+                    ->where('participate_campaign_id', $campaign_id)
+                    ->where('campaign_participate_mobile', $participate_mobile)
+                    ->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)
+                    ->first();
+
+                if (isset($campaign_participate_info->id))
+                    throw new \Exception('This participate already participate in this campaign');
+
+
+                #JoiningPoints
+                $join_points = ParticipateJoinPoint::getCurrentPoint();
+                $participate_registration_confirm = array(
+                    'participate_total_earn_points' => $join_points,
+                    'participate_name' => $participate_name,
+                    'participate_name_slug' => Str::slug($participate_name,'-'),
+                    'participate_gender' => $participate_gender,
+                    'participate_mobile' => $participate_mobile,
+                    'created_at' => $now,
+                );
+
+                #RegisterParticiapte
+                \DB::beginTransaction();
+                $participate_registration_info = \DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
+                System::EventLogWrite('insert,participate_tbl', json_encode($participate_registration_confirm));
+
+                $login_data['name'] = ucwords($participate_name);
+                $login_data['name_slug'] = Str::slug($participate_name,'-');
+                $login_data['user_type'] = 'app';
+                $login_data['user_role'] = 'participate';
+                $login_data['user_mobile'] = $participate_mobile;
+                $login_data['password'] = bcrypt('123456');
+                $login_data['plain_password'] = '123456';
+                $login_data['login_status'] = '0';
+                $login_data['status'] = 'active';
+                $login_data['created_at'] = $now;
+
+                $login_data_insert = \App\User::insert($login_data);
+
+                \DB::commit();
+                System::EventLogWrite('updateOrCreate, users', json_encode($login_data));
+
+                $participate_maz_id = base64_encode('parti_'.$participate_registration_info);
+                return redirect('/survey/participate-question/'.$campaign_maz_id.'/participate?type='.$participate_maz_id);
+
+            }else{
+                $participate_maz_id = base64_encode('parti_anonymous');
+                return redirect('/survey/participate-question/'.$campaign_maz_id.'/anonymous?type='.$participate_maz_id);
+            }
+
+        } catch (\Exception $e) {
+            \DB::rollback();
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/survey/participate-assign/' . $campaign_maz_id . '/add')->with('errormessage', $e->getMessage());
+        }
+    }
+
+    /**
+     * Survey Question Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyParticipateQuestionPage(Request $request,$campaign_id,$participate_type)
+    {
+        try {
+
+
+            if (\Auth::check() && (\Auth::user()->user_role != 'surveyer'))
+                throw new \Exception('You are not authorized user');
+            
+
+            $campaign_maz_id = $campaign_id;
+            $campaign_id = base64_decode($campaign_id);
+
+
+
+            if (!strpos($campaign_id, "_")) {
+                throw new \Exception( 'Invalid Campaign');
+            } else {
+                $campaign_id = explode("_", $campaign_id)[1];
+            }
+
+
+
+            $participate_id = $request->type;
+
+            $participate_id = base64_decode($participate_id);
+            if (!strpos($participate_id, "_")) {
+                throw new \Exception( 'Invalid Participate');
+            } else {
+                $participate_id = explode("_", $participate_id)[1];
+            }
+
+
+
+            #CampaingInfo And CampaignQuestion
+            $portal_campaign_info = Cache::remember('surveyer_participate_campaign_info_' . $campaign_id, 30, function () use ($campaign_id) {
+
+                $campaign_info = \DB::table('campaign_tbl')
+                    ->where('campaign_tbl.id', $campaign_id)
+                    ->where('campaign_tbl.campaign_status', 1)
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    ->first();
+
+                $all_question = \DB::table('question_tbl')->where('question_campaign_id', $campaign_id)->where('question_status', '1')->orderby('question_position', 'asc')->get();
+
+                $response['all_question'] = $all_question;
+                $response['campaign_info'] = $campaign_info;
+                return $response;
+
+            });
+
+            if (!isset($portal_campaign_info['campaign_info']->id))
+                throw new \Exception('Invalid Campaign');
+
+
+            $data['survey_campaign_info'] = $portal_campaign_info;
+            $data['campaign_id'] = $campaign_id;
+            $data['participate_type'] = $participate_type;
+            $data['participate_id'] = $participate_id;
+            $data['title_image'] = isset($portal_campaign_info['campaign_info']->campaign_image) ? $portal_campaign_info['campaign_info']->campaign_image : '';
+            $data['page_title'] = 'Surveylancer wants to know your opinion';
+
+
+            return view('frontend.pages.participate-assign-survey-question', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/survey')->with('errormessage', $e->getMessage());
+        }
+
+    }
+
+    /**
+     * Survey Participate Assign Anonymous Question Submit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyParticipateAssignQuestionSubmitForAnonymous(Request $request)
+    {
+        try {
+
+            $now = date("Y-m-d H:is:s");
+
+            $all_question_id = $request->answer_question_id;
+            $all_question_answer_title = $request->question_answer_title;
+            $all_question_answer_type = $request->question_answer_type;
+            $answer_campaign_id = $request->campaign_id;
+            $answer_campaign_title = $request->campaign_title;
+            $all_question_earn_points = $request->question_points;
+            $campaign_participate_anonymous = uniqid();
+
+            $participate_type= $request->survey_user_type;
+            $participate_id= $request->participate_id;
+
+
+
+            $all_question_answer_data = [];
+            $total_earn_points = 0;
+            \DB::beginTransaction();
+            if (count($all_question_id) > 0) {
+
+                foreach ($all_question_id as $key => $question) {
+
+                    $question_answer_data = [];
+                    #GetAnswerOption
+                    $question_answer_array = 'question_' . $question;
+
+                    if (isset($request->$question_answer_array) && count($request->$question_answer_array) > 0) {
+
+                        $total_earn_points = $total_earn_points + $all_question_earn_points[$key];
+
+                        $question_answer_data['answer_campaign_id'] = $answer_campaign_id;
+                        $question_answer_data['answer_question_id'] = $question;
+                        $question_answer_data['answer_surveyer_id'] = \Auth::user()->id;
+                        $question_answer_data['answer_participate_anonymous'] = $campaign_participate_anonymous; #new
+                        $question_answer_data['question_answer_type'] = isset($all_question_answer_type[$key]) ? $all_question_answer_type[$key] : '';
+                        $question_answer_data['question_answer_title'] = isset($all_question_answer_title[$key]) ? $all_question_answer_title[$key] : '';
+
+                        $question_answer_data['question_answer_status'] = 0;
+                        $question_answer_data['updated_at'] = $now;
+
+                        foreach ($request->$question_answer_array as $node => $answer) {
+                            $temp = explode('_', $answer);
+                            $option_key = end($temp);
+                            $option_name = 'question_answer_option_' . $option_key;
+                            $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
+                        }
+
+                        $all_question_answer_data[] = $question_answer_data;
+                        $question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                        System::EventLogWrite('Insert.Participate Assign QuestionAnswer Table', json_encode($question_answer_data));
+                    }
+
+                }
+
+                System::CustomLogWritter('temp', 'question_log_check', json_encode($all_question_answer_data));
+            }
+
+            #AnswerSubmit
+            if (count($all_question_answer_data) > 0) {
+
+
+                #CampaingParticaipateInsert
+                $campaign_participate_data['participate_campaign_id'] = $answer_campaign_id;
+                $campaign_participate_data['participate_campaign_name'] = $answer_campaign_title;
+                $campaign_participate_data['campaign_participate_anonymous'] = $campaign_participate_anonymous;
+                $campaign_participate_data['campaign_participate_surveyer_mobile'] = \Auth::user()->user_mobile;
+                $campaign_participate_data['campaign_participate_status'] = 1;
+                $campaign_participate_data['complete_participation'] = count($all_question_answer_data) == count($all_question_id) ? 1 : 0;
+                $campaign_participate_data['participate_prize_amount'] = $total_earn_points;
+                $campaign_participate_data['updated_at'] = $now;
+                $campaign_participate_data['permission_for_analysis'] = isset($request->permission_for_analysis) && ($request->permission_for_analysis == 'yes') ? 1 : 0;
+                $campaign_participate_data['created_at'] = $now;
+                $campaign_participate_data['campaign_participate_updated_by']=\Auth::user()->id;
+                $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
+                    [
+                        'campaign_participate_anonymous' => $campaign_participate_anonymous,
+                        'campaign_participate_surveyer_mobile' => \Auth::user()->user_mobile,
+                        'participate_campaign_id' => $answer_campaign_id,
+                    ],
+                    $campaign_participate_data
+                );
+                System::EventLogWrite('Insert.Assign CampaginParticiapte Table', json_encode($campaign_participate_insertOrUpdate));
+
+
+                \DB::commit();
+            }
+
+            return redirect('/survey')->with('success',"successfully completed");
+
+
+        } catch (\Exception $e) {
+            \DB::rollback();
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/survey/participate-question/'.base64_encode($answer_campaign_id).'/'.$participate_type.'?type='.base64_encode($participate_id));
+        }
+    }
+
+
+    /**
+     * Survey Participate Assign Participate Question Submit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyParticipateAssignQuestionSubmitForParticipate(Request $request)
+    {
+        try {
+
+            $now = date("Y-m-d H:is:s");
+
+            $all_question_id = $request->answer_question_id;
+            $all_question_answer_title = $request->question_answer_title;
+            $all_question_answer_type = $request->question_answer_type;
+            $answer_campaign_id = $request->campaign_id;
+            $answer_campaign_title = $request->campaign_title;
+            $all_question_earn_points = $request->question_points;
+
+
+            $participate_type= $request->survey_user_type;
+            $participate_id= $request->participate_id;
+
+            $participate_info = \DB::table('participate_tbl')->where('id', $participate_id)->first();
+
+            if(!isset($participate_info->id))
+                throw new \Exception('Invalid Participate');
+
+            $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id', $answer_campaign_id)->where('campaign_participate_mobile', $participate_info->participate_mobile)->first();
+
+
+            if(isset($campaign_check->id))
+                throw new \Exception('You have already participate this campaign');
+
+
+
+            $all_question_answer_data = [];
+            $total_earn_points = 0;
+
+            \DB::beginTransaction();
+            if (count($all_question_id) > 0) {
+
+                foreach ($all_question_id as $key => $question) {
+
+                    $question_answer_data = [];
+                    #GetAnswerOption
+                    $question_answer_array = 'question_' . $question;
+
+                    if (isset($request->$question_answer_array) && count($request->$question_answer_array) > 0) {
+
+                        $total_earn_points = $total_earn_points + $all_question_earn_points[$key];
+
+                        $question_answer_data['answer_campaign_id'] = $answer_campaign_id;
+                        $question_answer_data['answer_question_id'] = $question;
+                        $question_answer_data['answer_participate_mobile'] = $participate_info->participate_mobile;
+                        $question_answer_data['answer_surveyer_id'] = \Auth::user()->id;
+
+                        $question_answer_data['question_answer_type'] = isset($all_question_answer_type[$key]) ? $all_question_answer_type[$key] : '';
+                        $question_answer_data['question_answer_title'] = isset($all_question_answer_title[$key]) ? $all_question_answer_title[$key] : '';
+
+                        $question_answer_data['question_answer_status'] = 0;
+                        $question_answer_data['updated_at'] = $now;
+
+                        foreach ($request->$question_answer_array as $node => $answer) {
+                            $temp = explode('_', $answer);
+                            $option_key = end($temp);
+                            $option_name = 'question_answer_option_' . $option_key;
+                            $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
+                        }
+
+                        $all_question_answer_data[] = $question_answer_data;
+                        $question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                        System::EventLogWrite('Insert.QuestionAnswer Table', json_encode($question_answer_data));
+                    }
+
+                }
+            }
+
+            #AnswerSubmit
+            if (count($all_question_answer_data) > 0) {
+
+
+                #CampaingParticaipateInsert
+                $campaign_participate_data['participate_campaign_id'] = $answer_campaign_id;
+                $campaign_participate_data['participate_campaign_name'] = $answer_campaign_title;
+                $campaign_participate_data['campaign_participate_status'] = 1;
+                $campaign_participate_data['complete_participation'] = count($all_question_answer_data) == count($all_question_id) ? 1 : 0;
+                $campaign_participate_data['campaign_participate_surveyer_mobile'] = \Auth::user()->user_mobile;
+                $campaign_participate_data['participate_prize_amount'] = $total_earn_points;
+                $campaign_participate_data['updated_at'] = $now;
+                $campaign_participate_data['permission_for_analysis'] = isset($request->permission_for_analysis) && ($request->permission_for_analysis == 'yes') ? 1 : 0;
+                $campaign_participate_data['created_at'] = $now;
+
+
+                $campaign_participate_data['campaign_participate_mobile'] = $participate_info->participate_mobile;
+                $campaign_participate_data['campaign_participate_occupation'] = $participate_info->participate_occupation;
+                $campaign_participate_data['campaign_participate_age'] = $participate_info->participate_age;
+                $campaign_participate_data['campaign_participate_district'] = $participate_info->participate_district;
+                $campaign_participate_data['campaign_participate_post_code'] = $participate_info->participate_post_code;
+                $campaign_participate_data['campaign_participate_zone'] = $participate_info->participate_zone;
+                $campaign_participate_data['campaign_participate_address'] = $participate_info->participate_address;
+                $campaign_participate_data['disclose_name'] = $request->disclose_name;
+
+                $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
+                    [
+                        'campaign_participate_mobile' => $campaign_participate_data['campaign_participate_mobile'],
+                        'campaign_participate_surveyer_mobile' => $campaign_participate_data['campaign_participate_surveyer_mobile'],
+                        'participate_campaign_id' => $answer_campaign_id,
+                    ],
+                    $campaign_participate_data
+                );
+                System::EventLogWrite('Insert.CampaginParticiapte Table', json_encode($campaign_participate_insertOrUpdate));
+
+                #QuestionPointUpdate
+                $participate_points = ($participate_info->participate_total_earn_points) + ($total_earn_points);
+                $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile', $participate_info->participate_mobile)->update(array('participate_total_earn_points' => $participate_points));
+
+                System::EventLogWrite('Update.Participate Points', $participate_points);
+
+            }
+
+            #GitInfo
+            $gift_info= Gift::where('gift_status',1)
+                // ->where('is_virtual', 0)
+                ->where('gift_campaign_id', $answer_campaign_id)
+                ->first();
+
+            if(!empty($gift_info) && (count($all_question_answer_data) == count($all_question_id))){
+
+                $data['earn_paid_user_type']='participate';
+                $data['earn_paid_participate_id']=$participate_info->id;
+                $data['earn_paid_participate_mobile']=$participate_info->participate_mobile;
+                $data['participate_paid_points']=$gift_info->gift_points;
+                $data['earn_paid_date']=date('Y-m-d');
+                $data['earn_paid_payment_type']='gift';
+                $data['request_gift_id']=$gift_info->id;
+                $data['earn_paid_campaign_id']=$answer_campaign_id;
+                $data['earn_paid_amount']=!empty($gift_info->gift_amount)? $gift_info->gift_amount : 0;
+                $data['payment_transaction_id']='';
+                $data['earn_paid_for']='Paid campaign gift';
+                $data['earn_paid_description']='Paid campaign gift';
+                $data['earn_paid_status']= 1;
+                $data['earn_paid_surveyer_id'] = \Auth::user()->id;
+                $data['earn_paid_surveyer_mobile'] = \Auth::user()->user_mobile;
+                $data['earn_paid_created_by'] = \Auth::user()->id;
+                $data['earn_paid_updated_by'] = \Auth::user()->id;
+                $data['created_at'] = $now;
+                $data['updated_at'] = $now;
+
+                $insert=\DB::table('earn_paid_tbl')->insert($data);
+                System::EventLogWrite('update,earn_paid_tbl',json_encode($data));
+
+
+            }
+
+
+            \DB::commit();
+            return redirect('/survey')->with('success', "Successfully completed");
+
+
+        } catch (\Exception $e) {
+            \DB::rollback();
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/survey/participate-question/'.base64_encode($answer_campaign_id).'/'.$participate_type.'?type='.base64_encode($participate_id));
         }
     }
 }
