@@ -642,7 +642,7 @@ class SurveyController extends Controller
 
             if (\Auth::check() && (\Auth::user()->user_role != 'surveyer'))
                 throw new \Exception('You are not authorized user');
-            
+
 
             $campaign_maz_id = $campaign_id;
             $campaign_id = base64_decode($campaign_id);
@@ -658,7 +658,6 @@ class SurveyController extends Controller
 
 
             $participate_id = $request->type;
-
             $participate_id = base64_decode($participate_id);
             if (!strpos($participate_id, "_")) {
                 throw new \Exception( 'Invalid Participate');
@@ -666,6 +665,18 @@ class SurveyController extends Controller
                 $participate_id = explode("_", $participate_id)[1];
             }
 
+            #CheckingParticipateMobileForCampaign
+            $participate_info = \DB::table('participate_tbl')->where('id', $participate_id)->first();
+            if (!empty($participate_info->participate_mobile) && ($participate_type=='participate')) {
+                $campaign_participate_info = \DB::table('campaign_participate_tbl')
+                    ->where('participate_campaign_id', $campaign_id)
+                    ->where('campaign_participate_mobile', $participate_info->participate_mobile)
+                    ->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)
+                    ->first();
+
+                if (isset($campaign_participate_info->id))
+                    throw new \Exception('You have already participate this campaign');
+            }
 
 
             #CampaingInfo And CampaignQuestion
