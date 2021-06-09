@@ -411,14 +411,6 @@
         $(document).ready(function() {
 
 
-            /*$("#myModal").on('hide.bs.modal', function () {
-                //alert('hi.');
-                console.log('close');
-                var action_url = '{{url('/question/answer/anonymous')}}';
-                var redirect_url = '{{url('/home')}}';
-                surveyFormSubmit(action_url,redirect_url);
-            });*/
-
             $('.close2').click(function() {
                 //Code to be executed when close is clicked
                 console.log('close');

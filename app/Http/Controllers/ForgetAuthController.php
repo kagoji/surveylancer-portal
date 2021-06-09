@@ -28,7 +28,7 @@ class ForgetAuthController extends Controller
             return redirect('/profile')->with('errormessage', 'Something wrong happened!');
 
         $data['page_title'] = $this->page_title;
-        
+
         return view('frontend.pages.forget-otp', $data);
     }
 

@@ -18,13 +18,7 @@
                                 <h1 class="bannerTitle">স্ট্রিটফুড নাকি রেস্টুরেন্ট এর খাবার?</h1>
                                 <br>
 
-                            @if(\Auth::check())
-
-                                <a href='{{url("question/bWF6XzIx/0")}}' type="button" class="btn">Survey</a>
-
-                            @else
                                 <a href='{{url("question/bWF6XzIx")}}' type="button" class="btn">Survey</a>
-                            @endif
 
 
                             @if(!\Auth::check())
@@ -46,13 +40,7 @@
                                 <h1 class="bannerTitle">আপনার পছন্দের স্যানিটাইজার</h1>
                                 <br>
 
-                            @if(\Auth::check())
-
-                                <a href='{{url("question/bWF6XzMx/0")}}' type="button" class="btn">Survey</a>
-
-                            @else
                                 <a href='{{url("question/bWF6XzMx")}}' type="button" class="btn">Survey</a>
-                            @endif
 
 
                             @if(!\Auth::check())
@@ -74,13 +62,7 @@
                                 <h1 class="bannerTitle">টিকটক নিয়ে আপনার মতামত</h1>
                                 <br>
 
-                            @if(\Auth::check())
-
-                                <a href='{{url("question/bWF6XzIy/0")}}' type="button" class="btn">Survey</a>
-
-                            @else
                                 <a href='{{url("question/bWF6XzIy")}}' type="button" class="btn">Survey</a>
-                            @endif
 
 
                             @if(!\Auth::check())
@@ -102,13 +84,7 @@
                                 <h1 class="bannerTitle">হোম অফিস? নাকি অফিস?</h1>
                                 <br>
 
-                            @if(\Auth::check())
-
-                                <a href='{{url("question/bWF6XzI0/0")}}' type="button" class="btn">Survey</a>
-
-                            @else
                                 <a href='{{url("question/bWF6XzI0")}}' type="button" class="btn">Survey</a>
-                            @endif
 
 
                             @if(!\Auth::check())
@@ -130,13 +106,7 @@
                                 <h1 class="bannerTitle">টি টুয়েন্টি? নাকি ওয়ানডে?</h1>
                                 <br>
 
-                            @if(\Auth::check())
-
-                                <a href='{{url("question/bWF6XzI3/0")}}' type="button" class="btn">Survey</a>
-
-                            @else
                                 <a href='{{url("question/bWF6XzI3")}}' type="button" class="btn">Survey</a>
-                            @endif
 
 
                             @if(!\Auth::check())
