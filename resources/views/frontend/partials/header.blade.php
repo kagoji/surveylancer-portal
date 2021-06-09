@@ -241,6 +241,9 @@
                                 </li>
 
                             @if(\Auth::check())
+                                @php
+                                    \Session::put('pre_login_url_after_auth',\Request::fullUrl());
+                                @endphp
                                 <li class="nav-item"><a href="{{route('survey_logout')}}" class="loginBtn nav-lin">
                                         <button type="button" class="btn btn-warning"><span
                                                 class="menus_itm_highlight"> <i
@@ -248,6 +251,9 @@
                                     </a>
                                 </li>
                             @else
+                                @php
+                                    \Session::put('pre_login_url_before_auth',\Request::fullUrl());
+                                @endphp
                                 <li class="nav-item"><a href="{{route('survey-login')}}" class="loginBtn nav-lin">
                                         <button type="button" class="btn btn-warning">
                                             <span style="font-size: 12px;"

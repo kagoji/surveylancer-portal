@@ -27,8 +27,6 @@ class AuthController extends Controller
         $description = \Request::route()->getAction();
         $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
         System::AccessLogWrite();
-
-        \Session::put('pre_login_url',\Request::fullUrl());
     }
 
     /**
@@ -87,9 +85,11 @@ class AuthController extends Controller
 
         if (\Auth::attempt($credentials)) {
 
-            if(\Session::has('pre_login_url') && \Session::get('pre_login_url') != 'survey-login'){
-                \Session::forget('pre_login_url');
-                return Redirect::to(\Session::get('pre_login_url'));
+            if(\Session::has('pre_login_url_before_auth') && \Session::get('pre_login_url_before_auth') != 'survey-login'){
+
+                $url = \Session::get('pre_login_url_before_auth');
+                \Session::forget('pre_login_url_before_auth');
+                return Redirect::to($url);
             }
 
 
@@ -234,9 +234,11 @@ class AuthController extends Controller
         if (\Auth::check()) {
             \Auth::logout();
 
-            if(\Session::has('pre_login_url') && \Session::get('pre_login_url') != 'survey-login'){
-                \Session::forget('pre_login_url');
-                return  Redirect::to(\Session::get('pre_login_url'));
+            if(\Session::has('pre_login_url_after_auth') && \Session::get('pre_login_url_after_auth') != 'survey-login'){
+
+                $url = \Session::get('pre_login_url_after_auth');
+                \Session::forget('pre_login_url_after_auth');
+                return  Redirect::to($url);
             }
 
             return \Redirect::to('/survey-login');
