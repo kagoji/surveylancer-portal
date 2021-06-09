@@ -24,6 +24,7 @@ class HomeController extends Controller
         $description = \Request::route()->getAction();
         $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
         System::AccessLogWrite();
+        \Session::put('pre_login_url',\Request::fullUrl());
     }
 
     /**

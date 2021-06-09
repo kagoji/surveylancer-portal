@@ -8,6 +8,7 @@
 #HomePage
 
 Route::get('/','HomeController@homePage')->name('homePage');
+Route::get('/home','HomeController@homePage')->name('homePage');
 
 #404
 Route::get('/404','HomeController@index_404')->name('404');

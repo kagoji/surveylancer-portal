@@ -236,7 +236,7 @@
 
 
                                 <li class="nav-item"><a href="{{route('reward')}}" class="nav-lin"><span
-                                            class="{{ isset($page_title) && $page_title=='rewardActive' ? 'menus_itm_highlight' : '' }}"> <i
+                                            class="{{ isset($page_title) && $page_title=='reward' ? 'menus_itm_highlight' : '' }}"> <i
                                                 class="flaticon-ribbon"></i> REWARD &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                                 </li>
 

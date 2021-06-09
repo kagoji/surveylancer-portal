@@ -19,6 +19,7 @@ class SurveyController extends Controller
         $description = \Request::route()->getAction();
         $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
         System::AccessLogWrite();
+        \Session::put('pre_login_url',\Request::fullUrl());
     }
 
     /**
@@ -180,6 +181,7 @@ class SurveyController extends Controller
                 );
                 System::EventLogWrite('Insert.CampaginParticiapte Table',json_encode($campaign_participate_insertOrUpdate));
 
+
                 \DB::commit();
             }
 
@@ -302,6 +304,13 @@ class SurveyController extends Controller
                         $campaign_participate_data
                     );
 
+                    #QuestionPointUpdate
+                    $participate_points=($participate_info->participate_total_earn_points)+($total_earn_points);
+                    $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',\Auth::user()->user_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
+
+                    System::EventLogWrite('Update.Participate Points',$participate_points);
+
+
 
                 }else{
 
@@ -321,15 +330,21 @@ class SurveyController extends Controller
 
             }
 
+            #RewardPageCacheRemove
+            \Cache::forget('portal_gift_history_'.\Auth::user()->user_mobile);
+            \Cache::forget('portal_participate_history_'.\Auth::user()->user_mobile);
+
+
+
             \DB::commit();
-            return redirect('/profile')->with('success',"Successfully completed");
+            return redirect('/survey')->with('success',"Successfully completed");
 
 
         } catch (\Exception $e) {
             \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            return redirect('/profile')->with('errormessage','Something wrong happened');
+            return redirect('/survey')->with('errormessage','Something wrong happened');
         }
     }
 

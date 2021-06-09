@@ -146,6 +146,7 @@ class CampaignParticipate extends Model
 
             $all_question_answer_data = [];
             $total_earn_points =0;
+            \DB::beginTransaction();
             if(count($all_question_id)>0){
 
                 foreach ($all_question_id as $key => $question ){
@@ -224,6 +225,11 @@ class CampaignParticipate extends Model
                         $campaign_participate_data
                     );
 
+                    #QuestionPointUpdate
+                    $participate_points=($participate_info->participate_total_earn_points)+($total_earn_points);
+                    $participate_point_update = \DB::table('participate_tbl')->where('participate_mobile',\Auth::user()->user_mobile)->update(array( 'participate_total_earn_points' => $participate_points));
+                    System::EventLogWrite('Update.Participate Points',$participate_points);
+
 
                 }else{
 
@@ -244,11 +250,17 @@ class CampaignParticipate extends Model
             }
 
             \Session::flush('success','Survey Campaign Successfully completed');
+
+
+            #RewardPageCacheRemove
+            \Cache::forget('portal_gift_history_'.\Auth::user()->user_mobile);
+            \Cache::forget('portal_participate_history_'.\Auth::user()->user_mobile);
+            \DB::commit();
             return 1;
 
 
         } catch (\Exception $e) {
-
+            \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             \Session::flush('errormessage',$e->getMessage());

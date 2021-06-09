@@ -15,6 +15,7 @@ use App\Model\System;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Redirect;
 use Mockery\Exception;
 
 class AuthController extends Controller
@@ -26,6 +27,8 @@ class AuthController extends Controller
         $description = \Request::route()->getAction();
         $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
         System::AccessLogWrite();
+
+        \Session::put('pre_login_url',\Request::fullUrl());
     }
 
     /**
@@ -83,6 +86,12 @@ class AuthController extends Controller
         ];
 
         if (\Auth::attempt($credentials)) {
+
+            if(\Session::has('pre_login_url') && \Session::get('pre_login_url') != 'survey-login'){
+                \Session::forget('pre_login_url');
+                return Redirect::to(\Session::get('pre_login_url'));
+            }
+
 
             if ((\Auth::user()->user_role == "surveyer" || \Auth::user()->user_role == "participate")) {
 
@@ -199,6 +208,7 @@ class AuthController extends Controller
 
 
                 $data['all_district'] = Common::AllDistrict();
+                $data['page_title'] = $this->page_title;
                return view('frontend.pages.profile', $data);
 
             } else {
@@ -223,6 +233,12 @@ class AuthController extends Controller
     {
         if (\Auth::check()) {
             \Auth::logout();
+
+            if(\Session::has('pre_login_url') && \Session::get('pre_login_url') != 'survey-login'){
+                \Session::forget('pre_login_url');
+                return  Redirect::to(\Session::get('pre_login_url'));
+            }
+
             return \Redirect::to('/survey-login');
         } else {
             return \Redirect::to('/')->with('errormessage', "Error logout");
