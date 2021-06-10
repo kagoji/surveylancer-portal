@@ -427,12 +427,15 @@ class AuthController extends Controller
 
                 }
 
+                System::CustomLogWritter('temp','profile_update_point','Update:'.$update_point);
 
                 #UpdateUser
                 if(isset($login_data_info->profile_complete_percent) && $login_data_info->profile_complete_percent<100){
 
                     $total_update_points = $update_point + $participate_info->participate_total_earn_points;
-                    $participate_profile_update_check['participate_total_earn_points'] = $total_update_points;
+                    $participate_profile_update_check['participate_total_earn_points'] = ($total_update_points>100)?100:$total_update_points;
+
+                    System::CustomLogWritter('temp','profile_update_point','Previous: '.$participate_info->participate_total_earn_points.'|Update-Total:'.$total_update_points);
 
                     $user_data['profile_complete_percent'] = $login_data_info->profile_complete_percent + $update_point;
                     if ($user_data['profile_complete_percent'] >= 100)
