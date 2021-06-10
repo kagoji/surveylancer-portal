@@ -449,4 +449,56 @@ class HomeController extends Controller
         }
 
     }
+
+    /**
+     * Survey Email Subscriber Add
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyEmailSubscriberAdd(Request $request)
+    {
+        
+        try {
+
+            $validator = \Validator::make($request->all(), [
+                'subscriber_email' => 'required|email|unique:subscriber_mail_tbl',
+            ]);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+            $now = date('Y-m-d H:i:s');
+            $update_data['subscriber_date']=date('Y-m-d');
+            $update_data['subscriber_email']=$request->subscriber_email;
+            $update_data['updated_at']=$now;
+
+            $update_data['subscriber_status']='1';
+            $update_data['created_at']=$now;
+            $subscriber_insert= \DB::table('subscriber_mail_tbl')->insert($update_data);
+
+            return redirect()->back()->with('success','Email Subscriber added successfully');
+
+        } catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect()->back()->with('error_message', $message);
+        }
+    }
+
+    /**
+     * Todo Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function todoPage(Request $request)
+    {
+        try {
+
+            $data['page_title'] = $this->page_title;
+            return view('frontend.pages.todo', $data);
+        } catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+    }
 }

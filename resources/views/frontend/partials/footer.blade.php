@@ -15,23 +15,14 @@
         <p>Panthapath,&nbsp;Dhaka.</p>
       </div>
       <div class="col-sm-5">
-        <form class="form-horizontal" role="form" method="POST" action="{{ url('emailAdd') }}">
-          {{ csrf_field() }}
-          <!-- <div class="input-group">
-            <input type="text" class="form-control" placeholder="Email Address" name="email">
-
-            <div class="input-group-append">
-              <button class="btn" type="submit">SUBSCRIBE NOW</button>
-            </div>
-          </div> -->
-
+        <form class="form-horizontal" role="form" method="POST" action="{{ url('/survey/email-subscriber/add') }}">
+            {{csrf_field()}}
           <div class="input-group">
-              <input type="email" class="form-control" id="email" placeholder="Type Email" name="email">
+              <input type="email" class="form-control" id="email" placeholder="Type Email" name="subscriber_email">
               <div class="input-group-append">
                   <button type="submit" class="btn">SUBSCRIBE NOW</button>
               </div>
           </div>
-
         </form>
       </div>
     </div>
@@ -47,7 +38,7 @@
       <div class="col-lg-3 col-xs-12 links">
         <h4 class="mt-lg-0 mt-sm-3">Service</h4><br>
         <ul class="m-0 p-0">
-          <li> <a href="/survey/Telecom#SurveyCategoryWrap">Freelancer</a></li>
+          <li> <a href="{{url('/survey/Telecom#SurveyCategoryWrap')}}">Freelancer</a></li>
           <li> <a href="https://cms.surveylancer.com/login">Clients</a></li>
           <li> <a href="{{route('survey-login')}}">Employee</a></li>
           <li> <a href="{{route('about_us')}}">Business Boost</a></li>
@@ -56,7 +47,7 @@
       <div class="col-lg-3 col-xs-12 links">
         <h4 class="mt-lg-0 mt-sm-3">Community</h4><br>
         <ul class="m-0 p-0">
-          <li> <a href="/survey/Telecom#SurveyCategoryWrap">Our Product</a></li>
+          <li> <a href="{{url('/survey/Telecom#SurveyCategoryWrap')}}">Our Product</a></li>
           <li> <a href="{{route('todo')}}">Documentation</a></li>
           <li> <a href="{{route('about_us')}}">Company</a></li>
           <li> <a href="{{route('about_us')}}">What we do?</a></li>
@@ -65,7 +56,7 @@
       <div class="col-lg-3 col-xs-12 links">
         <h4 class="mt-lg-0 mt-sm-3">Quick Links</h4><br>
         <ul class="m-0 p-0">
-          <li> <a href="/">Home</a></li>
+          <li> <a href="{{url('/')}}">Home</a></li>
           <li> <a href="{{route('about_us')}}">About us</a></li>
           <li> <a href="{{route('news')}}">News</a></li>
           <li> <a href="{{route('todo')}}">FAQ</a></li>
