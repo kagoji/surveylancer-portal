@@ -182,7 +182,7 @@ class AuthController extends Controller
                         ->where('participate_mobile', 'LIKE', \Auth::user()->user_mobile)
                         ->first();
 
-                    if(!isset($surveyer_info->id))
+                    if(!isset($participate_info->id))
                         throw new \Exception('Profile not found. Please contact with Help center.');
 
 
