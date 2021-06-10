@@ -69,6 +69,10 @@ Route::post('/question/answer/process','SurveyController@surveyQuestionAnswerRec
 Route::get('get-upozila/{id}','ApiZipCondeController@getUpojilaCodeByDistrictId');
 Route::get('get-zip-code/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrictId');
 
+##Zip Code for Profile
+Route::get('get-upozila-ForProfile/{id}','ApiZipCondeController@getUpojilaCodeByDistrictIdForProfile');
+Route::get('get-zip-code-ForProfile/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrictIdForProfile');
+
 #GiftClaim
 Route::get('/survey/giftClaim/{mobile}/{gift_id}','SurveyController@giftClaimRequestSubmit');
 
