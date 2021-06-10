@@ -115,7 +115,7 @@
       <file leaf-file-name="AuthController.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AuthController.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="565">
+            <state relative-caret-position="-11090">
               <caret line="184" column="44" lean-forward="false" selection-start-line="184" selection-start-column="30" selection-end-line="184" selection-end-column="44" />
               <folding />
             </state>
@@ -176,42 +176,41 @@
       <file leaf-file-name="surveyer_signUp.blade.php" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/resources/views/frontend/pages/surveyer_signUp.blade.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="175">
-              <caret line="167" column="40" lean-forward="false" selection-start-line="167" selection-start-column="40" selection-end-line="167" selection-end-column="40" />
+            <state relative-caret-position="194">
+              <caret line="459" column="46" lean-forward="false" selection-start-line="459" selection-start-column="46" selection-end-line="459" selection-end-column="46" />
               <folding>
-                <marker date="1623317521025" expanded="true" signature="9:43" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="54:72" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="83:92" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="836:857" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="1169:1197" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="1241:1251" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="1420:1443" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="1652:1677" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="1763:1786" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="1995:2020" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="2106:2134" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="2342:2372" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="2969:3013" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="4545:4605" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="4714:4728" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="5439:5446" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="9509:9530" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="10558:10615" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="10743:10757" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="11468:11475" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="15512:15533" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="15600:15629" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="15708:15713" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="15719:15724" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="20971:21027" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="21303:21366" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="21656:21715" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="21997:22056" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="30482:30505" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="31829:31850" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="32788:32792" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="32992:33000" ph="..." />
-                <marker date="1623317521025" expanded="true" signature="33875:33883" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="9:43" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="54:72" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="83:92" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="836:857" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="1169:1197" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="1241:1251" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="1420:1443" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="1652:1677" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="1763:1786" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="1995:2020" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="2106:2134" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="2342:2372" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="2969:3013" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="4545:4605" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="4714:4728" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="5439:5446" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="9469:9490" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="10518:10575" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="10703:10717" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="11428:11435" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="15472:15493" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="15560:15589" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="15668:15673" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="15679:15684" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="20931:20987" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="21263:21326" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="21616:21675" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="21957:22016" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="31079:31100" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="32038:32042" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="32242:32250" ph="..." />
+                <marker date="1623317918541" expanded="true" signature="33125:33133" ph="..." />
               </folding>
             </state>
           </provider>
@@ -321,7 +320,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>$earn_paid_description</find>
       <find>re</find>
       <find>no response data available</find>
       <find>No response data available for this request</find>
@@ -351,6 +349,7 @@
       <find>assign_target</find>
       <find>\DB::tra</find>
       <find>\DB::tran</find>
+      <find>forgotpassword</find>
     </findStrings>
     <replaceStrings>
       <replace>'homePage'</replace>
@@ -710,7 +709,7 @@
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="186660000" />
+    <option name="totallyTimeSpent" value="187085000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="-9" y="-9" width="1938" height="1048" extended-state="6" />
@@ -1327,14 +1326,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AuthController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="565">
-          <caret line="184" column="44" lean-forward="false" selection-start-line="184" selection-start-column="30" selection-end-line="184" selection-end-column="44" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/storage/logs/laravel.log">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-130792">
@@ -1392,44 +1383,51 @@
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AuthController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-11090">
+          <caret line="184" column="44" lean-forward="false" selection-start-line="184" selection-start-column="30" selection-end-line="184" selection-end-column="44" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/frontend/pages/surveyer_signUp.blade.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="175">
-          <caret line="167" column="40" lean-forward="false" selection-start-line="167" selection-start-column="40" selection-end-line="167" selection-end-column="40" />
+        <state relative-caret-position="194">
+          <caret line="459" column="46" lean-forward="false" selection-start-line="459" selection-start-column="46" selection-end-line="459" selection-end-column="46" />
           <folding>
-            <marker date="1623317521025" expanded="true" signature="9:43" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="54:72" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="83:92" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="836:857" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="1169:1197" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="1241:1251" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="1420:1443" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="1652:1677" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="1763:1786" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="1995:2020" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="2106:2134" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="2342:2372" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="2969:3013" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="4545:4605" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="4714:4728" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="5439:5446" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="9509:9530" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="10558:10615" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="10743:10757" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="11468:11475" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="15512:15533" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="15600:15629" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="15708:15713" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="15719:15724" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="20971:21027" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="21303:21366" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="21656:21715" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="21997:22056" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="30482:30505" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="31829:31850" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="32788:32792" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="32992:33000" ph="..." />
-            <marker date="1623317521025" expanded="true" signature="33875:33883" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="9:43" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="54:72" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="83:92" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="836:857" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="1169:1197" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="1241:1251" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="1420:1443" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="1652:1677" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="1763:1786" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="1995:2020" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="2106:2134" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="2342:2372" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="2969:3013" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="4545:4605" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="4714:4728" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="5439:5446" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="9469:9490" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="10518:10575" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="10703:10717" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="11428:11435" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="15472:15493" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="15560:15589" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="15668:15673" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="15679:15684" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="20931:20987" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="21263:21326" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="21616:21675" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="21957:22016" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="31079:31100" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="32038:32042" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="32242:32250" ph="..." />
+            <marker date="1623317918541" expanded="true" signature="33125:33133" ph="..." />
           </folding>
         </state>
       </provider>
