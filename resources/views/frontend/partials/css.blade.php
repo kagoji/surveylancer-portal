@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="{{asset('frontend/scroll/scroll_top.css')}}">
 <link rel="stylesheet" href="{{asset('frontend/scroll/scroll_top_1.css')}}">
 <link href='{{asset('frontend/css/bootstrap.min.css')}}' rel='stylesheet'>
-<link rel="stylesheet" href="{{asset('frontend/css/fontawesome-all.css')}}">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
 <link rel="stylesheet" href="{{asset('frontend/css/tiny-slider.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('frontend/css/slick.css')}}"/>
 <link rel="stylesheet" type="text/css" href="{{asset('frontend/css/slick-theme.css')}}"/>
