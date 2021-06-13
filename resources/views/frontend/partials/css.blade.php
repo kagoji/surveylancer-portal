@@ -1,19 +1,17 @@
 <!-- style -->
 <link rel="stylesheet" href="{{asset('frontend/scroll/scroll_top.css')}}">
 <link rel="stylesheet" href="{{asset('frontend/scroll/scroll_top_1.css')}}">
-<link href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' rel='stylesheet'>
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/tiny-slider.css">
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=ABeeZee&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-      rel="stylesheet">
+<link href='{{asset('frontend/css/bootstrap.min.css')}}' rel='stylesheet'>
+<link rel="stylesheet" href="{{asset('frontend/css/fontawesome-all.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/css/tiny-slider.css')}}">
+<link rel="stylesheet" type="text/css" href="{{asset('frontend/css/slick.css')}}"/>
+<link rel="stylesheet" type="text/css" href="{{asset('frontend/css/slick-theme.css')}}"/>
 <link rel="preconnect" href="https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Yantramanav:wght@100;300;400;500;700;900&display=swap"
-      rel="stylesheet">
+<link href="{{asset('frontend/css/gfont-css.css')}}  " rel="stylesheet">
+<link href="{{asset('frontend/css/gfont-css-2.css')}}  " rel="stylesheet">
+<link href="{{asset('frontend/css/gfont-css-3.css')}}  " rel="stylesheet">
+<link href="{{asset('frontend/css/gfont-css-4.css')}}  " rel="stylesheet">
+<link href="{{asset('frontend/css/gfont-css-5.css')}}  " rel="stylesheet">
 
 <!-- custom style -->
 <link rel="stylesheet" href="{{asset('frontend/css/main_css.css')}}">

@@ -1,9 +1,8 @@
 <!-- <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script> -->
 <script type="text/javascript" src="{{asset('frontend/scroll/jquery.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('frontend/scroll/scroll_top_1.js')}}"></script>
-<script type='text/javascript' src='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js'></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-{{--<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>--}}
+<script type="text/javascript" src="{{asset('frontend/js/bootstrap.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('frontend/js/slick.min.js')}}"></script>
 <script>
     $(function () {
         $(document).scroll(function () {
@@ -315,11 +314,12 @@
 <!-- start:Rezuan vai -->
 
     <!-- The core Firebase JS SDK is always required and must be listed first -->
-    <script src="https://www.gstatic.com/firebasejs/8.6.3/firebase-app.js"></script>
+    <script src="{{asset('frontend/js/firebase-app.js')}}"></script>
+
 
     <!-- TODO: Add SDKs for Firebase products that you want to use
          https://firebase.google.com/docs/web/setup#available-libraries -->
-    <script src="https://www.gstatic.com/firebasejs/8.6.3/firebase-analytics.js"></script>
+    <script src="{{asset('frontend/js/firebase-analytics.js')}}"></script>
 
     <script>
       // Your web app's Firebase configuration
