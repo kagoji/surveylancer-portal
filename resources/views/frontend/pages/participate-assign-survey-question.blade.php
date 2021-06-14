@@ -101,7 +101,7 @@
                             {{ csrf_field() }}
 
                             <input hidden name="campaign_id" value="{{$campaign_id}}" type="text">
-                            <input hidden name="campaign_title" value="{{isset($survey_campaign_info['campaign_info']->campaign_title)?$survey_campaign_info['campaign_info']->campaign_title:''}}" type="text">
+                            <input hidden name="campaign_title" value="{{isset($survey_campaign_info['campaign_info']->campaign_name)?$survey_campaign_info['campaign_info']->campaign_name:''}}" type="text">
                             <input hidden id ="survey_user_type" name="survey_user_type" value="{{isset($participate_type) && ($participate_type=='participate')? 'participate':'anonymous'}}" type="text">
                             <input hidden id ="participate_id" name="participate_id" value="{{isset($participate_id) && ($participate_id !='anonymous')? $participate_id:'anonymous'}}" type="text">
                             <input hidden  name="disclose_name" value="{{\Auth::check() && isset($_REQUEST['is_disclose']) && $_REQUEST['is_disclose']==1? 1:0}}" type="text">

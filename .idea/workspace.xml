@@ -2,10 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="fd8b6063-9ba1-452f-bcf5-518778008a4d" name="Default" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/php.xml" afterPath="$PROJECT_DIR$/.idea/php.xml" />
-      <change beforePath="$PROJECT_DIR$/.idea/surveylancer_portal.iml" afterPath="$PROJECT_DIR$/.idea/surveylancer_portal.iml" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change beforePath="$PROJECT_DIR$/resources/views/frontend/pages/survey-question.blade.php" afterPath="$PROJECT_DIR$/resources/views/frontend/pages/survey-question.blade.php" />
+      <change beforePath="$PROJECT_DIR$/resources/views/frontend/pages/participate-assign-survey-question.blade.php" afterPath="$PROJECT_DIR$/resources/views/frontend/pages/participate-assign-survey-question.blade.php" />
     </list>
     <ignored path=".idea/workspace.xml" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -66,31 +63,6 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="CommonBnner.blade.php" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/frontend/partials/CommonBnner.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="0">
-              <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-              <folding>
-                <marker date="1622376758176" expanded="true" signature="156:197" ph="..." />
-                <marker date="1622376758176" expanded="true" signature="245:286" ph="..." />
-                <marker date="1622376758176" expanded="true" signature="375:416" ph="..." />
-                <marker date="1622376758176" expanded="true" signature="464:505" ph="..." />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="CommonBnner.php" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/frontend/partials/CommonBnner.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="0">
-              <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
       <file leaf-file-name="CommonHeader.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/frontend/partials/CommonHeader.php">
           <provider selected="true" editor-type-id="text-editor">
@@ -124,8 +96,8 @@
       <file leaf-file-name="SurveyController.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/SurveyController.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="1701">
-              <caret line="275" column="96" lean-forward="false" selection-start-line="275" selection-start-column="74" selection-end-line="275" selection-end-column="96" />
+            <state relative-caret-position="399">
+              <caret line="213" column="73" lean-forward="true" selection-start-line="213" selection-start-column="73" selection-end-line="213" selection-end-column="73" />
               <folding />
             </state>
           </provider>
@@ -197,11 +169,11 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="survey-question.blade.php" pinned="false" current-in-tab="true">
+      <file leaf-file-name="survey-question.blade.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/frontend/pages/survey-question.blade.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="273">
-              <caret line="103" column="132" lean-forward="false" selection-start-line="103" selection-start-column="132" selection-end-line="103" selection-end-column="132" />
+              <caret line="103" column="187" lean-forward="false" selection-start-line="103" selection-start-column="174" selection-end-line="103" selection-end-column="187" />
               <folding>
                 <marker date="1623649842815" expanded="true" signature="9:44" ph="..." />
                 <marker date="1623649842815" expanded="true" signature="55:81" ph="..." />
@@ -297,6 +269,110 @@
           </provider>
         </entry>
       </file>
+      <file leaf-file-name="participate-assign-survey-question.blade.php" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/frontend/pages/participate-assign-survey-question.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="294">
+              <caret line="109" column="59" lean-forward="true" selection-start-line="109" selection-start-column="59" selection-end-line="109" selection-end-column="59" />
+              <folding>
+                <marker date="1623652300261" expanded="true" signature="9:44" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="55:81" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="92:101" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="330:368" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="497:1649" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="598:1648" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="1406:1638" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="1866:1887" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="2199:2227" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="2271:2281" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="2450:2473" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="2682:2707" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="2793:2816" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="3025:3050" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="3136:3164" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="3372:3402" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="3757:3943" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="4087:4101" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="4175:4187" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="4277:4394" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="4509:4598" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="4709:4795" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="4885:4970" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="5175:5224" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="5341:5394" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="5497:5553" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="5669:5729" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="5798:5856" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="5957:6017" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="6332:6426" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="6586:6648" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="6746:6807" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="6963:6979" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="7140:7168" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="7328:7355" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="7510:7539" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="7594:7630" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="8293:8305" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="8310:8341" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="8440:8472" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="8560:8592" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="8680:8712" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="9158:9190" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="9265:9281" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="9849:9881" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="10211:10241" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="10712:10728" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="10891:10923" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="11088:11151" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="11607:11623" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="11628:11630" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="11746:11762" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="12109:12131" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="12136:12138" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="12435:12451" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="12456:12458" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="12792:12814" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="13740:13752" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="13757:13789" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="13935:13947" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="13952:13984" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="14365:14377" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="14382:14414" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="14820:14857" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="15452:15464" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="15469:15500" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="16163:16195" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="16202:16218" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="16785:16817" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="17151:17181" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="17651:17667" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="17830:17862" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="18027:18090" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="18777:18793" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="18904:18926" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="18931:18933" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="19048:19064" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="19069:19071" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="19199:19215" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="20094:20110" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="20115:20117" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="20302:20324" ph="..." />
+                <marker date="1623652300261" expanded="true" signature="21498:21547" ph="..." />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="AuthController.php" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AuthController.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="2905">
+              <caret line="435" column="140" lean-forward="false" selection-start-line="435" selection-start-column="120" selection-end-line="435" selection-end-column="140" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
     </leaf>
   </component>
   <component name="Git.Settings">
@@ -311,6 +387,7 @@
         <option value="$PROJECT_DIR$/.gitignore" />
         <option value="$PROJECT_DIR$/resources/views/frontend/partials/css.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/frontend/pages/survey-question.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/frontend/pages/participate-assign-survey-question.blade.php" />
       </list>
     </option>
   </component>
@@ -574,12 +651,12 @@
       <workItem from="1623366119339" duration="15000" />
       <workItem from="1623390703094" duration="667000" />
       <workItem from="1623552872403" duration="6373000" />
-      <workItem from="1623640030678" duration="791000" />
+      <workItem from="1623640030678" duration="1641000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="10488000" />
+    <option name="totallyTimeSpent" value="11338000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="-9" y="-9" width="1938" height="1048" extended-state="6" />
@@ -798,6 +875,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="0">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -812,6 +890,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="0">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -826,6 +905,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="9135">
           <caret line="435" column="140" lean-forward="false" selection-start-line="435" selection-start-column="120" selection-end-line="435" selection-end-column="140" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -840,13 +920,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="1239">
           <caret line="61" column="10" lean-forward="false" selection-start-line="61" selection-start-column="10" selection-end-line="61" selection-end-column="10" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AuthController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="6216">
-          <caret line="435" column="140" lean-forward="false" selection-start-line="435" selection-start-column="120" selection-end-line="435" selection-end-column="140" />
         </state>
       </provider>
     </entry>
@@ -1041,14 +1114,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/SurveyController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1701">
-          <caret line="275" column="96" lean-forward="false" selection-start-line="275" selection-start-column="74" selection-end-line="275" selection-end-column="96" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/frontend/pages/survey.blade.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-2730">
@@ -1116,7 +1181,7 @@
     <entry file="file://$PROJECT_DIR$/resources/views/frontend/pages/survey-question.blade.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="273">
-          <caret line="103" column="132" lean-forward="false" selection-start-line="103" selection-start-column="132" selection-end-line="103" selection-end-column="132" />
+          <caret line="103" column="187" lean-forward="false" selection-start-line="103" selection-start-column="174" selection-end-line="103" selection-end-column="187" />
           <folding>
             <marker date="1623649842815" expanded="true" signature="9:44" ph="..." />
             <marker date="1623649842815" expanded="true" signature="55:81" ph="..." />
@@ -1208,6 +1273,114 @@
             <marker date="1623649842815" expanded="true" signature="28830:28849" ph="..." />
             <marker date="1623649842815" expanded="true" signature="28891:28922" ph="..." />
           </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/SurveyController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="399">
+          <caret line="213" column="73" lean-forward="true" selection-start-line="213" selection-start-column="73" selection-end-line="213" selection-end-column="73" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/frontend/pages/participate-assign-survey-question.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="294">
+          <caret line="109" column="59" lean-forward="true" selection-start-line="109" selection-start-column="59" selection-end-line="109" selection-end-column="59" />
+          <folding>
+            <marker date="1623652300261" expanded="true" signature="9:44" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="55:81" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="92:101" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="330:368" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="497:1649" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="598:1648" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="1406:1638" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="1866:1887" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="2199:2227" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="2271:2281" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="2450:2473" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="2682:2707" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="2793:2816" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="3025:3050" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="3136:3164" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="3372:3402" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="3757:3943" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="4087:4101" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="4175:4187" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="4277:4394" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="4509:4598" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="4709:4795" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="4885:4970" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="5175:5224" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="5341:5394" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="5497:5553" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="5669:5729" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="5798:5856" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="5957:6017" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="6332:6426" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="6586:6648" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="6746:6807" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="6963:6979" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="7140:7168" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="7328:7355" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="7510:7539" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="7594:7630" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="8293:8305" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="8310:8341" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="8440:8472" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="8560:8592" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="8680:8712" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="9158:9190" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="9265:9281" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="9849:9881" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="10211:10241" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="10712:10728" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="10891:10923" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="11088:11151" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="11607:11623" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="11628:11630" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="11746:11762" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="12109:12131" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="12136:12138" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="12435:12451" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="12456:12458" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="12792:12814" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="13740:13752" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="13757:13789" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="13935:13947" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="13952:13984" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="14365:14377" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="14382:14414" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="14820:14857" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="15452:15464" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="15469:15500" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="16163:16195" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="16202:16218" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="16785:16817" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="17151:17181" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="17651:17667" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="17830:17862" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="18027:18090" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="18777:18793" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="18904:18926" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="18931:18933" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="19048:19064" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="19069:19071" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="19199:19215" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="20094:20110" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="20115:20117" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="20302:20324" ph="..." />
+            <marker date="1623652300261" expanded="true" signature="21498:21547" ph="..." />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AuthController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="2905">
+          <caret line="435" column="140" lean-forward="false" selection-start-line="435" selection-start-column="120" selection-end-line="435" selection-end-column="140" />
+          <folding />
         </state>
       </provider>
     </entry>
