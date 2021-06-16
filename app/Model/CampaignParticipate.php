@@ -249,7 +249,7 @@ class CampaignParticipate extends Model
 
             }
 
-            \Session::flush('success','Survey Campaign Successfully completed');
+            \Session::flash('success','Survey Campaign Successfully completed');
 
 
             #RewardPageCacheRemove
@@ -263,7 +263,7 @@ class CampaignParticipate extends Model
             \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            \Session::flush('errormessage',$e->getMessage());
+            \Session::flash('errormessage',$e->getMessage());
             return 0;
         }
 

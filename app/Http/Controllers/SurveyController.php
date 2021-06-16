@@ -183,7 +183,7 @@ class SurveyController extends Controller
                 \DB::commit();
             }
 
-            \Session::flush('success', 'Successfully completed');
+            \Session::flash('success', 'Successfully completed');
             return 1;
 
 
@@ -362,7 +362,7 @@ class SurveyController extends Controller
 
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            \Session::flush('errormessage', 'Something wrong happened');
+            \Session::flash('errormessage', 'Something wrong happened');
             return 0;
         }
     }

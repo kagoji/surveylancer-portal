@@ -376,7 +376,7 @@
                 <div class="modal-body">
 
                     <h3 style="text-align: center;"><b>Dear User</b></h3>
-                        <p style="text-align: center;">You have to login for exciting gifts & offers.</p>
+                        <p style="text-align: center;">You have to sign in for exciting gifts & offers.</p>
                         <p style="text-align: center;">
                             <button  type="button"
                                style="color: #ffffff;height: 40px;width: 200px;background-color: green;"
