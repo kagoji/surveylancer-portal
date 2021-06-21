@@ -1,4 +1,9 @@
+##############################
+# IDE PhpStorm
+#############################
 .idea/*
+.idea/services.iml
+
 /node_modules
 /public/hot
 /public/storage

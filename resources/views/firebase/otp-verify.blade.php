@@ -75,32 +75,7 @@
 </div>
 
 
-<!-- The core Firebase JS SDK is always required and must be listed first -->
-<script src="https://www.gstatic.com/firebasejs/7.16.1/firebase-app.js"></script>
 
-<!-- TODO: Add SDKs for Firebase products that you want to use
-     https://firebase.google.com/docs/web/setup#available-libraries -->
-
-<script src="https://www.gstatic.com/firebasejs/7.16.0/firebase-auth.js"></script>
-
-<script src="https://www.gstatic.com/firebasejs/7.16.0/firebase-database.js"></script>
-
-<script>
-  // Your web app's Firebase configuration
-  var firebaseConfig = {
-    apiKey: "AIzaSyDfVwHzWUYfR7HnQTEsTAGHAjj5GXbNbqE",
-    authDomain: "surveylancer-web.firebaseapp.com",
-    databaseURL: "https://surveylancer-web.firebaseio.com",
-    projectId: "surveylancer-web",
-    storageBucket: "surveylancer-web.appspot.com",
-    messagingSenderId: "67177198136",
-    appId: "1:67177198136:web:9567ce31851e969bfeaccd",
-    measurementId: "G-R5T62PRJ1C"
-  };
-  // Initialize Firebase
-  firebase.initializeApp(firebaseConfig);
-  firebase.analytics();
-</script>
 
 
 
