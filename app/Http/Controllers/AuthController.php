@@ -307,10 +307,10 @@ class AuthController extends Controller
                     "participate_district" => 10,
                     "participate_post_code" => 5,
                     "participate_address" => 10,
-                    "participate_nid" => 5,
-                    "participate_gender" => 10,
+                    "participate_school" => 5,
+                    "participate_collage" => 10,
                     "participate_religion" => 10,
-                    "participate_zone" => 10,
+                    "participate_occupation" => 10,
                     "participate_age" => 10,
                 );
 
