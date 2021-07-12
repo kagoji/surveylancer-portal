@@ -48,7 +48,7 @@ class SurveyController extends Controller
                     throw new \Exception('You have already completed the survey');
 
             }else{
-                $campaign_participate_anonymous = System::DeviceMacAddress();
+                $campaign_participate_anonymous = \Session::getId();
                 $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_anonymous', $campaign_participate_anonymous)->first();
                 if (isset($campaign_check->id))
                     throw new \Exception('You have already completed the survey');
@@ -111,7 +111,7 @@ class SurveyController extends Controller
             $answer_campaign_id = $request->campaign_id;
             $answer_campaign_title = $request->campaign_title;
             $all_question_earn_points = $request->question_points;
-            $campaign_participate_anonymous = System::DeviceMacAddress();
+            $campaign_participate_anonymous = \Session::getId();
 
             $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id', $answer_campaign_id)->where('campaign_participate_anonymous', $campaign_participate_anonymous)->first();
 
@@ -218,7 +218,7 @@ class SurveyController extends Controller
             $answer_campaign_id = $request->campaign_id;
             $answer_campaign_title = $request->campaign_title;
             $all_question_earn_points = $request->question_points;
-            $campaign_participate_anonymous = System::DeviceMacAddress();
+            $campaign_participate_anonymous = \Session::getId();
 
             $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id', $answer_campaign_id)->where('campaign_participate_mobile', \Auth::user()->user_mobile)->first();
 
@@ -1023,7 +1023,7 @@ class SurveyController extends Controller
                     throw new \Exception('You have already completed the survey');
 
             }else{
-                $campaign_participate_anonymous = System::DeviceMacAddress();
+                $campaign_participate_anonymous = \Session::getId();
                 $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_anonymous', $campaign_participate_anonymous)->first();
                 if (isset($campaign_check->id))
                     throw new \Exception('You have already completed the survey');
@@ -1114,7 +1114,7 @@ class SurveyController extends Controller
             $answer_campaign_id = $request->campaign_id;
             $answer_campaign_title = $request->campaign_title;
             $all_question_earn_points = $request->question_points;
-            $campaign_participate_anonymous = System::DeviceMacAddress();
+            $campaign_participate_anonymous = \Session::getId();
 
             if(empty($answer_campaign_id))
                 throw new \Exception('Inlvalid campaign answer');

@@ -175,14 +175,12 @@
                                                             class=" question-multiple-choice qn question vertical_two_col">
                                                             <h3 class="screenreader-only">Question Title</h3>
                                                             <fieldset class=" question-fieldset">
-                                                                <p class="quenstionCountdown">
-                                                                    {{ $Questionary->question_position }}
-                                                                    / {{ $numOfQuestion }}</p>
+
                                                                 <legend class="question-legend">
                                                                     <h4 id="question-title-1046553673"
                                                                         class="question-title-container"><span
                                                                             class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                            class="question-number notranslate"> Q
                                                                             <span class="question-dot">. </span></span><span
                                                                             class="user-generated notranslate">
                                                                             {{ $Questionary->question_title }}</span>
@@ -258,14 +256,12 @@
                                                             class="question-single-choice-radio qn question vertical_two_col">
                                                             <h3 class="screenreader-only">Question Title</h3>
                                                             <fieldset class="question-fieldset" data-radio-button-group>
-                                                                <p class="quenstionCountdown">
-                                                                    {{ $Questionary->question_position }} /
-                                                                    {{ $numOfQuestion }}</p>
+
                                                                 <legend class="question-legend">
                                                                     <h4 id="question-title-617913915"
                                                                         class="question-title-container"><span
                                                                             class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                            class="question-number notranslate"> Q
                                                                             <span class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>

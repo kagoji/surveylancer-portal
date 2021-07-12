@@ -134,7 +134,7 @@ class CampaignParticipate extends Model
             $answer_campaign_id = $survey_question_received['campaign_id'];
             $answer_campaign_title = $survey_question_received['campaign_title'];
             $all_question_earn_points = $survey_question_received['question_points'];
-            $campaign_participate_anonymous = System::DeviceMacAddress();
+            $campaign_participate_anonymous = \Session::getId();
 
             $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id',$answer_campaign_id)->where('campaign_participate_mobile',\Auth::user()->user_mobile)->first();
 
@@ -280,7 +280,7 @@ class CampaignParticipate extends Model
 
             $now = date("Y-m-d H:is:s");
 
-            $campaign_participate_anonymous = System::DeviceMacAddress();
+            $campaign_participate_anonymous = \Session::getId();
             if(\Auth::check()){
                 $participate_info = \DB::table('participate_tbl')->where('participate_mobile',\Auth::user()->user_mobile)->first();
                 if(!isset($participate_info->id))

@@ -132,8 +132,8 @@ Route::get('/all', function() {
    //\Session::forget('constraint_all_question_answer_data');
 
 
-
-   echo \App\Model\System::DeviceMacAddress();
+   echo \Session::getId();
+   //echo \App\Model\System::DeviceMacAddress();
 
 
 
