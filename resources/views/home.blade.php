@@ -350,16 +350,20 @@
                                             <a class="surCatSingleItem complete" style="text-decoration: none;"
                                                href="#">
                                         @else
-
-                                            <a class="surCatSingleItem" style="text-decoration: none;"
-                                                       href='{{url("question/$campaign_id")}}'>
+                                            @if(isset($data->is_conditional_question)&& ($data->is_conditional_question==1))
+                                                <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/constraint/$campaign_id")}}'>
+                                            @else
+                                                <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/$campaign_id")}}'>
+                                            @endif
 
                                         @endif
 
                                     @else
-
-                                        <a class="mostTrendingSingleItemInner"
-                                           href='{{url("question/$campaign_id")}}'>
+                                        @if(isset($data->is_conditional_question)&& ($data->is_conditional_question==1))
+                                            <a class="mostTrendingSingleItemInner" href='{{url("question/constraint/$campaign_id")}}'>
+                                        @else
+                                            <a class="mostTrendingSingleItemInner" href='{{url("question/$campaign_id")}}'>
+                                        @endif
                                     @endif
 
                                         <div class="sliderItem">

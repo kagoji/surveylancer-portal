@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class SurveyerAssign extends Model
 {
-    
+
     protected $table='surveyer_assign_tbl';
 
     protected $fillable = [
@@ -67,6 +67,7 @@ class SurveyerAssign extends Model
                 ->whereIn('campaign_tbl.id',$surveyer_assign_info)
                 ->where('surveyer_assign_tbl.assign_surveyer_mobile',$user_mobile)
                 ->where('campaign_tbl.campaign_for','!=', 'individual')
+                ->where('campaign_tbl.is_hidden_campaign','!=', 1)
                 ->select('surveyer_assign_tbl.id AS surveyer_assign_id', 'campaign_tbl.*', 'surveyer_assign_tbl.assign_surveyer_name', 'surveyer_assign_tbl.assign_surveyer_mobile', 'surveyer_assign_tbl.assign_zone', 'surveyer_assign_tbl.assign_target', 'surveyer_assign_tbl.surveyer_prize_amount', 'surveyer_assign_tbl.validate_refference', 'surveyer_assign_tbl.success_status', 'surveyer_assign_tbl.assign_status', 'surveyer_assign_tbl.assign_campaign_complain', 'category_tbl.category_name', 'category_tbl.id AS category_id')
                 ->get();
 

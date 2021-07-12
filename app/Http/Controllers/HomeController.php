@@ -51,8 +51,9 @@ class HomeController extends Controller
                 $all_content = Campaign::where('campaign_tbl.campaign_status', 1)
                     ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
                     ->where('campaign_tbl.is_kiosk', 0)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
-                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_image', 'category_tbl.id', 'category_tbl.category_name')
+                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_image', 'category_tbl.id', 'category_tbl.category_name','campaign_tbl.is_conditional_question')
                     ->orderBy('campaign_tbl.id', 'DESC')
                     ->take(5)
                     ->get();
@@ -67,8 +68,9 @@ class HomeController extends Controller
 
                 $all_content = Campaign::where('campaign_status', 1)
                     ->where('campaign_tbl.is_kiosk', 0)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
                     ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
-                    ->select('id AS campaign_id', 'campaign_category', 'campaign_title', 'campaign_name', 'campaign_requester_name', 'campaign_start_date', 'campaign_end_date', 'campaign_image', 'campaign_description', 'campaign_target_user', 'campaign_for', 'campaign_status')
+                    ->select('id AS campaign_id', 'campaign_category', 'campaign_title', 'campaign_name', 'campaign_requester_name', 'campaign_start_date', 'campaign_end_date', 'campaign_image', 'campaign_description', 'campaign_target_user', 'campaign_for', 'campaign_status','campaign_tbl.is_conditional_question')
                     ->orderBy('id', 'DESC')->get();
                 //$all_zone= Zone::where('zone_status',1)->get();
                 //$all_district= Common::AllDistrict();
@@ -135,7 +137,8 @@ class HomeController extends Controller
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->Where(function ($query) {
                         $query->where('campaign_tbl.campaign_status', 1)
-                            ->where('campaign_tbl.is_kiosk', 0);
+                            ->where('campaign_tbl.is_kiosk', 0)
+                            ->where('campaign_tbl.is_hidden_campaign','!=', 1);
                     })
                     ->select(\DB::raw('COUNT(campaign_tbl.id) as total_active_campaign'), 'category_tbl.id as category_id', 'category_tbl.category_name', 'category_tbl.category_image')
                     ->groupBy('category_tbl.id')
@@ -169,9 +172,10 @@ class HomeController extends Controller
                     ->Where(function ($query) {
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
-                            ->where('campaign_tbl.is_kiosk', '!=', '1');
+                            ->where('campaign_tbl.is_kiosk', '!=', '1')
+                            ->where('campaign_tbl.is_hidden_campaign','!=', 1);
                     })
-                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
                     ->orderBy('campaign_tbl.id', 'DESC')
                     ->get();
                 return $campaign_list;
@@ -456,7 +460,7 @@ class HomeController extends Controller
      */
     public function surveyEmailSubscriberAdd(Request $request)
     {
-        
+
         try {
 
             $validator = \Validator::make($request->all(), [

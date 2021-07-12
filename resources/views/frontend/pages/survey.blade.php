@@ -126,13 +126,19 @@
                 @if(\App\Model\System::MultiArraySearchForValue($data->campaign_id, $is_visited))
                       <a class="surCatSingleItem complete" style="text-decoration: none;" href="#">
                   @else
-                      <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
+                        @if(isset($data->is_conditional_question)&& ($data->is_conditional_question==1))
+                            <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/constraint/$campaign_id")}}'>
+                        @else
+                            <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/$campaign_id")}}'>
+                        @endif
                   @endif
 
               @else
-
-                  <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
-
+                @if(isset($data->is_conditional_question)&& ($data->is_conditional_question==1))
+                    <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/constraint/$campaign_id")}}'>
+                @else
+                    <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/$campaign_id")}}'>
+                @endif
               @endif
 
                     <!-- <a class="surCatSingleItem" href='#'> -->
