@@ -47,6 +47,11 @@ class SurveyController extends Controller
                 if (isset($campaign_check->id))
                     throw new \Exception('You have already completed the survey');
 
+            }else{
+                $campaign_participate_anonymous = System::DeviceMacAddress();
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_anonymous', $campaign_participate_anonymous)->first();
+                if (isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
             }
 
             #CampaingInfo And CampaignQuestion
@@ -55,6 +60,8 @@ class SurveyController extends Controller
                 $campaign_info = \DB::table('campaign_tbl')
                     ->where('campaign_tbl.id', $campaign_id)
                     ->where('campaign_tbl.campaign_status', 1)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->where('campaign_tbl.is_conditional_question','!=', 1)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
                     ->first();
@@ -989,6 +996,227 @@ class SurveyController extends Controller
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             return redirect('/survey/participate-question/'.base64_encode($answer_campaign_id).'/'.$participate_type.'?type='.base64_encode($participate_id));
+        }
+    }
+
+    /**
+     * Survey Constrain Question Page
+     * @param campaing_id
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyConstraintQuestionPage($campaign_id)
+    {
+        try {
+
+            $campaign_id = base64_decode($campaign_id);
+
+            if (!strpos($campaign_id, "_")) {
+                throw new \Exception( 'Invalid Campaign');
+            } else {
+                $campaign_id = explode("_", $campaign_id)[1];
+            }
+
+            #Checking
+            if (\Auth::check()) {
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_mobile', \Auth::user()->user_mobile)->first();
+                if (isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
+
+            }else{
+                $campaign_participate_anonymous = System::DeviceMacAddress();
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_anonymous', $campaign_participate_anonymous)->first();
+                if (isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
+            }
+
+
+            if(Session::has('constraint_all_question_answer_data')){
+                $all_question_answer_data = Session::get('constraint_all_question_answer_data');
+                System::CustomLogWritter('temp', 'constraint_question_answwer_sessoion', json_encode($all_question_answer_data));
+            }else $all_question_answer_data=[];
+
+            $is_complete=0;
+            #CampaingInfo
+            $portal_campaign_info = Cache::remember('portal_constraint_campaign_info_' . $campaign_id, 30, function () use ($campaign_id) {
+                $campaign_info = \DB::table('campaign_tbl')
+                    ->where('campaign_tbl.id', $campaign_id)
+                    ->where('campaign_tbl.campaign_status', 1)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->where('campaign_tbl.is_conditional_question', 1)
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    ->first();
+                $response['campaign_info'] = $campaign_info;
+
+                return $response;
+
+            });
+
+            if (!isset($portal_campaign_info['campaign_info']->id))
+                throw new \Exception('Invalid Campaign');
+
+            #LastQuestionCheck
+            if(count($all_question_answer_data)>0){
+
+                $last_question_array= end($all_question_answer_data);
+                $last_answer_campaign_id = isset($last_question_array['answer_campaign_id']) ?$last_question_array['answer_campaign_id'] : '';
+                $last_answer_question_id = isset($last_question_array['answer_question_id']) ?$last_question_array['answer_question_id'] : '';
+                $last_answer_question_option = isset($last_question_array['question_answer_option_key']) ?$last_question_array['question_answer_option_key'] : '';
+
+                $colum_option = 'question_for_option_'.$last_answer_question_option;
+
+                $next_quition_id = \DB::table('conditional_question_details_tbl')->where('conditional_question_id',$last_answer_question_id)->where('conditional_question_campaign_id',$last_answer_campaign_id)->select($colum_option)->first();
+
+                if(isset($next_quition_id->$colum_option))
+                    $survey_question = \DB::table('question_tbl')->where('id', $next_quition_id->$colum_option)->where('question_status', '1')->get();
+                else {
+                    $is_complete =1;
+                    $survey_question=[];
+                }
+
+            }else{
+                $survey_question = \DB::table('question_tbl')->where('question_campaign_id', $campaign_id)->where('question_status', '1')->orderby('question_position', 'asc')->take(1)->get();
+            }
+
+
+
+            $data['survey_campaign_info'] = $portal_campaign_info;
+            $data['campaign_id'] = $campaign_id;
+            $data['is_complete'] = $is_complete;
+            $data['title_image'] = isset($portal_campaign_info['campaign_info']->campaign_image) ? $portal_campaign_info['campaign_info']->campaign_image : '';
+            $data['page_title'] = 'Surveylancer wants to know your opinion';
+            $data['survey_campaign_info']['all_question'] = $survey_question;
+
+            return view('frontend.pages.survey-constraint-question', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/survey')->with('errormessage', $e->getMessage());
+        }
+
+    }
+
+    /**
+     * Constraint Answer Process
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyConstraintAnswerProcess (Request $request)
+    {
+        try {
+
+            $now = date("Y-m-d H:is:s");
+
+            $all_question_id = $request->answer_question_id;
+            $all_question_answer_title = $request->question_answer_title;
+            $all_question_type = $request->question_type;
+            $all_question_answer_type = $request->question_answer_type;
+            $answer_campaign_id = $request->campaign_id;
+            $answer_campaign_title = $request->campaign_title;
+            $all_question_earn_points = $request->question_points;
+            $campaign_participate_anonymous = System::DeviceMacAddress();
+
+            if(empty($answer_campaign_id))
+                throw new \Exception('Inlvalid campaign answer');
+
+
+            #EncodePlainCampaign
+            $campaign_id= base64_encode('maz_'.$answer_campaign_id);
+
+
+            #SessionCheckAnd AnswerInitalize
+            if(Session::has('constraint_all_question_answer_data')){
+                $all_question_answer_data = Session::get('constraint_all_question_answer_data');
+                System::CustomLogWritter('temp', 'constraint_question_answwer_sessoion', json_encode($all_question_answer_data));
+            }else{
+                $all_question_answer_data = [];
+            }
+
+
+
+            #GivenAnswerProcess
+            if (count($all_question_id) > 0) {
+
+                foreach ($all_question_id as $key => $question) {
+
+                    $question_answer_data = [];
+                    #GetAnswerOption
+                    $question_answer_array = 'question_' . $question;
+
+                    if (isset($request->$question_answer_array) && count($request->$question_answer_array) > 0) {
+
+                        $question_answer_data['answer_campaign_id'] = $answer_campaign_id;
+                        $question_answer_data['answer_question_id'] = $question;
+                        $question_answer_data['answer_participate_anonymous'] = $campaign_participate_anonymous; #new
+                        $question_answer_data['question_type'] = isset($all_question_type[$key]) ? $all_question_type[$key] : '';
+                        $question_answer_data['question_answer_type'] = isset($all_question_answer_type[$key]) ? $all_question_answer_type[$key] : '';
+                        $question_answer_data['question_answer_title'] = isset($all_question_answer_title[$key]) ? $all_question_answer_title[$key] : '';
+
+                        $question_answer_data['question_points'] = $all_question_earn_points[$key];
+                        $question_answer_data['question_answer_status'] = 0;
+                        $question_answer_data['updated_at'] = $now;
+
+                        foreach ($request->$question_answer_array as $node => $answer) {
+                            $temp = explode('_', $answer);
+                            $option_key = end($temp);
+                            $option_name = 'question_answer_option_' . $option_key;
+                            $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
+                            $question_answer_data['question_answer_option_key'] = $option_key;
+                        }
+
+                        $all_question_answer_data[] = $question_answer_data;
+                        #SessionStoredQuestionAnswer
+                        Session::put('constraint_all_question_answer_data', $all_question_answer_data);
+                        System::CustomLogWritter('constraint_survey', 'constraint_question_answwer_log', json_encode($question_answer_data));
+
+                        return redirect('/question/constraint/'.$campaign_id)->with('message', 'Answer Succeesfully');
+
+                    }else throw new \Exception('Please Answer the given question');
+                }
+
+            }else  throw new \Exception('Question Info missing');
+
+        }catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/question/constraint/'.$campaign_id)->with('errormessage', $e->getMessage());
+        }
+    }
+
+    /**
+     * Constraint Answer Submit
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function surveyConstraintQuestionAnswerSubmit (Request $request)
+    {
+        try {
+
+            $now = date("Y-m-d H:is:s");
+            #SessionCheckAnd AnswerInitalize
+            if(Session::has('constraint_all_question_answer_data')){
+                $all_question_answer_data = Session::get('constraint_all_question_answer_data');
+                System::CustomLogWritter('temp', 'constraint_question_answwer_sessoion', json_encode($all_question_answer_data));
+            }else{
+                $all_question_answer_data = [];
+            }
+
+            if(count($all_question_answer_data)>0){
+
+                $answer_submit =CampaignParticipate::getConstraintSessionSubmitQuestionAnswer($all_question_answer_data);
+
+                Session::forget('constraint_all_question_answer_data');
+
+                if($answer_submit=1)
+                    return redirect('/survey')->with('message', 'Survey successfully completed');
+                else  return redirect('/survey')->with('errormessage', 'Somethign wrong happened!');
+
+            }else  throw new \Exception('Answer data not available');
+
+
+        }catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/survey')->with('errormessage', $e->getMessage());
         }
     }
 }

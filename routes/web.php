@@ -1,5 +1,8 @@
 <?php
 
+use Faker\Provider\Uuid;
+use Illuminate\Support\Facades\Route;
+
 
 /*################
 # Portal Home
@@ -65,6 +68,11 @@ Route::post('/question/answer/anonymous','SurveyController@surveyQuestionSubmitF
 Route::post('/question/answer/participate','SurveyController@surveyQuestionSubmitForParticipate');
 Route::post('/question/answer/process','SurveyController@surveyQuestionAnswerReceived');
 
+#Conditional Question
+Route::get('/question/constraint/{campaign_id}','SurveyController@surveyConstraintQuestionPage');
+Route::post('/question/constraint/answer/process','SurveyController@surveyConstraintAnswerProcess');
+Route::get('/question/constraint/answer/submit','SurveyController@surveyConstraintQuestionAnswerSubmit');
+
 #Zip Code for SignUp
 Route::get('get-upozila/{id}','ApiZipCondeController@getUpojilaCodeByDistrictId');
 Route::get('get-zip-code/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrictId');
@@ -102,16 +110,41 @@ Route::get('/todo','HomeController@todoPage')->name('todo');
 */
 // Route::get('/',array('as'=>'home' , 'uses' =>'HomeController@home'));
 
-//START: Cache CLEAR 
+//START: Cache CLEAR
+use Illuminate\Support\Str;
 Route::get('/all', function() {
-$exitCode = Artisan::call('config:clear');
-$exitCode = Artisan::call('cache:clear');
-$exitCode = Artisan::call('config:cache');
+
+    $campaign_id =33;
+
+    $campaign_id=base64_encode('maz_'.$campaign_id);
+
+
+    $campaign_id = base64_decode($campaign_id);
+
+            if (!strpos($campaign_id, "_")) {
+                throw new \Exception( 'Invalid Campaign');
+            } else {
+                $campaign_id = explode("_", $campaign_id)[1];
+            }
+
+   //echo "###>>".$campaign_id;
+
+   //\Session::forget('constraint_all_question_answer_data');
+
+
+
+   echo \App\Model\System::DeviceMacAddress();
+
+
+
+// $exitCode = Artisan::call('config:clear');
+// $exitCode = Artisan::call('cache:clear');
+// $exitCode = Artisan::call('config:cache');
 
 //\Session::put('survey_question_received','121212');
     //session()->put('email', 'jai@gmail.com');
-    \Session::forget('user_forget_otp_mobile');
-    \Session::flush();
+    // \Session::forget('user_forget_otp_mobile');
+    // \Session::flush();
 /*if(\Session::has('user_forget_otp_mobile')){
     print_r(\Session::get('user_forget_otp_mobile'));
 }else echo "@SSS";*/
