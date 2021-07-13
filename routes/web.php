@@ -1,7 +1,5 @@
 <?php
 
-use Faker\Provider\Uuid;
-use Illuminate\Support\Facades\Route;
 
 
 /*################
@@ -111,7 +109,6 @@ Route::get('/todo','HomeController@todoPage')->name('todo');
 // Route::get('/',array('as'=>'home' , 'uses' =>'HomeController@home'));
 
 //START: Cache CLEAR
-use Illuminate\Support\Str;
 Route::get('/all', function() {
 
     $campaign_id =33;
@@ -133,7 +130,7 @@ Route::get('/all', function() {
 
 
    echo \Session::getId();
-   //echo \App\Model\System::DeviceMacAddress();
+  // echo System::DeviceMacAddress();
 
 
 

@@ -128,8 +128,22 @@
                                     <div class="questions clearfix">
                                         @php
                                             $numOfQuestion = count($survey_campaign_info['all_question']);
+                                            $is_matrix=0; #Matrix Init
+                                            $is_set=[]; #Matrix Init
+                                            $matrix_size_count=-1; #Matrix Init
                                         @endphp
+
                                         @foreach($survey_campaign_info['all_question'] as $key => $Questionary)
+                                            @php
+                                                if($Questionary->answer_type !="matrix")
+                                                    $is_matrix=0; #Matrix ReInit
+                                                else{
+                                                    if(!empty($Questionary->matrix_question_set)&& !in_array($Questionary->matrix_question_set,$is_set)){
+                                                        $is_set=[];
+                                                        $matrix_size_count=-1;
+                                                    }
+                                                }
+                                            @endphp
 
                                             <input type="hidden" name="answer_question_id[]"
                                                    value="{{$Questionary->id}}">
@@ -137,6 +151,8 @@
                                                    value="{{$Questionary->question_title}}">
                                             <input type="hidden" name="question_answer_type[]"
                                                    value="{{$Questionary->question_type}}">
+                                            <input type="hidden" name="question_option_answer_type[]"
+                                                   value="{{$Questionary->answer_type}}">
                                             <input type="hidden" name="question_points[]"
                                                    value="{{$Questionary->question_points}}">
 
@@ -219,65 +235,367 @@
 
 
                                             @elseif($Questionary->question_type=="single")
+                                                @if($Questionary->answer_type=="rating")
+                                                    <div class="question-row clearfix" tabindex="-1">
+                                                        <div id="campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field" data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                                                            <div class=" question-fieldset question-legend">
+                                                                <p class="quenstionCountdown">{{ $Questionary->question_position}} / {{ $numOfQuestion }}</p>
+                                                                <h4 class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">&nbsp;{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
+                                                                </h4>
+                                                            </div>
+                                                            <div class="likelyQuestion">
+                                                                <div class="likelyQuestionInner">
+                                                                    <h6 class="likelyPara">
+                                                                        <span>NOT AT ALL LIKELY</span>
+                                                                        <span>EXTREMELY LIKELY</span>
+                                                                    </h6>
+                                                                    <div class="likelyWrap">
+                                                                        <div class="likeItem">
 
+                                                                            @for($i=11;$i>=1;$i--)
+                                                                                @php
+                                                                                    $options ='question_option_'.$i;
+                                                                                @endphp
+                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                    <input type="radio" name="question_{{$Questionary->id}}[]"
+                                                                                    value="{{$Questionary->$options}}_{{$i}}"
+                                                                                    id="question_{{$Questionary->id}}_{{$i}}">
+                                                                                    <label for="question_{{$Questionary->id}}_{{$i}}">{{$i-1}}</label>
+                                                                                @endif
+                                                                            @endfor
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <script>
+                                                            $(document).ready(function () {
+                                                                $("#campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field input[type=radio]").on("click", function () {
+                                                                    $("#campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field_ok").removeClass('hide');
+                                                                });
+                                                            });
+                                                        </script>
+                                                        <button id="campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field_ok" class="new-button ok-button user-generated notranslate hide" >
+                                                            OK
+                                                        </button>
+                                                    </div>
+                                                @elseif ($Questionary->answer_type=="matrix")
+                                                    @if($is_matrix==0&& count($is_set)==0)
+                                                        @php
+                                                            $is_set[]=$Questionary->matrix_question_set; #Matrix Init
+                                                            $matrix_size_count = \App\Model\QuestionAnswer::getMatrixSize($survey_campaign_info['campaign_info']->id,$Questionary->matrix_question_set);
+                                                        @endphp
+
+                                                        <div class="question-row clearfix overlay" tabindex="-1">
+                                                            <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field" data-question-type="multiple_choice_vertical_two_col"
+                                                                    data-rq-question-type="multiple_choice_vertical_two_col"
+                                                                    class="question-container">
+                                                                    <div id="question-{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
+                                                                            data-question-id="{{$Questionary->question_position}}"
+                                                                            class=" question-multiple-choice qn question vertical_two_col">
+                                                                        <h3 class="screenreader-only">Question Title</h3>
+                                                                        <fieldset class=" question-fieldset">
+                                                                            <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p>
+                                                                            <legend class="question-legend">
+                                                                                <h4 class="question-title-container">
+                                                                                    <span class="required-asterisk notranslate">*</span><span
+                                                                                        class="question-number notranslate">{{ $Questionary->question_position }}<span
+                                                                                        class="question-dot">. </span></span><span
+                                                                                        class="user-generated notranslate">{{ isset($Questionary->question_title) && !empty($Questionary->matrix_set_title)? $Questionary->matrix_set_title:$Questionary->question_title }}</span>
+                                                                                </h4>
+                                                                            </legend>
+
+                                                                                <div class="matrixTableWrap">
+                                                                                    <div class="matrixTableInner">
+                                                                                        <div class="table-responsive">
+                                                                                            <table class="matrixTable table table-striped table-hover">
+
+                                                                                                <tr>
+                                                                                                    <th>&nbsp;</th>
+                                                                                                    @for($i=1;$i<=11;$i++)
+                                                                                                        @php
+                                                                                                            $options ='question_option_'.$i;
+
+                                                                                                        @endphp
+                                                                                                        @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                                            <th>{{$Questionary->$options}}</th>
+                                                                                                        @endif
+                                                                                                    @endfor
+                                                                                                </tr>
+                                                    @endif
+                                                                                                <tr>
+                                                                                                        <td><p>{{ $Questionary->question_title }}</p></td>
+
+
+                                                                                                        @for($i=1;$i<=11;$i++)
+                                                                                                            @php
+                                                                                                                $options ='question_option_'.$i;
+
+                                                                                                            @endphp
+                                                                                                            @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                                            <td>
+                                                                                                                <div class="answer-option-cell">
+                                                                                                                    <div data-sm-checkbox=""
+                                                                                                                            class="checkbox-button-container ">
+                                                                                                                        <input name="question_{{$Questionary->id}}[]"
+                                                                                                                        value="{{$Questionary->$options}}_{{$i}}"
+                                                                                                                        id="question_{{$Questionary->id}}_{{$i}}"
+                                                                                                                                type="radio"
+                                                                                                                                class="checkbox-button-input "><label
+                                                                                                                            class="answer-label checkbox-button-label no-touch touch-sensitive clearfix"
+                                                                                                                            for="question_{{$Questionary->id}}_{{$i}}"></label>
+                                                                                                                    </div>
+                                                                                                                </div>
+                                                                                                            </td>
+                                                                                                            @endif
+                                                                                                        @endfor
+                                                                                                    </tr>
+                                                    @if(($is_matrix+1)==$matrix_size_count)
+                                                                                            </table>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                            </fieldset>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <script>
+                                                                        $(document).ready(function () {
+                                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field input[type=radio]").on("click", function () {
+                                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Ok").removeClass('hide');
+                                                                            });
+                                                                        });
+                                                                    </script>
+
+                                                                    <button id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Ok"
+                                                                            class="new-button ok-button user-generated notranslate hide">
+                                                                        OK
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                    @endif
+                                                 @php
+                                                     $is_matrix++; #Matrix Counter
+                                                 @endphp
+
+
+                                                @elseif ($Questionary->answer_type=="dropdown")
+                                                    <div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div>
+                                                    <div class="question-row clearfix overlay" tabindex="-1">
+                                                        <div data-question-type="multiple_choice_vertical_two_col"
+                                                                data-rq-question-type="multiple_choice_vertical_two_col"
+                                                                class="question-container">
+                                                            <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="5"
+                                                                    data-question-id="{{ $Questionary->question_position }}"
+                                                                    class=" question-multiple-choice qn question vertical_two_col">
+                                                                <h3 class="screenreader-only">Question Title</h3>
+                                                                <fieldset class=" question-fieldset">
+                                                                    <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p>
+                                                                    <legend class="question-legend">
+                                                                        <h4 class="question-title-container">
+                                                                            <span class="required-asterisk notranslate">*</span><span
+                                                                                class="question-number notranslate">{{ $Questionary->question_position }}<span
+                                                                                class="question-dot">. </span></span><span
+                                                                                class="user-generated notranslate">{{ $Questionary->question_title }}</span>
+                                                                        </h4>
+                                                                    </legend>
+                                                                    <div class="question-body clearfix notranslate ">
+                                                                        <div class="answer-option-colanswer-option-col-2">
+                                                                            <div class="dropdownSelector">
+                                                                                <select class="form-control" name="question_{{$Questionary->id}}[]">
+                                                                                    <option value="0">Select An Answer</option>
+                                                                                    @for($i=1;$i<=11;$i++)
+                                                                                        @php
+                                                                                            $options ='question_option_'.$i;
+
+                                                                                        @endphp
+                                                                                        @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                            <option value="{{$Questionary->$options}}_{{$i}}">{{$Questionary->$options}}</option>
+                                                                                        @endif
+                                                                                    @endfor
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </fieldset>
+                                                            </div>
+                                                        </div>
+
+                                                        <script>
+                                                            $(document).ready(function () {
+                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} select").on("change", function () {
+                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_OK").removeClass('hide');
+                                                                });
+                                                            });
+                                                        </script>
+
+                                                        <button id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_OK"
+                                                                class="new-button ok-button user-generated notranslate hide">
+                                                            OK
+                                                        </button>
+                                                    </div>
+                                                @elseif ($Questionary->answer_type=="text")
+                                                    <div class="question-click-shield" tabindex="-1"></div>
+                                                    <div class="question-row clearfix overlay" tabindex="-1">
+                                                        <div data-question-type="open_ended_essay" data-rq-question-type="open_ended"
+                                                            class="question-container">
+                                                            <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
+                                                                data-question-id="617913912" class=" question-essay qn question essay">
+                                                                <h3 class="screenreader-only">Question Title</h3>
+                                                                <div class=" question-fieldset question-legend">
+                                                                    <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p>
+                                                                    <h4 id="question-title-617913912" class="question-title-container"><span
+                                                                            class="required-asterisk notranslate">*</span><span
+                                                                            class="question-number notranslate">{{ $Questionary->question_position }}<span class="question-dot">.</span></span><span
+                                                                            class="user-generated notranslate">{{ $Questionary->question_title }}</span>
+                                                                    </h4>
+                                                                    <div class="question-body clearfix notranslate ">
+                                                                        <div class="textarea-container"><textarea
+                                                                                aria-labelledby="question-title-617913912"
+                                                                                class="form-control"
+                                                                                id="question_{{ $campaign_id }}_{{ $Questionary->question_position }}"
+                                                                                aria-required="true" name="question_{{$Questionary->id}}[]" class="textarea"
+                                                                                spellcheck="true" rows="3" cols="50"
+                                                                                data-sm-textarea></textarea></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <script>
+                                                            $(document).ready(function () {
+                                                                $("#question_{{ $campaign_id }}_{{ $Questionary->question_position }}").on("change", function () {
+                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok").removeClass('hide');
+                                                                });
+                                                            });
+                                                        </script>
+                                                        <button id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok"
+                                                                class="new-button ok-button user-generated notranslate hide" type="submit">
+                                                            OK
+                                                        </button>
+                                                    </div>
+                                                @elseif ($Questionary->answer_type=="image")
                                                 <div class="question-click-shield" tabindex="-1"></div>
                                                 <div class="question-row clearfix overlay" tabindex="-1">
-                                                    <div data-question-type="single_choice_vertical_two_col"
-                                                         data-rq-question-type="single_choice_vertical_two_col"
-                                                         class="question-container">
-                                                        <div id="campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field"
-                                                             data-qnumber="5"
-                                                             data-qdispnumber="5" data-question-id="617913915"
-                                                             class="question-single-choice-radio qn question vertical_two_col">
+                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
+                                                            data-rq-question-type="single_choice_vertical_two_col"
+                                                            class="question-container">
+                                                        <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
+                                                                data-question-id="{{ $Questionary->question_position }}"
+                                                                class=" question-single-choice-radio qn question vertical_two_col">
                                                             <h3 class="screenreader-only">Question Title</h3>
-                                                            <fieldset class="question-fieldset" data-radio-button-group>
-                                                                <p class="quenstionCountdown">{{ $Questionary->question_position}} / {{ $numOfQuestion }}</p>
+                                                            <fieldset class=" question-fieldset" data-radio-button-group="">
+                                                                <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p>
                                                                 <legend class="question-legend">
-                                                                    <h4 id="question-title-617913915"
-                                                                        class="question-title-container"><span
-                                                                                class="required-asterisk notranslate">*</span><span
-                                                                                class="question-number notranslate">{{ $Questionary->question_position}}
-                                                                            <span
-                                                                                    class="question-dot">.</span></span><span
-                                                                                class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
+                                                                    <h4 class="question-title-container">
+                                                                        <span class="required-asterisk notranslate">*</span><span
+                                                                            class="question-number notranslate">{{$Questionary->question_position}}<span
+                                                                            class="question-dot">.</span></span><span
+                                                                            class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>
                                                                 </legend>
                                                                 <div class="question-body clearfix notranslate ">
                                                                     <div class="answer-option-colanswer-option-col-2">
+                                                                        <div class="imgSelectQuestion">
+                                                                            @for($i=1;$i<=11;$i++)
+                                                                                @php
+                                                                                    $options ='question_option_'.$i;
+                                                                                    $options_image ='question_option_'.$i.'_image';
 
-
-                                                                        @for($i=1;$i<=11;$i++)
-                                                                            @php
-                                                                                $options ='question_option_'.$i;
-                                                                            @endphp
-                                                                            @if(isset($Questionary->$options) && !empty($Questionary->$options))
-                                                                                <div class="answer-option-cell">
-                                                                                    <div data-sm-radio-button
-                                                                                         class="radio-button-container "
-                                                                                         aria-labelledby="question-title-617913915">
-                                                                                        <input
-                                                                                                name="question_{{$Questionary->id}}[]"
-                                                                                                value="{{$Questionary->$options}}_{{$i}}"
-                                                                                                id="question_{{$Questionary->id}}_{{$i}}"
-                                                                                                aria-labelledby="question_{{$Questionary->id}}_label"
-                                                                                                type="radio"
-                                                                                                role="radio"
-                                                                                                class="radio-button-input "
-                                                                                                aria-checked="{}"/><label
-                                                                                                data-sm-radio-button-label
-                                                                                                class="answer-label radio-button-label no-touch touch-sensitive clearfix"
-                                                                                                for="question_{{$Questionary->id}}_{{$i}}"><span
-                                                                                                    class="radio-button-label-text question-body-font-theme user-generated ">{{$Questionary->$options}}</span></label>
+                                                                                @endphp
+                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options)&&isset($Questionary->$options_image) && !empty($Questionary->$options_image))
+                                                                                    <div class="imgSelectItem">
+                                                                                        <input type="radio" name="question_{{$Questionary->id}}[]"
+                                                                                        value="{{$Questionary->$options}}_{{$i}}"
+                                                                                        id="question_{{$Questionary->id}}_{{$i}}">
+                                                                                        <label for="question_{{$Questionary->id}}_{{$i}}">
+                                                                                            <img src="https://cms.surveylancer.com/{{$Questionary->$options_image}}"
+                                                                                                    alt="{{$Questionary->$options}}"
+                                                                                                    class="img-fluid">
+                                                                                        </label>
                                                                                     </div>
-                                                                                </div>
-                                                                            @endif
-                                                                        @endfor
+                                                                                @endif
+                                                                            @endfor
+
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             </fieldset>
                                                         </div>
                                                     </div>
+                                                    <script>
+                                                        $(document).ready(function () {
+                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
+                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
+                                                            });
+                                                        });
+                                                    </script>
+                                                    <button id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok"
+                                                            class="new-button ok-button user-generated notranslate hide">
+                                                        OK
+                                                    </button>
                                                 </div>
+                                                @else
+                                                    <div class="question-click-shield" tabindex="-1"></div>
+                                                    <div class="question-row clearfix overlay" tabindex="-1">
+                                                        <div data-question-type="single_choice_vertical_two_col"
+                                                            data-rq-question-type="single_choice_vertical_two_col"
+                                                            class="question-container">
+                                                            <div id="campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field"
+                                                                data-qnumber="5"
+                                                                data-qdispnumber="5" data-question-id="617913915"
+                                                                class="question-single-choice-radio qn question vertical_two_col">
+                                                                <h3 class="screenreader-only">Question Title</h3>
+                                                                <fieldset class="question-fieldset" data-radio-button-group>
+                                                                    <p class="quenstionCountdown">{{ $Questionary->question_position}} / {{ $numOfQuestion }}</p>
+                                                                    <legend class="question-legend">
+                                                                        <h4 id="question-title-617913915"
+                                                                            class="question-title-container"><span
+                                                                                    class="required-asterisk notranslate">*</span><span
+                                                                                    class="question-number notranslate">{{ $Questionary->question_position}}
+                                                                                <span
+                                                                                        class="question-dot">.</span></span><span
+                                                                                    class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
+                                                                        </h4>
+                                                                    </legend>
+                                                                    <div class="question-body clearfix notranslate ">
+                                                                        <div class="answer-option-colanswer-option-col-2">
+
+
+                                                                            @for($i=1;$i<=11;$i++)
+                                                                                @php
+                                                                                    $options ='question_option_'.$i;
+                                                                                @endphp
+                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                    <div class="answer-option-cell">
+                                                                                        <div data-sm-radio-button
+                                                                                            class="radio-button-container "
+                                                                                            aria-labelledby="question-title-617913915">
+                                                                                            <input
+                                                                                                    name="question_{{$Questionary->id}}[]"
+                                                                                                    value="{{$Questionary->$options}}_{{$i}}"
+                                                                                                    id="question_{{$Questionary->id}}_{{$i}}"
+                                                                                                    aria-labelledby="question_{{$Questionary->id}}_label"
+                                                                                                    type="radio"
+                                                                                                    role="radio"
+                                                                                                    class="radio-button-input "
+                                                                                                    aria-checked="{}"/><label
+                                                                                                    data-sm-radio-button-label
+                                                                                                    class="answer-label radio-button-label no-touch touch-sensitive clearfix"
+                                                                                                    for="question_{{$Questionary->id}}_{{$i}}"><span
+                                                                                                        class="radio-button-label-text question-body-font-theme user-generated ">{{$Questionary->$options}}</span></label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                @endif
+                                                                            @endfor
+                                                                        </div>
+                                                                    </div>
+                                                                </fieldset>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                @endif
                                             @else
                                                 Missed Question option
                                             @endif

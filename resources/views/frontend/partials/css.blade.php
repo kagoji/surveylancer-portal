@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="{{asset('frontend/css/main_css.css')}}">
 <link rel="stylesheet" href="{{asset('frontend/css/SolaimanLipi/stylesheet.css')}}">
 <link rel="stylesheet" href="{{asset('frontend/css/flat-icon/flaticon.css')}}">
+<link rel="stylesheet" href="{{asset('frontend/css/various-question.css')}}">
 <style>
     /*   ====================================        surveyCatagory            ==================================   */
     html {

@@ -108,6 +108,7 @@ class SurveyController extends Controller
             $all_question_id = $request->answer_question_id;
             $all_question_answer_title = $request->question_answer_title;
             $all_question_answer_type = $request->question_answer_type;
+            $all_question_option_answer_type = $request->question_option_answer_type;
             $answer_campaign_id = $request->campaign_id;
             $answer_campaign_title = $request->campaign_title;
             $all_question_earn_points = $request->question_points;
