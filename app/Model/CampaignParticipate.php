@@ -131,6 +131,7 @@ class CampaignParticipate extends Model
             $all_question_id = $survey_question_received['answer_question_id'];
             $all_question_answer_title = $survey_question_received['question_answer_title'];
             $all_question_answer_type = $survey_question_received['question_answer_type'];
+            $all_question_option_answer_type = $survey_question_received['question_option_answer_type'];
             $answer_campaign_id = $survey_question_received['campaign_id'];
             $answer_campaign_title = $survey_question_received['campaign_title'];
             $all_question_earn_points = $survey_question_received['question_points'];
@@ -175,10 +176,15 @@ class CampaignParticipate extends Model
                         $question_answer_data['updated_at']=$now;
 
                         foreach ($survey_question_received[$question_answer_array] as $node => $answer){
-                            $temp = explode('_',$answer);
-                            $option_key= end($temp);
-                            $option_name = 'question_answer_option_'.$option_key;
-                            $question_answer_data[$option_name]= isset($temp[0])?$temp[0]:'';
+
+                            if(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='text')){
+                                $question_answer_data['question_answer_text_value']= $answer;
+                            }else{
+                                $temp = explode('_', $answer);
+                                $option_key = end($temp);
+                                $option_name = 'question_answer_option_' . $option_key;
+                                $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
+                            }
                         }
 
                         $all_question_answer_data[]= $question_answer_data;
@@ -308,8 +314,15 @@ class CampaignParticipate extends Model
 
                     $question_answer_data['question_answer_status']=0;
                     $question_answer_data['updated_at']=$now;
-                    $option_name = 'question_answer_option_'.$question['question_answer_option_key'];
-                    $question_answer_data[$option_name] = $question[$option_name];
+
+                    if(isset($question['question_option_answer_type']) && ($question['question_option_answer_type']=='text')){
+                        $question_answer_data['question_answer_text_value']= $question['question_answer_text_value'];
+                    }else{
+                        $option_name = 'question_answer_option_'.$question['question_answer_option_key'];
+                        $question_answer_data[$option_name] = $question[$option_name];
+                    }
+
+
 
                     $question_answer_data;
                     $question_answer_submit = QuestionAnswer::insert($question_answer_data);

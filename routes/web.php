@@ -71,6 +71,10 @@ Route::get('/question/constraint/{campaign_id}','SurveyController@surveyConstrai
 Route::post('/question/constraint/answer/process','SurveyController@surveyConstraintAnswerProcess');
 Route::get('/question/constraint/answer/submit','SurveyController@surveyConstraintQuestionAnswerSubmit');
 
+#HiddenCampaign
+Route::get('/question/classified/{campaign_id}','SurveyController@surveyClassifiedQuestionPage');
+
+
 #Zip Code for SignUp
 Route::get('get-upozila/{id}','ApiZipCondeController@getUpojilaCodeByDistrictId');
 Route::get('get-zip-code/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrictId');
