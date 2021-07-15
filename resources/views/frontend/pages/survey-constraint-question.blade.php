@@ -627,7 +627,7 @@
                                                             $(document).ready(function () {
 
                                                                 $("#campaign_{{$campaign_id}}_{{$Questionary->id}}_question-field input[type=radio]").on("click", function () {
-                                                                    alert('Hello');
+
                                                                     $("#campaign_{{ $campaign_id }}_{{ $Questionary->id }}-Ok").removeClass('hide');
                                                                 });
                                                             });
