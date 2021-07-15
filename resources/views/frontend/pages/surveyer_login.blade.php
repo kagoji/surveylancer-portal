@@ -9,9 +9,9 @@
     text-align: right;
   }
 
-  /*input[type="Password"]::placeholder {  
-                  
-                text-align: right; 
+  /*input[type="Password"]::placeholder {
+
+                text-align: right;
             }*/
 
   .field-icon {
@@ -73,7 +73,7 @@
     <div class="row">
       <div class="col-sm-6 col-12 loginImg">
         <div class="mainContent">
-          <h2 class="loginTitle"><strong>Welcome Back22!</strong></h2>
+          <h2 class="loginTitle"><strong>Welcome Back!</strong></h2>
           <h3 class="loginSubTitle" class="text-left">Do Survey and Earn Money from <a href="/"><span style="color: #CE367F;">Survey Lancer</span> </a> </h3>
           <div class="img">
             <img class="img-fluid" src="{{asset('/frontend/image/group_bangladesh.png')}}">

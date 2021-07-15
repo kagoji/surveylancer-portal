@@ -31,7 +31,7 @@
                             <!-- Survey Page Start -->
 
                             <li class="nav-item"><a href="{{route('surveyListPage')}}" class="nav-lin"><span
-                                        class="{{ isset($page_title) && $page_title=='surveyListPage' ? 'menus_itm_highlight' : '' }}"> <i
+                                        class="{{ isset($page_title) && $page_title=='surveyListPage' || \Request::route()->getName()=='surveyQuestionPage' ? 'menus_itm_highlight' : '' }}"> <i
                                             class="flaticon-question"></i> SURVEY &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
@@ -39,7 +39,7 @@
 
 
                             <li class="nav-item"><a href="{{route('news')}}" class="nav-lin"><span
-                                        class="{{ isset($page_title) && $page_title=='news' ? 'menus_itm_highlight' : ''  }}"> <i
+                                        class="{{ isset($page_title) && $page_title=='news' || \Request::route()->getName()=='NewsDetails' ? 'menus_itm_highlight' : ''  }}"> <i
                                             class="flaticon-newspaper"></i> NEWS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                             </li>
 
