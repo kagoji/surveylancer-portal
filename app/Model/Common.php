@@ -49,7 +49,7 @@ class Common extends Model
     {
             $service_array = array(
                 "dhaka" => array('khilkhet','dhanmondi'),
-                "mymenshing" => array('gafergaon','bhaluka') 
+                "mymenshing" => array('gafergaon','bhaluka')
             );
             $service_array = array_filter($service_array, function ($service) {
                 return ($service);
@@ -63,7 +63,7 @@ class Common extends Model
     /**
      * Age Calculate.
      *
-     * @param 
+     * @param
      * @return string
      */
     public static function ageCalculate($date)
@@ -82,6 +82,56 @@ class Common extends Model
         }
         return $range;
     }
+
+    /**
+     * signUpRewardPoint
+     *
+     * @param
+     * @return integer
+     */
+    public static function signUpRewardPoint()
+    {
+        $rewards_points =20;
+        return $rewards_points;
+    }
+
+    /**
+     * profileCompleteRewardPoint
+     *
+     * @param
+     * @return integer
+     */
+    public static function profileCompleteRewardPoint()
+    {
+        $rewards_points =50;
+        return $rewards_points;
+    }
+
+    /**
+     * profilePointsList
+     *
+     * @param
+     * @return integer
+     */
+    public static function profilePointsList()
+    {
+        $point_list = array(
+            "participate_mobile" => 10,
+            "participate_name" => 10,
+            "participate_email" => 10,
+            "participate_district" => 10,
+            "participate_post_code" => 10,
+            "participate_address" => 10,
+           // "participate_nid" => 5,
+            "participate_gender" => 10,
+            "participate_religion" => 10,
+            "participate_school" => 10,
+            "participate_age" => 10,
+        );
+        return $point_list;
+    }
+
+
 
 
 
@@ -166,7 +216,7 @@ class Common extends Model
                         'Satkhira',
                         'Tangail',
                         'Thakurgaon'
-                    
+
                         );
 
         return $string;
@@ -204,7 +254,7 @@ class Common extends Model
     'Gaibandha' => ['Gaibandha Sadar', 'Gobindaganj', 'Phulchhari', 'Palashbari', 'Sadullapur', 'Sughatta', 'Sundarganj',],
     'Gazipur' => ['Gazipur Sadar', 'Kaliakair', 'Kaliganj', 'Kapasia', 'Sreepur',],
     'Gopalganj' => ['Gopalganj Sadar', 'Kashiani', 'Kotalipara', 'Muksudpur', 'Tungipara',],
-    
+
     'Habiganj' => ['Ajmiriganj', 'Bahubal', 'Baniyachong', 'Chunarughat', 'Habiganj Sadar', 'Lakhai', 'Madhabpur', 'Nabiganj', 'Sayestaganj',],
 
     'Joypurhat' => ['Akkelpur', 'Joypurhat Sadar', 'Kalai', 'Khetlal', 'Panchbibi'],
@@ -222,7 +272,7 @@ class Common extends Model
     'Lakshmipur' => ['Kamalnagar', 'Lakshmipur Sadar', 'Raipur', 'Ramganj', 'Ramgati',],
 
     'Lalmonirhat' => ['Aditmari', 'Hatibandha', 'Kaliganj', 'Lalmonirhat Sadar', 'Patgram',],
-    
+
     'Mymensingh' => [ 'Bhaluka', 'Dhobaura', 'Fulbaria', 'Gaffargaon', 'Gauripur', 'Haluaghat', 'Ishwarganj', 'Mymensingh Sadar', 'Muktagachha', 'Nandail', 'Phulpur', 'Tara Khanda','Trishal',],
     'Madaripur' => [ 'Kalkini', 'Madaripur Sadar', 'Rajoir', 'Shibchar',],
     'Manikganj' => ['Daulatpur', 'Ghior', 'Harirampur', 'Manikgonj Sadar', 'Saturia', 'Shivalaya', 'Singair',],
@@ -257,14 +307,14 @@ class Common extends Model
 
     'Sherpur' => ['Jhenaigati', 'Nakla', 'Nalitabari', 'Sherpur Sadar', 'Sreebardi',],
     'Satkhira' => ['Assasuni', 'Debhata', 'Kalaroa', 'Kaliganj', 'Satkhira Sadar', 'Shyamnagar', 'Tala',],
-    
+
     'Sunamganj' => ['Bishwamvarpur', 'Chhatak', 'Dakshin Sunamganj', 'Derai', 'Dharamapasha',
         'Dowarabazar', 'Jagannathpur', 'Jamalganj', 'Sullah', 'Sunamganj Sadar', 'Tahirpur',],
-    
+
     'Sylhet' => ['Balaganj', 'Beanibazar', 'Bishwanath', 'Companigonj', 'Dakshin Surma', 'Fenchuganj', 'Golapganj', 'Gowainghat', 'Jaintiapur', 'Kanaighat', 'Osmani Nagar', 'Sylhet Sadar', 'Zakiganj',],
 
     'Thakurgaon' => ['Baliadangi', 'Haripur', 'Pirganj', 'Ranisankail', 'Thakurgaon Sadar',],
-    
+
     'Tangail' => [ 'Basail', 'Bhuapur', 'Delduar','Dhanbari',  'Ghatail','Gopalpur', 'Kalihati', 'Madhupur', 'Mirzapur', 'Nagarpur', 'Sakhipur', 'Tangail Sadar',]];
 
         return $upzilla[$district];
@@ -351,13 +401,13 @@ class Common extends Model
     }
 
 
-    
+
 
 
     /**
      * postcodeInfo
      *
-     * @param 
+     * @param
      * @return string
      */
 
@@ -377,7 +427,7 @@ class Common extends Model
     /**
      * singlePostcodeInfo.
      *
-     * @param 
+     * @param
      * @return string
      */
     public static function singlePostcodeInfo($district, $upzilla)
@@ -395,4 +445,3 @@ class Common extends Model
 
 
 
-    

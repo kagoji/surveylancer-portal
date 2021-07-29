@@ -64,13 +64,13 @@
 
                         <p class="surveyAttended text-center">
                             <span class="sItem">
-                                <span>Survey Attended</span> <span>:</span> <span>{{ isset($data_Level['total_participate_campaign'])?$data_Level['total_participate_campaign']:'' }}</span>
+                                <span>Survey Attended</span> <span>:</span> <span>{{ isset($data_Level['total_participate_campaign'])?$data_Level['total_participate_campaign']:0 }}</span>
                             </span>
                             <span class="sItem">
                                 <span>Total Earn</span> <span>:</span> <span>{{ $data_Level['participate_info']->participate_total_earn_points }}</span>
                             </span>
                             <span class="sItem">
-                                <span>Purchase Gift</span> <span>:</span> <span>{{ $data_Level['participate_info']->participate_total_paid_points }}</span>
+                                <span>Purchased Gift</span> <span>:</span> <span>{{ $data_Level['participate_info']->participate_total_paid_points }}</span>
                             </span>
                             <span class="sItem">
                                 <span>Available Points</span> <span>:</span> <span>{{$rewards_point=$data_Level['participate_info']->participate_total_earn_points-$data_Level['participate_info']->participate_total_paid_points}}</span>
@@ -88,7 +88,7 @@
                                 <span>Total Earn</span> <span>:</span> <span>0</span>
                             </span>
                             <span class="sItem">
-                                <span>Purchase Gift</span> <span>:</span> <span>0</span>
+                                <span>Purchased Gift</span> <span>:</span> <span>0</span>
                             </span>
                         </p>
                     @endif
@@ -201,7 +201,7 @@
 
                                                         @if(!\Auth::check())
                                                             <p style="margin-top: -37px;"  class="mb-5 note">
-                                                                Please 
+                                                                Please
                                                                 <a style="color: #CE367F;" href='{{url('/survey-otp')}}'>SIGN UP </a> or
                                                                 <a style="color: #CE367F;" href="{{route('survey-login')}}">LOG IN</a>
                                                             to get exciting Gifts and Offers! </p>
@@ -240,7 +240,7 @@
                 <!--  -->
                 <p style="text-align: center;">
                    @if(\Auth::check())
-                        Sorry Not enough points.
+                   Sorry, you don’t have enough points.
                    @else
                     <p>Please <a style="color: #CE367F;" href="{{route('survey-login')}}">LOG IN</a> to purchase your gift.</p>
                    @endif

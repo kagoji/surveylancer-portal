@@ -23,13 +23,13 @@ class ApiZipCondeController extends Controller
     {
 
         try {
-            
+
            $result= Common::singlePostcodeInfo($request->id1,$request->id);
 
 
             ?>
             <div class="col-11 px-0">
-                <div class="inputField">
+                <div id ="zipcodeInput" class="inputField">
                     <label class="inputTitle">Zip Code</label>
 
                     <select name="surveyer_post_code" id="postal_code_select"
@@ -53,13 +53,13 @@ class ApiZipCondeController extends Controller
     {
 
         try {
-            
+
            $result= Common::singlePostcodeInfo($request->id1,$request->id);
             ?>
 
                 <div class="formInfo d-flex align-items-center">
                     <div class="inputLabel">Zip Code</div>
-                    <div class="userInputField">
+                    <div id ="zipcodeInput" class="userInputField">
                         <select name="surveyer_post_code" id="postal_code_select" class="userInput form-control border-info placeicon">
                             <?php foreach ($result as $results) { ?>
                                 <option value="<?php echo $results; ?>"><?php echo $results ?></option>
@@ -79,7 +79,7 @@ class ApiZipCondeController extends Controller
     {
 
         try {
-            
+
            $items= Common::upzillaInfo($request->id);
 
 
@@ -110,7 +110,7 @@ class ApiZipCondeController extends Controller
     {
 
         try {
-            
+
            $items= Common::upzillaInfo($request->id);
 
 

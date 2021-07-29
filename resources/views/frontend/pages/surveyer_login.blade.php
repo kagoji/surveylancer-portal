@@ -72,12 +72,15 @@
 
     <div class="row">
       <div class="col-sm-6 col-12 loginImg">
+
         <div class="mainContent">
           <h2 class="loginTitle"><strong>Welcome Back!</strong></h2>
-          <h3 class="loginSubTitle" class="text-left">Do Survey and Earn Money from <a href="/"><span style="color: #CE367F;">Survey Lancer</span> </a> </h3>
-          <div class="img">
-            <img class="img-fluid" src="{{asset('/frontend/image/group_bangladesh.png')}}">
-          </div>
+          <h3 class="loginSubTitle" class="text-left">Do Survey and Earn Money from <a href="{{url('/')}}"><span style="color: #CE367F;">Survey Lancer</span> </a> </h3>
+          <a href="{{url('/')}}">
+            <div class="img">
+                <img class="img-fluid" src="{{asset('/frontend/image/group_bangladesh.png')}}">
+              </div>
+          </a>
         </div>
       </div>
 
@@ -163,7 +166,7 @@
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
-              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="/"><b><i class="flaticon-back"></i> Back</b></a></span>
+              <div class="col-12 px-0 text-center"> <span class="donThave"><a href="{{url('/')}}"><b><i class="flaticon-back"></i> Back</b></a></span>
               </div>
             </div>
           </form>

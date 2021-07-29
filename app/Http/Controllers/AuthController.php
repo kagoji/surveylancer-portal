@@ -300,31 +300,8 @@ class AuthController extends Controller
             $now = date('Y-m-d h:i:s');
             if (\Auth::check()) {
 
-                $participate_points_data = array(
-                    "participate_mobile" => 10,
-                    "participate_name" => 10,
-                    "participate_email" => 10,
-                    "participate_district" => 10,
-                    "participate_post_code" => 5,
-                    "participate_address" => 10,
-                    "participate_school" => 5,
-                    "participate_collage" => 10,
-                    "participate_religion" => 10,
-                    "participate_occupation" => 10,
-                    "participate_age" => 10,
-                );
+                $participate_points_data = Common::profilePointsList();
 
-                /*$survey_points_data = array(
-                    "surveyer_mobile" => 10,
-                    "surveyer_name" => 10,
-                    "surveyer_email" => 10,
-                    "surveyer_district" => 10,
-                    "surveyer_post_code" => 5,
-                    "surveyer_address" => 10,
-                    "surveyer_nid" => 5,
-                    "surveyer_zone" => 10,
-
-                );*/
 
                 $participate_info = Participate::where('participate_mobile', \Auth::user()->user_mobile)->first();
                 $login_data_info = User::where('user_mobile', \Auth::user()->user_mobile)->first();
@@ -415,7 +392,7 @@ class AuthController extends Controller
                 }else {
                     foreach ($profile_update_participate as $node =>$participate) {
 
-                        System::CustomLogWritter('temp','profile_update_point','onfo:>>'.$participate_info->$node."   #NodeKy>>".$node);
+                        System::CustomLogWritter('temp','profile_update_point','info:>>  '.$participate_info->$node."   #NodeKy>>".$node);
 
                         #PointCalCulate
                         if (empty($participate_info->$node) && !empty($profile_update_participate[$node])) {
@@ -433,27 +410,32 @@ class AuthController extends Controller
                             $participate_profile_update_check[$node]=$participate;
                     }
 
-                }
 
-                System::CustomLogWritter('temp','profile_update_point','Update:'.$update_point);
+                    System::CustomLogWritter('temp','profile_update_point','Update:'.$update_point);
 
-                #UpdateUser
-                if(isset($login_data_info->profile_complete_percent) && $login_data_info->profile_complete_percent<100){
+                    #UpdateUser
+                    if(isset($login_data_info->profile_complete_percent) && $login_data_info->profile_complete_percent<100){
 
-                    $total_update_points = $update_point + $participate_info->participate_total_earn_points;
-                    $participate_profile_update_check['participate_total_earn_points'] = ($total_update_points>100)?100:$total_update_points;
+                        $total_update_points = $update_point + $login_data_info->profile_complete_percent;
 
-                    System::CustomLogWritter('temp','profile_update_point','Previous: '.$participate_info->participate_total_earn_points.'|Update-Total:'.$total_update_points);
 
-                    $user_data['profile_complete_percent'] = $login_data_info->profile_complete_percent + $update_point;
-                    if ($user_data['profile_complete_percent'] >= 100)
-                        $user_data['profile_complete_status'] = 1;
-                }
+                        System::CustomLogWritter('temp','profile_update_point','Previous: '.$login_data_info->profile_complete_percent.'|Update-Total:'.$total_update_points);
 
-                #UpdateParticipant
-                if(count($participate_profile_update_check)>0){
-                    $update_participate = Participate::where('participate_mobile', \Auth::user()->user_mobile)->update($participate_profile_update_check);
-                    System::EventLogWrite('Update.Particiapte_table',json_encode($participate_profile_update_check));
+                        $user_data['profile_complete_percent'] = ($total_update_points>=100)?100:$total_update_points;
+                        if ($user_data['profile_complete_percent'] >= 100){
+                            $user_data['profile_complete_status'] = 1;
+                            $participate_profile_update_check['participate_total_earn_points'] = $participate_info->participate_total_earn_points+ Common::profileCompleteRewardPoint();
+                            System::CustomLogWritter('temp','profile_update_point','Complete profile: '.$user_data['profile_complete_percent'].'|Update-Total:'.$participate_profile_update_check['participate_total_earn_points']);
+                        }
+
+                    }
+
+                    #UpdateParticipant
+                    if(count($participate_profile_update_check)>0){
+                        $update_participate = Participate::where('participate_mobile', \Auth::user()->user_mobile)->update($participate_profile_update_check);
+                        System::EventLogWrite('Update.Particiapte_table',json_encode($participate_profile_update_check));
+                    }
+
                 }
 
 
@@ -714,7 +696,7 @@ class AuthController extends Controller
 
                 \Session::put('user_otp_mobile', $user_mobile);
 
-                return redirect('/survey-otp')->with('success', "Now submit confirmation code for varify your mobile number:." . $user_mobile);
+                return redirect('/survey-otp')->with('success', "Now submit confirmation code for varify your mobile number: " . $user_mobile);
 
             } else {
                 return redirect('/survey-otp')->with('errormessage', "Today limit is over, try tomorrow.");
@@ -763,7 +745,7 @@ class AuthController extends Controller
 
                         $success = \DB::transaction(function () use ($user_mobile, $now) {
 
-                            $join_points = ParticipateJoinPoint::getCurrentPoint();
+                            $join_points = Common::signUpRewardPoint();
                             $participate_registration_confirm = array(
 
                                 'participate_mobile' => $user_mobile,
@@ -883,23 +865,16 @@ class AuthController extends Controller
 
             $now = date('Y-m-d h:i:s');
             $user_mobile = base64_decode($mobile);
-            $participate_points_data = array(
-                "participate_mobile" => 10,
-                "participate_name" => 10,
-                "participate_email" => 10,
-                "participate_district" => 10,
-                "participate_post_code" => 5,
-                "participate_address" => 10,
-                "participate_nid" => 5,
-                "participate_gender" => 10,
-                "participate_religion" => 10,
-                "participate_zone" => 10,
-                "participate_age" => 10,
-            );
+            $participate_points_data = Common::profilePointsList();
 
 
             $participate_info = Participate::where('participate_mobile', $user_mobile)->first();
             $login_data_info = User::where('user_mobile', $user_mobile)->first();
+
+            if(!isset($participate_info->id) || !isset($login_data_info->id))
+                 throw new \Exception('Something wrong happend in data.');
+
+
 
 
             $slug = explode(' ', strtolower($request->surveyer_name));
@@ -908,6 +883,7 @@ class AuthController extends Controller
 
 
             $profile_update_participate = [
+                "participate_mobile" =>$user_mobile,
                 "participate_name" => $request->surveyer_name,
                 "participate_name_slug" => $surveyer_name_slug,
                 "participate_email" => $request->surveyer_email,
@@ -933,16 +909,18 @@ class AuthController extends Controller
 
 
             #UpdateParticipate
-            $total_update_points = $update_point + $participate_info->participate_total_earn_points;
-            $profile_update_participate['participate_total_earn_points'] = $total_update_points;
-            $update_participate = Participate::where('participate_mobile', $user_mobile)->update($profile_update_participate);
+            $total_update_points = $update_point + $login_data_info->profile_complete_percent;
+            #User
+            $user_data['profile_complete_percent'] = ($total_update_points>100)?100:$total_update_points;
+            if ($user_data['profile_complete_percent'] >= 100){
+                $user_data['profile_complete_status'] = 1;
+                $profile_update_participate['participate_total_earn_points'] = $participate_info->participate_total_earn_points+Common::profileCompleteRewardPoint();
 
+            }
+            #UpdateParticapteTbale
+            $update_participate = Participate::where('participate_mobile', $user_mobile)->update($profile_update_participate);
             System::EventLogWrite('Sign up Participate complete.', json_encode($profile_update_participate));
 
-            #User
-            $user_data['profile_complete_percent'] = $login_data_info->profile_complete_percent + $update_point;
-            if ($user_data['profile_complete_percent'] >= 100)
-                $user_data['profile_complete_status'] = 1;
 
             $user_data['name'] = ucwords($request->surveyer_name);
             $user_data['name_slug'] = $surveyer_name_slug;
@@ -1010,19 +988,7 @@ class AuthController extends Controller
             $now = date('Y-m-d h:i:s');
             $user_mobile = base64_decode($mobile);
 
-            $participate_points_data = array(
-                "participate_mobile" => 10,
-                "participate_name" => 10,
-                "participate_email" => 10,
-                "participate_district" => 10,
-                "participate_post_code" => 5,
-                "participate_address" => 10,
-                "participate_nid" => 5,
-                "participate_gender" => 10,
-                "participate_religion" => 10,
-                "participate_zone" => 10,
-                "participate_age" => 10,
-            );
+            $participate_points_data = Common::profilePointsList();
 
             $survey_points_data = array(
                 "surveyer_mobile" => 10,
@@ -1098,7 +1064,6 @@ class AuthController extends Controller
 
             #UpdateParticipate
             $total_update_points = $update_point + $participate_info->participate_total_earn_points;
-            $profile_update_participate['participate_total_earn_points'] = $total_update_points;
             $update_participate = Participate::where('participate_mobile','LIKE',$user_mobile)->update($profile_update_participate);
             System::EventLogWrite('Update.Sign up for surveyer-Participate complete.', json_encode($profile_update_participate));
 

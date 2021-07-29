@@ -26,10 +26,19 @@
       }
       @endphp
 
-      {{ $data[0]->question_answer_option_1 }}
-      {{ $data[0]->question_answer_option_2 }}
-      {{ $data[0]->question_answer_option_3 }}
-      {{ $data[0]->question_answer_option_4 }}
+      @for ($i=1;$i<=11;$i++)
+          @php
+             $option= 'question_answer_option_'.$i;
+          @endphp
+          @if( isset($data[0]->$option) && !empty($data[0]->$option))
+            @if($i==1)
+                {{ $data[0]->$option }}
+            @else
+             , {{ $data[0]->$option }}
+            @endif
+          @endif
+      @endfor
+
     </h6>
     <br>
   </div>

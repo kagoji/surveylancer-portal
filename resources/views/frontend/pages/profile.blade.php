@@ -486,24 +486,17 @@
                                                                     </div>
                                                                     <div class="userInputField">
 
-                                                    <select name="surveyer_district" id="district"
-                                                            onchange="getSubDistrictCodeForProfile(this.value)"
-                                                            class="userInput form-control border-info placeicon">
-                                                        <option value="">Select District</option>
+                                                                        <select name="surveyer_district" id="district"
+                                                                                onchange="getSubDistrictCodeForProfile(this.value)"
+                                                                                class="userInput form-control border-info placeicon">
+                                                                            <option value="">Select District</option>
+                                                                            @if(!empty($all_district))
+                                                                                @foreach($all_district as $key =>$list)
+                                                                                    <option {{ (isset($p_district) && $p_district == $list)?'selected' :''}} value="{{$list}}">{{$list}}</option>
+                                                                                @endforeach
+                                                                            @endif
 
-                                                        <!-- @if(!empty($districts))
-                                                            @foreach($districts as $district)
-                                                                <option
-                                                                    value="{{$district->id}}">{{$district->name}}</option>
-                                                            @endforeach
-                                                        @endif -->
-                                                        @if(!empty($all_district))
-                                                            @foreach($all_district as $key =>$list)
-                                                                <option {{ (isset($p_district) && $p_district == $list)?'selected' :''}} value="{{$list}}">{{$list}}</option>
-                                                            @endforeach
-                                                        @endif
-
-                                                    </select>
+                                                                        </select>
 
 
                                                                     </div>
@@ -526,8 +519,8 @@
                                                                     <div class="inputLabel">
                                                                         Zip code
                                                                     </div>
-                                                                    <div class="userInputField">
-                                                                    <input class="userInput" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_postCode) ? $p_postCode: '') }}" readonly>
+                                                                    <div id ="zipcodeInput" class="userInputField">
+                                                                        <input class="userInput" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_postCode) ? $p_postCode: '') }}" readonly>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -763,13 +756,14 @@
             document.getElementById('district');
 
             var site_url = '{{url('/')}}';
-        console.log(site_url);
+            console.log(site_url);
             axios.get(site_url+'/get-upozila-ForProfile/'+value)
                 .then(function (response) {
                     // handle success
                     if(response){
 
                         document.getElementById('postalCode').innerHTML = response.data;
+                        document.getElementById('zipcodeInput').innerHTML = '<input class="userInput" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="" readonly>';
                     }
                 })
                 .catch(function (error) {

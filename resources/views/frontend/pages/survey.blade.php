@@ -69,7 +69,7 @@
           @endif
 
           @if(Session::has('errormessage'))
-          <div class="alert alert-danger" role="alert">
+          <div class="alert alert-info" role="alert">
             <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
             {{ Session::get('errormessage') }}
           </div>
