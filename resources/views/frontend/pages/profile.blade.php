@@ -26,7 +26,7 @@
                 $p_company=  $profile['surveyerinfo']->participate_company;
                 $p_employ=   $profile['surveyerinfo']->participate_designation;
                 $p_member=   $profile['surveyerinfo']->participate_family_member;
-                $p_details=  $profile['surveyerinfo']->participate_family_details; 
+                $p_details=  $profile['surveyerinfo']->participate_family_details;
             @endphp
         @else
 
@@ -49,11 +49,11 @@
                 $p_college=  $profile['participateinfo']->participate_collage;
                 $p_versity=  $profile['participateinfo']->participate_university;
                 $p_company=  $profile['participateinfo']->participate_company;
-                $p_employ=   $profile['participateinfo']->participate_designation; 
-                $p_member=   $profile['participateinfo']->participate_family_member; 
+                $p_employ=   $profile['participateinfo']->participate_designation;
+                $p_member=   $profile['participateinfo']->participate_family_member;
                 $p_details=  $profile['participateinfo']->participate_family_details;
             @endphp
-        @endif    
+        @endif
 
     @endif
 
@@ -62,7 +62,7 @@
 
   <div style="margin-top: 70px;" class="modal fade myModal" id="myModal" role="dialog">
     <div class="modal-dialog">
-    
+
       <!-- Modal content-->
       <div class="modal-content">
         <div style="background-color: #CE367F;color: #ffffff;" class="modal-header align-items-center">
@@ -76,7 +76,7 @@
           <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
         </div>
       </div>
-      
+
     </div>
   </div>
 <!-- ////////////MODAL////////////// -->
@@ -94,7 +94,7 @@
 <!-- class="profileMainContent" -->
 <div class="rewardsContent profileContent">
     <div class="container">
-        
+
         <div class="row">
             <div class="col-12">
                 @if($errors->count() > 0 )
@@ -115,7 +115,7 @@
                         {{ Session::get('message') }}
                     </div>
                 @endif
-                
+
                 @if(Session::has('success'))
                     <div class="alert alert-success" role="alert">
                         <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
@@ -156,26 +156,31 @@
                                     <i id="file" class="fa fa-camera"></i>
 
                                     <div id="hide"></div>
-                                    <input id="postal_img_large" type="file" name="image_url" required=""></input>
+                                    <input id="postal_img_large" type="file" name="image_url" required="">
 
                                     {{--<script src="http://code.jquery.com/jquery-1.8.2.min.js"></script>--}}
                                     <script type="text/javascript">
-                                        var wrapper = $('<div/>').css({
-                                            height: 0,
-                                            width: 0,
-                                            'overflow': 'hidden'
+                                        $(document).ready(function() {
+                                            var wrapper = $('<div/>').css({
+                                                height: 0,
+                                                width: 0,
+                                                'overflow': 'hidden'
+                                            });
+                                            var fileInput = $(':file').wrap(wrapper);
+
+                                            fileInput.change(function() {
+                                                $this = $(this);
+                                                var last = this.split("/").pop();
+                                                $('#hide').text($last.val());
+                                            })
+
+                                            $('#file').click(function() {
+
+                                                fileInput.click();
+
+                                            }).show();
                                         });
-                                        var fileInput = $(':file').wrap(wrapper);
 
-                                        fileInput.change(function() {
-                                            $this = $(this);
-                                            var last = this.split("/").pop();
-                                            $('#hide').text($last.val());
-                                        })
-
-                                        $('#file').click(function() {
-                                            fileInput.click();
-                                        }).show();
                                     </script>
 
 
@@ -188,7 +193,7 @@
 
                             </div>
                             <!-- <br>  </p> -->
-                            <div class="picsaveBtn text-center">
+                            <div class="picsaveBtn text-center hide">
                                 <button type="submit" name="" class="btn">Save Photo</button>
                             </div>
 
@@ -322,7 +327,7 @@
                                                                 </div>
                                                             </div>
 
-                                                            
+
                                                             <div class="col-md-12 col-sm-12 col-12">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
@@ -335,7 +340,7 @@
                                                                           <option {{ (isset($p_age) && $p_age == '19-25')?'selected' :''}} value="19-25">19-25</option>
                                                                           <option {{ (isset($p_age) && $p_age == '26-35')?'selected' :''}} value="26-35">26-35</option>
                                                                           <option {{ (isset($p_age) && $p_age == '36-50')?'selected' :''}} value="36-50">36-50</option>
-                                                                          <option {{ (isset($p_age) && $p_age == '51-100')?'selected' :''}} value="50-100">51-100</option>
+                                                                          <option {{ (isset($p_age) && $p_age == '51-100')?'selected' :''}} value="51-100">51-100</option>
                                                                         </select>
                                                                     </div>
                                                                 </div>
@@ -505,7 +510,7 @@
                                                                 </div>
                                                             </div>
 
-                                
+
                                                             <div class="col-md-12 col-sm-12 col-12" id="postalCode">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
@@ -626,7 +631,7 @@
                                 <div class="historyInfoContent whiteoverlay">
                                     <div class="tab-content" id="pills-tabContent">
                                         <div class="tab-pane fade show active" id="pillshome" role="tabpanel" aria-labelledby="pills-home-tab">
-                                        
+
                                         @if(count($assign_history)>0)
 
                                             @foreach($assign_history as $datas)
@@ -693,7 +698,7 @@
                                             @endforeach
                                         @else
                                             <div class="col-12">
-                                                <p class="mb-5 note">You have no Campain history.</p>
+                                                <p class="mb-5 note">You have no Campaign history.</p>
                                             </div>
                                         @endif
 
@@ -789,7 +794,7 @@
                     // handle success
                     if(response){
 
-                        
+
                         document.getElementById('zipcode').innerHTML = response.data;
 
                     }
@@ -809,6 +814,8 @@
             let reader = new FileReader();
             reader.onload = (e) => {
                 $('#image_preview_postal_img_large').attr('src', e.target.result);
+                console.log('ssss');
+                $('.picsaveBtn').removeClass('hide');
             }
             reader.readAsDataURL(this.files[0]);
 

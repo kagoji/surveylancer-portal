@@ -47,7 +47,7 @@ class ForgetAuthController extends Controller
             $current_user_info = \DB::table('users')->where('user_mobile', $user_mobile)->first();
 
             if (!isset($current_user_info->id))
-                return redirect('/survey-forget-otp')->with('errormessage', 'No Account found of '.$user_mobile);
+                return redirect('/survey-forget-otp')->with('errormessage', 'No account found of '.$user_mobile);
             if (!is_numeric($user_mobile) || strlen($user_mobile) != 11)
                 return redirect('/survey-forget-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
 
@@ -87,7 +87,7 @@ class ForgetAuthController extends Controller
 
                 \Session::put('user_forget_otp_mobile', $user_mobile);
 
-                return redirect('/survey-forget-otp')->with('success', "Now submit confirmation code for varify your mobile number:." . $user_mobile);
+                return redirect('/survey-forget-otp')->with('success', "Now submit confirmation code to varify your mobile number:" . $user_mobile);
 
             } else {
                 return redirect('/survey-forget-otp')->with('errormessage', "Today limit is over, try tomorrow.");
@@ -130,7 +130,7 @@ class ForgetAuthController extends Controller
                     \Session::forget('user_forget_otp_mobile');
                     \Session::put('user_forget_change_password_mobile',$user_mobile);
 
-                    return redirect('/survey-forget-change-password')->with('success', 'Mobile number is verified.Please Change your password.');
+                    return redirect('/survey-forget-change-password')->with('success', 'Mobile number is verified. Please Change your password.');
 
                 } else return redirect('/survey-forget-otp')->with('errormessage', "Invalid Mobile OTP");
 

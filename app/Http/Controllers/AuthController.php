@@ -70,7 +70,7 @@ class AuthController extends Controller
     public function authLoginSubmit(Request $request)
     {
         $validator = \Validator::make($request->all(), [
-            'mobile' => 'required|digits:11',
+            'mobile_number' => 'required|digits:11',
             'password' => 'required',
         ]);
 
@@ -78,7 +78,7 @@ class AuthController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
         $credentials = [
-            'user_mobile' => $request->input('mobile'),
+            'user_mobile' => $request->input('mobile_number'),
             'password' => $request->input('password'),
             'status' => "active"
         ];
@@ -102,7 +102,7 @@ class AuthController extends Controller
                 return redirect('/survey-login')->with('errormessage', 'Whoops, looks like something went wrong!.');
             }
         } else {
-            return redirect('/survey-login')->with('errormessage', "Incorrect combinations.Please try again.");
+            return redirect('/survey-login')->with('errormessage', "Mobile number or password is incorrect. Please try again.");
         }
     }
 
@@ -395,7 +395,7 @@ class AuthController extends Controller
                     }
 
                     #ServeyerParticipate
-                    foreach ($profile_update_participate as $node => $participate) {
+                    /*foreach ($profile_update_participate as $node => $participate) {
 
                         #PointCalCulate
                         if (isset($participate_info->$node) && (empty($participate_info->$node) && !empty($profile_update_participate[$node])&& !empty($participate))) {
@@ -409,15 +409,23 @@ class AuthController extends Controller
                     }
 
                    // dd($participate_profile_update_check);
+                   */
 
 
                 }else {
-                    foreach ($profile_update_participate as $node => $participate) {
+                    foreach ($profile_update_participate as $node =>$participate) {
+
+                        System::CustomLogWritter('temp','profile_update_point','onfo:>>'.$participate_info->$node."   #NodeKy>>".$node);
 
                         #PointCalCulate
-                        if (isset($participate_info->$node) && (empty($participate_info->$node) && !empty($profile_update_participate[$node])&& !empty($participate))) {
+                        if (empty($participate_info->$node) && !empty($profile_update_participate[$node])) {
+
+                            System::CustomLogWritter('temp','profile_update_point','CheckPoint'.$update_point);
+
                             if (isset($participate_points_data[$node]))
                                 $update_point = $update_point + $participate_points_data[$node];
+
+
                         }
 
                         #EmptyCheck
@@ -458,7 +466,7 @@ class AuthController extends Controller
 
 
                 \DB::commit();
-                return redirect('/profile')->with('success', "Profile update successfully");
+                return redirect('/profile')->with('success', "Profile updated successfully");
 
             } else {
                 return redirect('/survey-login')->with('errormessage', "Please Log In to continue.");
@@ -634,6 +642,20 @@ class AuthController extends Controller
         return view('frontend.pages.otp', $data);
     }
 
+    /**
+     * OtpAnotherNumber
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function OtpAnotherNumber(Request $request)
+    {
+        if (\Auth::check())
+            return redirect('/profile')->with('errormessage', 'Something wrong happened!');
+
+        \Session::forget('user_otp_mobile');
+        return redirect('/survey-otp');
+
+    }
+
 
     /**
      * OTPPage
@@ -650,7 +672,7 @@ class AuthController extends Controller
             $current_user_info = \DB::table('users')->where('user_mobile', $user_mobile)->first();
 
             if (isset($current_user_info->id))
-                return redirect('/survey-login')->with('errormessage', 'You have already have an account. Please log in to continue');
+                return redirect('/survey-login')->with('errormessage', 'You already have an account. Please log in to continue');
             if (!is_numeric($user_mobile) || strlen($user_mobile) != 11)
                 return redirect('/survey-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
 
@@ -791,7 +813,7 @@ class AuthController extends Controller
 
                     } else return redirect('/survey-login')->with('errormessage', "You have already registered.");
 
-                } else return redirect('/survey-otp')->with('errormessage', "Invalid Mobile OTP");
+                } else return redirect('/survey-otp')->with('errormessage', "Invalid OTP");
 
             } else return redirect('/survey-otp')->with('errormessage', "Invalid Mobile No");
 
@@ -1056,7 +1078,7 @@ class AuthController extends Controller
 
             \DB::beginTransaction();
             #Profile Update Point Calculate
-            $update_point = 0;
+            /*$update_point = 0;
 
 
             foreach ($profile_update_surveyer as $key => $sureveyer) {
@@ -1064,7 +1086,10 @@ class AuthController extends Controller
                     if (isset($survey_points_data[$key]))
                         $update_point = $update_point + $survey_points_data[$key];
                 }
-            }
+            }*/
+
+            #ForceFullySeverPoint
+            $update_point=100;
 
             #UpdatSurveyer
             $update_surveyer = Surveyer::where('surveyer_mobile', 'LIKE',$user_mobile)->insert($profile_update_surveyer);

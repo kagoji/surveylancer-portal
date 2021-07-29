@@ -86,7 +86,7 @@
               <div class="col-11 px-0">
                 <div class="inputField">
                   @php if(isset($errormessage)){ @endphp
-                     <p style="color: #ffffff;" >{{ $errormessage }}</p> 
+                     <p style="color: #ffffff;" >{{ $errormessage }}</p>
                   @php }else{ @endphp
                     <p style="color: #ffffff;" >Enter Your 11 Digit Mobile Number</p>
                   @php } @endphp
@@ -108,21 +108,21 @@
     @else
           <form class="form-horizontal" role="form" method="POST" action="{{ url('/survey-forget-otp-verify') }}">
             {{ csrf_field() }}
-            
+
 
             <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{\Session::has('user_forget_otp_mobile')?\Session::get('user_forget_otp_mobile'):''}}" hidden>
 
             <div class="form-group row justify-content-center px-3 loginForm">
               <div class="col-11 px-0">
                 <div class="inputField">
-                  
+
                   @php if(isset($errormessage)){ @endphp
-                     <p style="color: #ffffff;" >{{ $errormessage }}</p> 
+                     <p style="color: #ffffff;" >{{ $errormessage }}</p>
                   @php }else{ @endphp
                     <p style="color: #ffffff;" >Enter the 4 digit code we sent you.</p>
                   @php } @endphp
-                  
-                  <input name="otp" type="number" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
+
+                  <input name="otp" type="number"  class=" form-control border-info placeicon fas" required="">
                 </div>
               </div>
             </div>
@@ -137,7 +137,7 @@
             {{ csrf_field() }}
 
                 <input name="user_mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{\Session::has('user_forget_otp_mobile')?\Session::get('user_forget_otp_mobile'):''}}" hidden>
-            
+
                 <div class="form-group row justify-content-center px-3">
                   <div class="col-12 px-0 text-center"> <button type="submit" name="" class="resendOtp">Resend CODE</button>
                   </div>

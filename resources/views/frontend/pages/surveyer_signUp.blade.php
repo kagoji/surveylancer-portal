@@ -133,7 +133,7 @@
                                                 <div class="inputField">
                                                     <label class="inputTitle">Name</label>
 
-                                                    <input name="surveyer_name" type="text" placeholder="&#xf2bd;"
+                                                    <input name="surveyer_name" type="text" placeholder="&#xf2bd;" value="{{old('surveyer_name')}}"
                                                            class="form-control border-info placeicon fas" required  autocomplete="off">
                                                 </div>
                                             </div>
@@ -144,7 +144,7 @@
                                                 <div class="inputField">
                                                     <label class="inputTitle">Email</label>
 
-                                                    <input name="surveyer_email" type="text" placeholder="&#xf674;"
+                                                    <input value="{{old('surveyer_email')}}" name="surveyer_email" type="text" placeholder="&#xf674;"
                                                            class="form-control border-info fas"  autocomplete="off">
                                                 </div>
                                             </div>
@@ -158,7 +158,7 @@
                                                     <label class="inputTitle">Password</label>
                                                     <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" > -->
 
-                                                    <input required id="myInput" type="password" class="form-control" name="password" autocomplete="off">
+                                                    <input required id="myInput" type="password" class="form-control" name="password" autocomplete="off" value="{{old('password')}}">
                                                     <span style="color: #ffffff;margin-right: 15px;" type="checkbox"
                                                           onclick="myFunction()"
                                                           class="fa fa-fw fa-eye  field-icon toggle-password"></span>
@@ -220,7 +220,7 @@
                                                 <div class="inputField">
                                                     <label class="inputTitle">Name</label>
 
-                                                    <input name="surveyer_name" type="text" placeholder="&#xf2bd;"
+                                                    <input value="{{old('surveyer_name')}}" name="surveyer_name" type="text" placeholder="&#xf2bd;"
                                                            class="form-control border-info placeicon fas" required>
                                                 </div>
                                             </div>
@@ -233,7 +233,7 @@
                                                     <label class="inputTitle">Email</label>
 
                                                     <input name="surveyer_email" type="text" placeholder="&#xf674;"
-                                                           class="form-control border-info fas" required autocomplete="off">
+                                                           class="form-control border-info fas" required autocomplete="off" value="{{old('surveyer_email')}}">
                                                 </div>
                                             </div>
                                         </div>
@@ -308,7 +308,7 @@
                                                     <label class="inputTitle">Address</label>
 
                                                     <input name="surveyer_address" type="text"
-                                                           class="form-control border-info placeicon fas" required>
+                                                           class="form-control border-info placeicon fas" value="{{old('surveyer_address')}}" required>
                                                     <!-- <textarea class="userInput" name="surveyer_address" class="form-control border-info placeicon fas" rows="3"></textarea> -->
                                                 </div>
                                             </div>
@@ -321,7 +321,7 @@
                                                     <label class="inputTitle">NID</label>
 
                                                     <input name="surveyer_nid" type="text"
-                                                           class="form-control border-info fas" required>
+                                                           class="form-control border-info fas" value="{{old('surveyer_nid')}}" required>
                                                 </div>
                                             </div>
                                         </div>
@@ -451,7 +451,7 @@
                                                     <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" > -->
 
                                                     <input required id="myInputSurveyer" type="password"
-                                                           class="form-control" name="password" autocomplete="off">
+                                                           class="form-control" name="password" autocomplete="off" value="{{old('password')}}">
                                                     <span style="color: #ffffff;margin-right: 15px;" type="checkbox"
                                                           onclick="myFunctionSurveyer()"
                                                           class="fa fa-fw fa-eye  field-icon toggle-password"></span>

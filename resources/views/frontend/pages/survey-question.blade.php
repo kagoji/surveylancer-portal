@@ -11,6 +11,51 @@
 
         }
 
+        /* circle timer animation */
+
+        #countdown {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            height: 40px;
+            width: 40px;
+            text-align: center;
+        }
+
+        #countdown-number {
+            color: #333;
+            display: inline-block;
+            line-height: 40px;
+        }
+
+        svg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            transform: rotateY(-180deg) rotateZ(-90deg);
+        }
+
+        svg circle {
+            stroke-dasharray: 113px;
+            stroke-dashoffset: 0px;
+            stroke-linecap: round;
+            stroke-width: 2px;
+            stroke: #333;
+            fill: none;
+            animation: countdown 10s linear infinite forwards;
+        }
+
+        @keyframes countdown {
+            from {
+                stroke-dashoffset: 0px;
+            }
+            to {
+                stroke-dashoffset: 113px;
+            }
+        }
+
     </style>
 
     <script type="text/javascript" src="{{ asset('frontend/scroll/jquery.min.js') }}"></script>
@@ -595,7 +640,7 @@
     </div>
 
 @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
-    <div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div>
+    <!--<div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div>
     <div class="question-row clearfix overlay" tabindex="-1">
         <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}"
             data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col"
@@ -633,20 +678,117 @@
                     </div>
                 </fieldset>
             </div>
-        </div>
+        </div> -->
+            <div class="flash_div_{{ $campaign_id }}_{{ $Questionary->question_position }}">
+                <div class="question-row clearfix overlay flash_div_{{ $campaign_id }}_{{ $Questionary->question_position }}" tabindex="-1" id="flashImgWrap">
+                    <div data-question-type="single_choice_vertical_two_col"
+                         data-rq-question-type="single_choice_vertical_two_col"
+                         class="question-container">
+                        <div data-qnumber="5" data-qdispnumber="5"
+                             data-question-id="617913915"
+                             class=" question-single-choice-radio qn question vertical_two_col">
+                            <h3 class="screenreader-only">Question Title</h3>
+                            <fieldset class=" question-fieldset" data-radio-button-group="">
+                                <p class="quenstionCountdown">10
+                                    / 10</p>
+                                <legend class="question-legend">
+                                    <h4 class="question-title-container">
+                                        <span class="required-asterisk notranslate">*</span><span
+                                            class="question-number notranslate">10<span
+                                            class="question-dot">.</span></span><span
+                                            class="user-generated notranslate">&nbsp;এর মধ্যে থেকে কোন ডিজইনফেক্টেন্ট স্প্রে ব্রান্ডটি আপনি সবচেয়ে বেশি পছন্দ করেন?</span>
+                                    </h4>
+                                </legend>
+                                <div class="question-body clearfix notranslate ">
+                                    <div class="answer-option-colanswer-option-col-2">
+                                        <div class="flashImgWrap">
+                                            <div class="flashImgInner">
+                                                <div class="flashImg">
+                                                 <!--   <img src="./index_files/img/surfexcel.jpg" alt="img"
+                                                         class="img-fluid"> -->
+                                                         @if (!empty($Questionary->question_image))
+                                                    <img src="https://cms.surveylancer.com/{{ $Questionary->question_image }}"
+                                                        alt="{{ $Questionary->question_title }}" class="img-fluid">
+                                                        @else
+                                                            {{ $Questionary->question_title }}
+                                                        @endif
+                                                </div>
+                                            </div>
+                                            <div id="countdown">
+                                                <div id="countdown-number"></div>
+                                                <svg>
+                                                    <circle r="18" cx="20" cy="20"></circle>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <button id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok"
+                             class="new-button ok-button user-generated notranslate hide">
+                        OK
+                    </button>
+                </div>
+            </div>
+
+
+
+
         <script>
-            $(document).ready(function() {
-                $("#flash_{{ $campaign_id }}_{{ $Questionary->question_position }}").focus(function() {
-                    alert("focus");
-                    $(this).find('img').invert();
-                    //$("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
+            $(document).ready(function () {
+                $(window).on('scroll', function () {
+
+                    if (!$('#flashImgWrap').hasClass("overlay")) {
+                        $('#countdown').html(`<div id="countdown-number"></div>
+                         <svg>
+                             <circle r="18" cx="20" cy="20"></circle>
+                         </svg>`);
+                        $('#countdown').show();
+                        $('#countdown-number').show();
+                        var countdownNumberEl = document.getElementById('countdown-number');
+                        var countdown = 10;
+
+                        countdownNumberEl.textContent = countdown;
+
+                        var downloadTime = setInterval(function () {
+
+                            console.log('>>'+countdown);
+                            if(countdown == 1){
+                                console.log('Time Up');
+                                countdownNumberEl.textContent = 0;
+                                $('#countdown').hide('');
+                                $('#countdown').html('');
+                                $('#countdown-number').html('0');
+                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
+                            } else {
+                                countdown = --countdown <= 0 ? 10 : countdown;
+                                countdownNumberEl.textContent = countdown;
+                            }
+
+
+                        }, 1000);
+
+                    } else {
+
+                        $('#countdown').hide('');
+                        $('#countdown').html('');
+                        $('#countdown-number').html('0');
+
+
+
+                    }
+
+                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").on("click",function() {
+                        console.log('hide flaseh');
+                        $(".flash_div_{{ $campaign_id }}_{{ $Questionary->question_position }}").css("display", "none");
+                    });
                 });
             });
+
         </script>
-        <button id="#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok"
-            class="new-button ok-button user-generated notranslate hide">
-            OK
-        </button>
+
     </div>
 @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
 

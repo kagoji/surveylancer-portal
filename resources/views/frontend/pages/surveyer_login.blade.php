@@ -85,7 +85,7 @@
 
         <div>
           <br><br><br><br>
-          <h2 style="color: #ffffff;text-align: center;"><strong>Sign In</strong></h2>
+          <h2 style="color: #ffffff;text-align: center;"><strong>Log In</strong></h2>
           <br><br><br>
 
           <!-- Container containing all contents -->
@@ -118,7 +118,7 @@
                 <!-- value="01777777777" -->
                 <div class="inputField">
                   <label class="inputTitle">Mobile</label>
-                  <input name="mobile" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="">
+                  <input name="mobile_number" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" >
                 </div>
               </div>
             </div>
@@ -149,7 +149,7 @@
             <div class="form-group row justify-content-center px-3">
               <div class="col-11 px-0">
                 <!--  <a href="" style="background-color: #ffffff;color: #CE367F;height: 45px;" type="button" class="btn  form-control border-info placeicon"><b>Log&nbsp;In</b></a> -->
-                <button type="submit" name="" class="btn form-control loginBtn">Log In</button>
+                <button type="submit" name="" class="btn form-control loginBtn">Login</button>
               </div>
             </div>
             <div class="form-group row justify-content-center px-3">
