@@ -388,6 +388,18 @@ class AuthController extends Controller
                    // dd($participate_profile_update_check);
                    */
 
+                    foreach ($profile_update_participate as $node =>$participate) {
+                        #EmptyCheck
+                        if(!empty($participate))
+                            $participate_profile_update_check[$node]=$participate;
+                    }
+
+                    #UpdateParticipant
+                    if(count($participate_profile_update_check)>0){
+                        $update_participate = Participate::where('participate_mobile', \Auth::user()->user_mobile)->update($participate_profile_update_check);
+                        System::EventLogWrite('Update.Particiapte_table',json_encode($participate_profile_update_check));
+                    }
+
 
                 }else {
                     foreach ($profile_update_participate as $node =>$participate) {
