@@ -75,10 +75,10 @@
                             button on top right corner. Press the login button. If you already don’t have an account
                             click
 
-                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href="{{url('/survey-otp')}}" style="color: #CE367F;">signed up</a>
-                            @elseif(Session::get('hasLogin')== 'Yes')
+                            @if(\Auth::check())
                                 <span style="color: #CE367F;">signed up</span>
+                            @else
+                                <a href="{{url('/survey-otp')}}" style="color: #CE367F;">signed up</a>
                             @endif
 
                             and select <span style="color: #CE367F;">Freelancer</span> while filling up the signup form.
@@ -90,10 +90,11 @@
                         <h3 class="todoTitle">Log In</h3>
                         <p class="todoPara">If you already have an account or you just
 
-                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
-                                <a href="{{url('/survey-otp')}}" style="color: #CE367F;">signed up</a>
-                            @elseif(Session::get('hasLogin')== 'Yes') <span
-                                    style="color: #CE367F;">signed up</span> @endif
+                            @if(\Auth::check())
+                                <span style="color: #CE367F;">signed up</span>
+                            @else
+                            <a href="{{url('/survey-otp')}}" style="color: #CE367F;">signed up</a>
+                            @endif
 
                             , please login with your necessary information and enjoy the world of <span
                                     style="color: #CE367F;">Survey Lancer</span>.</p>
@@ -102,7 +103,7 @@
 
                     <div class="todoSingleItem">
                         <h3 class="todoTitle">Browsing the Categories</h3>
-                        <p class="todoPara">Click <a href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">Survey</a>
+                        <p class="todoPara">Click <a href="{{url('/survey')}}" style="color: #CE367F;">Survey</a>
                             Menu. You will find the survey categories. Open any category you want to. You will find the
                             list of running surveys. However you can find the categories in Home Page too.</p>
                     </div>
@@ -110,7 +111,7 @@
 
                     <div class="todoSingleItem">
                         <h3 class="todoTitle">Attend Survey</h3>
-                        <p class="todoPara">Click on a <a href="/survey/Telecom#SurveyCategoryWrap"
+                        <p class="todoPara">Click on a <a href="{{url('/survey')}}"
                                                           style="color: #CE367F;">survey</a> you want to attend.
                             Complete the survey by submitting all the answers. You will get the <a
                                     href="{{route('reward')}}" style="color: #CE367F;">point</a> accordingly. Your point
@@ -121,7 +122,7 @@
                     <div class="todoSingleItem">
                         <h3 class="todoTitle">Get Gifts</h3>
                         <p class="todoPara">Gifts are based on points you earn. You can claim a gift if you have enough
-                            points to have it. Please go to <a href="/survey/Telecom#SurveyCategoryWrap"
+                            points to have it. Please go to <a href="{{url('/reward')}}"
                                                                style="color: #CE367F;">Reward</a> menu to claim gifts.
                             You can see how much points you have earned from this menu. If you don’t have enough points,
                             please be patience and attend more surveys to earn more point to get your <span
@@ -143,7 +144,7 @@
                     <div class="todoSingleItem">
                         <h3 class="todoTitle">FIND OUT MORE ADVANTAGES</h3>
                         <h4 class="todoSubtitle">Fun and Easy Work</h4>
-                        <p class="todoPara">Filling out paid online <a href="/survey/Telecom#SurveyCategoryWrap"
+                        <p class="todoPara">Filling out paid online <a href="{{url('/survey')}}"
                                                                        style="color: #CE367F;">surveys</a> consists of
                             logging on, reading your e-mail, accepting the survey, then spending a <span
                                     style="color: #CE367F;">few minutes</span> at the computer screen checking boxes on
@@ -153,7 +154,7 @@
                         <p class="todoPara">You get asked for your opinion, your view of things. Who isn’t flattered by that? Gives you a good feeling that your two cents’ worth is being taken into account, that your ideas are influencing the world!</p> -->
                         <h4 class="todoSubtitle">Organize Your lifestyle</h4>
                         <p class="todoPara">One of the biggest advantages of paid <a
-                                    href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">surveys</a> is
+                                    href="{{url('/survey')}}" style="color: #CE367F;">surveys</a> is
                             that you can share your opinion as per your own work schedule. So, You are free to schedule
                             your spare time as your own priority and don’t need to miss out on any family party, sports
                             events or your favorite Movie or TV serial.</p>
@@ -168,22 +169,23 @@
                             friends. Start spending your time with the people who make you happy. That will affect you
                             <span style="color: #CE367F;">positively and increase</span> your everyday productivity.</p>
                         <h4 class="todoSubtitle">Make Your Opinion Count</h4>
-                        <p class="todoPara">When filling out online <a href="/survey/Telecom#SurveyCategoryWrap"
+                        <p class="todoPara">When filling out online <a href="{{url('/survey')}}"
                                                                        style="color: #CE367F;">surveys</a>, your opinion
                             is taken into consideration by well-known brands. If there is anything you would like to
                             change from the products you consume, now you have the chance to speak up and share your
                             opinion.</p>
                         <h4 class="todoSubtitle">WANT TO EARN TODAY?</h4>
                         <p class="todoPara">You just have to find a company that will pay you for doing online <a
-                                    href="/survey/Telecom#SurveyCategoryWrap" style="color: #CE367F;">surveys</a>,
+                                    href="{{url('/survey')}}" style="color: #CE367F;">surveys</a>,
                             login, select the surveys you want to fill out and <span
                                     style="color: #CE367F;">get paid</span> for your time. Join
 
 
-                            @if(Session::get('hasLogin')== 'No' || Session::get('hasLogin')== NULL)
+                            @if(\Auth:check())
+                                <span style="color: #CE367F;">SurveyLancer.</span>
+                            @else
                                 <a href="{{url('/survey-otp')}}" style="color: #CE367F;">SurveyLancer.</a>
-                            @elseif(Session::get('hasLogin')== 'Yes') <span
-                                    style="color: #CE367F;">SurveyLancer.</span> @endif
+                            @endif
 
                         </p>
                     </div>

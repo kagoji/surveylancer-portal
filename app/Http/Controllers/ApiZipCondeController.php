@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Model\Common;
+use App\MOdel\District;
+use App\MOdel\Postcode;
 use App\Model\System;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,12 +23,11 @@ class ApiZipCondeController extends Controller
 
     public function getZipCodeByDistrictId(Request $request)
     {
-
         try {
 
-           $result= Common::singlePostcodeInfo($request->id1,$request->id);
-
-
+           $items= District::where('districts.district_name','LIKE',$request->district)
+                    ->leftJoin('postcodes','districts.id','=','postcodes.district_id')
+                    ->select('postcodes.postCode')->get();
             ?>
             <div class="col-11 px-0">
                 <div id ="zipcodeInput" class="inputField">
@@ -34,8 +35,8 @@ class ApiZipCondeController extends Controller
 
                     <select name="surveyer_post_code" id="postal_code_select"
                             class="form-control border-info fas" required>
-                        <?php foreach ($result as $results) { ?>
-                            <option value="<?php echo $results; ?>"><?php echo $results ?></option>
+                        <?php foreach ($items as $item) { ?>
+                            <option value="<?php echo $item->postCode; ?>"><?php echo $item->postCode ?></option>
                         <?php } ?>
                     </select>
 
@@ -54,15 +55,18 @@ class ApiZipCondeController extends Controller
 
         try {
 
-           $result= Common::singlePostcodeInfo($request->id1,$request->id);
+            $items= District::where('districts.district_name','LIKE',$request->district)
+            ->leftJoin('postcodes','districts.id','=','postcodes.district_id')
+            ->select('postcodes.postCode')->get();
+
             ?>
 
                 <div class="formInfo d-flex align-items-center">
                     <div class="inputLabel">Zip Code</div>
                     <div id ="zipcodeInput" class="userInputField">
                         <select name="surveyer_post_code" id="postal_code_select" class="userInput form-control border-info placeicon">
-                            <?php foreach ($result as $results) { ?>
-                                <option value="<?php echo $results; ?>"><?php echo $results ?></option>
+                            <?php foreach ($items as $item) { ?>
+                                <option value="<?php echo $item->postCode; ?>"><?php echo $item->postCode ?></option>
                             <?php } ?>
                         </select>
                     </div>
@@ -80,9 +84,9 @@ class ApiZipCondeController extends Controller
 
         try {
 
-           $items= Common::upzillaInfo($request->id);
-
-
+           $items= District::where('districts.district_name','LIKE',$request->district)
+                    ->leftJoin('upazilas','districts.id','=','upazilas.district_id')
+                    ->select('upazilas.upazila_name')->get();
             ?>
             <div class="col-11 px-0">
                 <div class="inputField">
@@ -91,7 +95,7 @@ class ApiZipCondeController extends Controller
                     <select name="surveyer_zone" id="postal_code_select"
                             class="form-control border-info fas" required onchange="getZipCode(this.value)">
                         <?php foreach ($items as $item) { ?>
-                            <option value="<?php echo $item; ?>"><?php echo $item ?></option>
+                            <option value="<?php echo $item->upazila_name; ?>"><?php echo $item->upazila_name ?></option>
                         <?php } ?>
                     </select>
 
@@ -111,7 +115,9 @@ class ApiZipCondeController extends Controller
 
         try {
 
-           $items= Common::upzillaInfo($request->id);
+            $items= District::where('districts.district_name','LIKE',$request->district)
+            ->leftJoin('upazilas','districts.id','=','upazilas.district_id')
+            ->select('upazilas.upazila_name')->get();
 
 
             ?>
@@ -124,7 +130,7 @@ class ApiZipCondeController extends Controller
                         <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
 
                           <?php foreach ($items as $item) { ?>
-                            <option value="<?php echo $item; ?>"><?php echo $item ?></option>
+                            <option value="<?php echo $item->upazila_name; ?>"><?php echo $item->upazila_name ?></option>
                         <?php } ?>
 
                         </select>

@@ -1,7 +1,6 @@
 <?php
 
 
-
 /*################
 # Portal Home
 ##################*/
@@ -16,7 +15,7 @@ Route::get('/404','HomeController@index_404')->name('404');
 
 #SurveyListByCategory
 Route::get('/survey','HomeController@surveyListPage')->name('surveyListPage');
-Route::get('/survey/{category_name}','HomeController@surveyListPage');
+Route::get('/survey/{category_name}','HomeController@surveyListPage')->name('surveyListCatPage');
 
 #NewsPage
 Route::get('/news','HomeController@newsPage')->name('news');
@@ -77,12 +76,12 @@ Route::get('/question/classified/{campaign_id}','SurveyController@surveyClassifi
 
 
 #Zip Code for SignUp
-Route::get('get-upozila/{id}','ApiZipCondeController@getUpojilaCodeByDistrictId');
-Route::get('get-zip-code/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrictId');
+Route::get('get-upozila/{district}','ApiZipCondeController@getUpojilaCodeByDistrictId');
+Route::get('get-zip-code/{upazila}/{district}','ApiZipCondeController@getZipCodeByDistrictId');
 
 ##Zip Code for Profile
-Route::get('get-upozila-ForProfile/{id}','ApiZipCondeController@getUpojilaCodeByDistrictIdForProfile');
-Route::get('get-zip-code-ForProfile/{id}/{id1}','ApiZipCondeController@getZipCodeByDistrictIdForProfile');
+Route::get('get-upozila-ForProfile/{district}','ApiZipCondeController@getUpojilaCodeByDistrictIdForProfile');
+Route::get('get-zip-code-ForProfile/{upazila}/{district}','ApiZipCondeController@getZipCodeByDistrictIdForProfile');
 
 #GiftClaim
 Route::get('/survey/giftClaim/{mobile}/{gift_id}','SurveyController@giftClaimRequestSubmit');
@@ -116,7 +115,8 @@ Route::get('/todo','HomeController@todoPage')->name('todo');
 //START: Cache CLEAR
 Route::get('/all', function() {
 
-    $campaign_id =33;
+
+   $campaign_id =33;
 
     $campaign_id=base64_encode('maz_'.$campaign_id);
 
@@ -136,7 +136,6 @@ Route::get('/all', function() {
 
    echo \Session::getId();
   // echo System::DeviceMacAddress();
-
 
 
 // $exitCode = Artisan::call('config:clear');
