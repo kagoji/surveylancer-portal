@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Model\Common;
-use App\MOdel\District;
-use App\MOdel\Postcode;
+use App\Model\District;
+use App\Model\Postcode;
 use App\Model\System;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;

@@ -1229,7 +1229,7 @@ class SurveyController extends Controller
                         Session::put('constraint_all_question_answer_data', $all_question_answer_data);
                         System::CustomLogWritter('constraint_survey', 'constraint_question_answwer_log', json_encode($question_answer_data));
 
-                        return redirect('/question/constraint/'.$campaign_id)->with('message', 'Answer Succeesfully');
+                        return redirect('/question/constraint/'.$campaign_id)->with('message', 'Answered Succeesfully');
 
                     }else throw new \Exception('Please Answer the given question');
                 }

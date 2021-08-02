@@ -47,7 +47,7 @@ class ForgetAuthController extends Controller
             $current_user_info = \DB::table('users')->where('user_mobile', $user_mobile)->first();
 
             if (!isset($current_user_info->id))
-                return redirect('/survey-forget-otp')->with('errormessage', 'No account found of '.$user_mobile);
+                return redirect('/survey-forget-otp')->with('errormessage', 'No account found of this mobile number: '.$user_mobile.'. Please Sign Up');
             if (!is_numeric($user_mobile) || strlen($user_mobile) != 11)
                 return redirect('/survey-forget-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
 

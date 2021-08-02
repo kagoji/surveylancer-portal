@@ -393,7 +393,7 @@ class CampaignParticipate extends Model
 
             }
 
-            \Session::flash('success','Survey Campaign Successfully completed');
+            //\Session::flash('success','Survey Campaign Successfully completed');
             #RewardPageCacheRemove
             if(\Auth::check()){
                 \Cache::forget('portal_gift_history_'.\Auth::user()->user_mobile);

@@ -63,7 +63,7 @@
       <div class="loginFormContent loginImg" style="border-radius: 12px;">
 
         <div class="col">
-          <h2 style="color: #ffffff;text-align: center;"><strong>Verification</strong></h2>
+          <h2 style="color: #ffffff;text-align: center;"><strong>Sign Up Verification</strong></h2>
           <br>
 
           <!-- Container containing all contents -->

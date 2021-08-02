@@ -120,7 +120,7 @@
               <div class="col-11 px-0">
                 <!-- value="01777777777" -->
                 <div class="inputField">
-                  <label class="inputTitle">Mobile</label>
+                  <label class="inputTitle">Mobile Number</label>
                   <input name="mobile_number" type="text" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" >
                 </div>
               </div>
