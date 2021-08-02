@@ -128,7 +128,7 @@ Route::get('/all', function() {
 
     //$participate_registration_info = \DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
 
-    //print_r($participate_registration_info);
+    //qprint_r($participate_registration_info);
 
 
     /*$campaign_id = base64_decode('bWF6XzE=');

@@ -604,48 +604,55 @@ class SurveyController extends Controller
                 $campaign_participate_info = \DB::table('campaign_participate_tbl')
                     ->where('participate_campaign_id', $campaign_id)
                     ->where('campaign_participate_mobile', $participate_mobile)
-                    ->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)
+                    //->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)
                     ->first();
 
                 if (isset($campaign_participate_info->id))
                     throw new \Exception('This participate already participate in this campaign');
 
 
-                #JoiningPoints
-                $join_points = Common::signUpRewardPoint();
-                $participate_registration_confirm = array(
-                    'participate_total_earn_points' => $join_points,
-                    'participate_name' => $participate_name,
-                    'participate_name_slug' => Str::slug($participate_name,'-'),
-                    'participate_gender' => $participate_gender,
-                    'participate_mobile' => $participate_mobile,
-                    'created_at' => $now,
-                );
+                #ParticipateCheck
+                $participate_info = \DB::table('participate_tbl')->where('id', $participate_mobile)->first();
+                if(isset($participate_info->id)){
 
-                #RegisterParticiapte
-                \DB::beginTransaction();
-                $participate_registration_info = \DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
-                System::EventLogWrite('insert,participate_tbl', json_encode($participate_registration_confirm));
+                    $participate_maz_id = base64_encode('parti_'.$participate_info->id);
 
-                $login_data['name'] = ucwords($participate_name);
-                $login_data['name_slug'] = Str::slug($participate_name,'-');
-                $login_data['user_type'] = 'app';
-                $login_data['user_role'] = 'participate';
-                $login_data['user_mobile'] = $participate_mobile;
-                $login_data['password'] = bcrypt('123456');
-                $login_data['plain_password'] = '123456';
-                $login_data['profile_complete_percent'] = 30;
-                $login_data['login_status'] = '0';
-                $login_data['status'] = 'active';
-                $login_data['created_at'] = $now;
+                }else{
+                    #JoiningPoints
+                    $join_points = Common::signUpRewardPoint();
+                    $participate_registration_confirm = array(
+                        'participate_total_earn_points' => $join_points,
+                        'participate_name' => $participate_name,
+                        'participate_name_slug' => Str::slug($participate_name,'-'),
+                        'participate_gender' => $participate_gender,
+                        'participate_mobile' => $participate_mobile,
+                        'created_at' => $now,
+                    );
 
-                $login_data_insert = \App\User::insert($login_data);
+                    #RegisterParticiapte
+                    \DB::beginTransaction();
+                    $participate_registration_info = \DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
+                    System::EventLogWrite('insert,participate_tbl', json_encode($participate_registration_confirm));
 
-                \DB::commit();
-                System::EventLogWrite('updateOrCreate, users', json_encode($login_data));
+                    $login_data['name'] = ucwords($participate_name);
+                    $login_data['name_slug'] = Str::slug($participate_name,'-');
+                    $login_data['user_type'] = 'app';
+                    $login_data['user_role'] = 'participate';
+                    $login_data['user_mobile'] = $participate_mobile;
+                    $login_data['password'] = bcrypt('123456');
+                    $login_data['plain_password'] = '123456';
+                    $login_data['profile_complete_percent'] = 30;
+                    $login_data['login_status'] = '0';
+                    $login_data['status'] = 'active';
+                    $login_data['created_at'] = $now;
 
-                $participate_maz_id = base64_encode('parti_'.$participate_registration_info);
+                    $login_data_insert = \App\User::insert($login_data);
 
+                    \DB::commit();
+                    System::EventLogWrite('updateOrCreate, users', json_encode($login_data));
+
+                    $participate_maz_id = base64_encode('parti_'.$participate_registration_info);
+                }
 
 
                 return redirect('/survey/participate-question/'.$campaign_maz_id.'/participate?type='.$participate_maz_id);
@@ -706,7 +713,7 @@ class SurveyController extends Controller
                 $campaign_participate_info = \DB::table('campaign_participate_tbl')
                     ->where('participate_campaign_id', $campaign_id)
                     ->where('campaign_participate_mobile', $participate_info->participate_mobile)
-                    ->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)
+                    //->where('campaign_participate_surveyer_mobile', \Auth::user()->user_mobile)
                     ->first();
 
                 if (isset($campaign_participate_info->id))
