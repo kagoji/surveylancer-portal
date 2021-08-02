@@ -492,7 +492,7 @@
                                                                             <option value="">Select District</option>
                                                                             @if(!empty($all_district))
                                                                                 @foreach($all_district as $key =>$list)
-                                                                                    <option {{ (isset($p_district) && $p_district == $list)?'selected' :''}} value="{{$list}}">{{$list}}</option>
+                                                                                    <option {{ (isset($p_district) && $p_district == $list->district_name)?'selected' :''}} value="{{$list->district_name}}">{{$list->district_name}}</option>
                                                                                 @endforeach
                                                                             @endif
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Model\Campaign;
 use App\Model\CampaignParticipate;
 use App\Model\Common;
+use App\Model\District;
 use App\Model\OTP;
 use App\Model\Participate;
 use App\Model\ParticipateJoinPoint;
@@ -207,7 +208,7 @@ class AuthController extends Controller
                 }
 
 
-                $data['all_district'] = Common::AllDistrict();
+                $data['all_district'] = District::select('district_name')->get();
                 $data['page_title'] = $this->page_title;
                return view('frontend.pages.profile', $data);
 
@@ -842,7 +843,7 @@ class AuthController extends Controller
             $data['mobile'] = substr($data['mobile'], -11);
             $data['page_title'] = $this->page_title;
 
-            $data['all_district'] = Common::AllDistrict();
+            $data['all_district'] = District::select('district_name')->get();
 
             return view('frontend.pages.surveyer_signUp', $data);
 

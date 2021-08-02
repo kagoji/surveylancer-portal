@@ -272,7 +272,7 @@
 
                                                         @if(!empty($all_district))
                                                         @foreach($all_district as $key =>$list)
-                                                            <option value="{{$list}}">{{$list}}</option>
+                                                        <option value="{{$list->district_name}}">{{$list->district_name}}</option>
                                                         @endforeach
                                                         @endif
 
