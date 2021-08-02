@@ -118,23 +118,23 @@ Route::get('/all', function() {
 
    $campaign_id =33;
 
-    $campaign_id=base64_encode('maz_'.$campaign_id);
+    $campaign_id=base64_encode('parti_'.$campaign_id)."K";
 
 
-    $campaign_id = base64_decode($campaign_id);
+    /*$campaign_id = base64_decode($campaign_id);
 
             if (!strpos($campaign_id, "_")) {
                 throw new \Exception( 'Invalid Campaign');
             } else {
                 $campaign_id = explode("_", $campaign_id)[1];
-            }
+            }*/
 
-   //echo "###>>".$campaign_id;
+   echo "###>>".$campaign_id;
 
    //\Session::forget('constraint_all_question_answer_data');
 
 
-   echo \Session::getId();
+  // echo \Session::getId();
   // echo System::DeviceMacAddress();
 
 

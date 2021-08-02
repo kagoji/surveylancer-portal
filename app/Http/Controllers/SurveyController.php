@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Model\CampaignParticipate;
+use App\Model\Common;
 use App\Model\Gift;
 use App\Model\ParticipateJoinPoint;
 use App\Model\QuestionAnswer;
@@ -560,6 +561,7 @@ class SurveyController extends Controller
 
             $now = date("Y-m-d H:i:s");
             $campaign_maz_id = $campaign_id;
+            $campaign_maz_id = $campaign_maz_id."kq";
             $campaign_id = base64_decode($campaign_id);
 
             if (!strpos($campaign_id, "_")) {
@@ -609,7 +611,7 @@ class SurveyController extends Controller
 
 
                 #JoiningPoints
-                $join_points = ParticipateJoinPoint::getCurrentPoint();
+                $join_points = Common::signUpRewardPoint();
                 $participate_registration_confirm = array(
                     'participate_total_earn_points' => $join_points,
                     'participate_name' => $participate_name,
@@ -631,6 +633,7 @@ class SurveyController extends Controller
                 $login_data['user_mobile'] = $participate_mobile;
                 $login_data['password'] = bcrypt('123456');
                 $login_data['plain_password'] = '123456';
+                $login_data['profile_complete_percent'] = 30;
                 $login_data['login_status'] = '0';
                 $login_data['status'] = 'active';
                 $login_data['created_at'] = $now;
@@ -641,6 +644,9 @@ class SurveyController extends Controller
                 System::EventLogWrite('updateOrCreate, users', json_encode($login_data));
 
                 $participate_maz_id = base64_encode('parti_'.$participate_registration_info);
+
+
+
                 return redirect('/survey/participate-question/'.$campaign_maz_id.'/participate?type='.$participate_maz_id);
 
             }else{
@@ -670,6 +676,9 @@ class SurveyController extends Controller
 
 
             $campaign_maz_id = $campaign_id;
+            #Remove "kq"
+            $campaign_id =substr($campaign_id, 0, -2);
+
             $campaign_id = base64_decode($campaign_id);
 
 
@@ -852,7 +861,7 @@ class SurveyController extends Controller
             \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            return redirect('/survey/participate-question/'.base64_encode($answer_campaign_id).'/'.$participate_type.'?type='.base64_encode($participate_id));
+            return redirect('/survey/participate-question/'.base64_encode($answer_campaign_id).'kq/'.$participate_type.'?type='.base64_encode($participate_id));
         }
     }
 
@@ -1025,7 +1034,7 @@ class SurveyController extends Controller
             \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            return redirect('/survey/participate-question/'.base64_encode($answer_campaign_id).'/'.$participate_type.'?type='.base64_encode($participate_id));
+            return redirect('/survey/participate-question/'.base64_encode($answer_campaign_id).'kq/'.$participate_type.'?type='.base64_encode($participate_id));
         }
     }
 
