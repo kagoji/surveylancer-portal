@@ -612,7 +612,7 @@ class SurveyController extends Controller
 
 
                 #ParticipateCheck
-                $participate_info = \DB::table('participate_tbl')->where('id', $participate_mobile)->first();
+                $participate_info = \DB::table('participate_tbl')->where('participate_mobile', $participate_mobile)->first();
                 if(isset($participate_info->id)){
 
                     $participate_maz_id = base64_encode('parti_'.$participate_info->id);
