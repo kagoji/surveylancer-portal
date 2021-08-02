@@ -116,20 +116,30 @@ Route::get('/todo','HomeController@todoPage')->name('todo');
 Route::get('/all', function() {
 
 
-   $campaign_id =33;
+   //$campaign_id =33;
 
-    $campaign_id=base64_encode('parti_'.$campaign_id)."K";
+    //$campaign_id=base64_encode('parti_'.$campaign_id)."K";
+
+    $participate_registration_confirm = array(
+
+        'participate_mobile' => "9999999999",
+        'participate_total_earn_points' => 1000000,
+    );
+
+    //$participate_registration_info = \DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
+
+    //print_r($participate_registration_info);
 
 
-    /*$campaign_id = base64_decode($campaign_id);
+    /*$campaign_id = base64_decode('bWF6XzE=');
 
             if (!strpos($campaign_id, "_")) {
                 throw new \Exception( 'Invalid Campaign');
             } else {
                 $campaign_id = explode("_", $campaign_id)[1];
-            }*/
+            }
 
-   echo "###>>".$campaign_id;
+   echo "###>>".$campaign_id;*/
 
    //\Session::forget('constraint_all_question_answer_data');
 

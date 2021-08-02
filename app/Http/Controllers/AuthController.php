@@ -1070,7 +1070,8 @@ class AuthController extends Controller
             $update_point=100;
 
             #UpdatSurveyer
-            $update_surveyer = Surveyer::where('surveyer_mobile', 'LIKE',$user_mobile)->insert($profile_update_surveyer);
+            //$update_surveyer = Surveyer::where('surveyer_mobile', 'LIKE',$user_mobile)->ins($profile_update_surveyer);
+            $update_surveyer = \DB::table('surveyer_tbl')->insertGetId($profile_update_surveyer);
             System::EventLogWrite('Insert.Sign up Surveyer complete.', json_encode($profile_update_surveyer));
 
 
@@ -1090,6 +1091,7 @@ class AuthController extends Controller
             $user_data['email'] = $request->surveyer_email;
             $user_data['password'] = bcrypt($request->password);
             $user_data['plain_password'] = $request->password;
+            $user_data['surveyer_id'] = $update_surveyer;
             $user_data['user_role'] = 'surveyer';
             $user_data['updated_at'] = $now;
 

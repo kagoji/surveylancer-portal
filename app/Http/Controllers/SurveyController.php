@@ -7,6 +7,7 @@ use App\Model\Common;
 use App\Model\Gift;
 use App\Model\ParticipateJoinPoint;
 use App\Model\QuestionAnswer;
+use App\Model\Surveyer;
 use App\Model\SurveyerAssign;
 use App\Model\System;
 use Illuminate\Http\Request;
@@ -775,6 +776,8 @@ class SurveyController extends Controller
             $participate_type= $request->survey_user_type;
             $participate_id= $request->participate_id;
 
+            $answer_surveyer = Surveyer::where('surveyer_mobile','LIKE',\Auth::user()->user_mobile)->first();
+
 
 
             $all_question_answer_data = [];
@@ -794,7 +797,7 @@ class SurveyController extends Controller
 
                         $question_answer_data['answer_campaign_id'] = $answer_campaign_id;
                         $question_answer_data['answer_question_id'] = $question;
-                        $question_answer_data['answer_surveyer_id'] = \Auth::user()->id;
+                        $question_answer_data['answer_surveyer_id'] = $answer_surveyer->id;
                         $question_answer_data['answer_participate_anonymous'] = $campaign_participate_anonymous; #new
                         $question_answer_data['question_answer_type'] = isset($all_question_answer_type[$key]) ? $all_question_answer_type[$key] : '';
                         $question_answer_data['question_answer_title'] = isset($all_question_answer_title[$key]) ? $all_question_answer_title[$key] : '';
@@ -832,18 +835,18 @@ class SurveyController extends Controller
                 $campaign_participate_data['participate_campaign_id'] = $answer_campaign_id;
                 $campaign_participate_data['participate_campaign_name'] = $answer_campaign_title;
                 $campaign_participate_data['campaign_participate_anonymous'] = $campaign_participate_anonymous;
-                $campaign_participate_data['campaign_participate_surveyer_mobile'] = \Auth::user()->user_mobile;
+                $campaign_participate_data['campaign_participate_surveyer_mobile'] = $answer_surveyer->surveyer_mobile;
                 $campaign_participate_data['campaign_participate_status'] = 1;
                 $campaign_participate_data['complete_participation'] = count($all_question_answer_data) == count($all_question_id) ? 1 : 0;
                 $campaign_participate_data['participate_prize_amount'] = $total_earn_points;
                 $campaign_participate_data['updated_at'] = $now;
                 $campaign_participate_data['permission_for_analysis'] = isset($request->permission_for_analysis) && ($request->permission_for_analysis == 'yes') ? 1 : 0;
                 $campaign_participate_data['created_at'] = $now;
-                $campaign_participate_data['campaign_participate_updated_by']=\Auth::user()->id;
+                $campaign_participate_data['campaign_participate_updated_by']=$answer_surveyer->id;
                 $campaign_participate_insertOrUpdate = CampaignParticipate::updateOrCreate(
                     [
                         'campaign_participate_anonymous' => $campaign_participate_anonymous,
-                        'campaign_participate_surveyer_mobile' => \Auth::user()->user_mobile,
+                        'campaign_participate_surveyer_mobile' => $answer_surveyer->surveyer_mobile,
                         'participate_campaign_id' => $answer_campaign_id,
                     ],
                     $campaign_participate_data
@@ -900,6 +903,9 @@ class SurveyController extends Controller
                 throw new \Exception('You have already participate this campaign');
 
 
+            $answer_surveyer = Surveyer::where('surveyer_mobile','LIKE',\Auth::user()->user_mobile)->first();
+
+
 
             $all_question_answer_data = [];
             $total_earn_points = 0;
@@ -920,7 +926,7 @@ class SurveyController extends Controller
                         $question_answer_data['answer_campaign_id'] = $answer_campaign_id;
                         $question_answer_data['answer_question_id'] = $question;
                         $question_answer_data['answer_participate_mobile'] = $participate_info->participate_mobile;
-                        $question_answer_data['answer_surveyer_id'] = \Auth::user()->id;
+                        $question_answer_data['answer_surveyer_id'] = $answer_surveyer->id;
 
                         $question_answer_data['question_answer_type'] = isset($all_question_answer_type[$key]) ? $all_question_answer_type[$key] : '';
                         $question_answer_data['question_answer_title'] = isset($all_question_answer_title[$key]) ? $all_question_answer_title[$key] : '';
@@ -957,7 +963,7 @@ class SurveyController extends Controller
                 $campaign_participate_data['participate_campaign_name'] = $answer_campaign_title;
                 $campaign_participate_data['campaign_participate_status'] = 1;
                 $campaign_participate_data['complete_participation'] = count($all_question_answer_data) == count($all_question_id) ? 1 : 0;
-                $campaign_participate_data['campaign_participate_surveyer_mobile'] = \Auth::user()->user_mobile;
+                $campaign_participate_data['campaign_participate_surveyer_mobile'] = $answer_surveyer->surveyer_mobile;
                 $campaign_participate_data['participate_prize_amount'] = $total_earn_points;
                 $campaign_participate_data['updated_at'] = $now;
                 $campaign_participate_data['permission_for_analysis'] = isset($request->permission_for_analysis) && ($request->permission_for_analysis == 'yes') ? 1 : 0;
@@ -1012,10 +1018,10 @@ class SurveyController extends Controller
                 $data['earn_paid_for']='Paid campaign gift';
                 $data['earn_paid_description']='Paid campaign gift';
                 $data['earn_paid_status']= 1;
-                $data['earn_paid_surveyer_id'] = \Auth::user()->id;
-                $data['earn_paid_surveyer_mobile'] = \Auth::user()->user_mobile;
-                $data['earn_paid_created_by'] = \Auth::user()->id;
-                $data['earn_paid_updated_by'] = \Auth::user()->id;
+                $data['earn_paid_surveyer_id'] = $answer_surveyer->id;
+                $data['earn_paid_surveyer_mobile'] = $answer_surveyer->surveyer_mobile;
+                $data['earn_paid_created_by'] = $answer_surveyer->id;
+                $data['earn_paid_updated_by'] = $answer_surveyer->id;
                 $data['created_at'] = $now;
                 $data['updated_at'] = $now;
 

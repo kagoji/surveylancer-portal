@@ -181,7 +181,7 @@
                                     style="color: #CE367F;">get paid</span> for your time. Join
 
 
-                            @if(\Auth:check())
+                            @if(\Auth::check())
                                 <span style="color: #CE367F;">SurveyLancer.</span>
                             @else
                                 <a href="{{url('/survey-otp')}}" style="color: #CE367F;">SurveyLancer.</a>
