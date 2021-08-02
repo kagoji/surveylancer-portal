@@ -35,6 +35,7 @@ class ApiZipCondeController extends Controller
 
                     <select name="surveyer_post_code" id="postal_code_select"
                             class="form-control border-info fas" required>
+                        <option value="">Select ZipCode</option>
                         <?php foreach ($items as $item) { ?>
                             <option value="<?php echo $item->postCode; ?>"><?php echo $item->postCode ?></option>
                         <?php } ?>
@@ -65,6 +66,7 @@ class ApiZipCondeController extends Controller
                     <div class="inputLabel">Zip Code</div>
                     <div id ="zipcodeInput" class="userInputField">
                         <select name="surveyer_post_code" id="postal_code_select" class="userInput form-control border-info placeicon">
+                        <option value="">Select ZipCode</option>
                             <?php foreach ($items as $item) { ?>
                                 <option value="<?php echo $item->postCode; ?>"><?php echo $item->postCode ?></option>
                             <?php } ?>
@@ -94,6 +96,7 @@ class ApiZipCondeController extends Controller
 
                     <select name="surveyer_zone" id="postal_code_select"
                             class="form-control border-info fas" required onchange="getZipCode(this.value)">
+                            <option value="">Select Upazila</option>
                         <?php foreach ($items as $item) { ?>
                             <option value="<?php echo $item->upazila_name; ?>"><?php echo $item->upazila_name ?></option>
                         <?php } ?>
@@ -128,7 +131,7 @@ class ApiZipCondeController extends Controller
                     </div>
                     <div class="userInputField">
                         <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
-
+                        <option value="">Select Upazila</option>
                           <?php foreach ($items as $item) { ?>
                             <option value="<?php echo $item->upazila_name; ?>"><?php echo $item->upazila_name ?></option>
                         <?php } ?>
