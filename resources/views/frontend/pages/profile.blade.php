@@ -53,7 +53,18 @@
                 $p_member=   $profile['participateinfo']->participate_family_member;
                 $p_details=  $profile['participateinfo']->participate_family_details;
             @endphp
+
         @endif
+
+        @php
+            $all_upzilas = \App\Model\District::where('districts.district_name','LIKE',$p_district)
+            ->leftJoin('upazilas','districts.id','=','upazilas.district_id')
+            ->select('upazilas.upazila_name')->get();
+
+            $all_zipcodes=  \App\Model\District::where('districts.district_name','LIKE',$p_district)
+            ->leftJoin('postcodes','districts.id','=','postcodes.district_id')
+            ->select('postcodes.postCode')->get();
+        @endphp
 
     @endif
 
@@ -475,7 +486,7 @@
                                                                         Email
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_email" type="text" class="form-control border-info placeicon fas" value="{{ isset($p_email) ? $p_email: '' }}">
+                                                                        <input class="userInput" name="surveyer_email" type="email" class="form-control border-info placeicon fas" value="{{ isset($p_email) ? $p_email: '' }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -492,7 +503,7 @@
                                                                             <option value="">Select District</option>
                                                                             @if(!empty($all_district))
                                                                                 @foreach($all_district as $key =>$list)
-                                                                                    <option {{ (isset($p_district) && $p_district == $list->district_name)?'selected' :''}} value="{{$list->district_name}}">{{$list->district_name}}</option>
+                                                                                    <option {{ (isset($p_district) && $p_district == $list->district_name)?'selected' :''}} value="{{$list->district_name}}">{{ucfirst($list->district_name)}}</option>
                                                                                 @endforeach
                                                                             @endif
 
@@ -510,17 +521,32 @@
                                                                         Upazila
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_address" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_address) ? $p_address: '') }}" readonly>
+                                                                        <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
+                                                                            <option value="">Select Upazila</option>
+                                                                            @if(!empty($all_upzilas))
+                                                                                @foreach($all_upzilas as $key =>$list)
+                                                                                    <option {{ (isset($p_address) && $p_address == $list->upazila_name)?'selected' :''}} value="{{$list->upazila_name}}">{{ucfirst($list->upazila_name)}}</option>
+                                                                                @endforeach
+                                                                            @endif
+
+                                                                        </select>
                                                                     </div>
                                                                 </div>
+
                                                             </div>
                                                             <div class="col-md-12 col-sm-12 col-12" id="zipcode">
                                                                 <div class="formInfo d-flex align-items-center">
-                                                                    <div class="inputLabel">
-                                                                        Zip code
-                                                                    </div>
+                                                                    <div class="inputLabel">Zip Code</div>
                                                                     <div id ="zipcodeInput" class="userInputField">
-                                                                        <input class="userInput" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_postCode) ? $p_postCode: '') }}" readonly>
+                                                                        <select name="surveyer_post_code" id="postal_code_select" class="userInput form-control border-info placeicon">
+                                                                            <option value="">Select ZipCode</option>
+                                                                            @if(!empty($all_zipcodes))
+                                                                                @foreach($all_zipcodes as $key =>$list)
+                                                                                    <option {{ (isset($p_postCode) && $p_postCode == $list->postCode)?'selected' :''}} value="{{$list->postCode}}">{{$list->postCode}}</option>
+                                                                                @endforeach
+                                                                            @endif
+
+                                                                        </select>
                                                                     </div>
                                                                 </div>
                                                             </div>

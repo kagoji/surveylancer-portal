@@ -1,5 +1,5 @@
 @extends('frontend.layouts.CommonApp')
-@section('title', 'ParticipateAdd')
+@section('title', "Participator's Feedback")
 @section('content')
 <!-- Page Content -->
 
@@ -73,9 +73,9 @@
 
       <div style="">
         <br>
-        <h2 style="color: #ffffff;text-align: center;"><strong>Participation Information</strong></h2>
+        <h2 style="color: #ffffff;text-align: center;"><strong>Participato Information</strong></h2>
         <br>
-        
+
     <!-- Container containing all contents -->
           @php
               $campaign_id_maz= isset($campaign_id)?base64_encode('maz_'.$campaign_id):'';
@@ -87,15 +87,15 @@
                 <input type="hidden" name="paid_campaign" value="{{isset($paid_campaign)?$paid_campaign:''}}">
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="participate_name" type="text" placeholder="&#xf2bd; &nbsp; Name" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="participate_name" type="text" placeholder="&#xf2bd; &nbsp; Name" class="form-control border-info placeicon fas">
                     </div>
-                </div> 
+                </div>
                             <!-- User Name Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
-                      <input style="height: 45px;" name="participate_mobile" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas"> 
+                      <input style="height: 45px;" name="participate_mobile" type="text" placeholder="&#xf3cd; &nbsp; Mobile" class="form-control border-info placeicon fas">
                     </div>
-                </div> 
+                </div>
                             <!-- Password Input -->
                 <div class="form-group row justify-content-center px-3">
                     <div class="col-9 px-0">
@@ -104,7 +104,7 @@
                           <option value="Male">Male</option>
                           <option value="Female">Female</option>
                           <option value="Others">Others</option>
-                      </select> 
+                      </select>
                     </div>
                 </div>
                          <!-- Log in Button -->
@@ -116,8 +116,8 @@
                 </div>
             </form>
 
-            
-                   
+
+
          </div>
       </div>
 </div>

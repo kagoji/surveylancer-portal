@@ -301,6 +301,19 @@ class AuthController extends Controller
             $now = date('Y-m-d h:i:s');
             if (\Auth::check()) {
 
+
+                $rules = array(
+
+                    'surveyer_email' => 'email',
+
+                );
+
+                $v = \Validator::make(\Request::all(), $rules);
+
+                if ($v->fails()) {
+                    return redirect('/profile/')->withErrors($v)->withInput();
+                }
+
                 $participate_points_data = Common::profilePointsList();
 
 
@@ -954,7 +967,7 @@ class AuthController extends Controller
 
             if (\Auth::attempt($credentials)) {
                 \DB::commit();
-                return redirect('/profile')->with('success', "Profile update successfully");
+                return redirect('/profile')->with('success', "Profile updated successfully");
             }
 
 
@@ -1108,7 +1121,7 @@ class AuthController extends Controller
 
             if (\Auth::attempt($credentials)) {
                 \DB::commit();
-                return redirect('/profile')->with('success', "Profile update successfully");
+                return redirect('/profile')->with('success', "Profile updated successfully");
             }
 
 

@@ -76,9 +76,9 @@
                             click
 
                             @if(\Auth::check())
-                                <span style="color: #CE367F;">signed up</span>
+                                <span style="color: #CE367F;">Sign up</span>
                             @else
-                                <a href="{{url('/survey-otp')}}" style="color: #CE367F;">signed up</a>
+                                <a href="{{url('/survey-otp')}}" style="color: #CE367F;">Sign up</a>
                             @endif
 
                             and select <span style="color: #CE367F;">Freelancer</span> while filling up the signup form.
@@ -91,9 +91,9 @@
                         <p class="todoPara">If you already have an account or you just
 
                             @if(\Auth::check())
-                                <span style="color: #CE367F;">signed up</span>
+                                <span style="color: #CE367F;">Sign up</span>
                             @else
-                            <a href="{{url('/survey-otp')}}" style="color: #CE367F;">signed up</a>
+                            <a href="{{url('/survey-otp')}}" style="color: #CE367F;">Sign up</a>
                             @endif
 
                             , please login with your necessary information and enjoy the world of <span
@@ -105,7 +105,7 @@
                         <h3 class="todoTitle">Browsing the Categories</h3>
                         <p class="todoPara">Click <a href="{{url('/survey')}}" style="color: #CE367F;">Survey</a>
                             Menu. You will find the survey categories. Open any category you want to. You will find the
-                            list of running surveys. However you can find the categories in Home Page too.</p>
+                            list of running surveys. However, you can find the categories in Home Page too.</p>
                     </div>
 
 
