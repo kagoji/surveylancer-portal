@@ -475,7 +475,7 @@
 
 
 @elseif ($Questionary->answer_type=="dropdown") {{-- Dropdown Type QUestion --}}
-    <div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div>
+    <div class="question-click-shield" tabindex="-1" ></div>
     <div class="question-row clearfix overlay" tabindex="-1">
         <div data-question-type="multiple_choice_vertical_two_col" data-rq-question-type="multiple_choice_vertical_two_col"
             class="question-container">
@@ -678,7 +678,7 @@
                     </div>
                 </fieldset>
             </div>
-        </div> -->
+        </div>
             <div class="flash_div_{{ $campaign_id }}_{{ $Questionary->question_position }}">
                 <div class="question-row clearfix overlay flash_div_{{ $campaign_id }}_{{ $Questionary->question_position }}" tabindex="-1" id="flashImgWrap">
                     <div data-question-type="single_choice_vertical_two_col"
@@ -704,8 +704,7 @@
                                         <div class="flashImgWrap">
                                             <div class="flashImgInner">
                                                 <div class="flashImg">
-                                                 <!--   <img src="./index_files/img/surfexcel.jpg" alt="img"
-                                                         class="img-fluid"> -->
+
                                                          @if (!empty($Questionary->question_image))
                                                     <img src="https://cms.surveylancer.com/{{ $Questionary->question_image }}"
                                                         alt="{{ $Questionary->question_title }}" class="img-fluid">
@@ -789,7 +788,7 @@
 
         </script>
 
-    </div>
+    </div>-->
 @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
 
     <div class="question-row clearfix overlay" tabindex="-1">
@@ -877,7 +876,7 @@
         }
     </script>
 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
-    <div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div>
+    <div class="question-click-shield" tabindex="-1" ></div>
     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}"
         class="question-row clearfix overlay" tabindex="-1">
         <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col"

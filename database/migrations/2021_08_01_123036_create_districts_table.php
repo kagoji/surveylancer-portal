@@ -20,7 +20,7 @@ class CreateDistrictsTable extends Migration
             $table->string('district_name');
             $table->string('district_bn_name');
             $table->string('district_lat');
-            $table->string('district_long');
+            $table->string('district_lon');
             $table->softDeletes();
             $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));
             $table->timestamp('updated_at')->default(DB::raw('CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP'));
