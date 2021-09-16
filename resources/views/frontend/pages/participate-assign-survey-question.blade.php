@@ -286,7 +286,7 @@
                                                             $is_set[]=$Questionary->matrix_question_set; #Matrix Init
                                                             $matrix_size_count = \App\Model\QuestionAnswer::getMatrixSize($survey_campaign_info['campaign_info']->id,$Questionary->matrix_question_set);
                                                         @endphp
-
+                                                        <div class="question-click-shield" tabindex="-1" ></div>
                                                         <div class="question-row clearfix overlay" tabindex="-1">
                                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field" data-question-type="multiple_choice_vertical_two_col"
                                                                     data-rq-question-type="multiple_choice_vertical_two_col"
@@ -382,7 +382,7 @@
 
 
                                                 @elseif ($Questionary->answer_type=="dropdown") {{-- Dropdown Type QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div>
+                                                    <div class="question-click-shield" tabindex="-1" ></div>
                                                     <div class="question-row clearfix overlay" tabindex="-1">
                                                         <div data-question-type="multiple_choice_vertical_two_col"
                                                                 data-rq-question-type="multiple_choice_vertical_two_col"
@@ -539,8 +539,7 @@
                                                 </div>
 
                                                 @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1"
-                                                            style="height: 201px; width: 840px; display: block;"></div>
+                                                    {{--<div class="question-click-shield" tabindex="-1"></div>
                                                     <div class="question-row clearfix overlay" tabindex="-1">
                                                         <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                                 data-rq-question-type="single_choice_vertical_two_col"
@@ -592,7 +591,7 @@
                                                                 class="new-button ok-button user-generated notranslate hide" >
                                                             OK
                                                         </button>
-                                                    </div>
+                                                    </div>--}}
                                                 @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
 
                                                 <div class="question-row clearfix overlay" tabindex="-1">
@@ -678,8 +677,7 @@
                                                     }
                                                 </script>
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1"
-                                                            style="height: 201px; width: 840px; display: block;"></div>
+                                                    <div class="question-click-shield" tabindex="-1"></div>
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row clearfix overlay" tabindex="-1">
                                                         <div data-question-type="single_choice_vertical_two_col"
                                                                 data-rq-question-type="single_choice_vertical_two_col"

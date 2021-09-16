@@ -366,7 +366,7 @@
                                                             $is_set[] = $Questionary->matrix_question_set; #Matrix Init
                                                             $matrix_size_count = \App\Model\QuestionAnswer::getMatrixSize($survey_campaign_info['campaign_info']->id, $Questionary->matrix_question_set);
                                                         @endphp
-
+                                                        <div class="question-click-shield" tabindex="-1" ></div>
                                                         <div class="question-row clearfix overlay" tabindex="-1">
                                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field"
                                                                 data-question-type="multiple_choice_vertical_two_col"
@@ -467,7 +467,7 @@
             OK
         </button>
     </div>
-    </div>
+
     @endif
     @php
     $is_matrix++; #Matrix Counter
