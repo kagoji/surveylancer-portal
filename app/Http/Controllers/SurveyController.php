@@ -68,7 +68,7 @@ class SurveyController extends Controller
                     ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
                     ->first();
 
-                $all_question = \DB::table('question_tbl')->where('question_campaign_id', $campaign_id)->where('question_published_status', '1')->orderby('question_position', 'asc')->get();
+                $all_question = \DB::table('question_tbl')->where('question_campaign_id', $campaign_id)->where('question_status', '1')->orderby('question_position', 'asc')->get();
 
                 $response['all_question'] = $all_question;
                 $response['campaign_info'] = $campaign_info;
