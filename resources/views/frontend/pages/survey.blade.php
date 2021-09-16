@@ -317,7 +317,7 @@
   </div>
 </div>
  --}}
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+<script src="{{asset('/frontend/js/jquery-3.2.1.slim.min.js')}}"></script>
 <!-- <script src="hide-show-fields-form.js"></script> -->
 
 @if(\Auth::check() && isset($categoryContents))

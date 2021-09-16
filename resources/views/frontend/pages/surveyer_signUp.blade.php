@@ -28,8 +28,7 @@
       }*/
     </style>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-
+    <script src="{{asset('/frontend/js/popper.min.js')}}"></script>
 
     <div class="signInBody">
         <div class="container">
@@ -503,8 +502,7 @@
 
 @section("js")
 
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-
+    <script src="{{asset('/frontend/js/axios.min.js')}}"></script>
     <script>
 
         function getZipCode(value) {
@@ -580,8 +578,10 @@
     </script>
 
 
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script src="{{asset('/frontend/js/jquery-3.2.1.slim.min.js')}}"></script>
+    <script src="{{asset('/frontend/js/bootstrap-4.5.2.min.js')}}"></script>
+
     <!-- <script src="hide-show-fields-form.js"></script> -->
     <script type="text/javascript">
         $("#seeAnotherFieldGroup").change(function () {
