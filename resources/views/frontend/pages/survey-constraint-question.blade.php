@@ -305,8 +305,10 @@
                                                         </div>
                                                         <script>
                                                             $(document).ready(function () {
-                                                                $("#question_{{ $campaign_id }}_{{ $Questionary->question_position }}").on("change", function () {
-                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok").removeClass('hide');
+
+                                                                $("#question_{{ $campaign_id }}_{{ $Questionary->question_position }}").on('input propertychange paste', function() {
+                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok")
+                                                                        .removeClass('hide');
                                                                 });
                                                             });
                                                         </script>
@@ -314,7 +316,7 @@
                                                         <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
-                                                <div class="question-click-shield" tabindex="-1"></div>
+
                                                 <div class="question-row clearfix overlay" tabindex="-1">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
@@ -363,11 +365,11 @@
                                                         </div>
                                                     </div>
                                                     <script>
-                                                        $(document).ready(function () {
+                                                        /*$(document).ready(function () {
                                                             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
                                                                 $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
                                                             });
-                                                        });
+                                                        });*/
                                                     </script>
 
                                                     <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />

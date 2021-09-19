@@ -366,7 +366,7 @@
                                                             $is_set[] = $Questionary->matrix_question_set; #Matrix Init
                                                             $matrix_size_count = \App\Model\QuestionAnswer::getMatrixSize($survey_campaign_info['campaign_info']->id, $Questionary->matrix_question_set);
                                                         @endphp
-                                                        <div class="question-click-shield" tabindex="-1" ></div>
+                                                        {{--<div class="question-click-shield" tabindex="-1" ></div>--}}
                                                         <div class="question-row clearfix overlay" tabindex="-1">
                                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field"
                                                                 data-question-type="multiple_choice_vertical_two_col"
@@ -533,7 +533,7 @@
     </div>
 
 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
-    <div class="question-click-shield" tabindex="-1"></div>
+
     <div class="question-row clearfix overlay" tabindex="-1">
         <div data-question-type="open_ended_essay" data-rq-question-type="open_ended" class="question-container">
             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}"
@@ -561,8 +561,7 @@
         </div>
         <script>
             $(document).ready(function() {
-                $("#question_{{ $campaign_id }}_{{ $Questionary->question_position }}").on("change",
-            function() {
+                $("#question_{{ $campaign_id }}_{{ $Questionary->question_position }}").on('input propertychange paste', function() {
                     $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok")
                         .removeClass('hide');
                 });
@@ -574,9 +573,9 @@
         </button>
     </div>
 @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
-    <div class="question-click-shield" tabindex="-1"></div>
+    {{--<div class="question-click-shield" tabindex="-1"></div>--}}
     <div class="question-row clearfix overlay" tabindex="-1">
-        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}"
+        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question_field"
             data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col"
             class="question-container">
             <div data-qnumber="{{ $Questionary->question_position }}"
@@ -624,14 +623,14 @@
             </div>
         </div>
         <script>
-            $(document).ready(function() {
-                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on(
+            /*$(document).ready(function() {
+                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question_field img").on(
                     "click",
                     function() {
                         $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok")
                             .removeClass('hide');
                     });
-            });
+            });*/
         </script>
         <button id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok"
             class="new-button ok-button user-generated notranslate hide">
