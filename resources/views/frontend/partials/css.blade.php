@@ -360,10 +360,12 @@
         transition: all 0.5s;
         background-color: #CE367F;
         color: #ffffff;
+        -webkit-appearance: button-bevel;
     }
 
     .carousel-item .carousel-cap .btn:hover {
         background: #9a1354;
+        -webkit-appearance: button-bevel;
     }
 
     .carousel-item .carousel-cap .btn + .btn {
