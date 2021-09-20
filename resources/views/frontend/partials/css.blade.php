@@ -372,13 +372,13 @@
         background: none;
         color: #ffffff;
         border: 1px solid #ffffff;
-        -webkit-appearance: button-bevel;
+        -webkit-appearance: initial;
     }
 
     .carousel-item .carousel-cap .btn + .btn:hover {
         background: #CE367F;
         border-color: #CE367F;
-        -webkit-appearance: button-bevel;
+        -webkit-appearance: initial;
     }
 
     .carousel-item .carousel-cap small {
