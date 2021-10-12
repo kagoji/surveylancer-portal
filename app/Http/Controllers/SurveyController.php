@@ -1350,4 +1350,102 @@ class SurveyController extends Controller
         }
 
     }
+
+    /**
+     * App Survey Question Page
+     * @param $user_id
+     * @param $campaign_id
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function AppSurveyQuestionPage($user_id,$campaign_id)
+    {
+        try {
+
+            $campaign_id = base64_decode($campaign_id);
+
+            if (!strpos($campaign_id, "_")) {
+                throw new \Exception( 'Invalid Campaign');
+            } else {
+                $campaign_id = explode("_", $campaign_id)[1];
+            }
+
+            $user_id = base64_decode($user_id);
+
+            if (!strpos($user_id, "_")) {
+                throw new \Exception( 'Invalid Campaign');
+            } else {
+                $user_id = explode("_", $user_id)[1];
+            }
+
+
+            echo "USER: $user_id | campaign_id $campaign_id";
+
+
+            echo '<a href="'.url('/app-campaign-question/redirect?message=Survey Compalte').'"> DONE</a>';
+
+           /* #Checking
+            if (\Auth::check()) {
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_mobile', \Auth::user()->user_mobile)->first();
+
+                if (isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
+
+            }else{
+                $campaign_participate_anonymous = \Session::getId();
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_anonymous', $campaign_participate_anonymous)->first();
+                if (isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
+            }
+
+            #CampaingInfo And CampaignQuestion
+            $portal_campaign_info = Cache::remember('portal_campaign_info_' . $campaign_id, 30, function () use ($campaign_id) {
+
+                $campaign_info = \DB::table('campaign_tbl')
+                    ->where('campaign_tbl.id', $campaign_id)
+                    ->where('campaign_tbl.campaign_status', 1)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->where('campaign_tbl.is_conditional_question','!=', 1)
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    ->first();
+
+                $all_question = \DB::table('question_tbl')->where('question_campaign_id', $campaign_id)->where('question_status', '1')->orderby('question_position', 'asc')->get();
+
+                $response['all_question'] = $all_question;
+                $response['campaign_info'] = $campaign_info;
+
+                return $response;
+
+
+            });
+
+            if (!isset($portal_campaign_info['campaign_info']->id))
+                throw new \Exception('Invalid Campaign');
+
+
+            $data['survey_campaign_info'] = $portal_campaign_info;
+            $data['campaign_id'] = $campaign_id;
+            $data['title_image'] = isset($portal_campaign_info['campaign_info']->campaign_image) ? $portal_campaign_info['campaign_info']->campaign_image : '';
+            $data['page_title'] = 'Surveylancer wants to know your opinion';
+
+            return view('frontend.pages.survey-question', $data);
+
+            */
+
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/app-campaign-question/redirect?message='.$e->getMessage());
+        }
+
+    }
+
+    /**
+     * App Survey Question Redirect Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function appSurveyQuestionRedirectPage()
+    {
+        echo "DONE";
+    }
 }

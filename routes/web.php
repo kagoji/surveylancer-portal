@@ -99,6 +99,10 @@ Route::post('/survey/email-subscriber/add','HomeController@surveyEmailSubscriber
 #ToDO
 Route::get('/todo','HomeController@todoPage')->name('todo');
 
+#App Survey Question
+Route::get('/app-campaign-question/user-{user_id}/campaign-{campaign_id}','SurveyController@appSurveyQuestionPage');
+Route::get('/app-campaign-question/redirect','SurveyController@appSurveyQuestionRedirectPage');
+
 
 /*
 |--------------------------------------------------------------------------
