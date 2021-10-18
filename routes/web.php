@@ -100,7 +100,8 @@ Route::post('/survey/email-subscriber/add','HomeController@surveyEmailSubscriber
 Route::get('/todo','HomeController@todoPage')->name('todo');
 
 #App Survey Question
-Route::get('/app-campaign-question/user-{user_id}/campaign-{campaign_id}','SurveyController@appSurveyQuestionPage');
+Route::get('/app-campaign-question/user-{user_id}/campaign-{campaign_id}','SurveyController@AppSurveyQuestionPage');
+Route::post('/app-campaign-question/submit','SurveyController@AppSurveyQuestionSubmit');
 Route::get('/app-campaign-question/redirect','SurveyController@appSurveyQuestionRedirectPage');
 
 
@@ -124,6 +125,8 @@ Route::get('/all', function() {
 
     //$campaign_id=base64_encode('parti_'.$campaign_id)."K";
 
+    echo base64_encode('maz_20958');
+dd();
     $participate_registration_confirm = array(
 
         'participate_mobile' => "9999999999",
