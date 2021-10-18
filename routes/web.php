@@ -125,7 +125,7 @@ Route::get('/all', function() {
 
     //$campaign_id=base64_encode('parti_'.$campaign_id)."K";
 
-    echo base64_encode('maz_20958');
+    echo base64_decode('bWF6XzI4NTA2');
 dd();
     $participate_registration_confirm = array(
 

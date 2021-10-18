@@ -1485,6 +1485,8 @@ class SurveyController extends Controller
                 $anonymous = 1;
 
             $participate_info = DB::table('participate_tbl')->where('participate_mobile', $user_info->user_mobile)->first();
+            if(!isset($participate_info->id))
+                throw new \Exception('Invalid Participate');
 
             $all_question_answer_data = [];
             $total_earn_points = 0;
