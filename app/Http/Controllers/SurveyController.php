@@ -80,6 +80,12 @@ class SurveyController extends Controller
 
             });
 
+//            echo '<pre>';
+//            print_r($portal_campaign_info);
+//            exit;
+//
+//            return $portal_campaign_info;
+
             if (!isset($portal_campaign_info['campaign_info']->id))
                 throw new \Exception('Invalid Campaign');
 
