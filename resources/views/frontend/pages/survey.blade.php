@@ -144,7 +144,7 @@
                     <!-- <a class="surCatSingleItem" href='#'> -->
                     <div class="sliderItem">
                       <div class="surImg">
-                        <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid" alt="Image">
+                        <img style="border-radius: 10px;" src="{{ $data->campaign_image }}" class="img-fluid" alt="Image">
                         <div class="comIcon">
                           <div class="comIconInner">
                             <i class="fas fa-award"></i>
@@ -228,7 +228,7 @@
                           @endphp
                             <a style="text-decoration: none;" href="{{url('/survey/participate-assign/'.$campaign_id_maz.'/add')}}">
                               <div class="sliderItem">
-                                <img style="border-radius: 10px;" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
+                                <img style="border-radius: 10px;" src="{{ $data->campaign_image }}" class="img-fluid tendingSliderImg" alt="Image">
                                 <div class="sliderText">
                                   <h5><span style="color: #CE367F;text-transform: capitalize; ">{{ $data->category_name }}</span> <span class="float-right rightText"> {{ $data->surveyer_prize_amount }} </span> </h5>
                                   <h4 style="color: #000000;">{{ $data->campaign_title }}</h4>
@@ -298,7 +298,7 @@
 
                 <div class="sliderItem">
                   <div class="slideImgIn">
-                    <img src="https://cms.surveylancer.com/{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                    <img src="{{$data->campaign_image}}" class="img-fluid tendingSliderImg" alt="Image">
                   </div>
 
                   <div class="sliderText">

@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 
 /*################
 # Portal Home
@@ -125,22 +127,23 @@ Route::get('/all', function() {
 
     //$campaign_id=base64_encode('parti_'.$campaign_id)."K";
 
-    echo base64_decode('bWF6XzI4NTA2');
-dd();
-    $participate_registration_confirm = array(
+//     echo base64_decode('bWF6XzI4NTA2');
+// dd();
+//     $participate_registration_confirm = array(
 
-        'participate_mobile' => "9999999999",
-        'participate_total_earn_points' => 1000000,
-    );
+//         'participate_mobile' => "9999999999",
+//         'participate_total_earn_points' => 1000000,
+//     );
 
     //$participate_registration_info = \DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
 
     //qprint_r($participate_registration_info);
 
 
-    /*$campaign_id = base64_decode('bWF6XzE=');
+    $campaign_id = base64_decode('bWF6X251bGw=');
+    dd($campaign_id);
 
-            if (!strpos($campaign_id, "_")) {
+          /*  if (!strpos($campaign_id, "_")) {
                 throw new \Exception( 'Invalid Campaign');
             } else {
                 $campaign_id = explode("_", $campaign_id)[1];
