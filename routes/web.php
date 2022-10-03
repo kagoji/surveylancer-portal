@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Artisan;
 
 
 /*################
@@ -106,6 +107,15 @@ Route::get('/app-campaign-question/user-{user_id}/campaign-{campaign_id}','Surve
 Route::post('/app-campaign-question/submit','SurveyController@AppSurveyQuestionSubmit');
 Route::get('/app-campaign-question/redirect','SurveyController@appSurveyQuestionRedirectPage');
 
+
+Route::get('/clear-cache', function() {
+    Artisan::call('cache:clear');
+    echo "OK";
+});
+Route::get('/config-cache', function() {
+    Artisan::call('config:cache');
+    echo "OK";
+});
 
 /*
 |--------------------------------------------------------------------------
