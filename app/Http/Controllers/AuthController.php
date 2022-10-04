@@ -86,15 +86,15 @@ class AuthController extends Controller
 
         if (\Auth::attempt($credentials)) {
 
-            if(\Session::has('pre_login_url_before_auth') && \Session::get('pre_login_url_before_auth') != 'survey-login'){
-
-                $url = \Session::get('pre_login_url_before_auth');
-                \Session::forget('pre_login_url_before_auth');
-                return Redirect::to($url);
-            }
-
 
             if ((\Auth::user()->user_role == "surveyer" || \Auth::user()->user_role == "participate")) {
+
+                if(\Session::has('pre_login_url_before_auth') && \Session::get('pre_login_url_before_auth') != 'survey-login'){
+
+                    $url = \Session::get('pre_login_url_before_auth');
+                    \Session::forget('pre_login_url_before_auth');
+                    return Redirect::to($url);
+                }
 
                 return redirect('/profile')->with('success', 'Logged in successfully!!');
 
