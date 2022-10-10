@@ -3446,9 +3446,13 @@
         border-radius: 10px;
         position: relative;
         margin-bottom: 10px;
+        height: 250px;
     }
 
-    .surImg img {}
+    .surImg img {
+        height: 100%;
+        width: 100%;
+    }
 
     .surImg .comIcon {
         position: absolute;

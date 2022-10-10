@@ -194,7 +194,7 @@
                 slidesToScroll: 1,
                 autoplay: false,
                 autoplaySpeed: 1500,
-                speed: 50,
+                speed: 500,
                 arrows: true,
                 fade: false,
                 dots: false,
