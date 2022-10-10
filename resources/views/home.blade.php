@@ -298,8 +298,10 @@
 
                                     <div class="surveyCatIcon">
                                         <div class="icon">
-                                            <img src="{{$data->category_image}}"
+                                            <img src="{{asset($data->category_image)}}"
                                                  alt="img" class="img-fluid">
+                                            <!-- <img src="{{asset($data->category_image)}}"
+                                                 alt="img" class="img-fluid"> -->
                                         </div>
                                         <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
                                     </div>
