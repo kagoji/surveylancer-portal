@@ -102,7 +102,7 @@
                           <a class="sliderSingleItemInner" href='{{url("/survey-news-details/$data->id")}}'>
                               <div class="sliderItem">
                                   <div class="sliderImg">
-                                      <img src="https://cms.surveylancer.com/{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
+                                      <img src="{{$data->news_web_image}}" class="img-fluid tendingSliderImg" alt="Image">
                                   </div>
                                   <div class="sliderText">
                                       <h6 class="catName"><span>{{ucfirst($data->news_type)}}</span><span class="float-right date">{{$data->news_date}}</span></h6>
