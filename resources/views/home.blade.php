@@ -229,7 +229,7 @@
             <br><br>
 
             <div class="row" style=" text-align: justify;text-justify: inter-word;">
-                <div class="col-md-3 col-sm-6 col-12">
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="ourFeatureItem">
                         <h5>SIGN UP</h5>
                         <div class="icon">
@@ -240,7 +240,7 @@
                             updates</p>
                     </div>
                 </div>
-                <div class="col-md-3 col-sm-6 col-12">
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="ourFeatureItem">
                         <h5>TAKE SURVEYS</h5>
                         <div class="icon">
@@ -250,7 +250,7 @@
                             your interest.</p>
                     </div>
                 </div>
-                <div class="col-md-3 col-sm-6 col-12">
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="ourFeatureItem">
                         <h5>EARN POINTS</h5>
                         <div class="icon">
@@ -260,7 +260,7 @@
                         <!-- <p>&nbsp;</p><p>&nbsp;</p> -->
                     </div>
                 </div>
-                <div class="col-md-3 col-sm-6 col-12">
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="ourFeatureItem">
                         <h5>GET REWARDS</h5>
                         <div class="icon">

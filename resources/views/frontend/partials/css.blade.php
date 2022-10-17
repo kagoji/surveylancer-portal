@@ -873,6 +873,11 @@
         max-width: 500px;
         width: 100%;
     }
+    @media (max-width: 991px) {
+        .coll2Action {
+            padding: 50px 0;
+        }
+    }
 
     .coll2Action .callPara {
         text-align: left;
