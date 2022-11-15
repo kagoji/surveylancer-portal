@@ -676,13 +676,25 @@ class AuthController extends Controller
             if (\Auth::check())
                 return redirect('/profile')->with('errormessage', 'Something wrong happened!');
 
+            
+
             $user_mobile = substr($request->user_mobile, -11);
+            $operator = System::MobileNumberVerifyed($request->user_mobile);
+
+            if (!is_numeric($user_mobile) || strlen($user_mobile) != 11 || $operator=='NO_MSISDN')
+                return redirect('/survey-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
+
+
             $current_user_info = \DB::table('users')->where('user_mobile', $user_mobile)->first();
 
             if (isset($current_user_info->id))
                 return redirect('/survey-login')->with('errormessage', 'You already have an account. Please log in to continue');
-            if (!is_numeric($user_mobile) || strlen($user_mobile) != 11)
-                return redirect('/survey-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
+            
+
+            #ParticipateRegister
+            $existing_participate_info = \DB::table('participate_tbl')->where('participate_mobile', $user_mobile)->first();
+            if (isset($existing_participate_info->id))
+                return redirect('/survey-login')->with('errormessage', 'You already have an account. Please log in to continue');
 
 
             #OTP Send Request
