@@ -1025,7 +1025,7 @@ class AuthController extends Controller
 
             $now = date('Y-m-d h:i:s');
             $user_mobile = base64_decode($mobile);
-
+            \DB::beginTransaction();
             $participate_points_data = Common::profilePointsList();
 
             $survey_points_data = array(
@@ -1080,7 +1080,7 @@ class AuthController extends Controller
 
             ];
 
-            \DB::beginTransaction();
+            
             #Profile Update Point Calculate
             /*$update_point = 0;
 
