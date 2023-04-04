@@ -224,7 +224,7 @@
 
 
                                                 @elseif ($Questionary->answer_type=="dropdown") {{-- Dropdown Type QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div>
+                                                    {{-- <div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div> --}}
                                                     <div class="question-row clearfix overlay" tabindex="-1">
                                                         <div data-question-type="multiple_choice_vertical_two_col"
                                                                 data-rq-question-type="multiple_choice_vertical_two_col"
@@ -277,7 +277,7 @@
                                                     </div>
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1"></div>
+                                                    {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                                     <div class="question-row clearfix overlay" tabindex="-1">
                                                         <div data-question-type="open_ended_essay" data-rq-question-type="open_ended"
                                                             class="question-container">
@@ -376,8 +376,8 @@
                                                 </div>
 
                                                 @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1"
-                                                            style="height: 201px; width: 840px; display: block;"></div>
+                                                    {{-- <div class="question-click-shield" tabindex="-1"
+                                                            style="height: 201px; width: 840px; display: block;"></div> --}}
                                                     <div class="question-row clearfix overlay" tabindex="-1">
                                                         <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                                 data-rq-question-type="single_choice_vertical_two_col"
@@ -512,8 +512,8 @@
                                                     }
                                                 </script>
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
-                                                <div class="question-click-shield" tabindex="-1"
-                                                        style="height: 201px; width: 840px; display: block;"></div>
+                                                {{-- <div class="question-click-shield" tabindex="-1"
+                                                        style="height: 201px; width: 840px; display: block;"></div> --}}
                                                 <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row clearfix overlay" tabindex="-1">
                                                     <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
@@ -569,7 +569,7 @@
                                                 </div>
 
                                                 @else {{-- single mcq Type QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1"></div>
+                                                    {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                                     <div class="question-row clearfix overlay" tabindex="-1">
                                                         <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"

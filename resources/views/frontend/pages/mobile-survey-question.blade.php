@@ -195,7 +195,7 @@
                                             @if ($Questionary->question_type == 'multi')
                                                 {{-- Multi QUestion Block --}}
 
-                                                <div class="question-click-shield" tabindex="-1"></div>
+                                                {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                                 <div class="question-row clearfix overlay" tabindex="-1">
                                                     <div data-question-type="multiple_choice_vertical_two_col"
                                                          data-rq-question-type="multiple_choice_vertical_two_col"
@@ -459,7 +459,7 @@
 
 
                                             @elseif ($Questionary->answer_type=="dropdown") {{-- Dropdown Type QUestion --}}
-                                            <div class="question-click-shield" tabindex="-1"></div>
+                                            {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                             <div class="question-row clearfix overlay" tabindex="-1">
                                                 <div data-question-type="multiple_choice_vertical_two_col"
                                                      data-rq-question-type="multiple_choice_vertical_two_col"
@@ -865,7 +865,7 @@
                                                 }
                                             </script>
                                             @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
-                                            <div class="question-click-shield" tabindex="-1"></div>
+                                            {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}"
                                                  class="question-row clearfix overlay" tabindex="-1">
                                                 <div data-question-type="single_choice_vertical_two_col"
@@ -932,7 +932,7 @@
                                             </div>
 
                                             @else {{-- single mcq Type QUestion --}}
-                                            <div class="question-click-shield" tabindex="-1"></div>
+                                            {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                             <div class="question-row clearfix overlay" tabindex="-1">
                                                 <div data-question-type="single_choice_vertical_two_col"
                                                      data-rq-question-type="single_choice_vertical_two_col"
