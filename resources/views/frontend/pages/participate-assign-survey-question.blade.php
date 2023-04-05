@@ -811,7 +811,7 @@
                                     <div class="checkBoxWrap">
                                         <div class="checkboxHeader">
                                             <div class="checkboxItem">
-                                                <input type="checkbox" id="agreeAll" checked>
+                                                <input type="checkbox" id="agreeAll" checked required>
                                                 <label for="agreeAll">
                                                     Agree All
                                                 </label>

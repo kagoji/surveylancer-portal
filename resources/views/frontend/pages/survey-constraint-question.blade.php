@@ -767,12 +767,27 @@
                 console.log('donebtn');
                 var user_type = $('#survey_user_type').val();
 
-                if(user_type=='anonymous'){
-                    $("#myModal").modal("show");
+                var aggreeAll = $('#agreeAll').is(':checked');
+
+                console.log('aggreeAll',aggreeAll);
+
+                if(aggreeAll){
+                    if (user_type == 'anonymous') {
+                        $("#myModal").modal("show");
+                    } else {
+                        var redirect_url = '{{ url('/question/constraint/answer/submit') }}';
+                        window.location.href = redirect_url;
+                    }
                 }else{
-                    var redirect_url = '{{ url('/question/constraint/answer/submit') }}';
-                    window.location.href = redirect_url;
+                    alert("Please check agree all !!")
                 }
+
+                // if(user_type=='anonymous'){
+                //     $("#myModal").modal("show");
+                // }else{
+                //     var redirect_url = '{{ url('/question/constraint/answer/submit') }}';
+                //     window.location.href = redirect_url;
+                // }
 
 
 

@@ -1041,7 +1041,7 @@
                                                         <div class="checkBoxWrap">
                                                             <div class="checkboxHeader">
                                                                 <div class="checkboxItem">
-                                                                    <input type="checkbox" id="agreeAll" checked="">
+                                                                    <input type="checkbox" id="agreeAll" checked="" required>
                                                                     <label for="agreeAll">
                                                                         Agree All
                                                                     </label>
@@ -1163,16 +1163,27 @@
                             var redirect_url = '{{ url('/') }}';
                             surveyFormSubmit(action_url, redirect_url);
                         });
+
                         // Ajax for our form
                         $('.done-button').on('click', function () {
 
                             var user_type = $('#survey_user_type').val();
 
-                            if (user_type == 'anonymous') {
-                                $("#myModal").modal("show");
-                            } else {
-                                surveyFormSubmit(action_url, redirect_url);
+                            var aggreeAll = $('#agreeAll').is(':checked');
+
+                            console.log('aggreeAll',aggreeAll);
+
+                            if(aggreeAll){
+                                if (user_type == 'anonymous') {
+                                    $("#myModal").modal("show");
+                                } else {
+                                    surveyFormSubmit(action_url, redirect_url);
+                                }
+                            }else{
+                                alert("Please check agree all !!")
                             }
+
+                            
 
                             $('.SurveySignBtn').on('click', function () {
                                 var redirect = $(this).data("rebtn");
