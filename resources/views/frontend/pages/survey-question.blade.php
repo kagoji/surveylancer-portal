@@ -1193,6 +1193,7 @@
                                 else redirect_url = '{{ route('survey-otp') }}';
 
                                 action_url = '{{ url('/question/answer/process') }}';
+                                console.log('action_url',action_url);
                                 $("#myModal").modal("hide");
                                 surveyFormSubmit(action_url, redirect_url);
 
@@ -1203,6 +1204,7 @@
                         function surveyFormSubmit(action_url, redirect_url) {
 
                             console.log("submit");
+                            console.log('action_url',action_url);
                             var formData = $('form.survey-form-data').serialize(); // form data as string
                             var formAction = action_url; // form handler url
                             var formMethod = $('form.survey-form-data').attr('method'); // GET, POST
@@ -1220,7 +1222,7 @@
                                 cache: false,
 
                                 beforeSend: function () {
-                                    console.log(formData);
+                                    console.log('formData',formData);
                                 },
 
                                 success: function (data) {
