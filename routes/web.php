@@ -150,7 +150,7 @@ Route::get('/all', function() {
     //qprint_r($participate_registration_info);
 
 
-    $campaign_id = base64_decode('bWF6XzI5OA==');
+    $campaign_id = base64_decode('bWF6XzMx');
     dd($campaign_id);
 
           /*  if (!strpos($campaign_id, "_")) {
@@ -228,6 +228,28 @@ Route::get('/user-remove',function(){
 
 
 });
+
+
+Route::get('/portal-cache-clear',function(){
+
+    try {
+        
+        $exitCode = Artisan::call('config:cache');
+        $exitCode = Artisan::call('cache:clear');
+        $exitCode = Artisan::call('view:clear');
+
+        echo "cache clear successfully completed";
+
+
+    } catch (\Exception $e) {
+        $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        echo $$message;
+    }
+
+
+});
+
+
 //END: Cache CLEAR
 
 
