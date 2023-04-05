@@ -350,7 +350,7 @@
                                                                                         value="{{$Questionary->$options}}_{{$i}}"
                                                                                         id="question_{{$Questionary->id}}_{{$i}}">
                                                                                         <label for="question_{{$Questionary->id}}_{{$i}}">
-                                                                                            <img src="https://cms.surveylancer.com/{{$Questionary->$options_image}}"
+                                                                                            <img src="{{$Questionary->$options_image}}"
                                                                                                     alt="{{$Questionary->$options}}"
                                                                                                     class="img-fluid">
                                                                                         </label>
@@ -402,7 +402,7 @@
                                                                                 <div class="flashImgInner">
                                                                                     <div class="flashImg" id="flash_{{ $campaign_id }}_{{ $Questionary->question_position }}">
                                                                                         @if(!empty($Questionary->question_image))
-                                                                                        <img  src="https://cms.surveylancer.com/{{$Questionary->question_image}}"
+                                                                                        <img  src="{{$Questionary->question_image}}"
                                                                                                     alt="{{$Questionary->question_title}}"
                                                                                                     class="img-fluid">
                                                                                         @else

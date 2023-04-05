@@ -614,7 +614,7 @@
                                                                                            id="question_{{ $Questionary->id }}_{{ $i }}">
                                                                                     <label for="question_{{ $Questionary->id }}_{{ $i }}">
                                                                                         <img
-                                                                                                src="https://cms.surveylancer.com/{{ $Questionary->$options_image }}"
+                                                                                                src="{{ $Questionary->$options_image }}"
                                                                                                 alt="{{ $Questionary->$options }}"
                                                                                                 class="img-fluid">
                                                                                     </label>
@@ -675,7 +675,7 @@
                                                                                     <div class="flashImg">
 
                                                                                         @if (!empty($Questionary->question_image))
-                                                                                            <img src="https://cms.surveylancer.com/{{ $Questionary->question_image }}"
+                                                                                            <img src="{{ $Questionary->question_image }}"
                                                                                                  alt="{{ $Questionary->question_title }}"
                                                                                                  class="img-fluid">
                                                                                         @else
