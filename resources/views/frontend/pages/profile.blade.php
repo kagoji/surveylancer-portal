@@ -645,6 +645,7 @@
                                     </div>
                                 </form>
                             </div>
+                        
                         @if(isset($assign_history))
                             <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab">
                                 <div class="historyInfoContent whiteoverlay">
@@ -729,6 +730,11 @@
                                     </div>
                                 </div>
                             </div>
+                        @else
+                            <div class="col-12">
+                                <p class="mb-5 note">You have no Campaign history.</p>
+                            </div>
+                        
                         @endif
                         </div>
                     </div>
