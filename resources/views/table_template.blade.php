@@ -18,25 +18,28 @@
       $camp_id=$data[0]->answer_campaign_id;
       $question_position=$data[0]->answer_question_id;
       $mbl=$data[0]->answer_participate_mobile;
-
-      if((!$data[0]->question_answer_option_1) && (!$data[0]->question_answer_option_2) && (!$data[0]->question_answer_option_3) && (!$data[0]->question_answer_option_4)){
+      $question_ans_counter=0;
       @endphp
-      <a style="text-decoration: none;" href='{{url("resubmit/$camp_id/$question_position/$mbl")}}'>Resubmit</a>
-      @php
-      }
-      @endphp
+      
 
       @for ($i=1;$i<=11;$i++)
           @php
              $option= 'question_answer_option_'.$i;
+             if(isset($data[0]->$option) && !empty($data[0]->$option))
+              $question_ans_counter
           @endphp
+
           @if( isset($data[0]->$option) && !empty($data[0]->$option))
-            @if($i==1)
+            @if($question_ans_counter==0)
                 {{ $data[0]->$option }}
+                @php
+                  $question_ans_counter++;
+                @endphp
             @else
              , {{ $data[0]->$option }}
             @endif
           @endif
+
       @endfor
 
     </h6>

@@ -658,7 +658,7 @@
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $datas->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="{{ $datas->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $datas->campaign_title }}</b></h5>
@@ -697,7 +697,7 @@
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="{{ $data->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $data->campaign_title }}</b></h5>
