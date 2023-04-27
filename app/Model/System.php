@@ -741,5 +741,37 @@ class System extends Model
     }
 
 
+    /**********************************************************
+    ## Function for MobileNumberVerifyed
+    ## Parm: mobileno
+    ## Return: operator
+    *************************************************************/
+
+    public static function MobileNumberVerifyed($mobileno){
+
+        $mobileno = preg_replace("/^[^0-9]*(88)?0/", "", $mobileno);
+
+        if (strncmp($mobileno, '11', 2) == 0) {
+            $op = 'citycell';
+        } else if (strncmp($mobileno, '15', 2) == 0) {
+            $op = 'teletalk';
+        } else if (strncmp($mobileno, '16', 2) == 0) {
+            $op = 'airtel';
+        } else if (strncmp($mobileno, '17', 2) == 0) {
+            $op = 'gp';
+        }else if (strncmp($mobileno, '13', 2) == 0) {
+            $op = 'gp';
+        } else if (strncmp($mobileno, '18', 2) == 0) {
+            $op = 'robi';
+        } else if (strncmp($mobileno, '19', 2) == 0) {
+            $op = 'blink';
+        }else if (strncmp($mobileno, '14', 2) == 0) {
+            $op = 'blink';
+        } else {
+            return 'NO_MSISDN';
+        }
+        return $op;
+    }
+
 ####################### End #####################################
 }

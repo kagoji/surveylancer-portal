@@ -229,7 +229,7 @@
             <br><br>
 
             <div class="row" style=" text-align: justify;text-justify: inter-word;">
-                <div class="col-md-3 col-sm-6 col-12">
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="ourFeatureItem">
                         <h5>SIGN UP</h5>
                         <div class="icon">
@@ -240,7 +240,7 @@
                             updates</p>
                     </div>
                 </div>
-                <div class="col-md-3 col-sm-6 col-12">
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="ourFeatureItem">
                         <h5>TAKE SURVEYS</h5>
                         <div class="icon">
@@ -250,7 +250,7 @@
                             your interest.</p>
                     </div>
                 </div>
-                <div class="col-md-3 col-sm-6 col-12">
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="ourFeatureItem">
                         <h5>EARN POINTS</h5>
                         <div class="icon">
@@ -260,7 +260,7 @@
                         <!-- <p>&nbsp;</p><p>&nbsp;</p> -->
                     </div>
                 </div>
-                <div class="col-md-3 col-sm-6 col-12">
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="ourFeatureItem">
                         <h5>GET REWARDS</h5>
                         <div class="icon">
@@ -298,7 +298,7 @@
 
                                     <div class="surveyCatIcon">
                                         <div class="icon">
-                                            <img src="http://cms.surveylancer.com/{{$data->category_image}}"
+                                            <img src="{{$data->category_image}}"
                                                  alt="img" class="img-fluid">
                                         </div>
                                         <h3 class="surveyCatTitle">{{$data->category_name}}</h3>
@@ -369,7 +369,7 @@
                                         <div class="sliderItem">
                                             <div class="surImg">
                                                 <img style="border-radius: 10px;"
-                                                     src="http://cms.surveylancer.com/{{ $data->campaign_image }}"
+                                                     src="{{ $data->campaign_image }}"
                                                      class="img-fluid" alt="Image">
                                                 <div class="comIcon">
                                                     <div class="comIconInner">
@@ -418,7 +418,7 @@
                                         <a class="sliderSingleItemInner" href='{{url("/survey-news-details/$data->id")}}'>
                                             <div class="sliderItem">
                                                 <div class="sliderImg">
-                                                    <img src="http://cms.surveylancer.com/{{$data->news_web_image}}"
+                                                    <img src="{{$data->news_web_image}}"
                                                          class="img-fluid tendingSliderImg" alt="Image">
                                                 </div>
                                                 <div class="sliderText">

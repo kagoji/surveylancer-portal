@@ -804,6 +804,9 @@
         .ourFeatureItem .icon {
             position: relative;
             margin-bottom: 30px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
         }
 
         .ourFeatureItem .icon img {
@@ -895,6 +898,12 @@
         .coll2Action {
             max-width: 500px;
             width: 100%;
+        }
+        
+        @media (max-width: 991px) {
+            .coll2Action {
+                padding: 50px 0;
+            }
         }
 
         .coll2Action .callPara {
@@ -5880,7 +5889,6 @@
                 ]
             });
         }
-
         clientSliderContent();
 
         //js for SurveyCategoryItemSlider
@@ -5890,7 +5898,7 @@
                 slidesToScroll: 1,
                 autoplay: false,
                 autoplaySpeed: 1500,
-                speed: 50,
+                speed: 500,
                 arrows: true,
                 fade: false,
                 dots: false,

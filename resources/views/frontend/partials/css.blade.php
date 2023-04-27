@@ -4,8 +4,8 @@
 <link href='{{asset('frontend/css/bootstrap.min.css')}}' rel='stylesheet'>
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
 <link rel="stylesheet" href="{{asset('frontend/css/tiny-slider.css')}}">
-<link rel="stylesheet" type="text/css" href="{{asset('frontend/css/slick.css')}}"/>
-<link rel="stylesheet" type="text/css" href="{{asset('frontend/css/slick-theme.css')}}"/>
+<link rel="stylesheet" type="text/css" href="{{asset('frontend/css/slick.css')}}" />
+<link rel="stylesheet" type="text/css" href="{{asset('frontend/css/slick-theme.css')}}" />
 <link rel="preconnect" href="https://fonts.gstatic.com">
 <link href="{{asset('frontend/css/gfont-css.css')}}  " rel="stylesheet">
 <link href="{{asset('frontend/css/gfont-css-2.css')}}  " rel="stylesheet">
@@ -47,8 +47,7 @@
     } */
     }
 
-    .surveyNwesSliderWrap .SurveyResultSlider {
-    }
+    .surveyNwesSliderWrap .SurveyResultSlider {}
 
     .surveyNwesSliderWrap .sliderSingleItem {
         transition: all 0.5s;
@@ -196,8 +195,7 @@
         margin-right: 10px;
     }
 
-    .regClientWrap .regBtnGlob.regclientBtn {
-    }
+    .regClientWrap .regBtnGlob.regclientBtn {}
 
     .regClientWrap .regBtnGlob.regclientBtn img {
         max-width: 60px;
@@ -368,14 +366,14 @@
         -webkit-appearance: button-bevel;
     }
 
-    .carousel-item .carousel-cap .btn + .btn {
+    .carousel-item .carousel-cap .btn+.btn {
         background: none;
         color: #ffffff;
         border: 1px solid #ffffff;
         -webkit-appearance: initial;
     }
 
-    .carousel-item .carousel-cap .btn + .btn:hover {
+    .carousel-item .carousel-cap .btn+.btn:hover {
         background: #CE367F;
         border-color: #CE367F;
         -webkit-appearance: initial;
@@ -415,8 +413,7 @@
         padding-right: 0;
     }
 
-    .mainHeader #mainNavbar .navbar-brand {
-    }
+    .mainHeader #mainNavbar .navbar-brand {}
 
     .mainHeader #mainNavbar .navbar-toggler {
         box-shadow: none;
@@ -470,8 +467,7 @@
         width: 100%;
     }
 
-    .mmainNavBar {
-    }
+    .mmainNavBar {}
 
     .mmainNavBar .navbar-nav {
         align-items: center;
@@ -479,8 +475,7 @@
         font-family: Arial;
     }
 
-    .mmainNavBar .navbar-nav .nav-item {
-    }
+    .mmainNavBar .navbar-nav .nav-item {}
 
     .mmainNavBar .navbar-nav .nav-item .nav-lin {
         font-family: 'Yantramanav', sans-serif;
@@ -507,8 +502,7 @@
         font-size: 12px;
     }
 
-    .controlarPoint {
-    }
+    .controlarPoint {}
 
     .controlarPoint .carousel-control-prev {
         right: 40px;
@@ -533,8 +527,7 @@
         background-image: url("{{asset('frontend/image/prev.png')}}");
     }
 
-    .controlarPoint .carousel-control-next {
-    }
+    .controlarPoint .carousel-control-next {}
 
     .controlarPoint .carousel-control-next .carousel-control-next-icon {
         background-image: url("{{asset('frontend/image/next.png')}}");
@@ -596,8 +589,7 @@
         margin-bottom: 0;
     }
 
-    .innerDiv .BestsecTitle {
-    }
+    .innerDiv .BestsecTitle {}
 
     .SurveyCategoryItemSlider .slick-arrow {
         transition: all 0.5s;
@@ -632,15 +624,13 @@
         content: "\f100";
     }
 
-    .SurveyCategoryItemSlider .slick-next {
-    }
+    .SurveyCategoryItemSlider .slick-next {}
 
     .SurveyCategoryItemSliderItem {
         padding: 0 5px;
     }
 
-    .SurveyCategoryItemSliderItem .slick-current {
-    }
+    .SurveyCategoryItemSliderItem .slick-current {}
 
     .SurveyCategoryItemSliderItem.categaryTabActive p {
         color: #fff;
@@ -680,15 +670,13 @@
         display: block;
     }
 
-    .surCatSingleItem .sliderItem {
-    }
+    .surCatSingleItem .sliderItem {}
 
     .surCatSingleItem .sliderItem .tendingSliderImg {
         margin-bottom: 20px;
     }
 
-    .surCatSingleItem .sliderItem .sliderText {
-    }
+    .surCatSingleItem .sliderItem .sliderText {}
 
     .surCatSingleItem .sliderItem .sliderText h5 {
         font-size: 16px;
@@ -766,8 +754,7 @@
     }
 
 
-    .ourFeatures {
-    }
+    .ourFeatures {}
 
     .ourFeatureItem {
         background: #fff;
@@ -792,6 +779,9 @@
     .ourFeatureItem .icon {
         position: relative;
         margin-bottom: 30px;
+        min-height: 90px;
+        display: flex;
+        align-items: center;
     }
 
     .ourFeatureItem .icon img {
@@ -819,8 +809,7 @@
     }
 
 
-    .ourFeatures_2 {
-    }
+    .ourFeatures_2 {}
 
     .ourFeatureItem_2 {
         padding: 20px;
@@ -870,8 +859,7 @@
         color: #1f1c3a78;
     }
 
-    .surveyCatagory {
-    }
+    .surveyCatagory {}
 
     .surveyCatagory .container {
         /* max-width: 1600px; */
@@ -884,6 +872,12 @@
     .coll2Action {
         max-width: 500px;
         width: 100%;
+    }
+
+    @media (max-width: 991px) {
+        .coll2Action {
+            padding: 50px 0;
+        }
     }
 
     .coll2Action .callPara {
@@ -947,14 +941,11 @@
         margin-right: auto;
     }
 
-    .surveyCatagory .survayTop h6 {
-    }
+    .surveyCatagory .survayTop h6 {}
 
-    .surveyCatagory .survayTop h3 {
-    }
+    .surveyCatagory .survayTop h3 {}
 
-    .surveyCatagoryItem {
-    }
+    .surveyCatagoryItem {}
 
     .surveyCatagoryItem .itemInner {
         display: inline-block;
@@ -1096,8 +1087,7 @@
         font-size: 30px;
     }
 
-    .mostTrendingWrap {
-    }
+    .mostTrendingWrap {}
 
     .mostTrendingSingleItem {
         transition: all 0.5s;
@@ -1238,8 +1228,7 @@
         padding: 30px 30px 0;
     }
 
-    .rewardsBodyContent .reBodyTop {
-    }
+    .rewardsBodyContent .reBodyTop {}
 
     .rewardsBodyContent .reBodyTop .collectReward {
         color: #363062;
@@ -1257,8 +1246,7 @@
         color: #79778a;
     }
 
-    .rewardItemWrap {
-    }
+    .rewardItemWrap {}
 
     .rewardItemWrap .rewardItem {
         background: #f7f0f2;
@@ -1344,8 +1332,7 @@
         /* height: 100%; */
     }
 
-    .progileInfo .profileImg {
-    }
+    .progileInfo .profileImg {}
 
     .progileInfo .profileImg .imgBox {
         width: 180px;
@@ -1429,8 +1416,7 @@
         display: block;
     }
 
-    .userInfoTab .nav .nav-item {
-    }
+    .userInfoTab .nav .nav-item {}
 
     .userInfoTab .nav .nav-item .nav-link {
         background: transparent;
@@ -1457,14 +1443,11 @@
         padding-left: 20px;
     }
 
-    .profileBodyContent .userTabMainContent {
-    }
+    .profileBodyContent .userTabMainContent {}
 
-    .historyTabContent {
-    }
+    .historyTabContent {}
 
-    .historyTabContent .userTabInfo {
-    }
+    .historyTabContent .userTabInfo {}
 
     .historyTabContent .userTabInfo .infoTab {
         box-shadow: 0px 10px 50px 10px rgba(206, 206, 206, 0.5);
@@ -1496,8 +1479,7 @@
         margin-right: 0;
     }
 
-    .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item {
-    }
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item {}
 
     .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item p {
         transition: all 0.5s;
@@ -1508,8 +1490,7 @@
         color: #CE367F;
     }
 
-    .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active .item p {
-    }
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active .item p {}
 
     .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon {
         width: 60px;
@@ -1524,8 +1505,7 @@
         transition: all 0.5s;
     }
 
-    .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon i {
-    }
+    .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link .item .icon i {}
 
     .historyTabContent .userTabInfo .infoTab .nav .nav-item .nav-link.active .item .icon {
         background-color: #fbe8ec;
@@ -1800,11 +1780,9 @@
         margin: 0 auto 50px;
     }
 
-    .ourClientSliderWrap .clientTextSlider {
-    }
+    .ourClientSliderWrap .clientTextSlider {}
 
-    .ourClientSliderWrap .sliderItem {
-    }
+    .ourClientSliderWrap .sliderItem {}
 
     .ourClientSliderWrap .clientImgSlider .sliderItem {
         margin: 50px 0;
@@ -1891,8 +1869,7 @@
     }
 
 
-    .SurveyResultSliderWrap {
-    }
+    .SurveyResultSliderWrap {}
 
     .SurveyResultSliderWrap .tendingSliderImg {
         margin-bottom: 15px
@@ -2490,8 +2467,7 @@
         color: #CE367F;
     }
 
-    .userInputnotification {
-    }
+    .userInputnotification {}
 
     /*menus headers*/
     .nav-lin {
@@ -2586,8 +2562,7 @@
         background: #fff;
     }
 
-    .ourStrategyContent {
-    }
+    .ourStrategyContent {}
 
     .ourStrategyContent .mst {
         margin-bottom: 20px;
@@ -2597,11 +2572,9 @@
         margin-bottom: 35px;
     }
 
-    .ourStrategyContent .ourStrategyProgressWrap {
-    }
+    .ourStrategyContent .ourStrategyProgressWrap {}
 
-    .ourStrategyContent .progressItem {
-    }
+    .ourStrategyContent .progressItem {}
 
     .picsaveBtn {
         margin-bottom: 30px;
@@ -2813,8 +2786,7 @@
         text-align: justify;
     }
 
-    .topSecSurv .sliderText p span {
-    }
+    .topSecSurv .sliderText p span {}
 
     .questionAnswerStore .form-horizontal {
         padding: 60px 80px;
@@ -2846,8 +2818,7 @@
         background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#fff), to(#fff), color-stop(0.6, #ff97c9));
     }
 
-    .questionMainBody {
-    }
+    .questionMainBody {}
 
     .historyInfoContent .sliderItem img {
         margin-bottom: 10px;
@@ -2894,8 +2865,7 @@
         margin-bottom: 50px;
     }
 
-    .questionMainBody .questionSingleItem .questionCount {
-    }
+    .questionMainBody .questionSingleItem .questionCount {}
 
     .questionMainBody .questionSingleItem .questionCount h5 {
         font-size: 16px;
@@ -3018,8 +2988,8 @@
         display: none;
     }
 
-    .questionAnswerStoreWrap input[type=checkbox] + label:before,
-    .questionAnswerStoreWrap input[type=radio] + label:before {
+    .questionAnswerStoreWrap input[type=checkbox]+label:before,
+    .questionAnswerStoreWrap input[type=radio]+label:before {
         position: absolute;
         content: "";
         top: 50%;
@@ -3038,7 +3008,7 @@
         line-height: 20px;
     }
 
-    .questionAnswerStoreWrap input[type=radio]:checked + label:before {
+    .questionAnswerStoreWrap input[type=radio]:checked+label:before {
         /* background: url("
 
 
@@ -3058,13 +3028,13 @@
         border: 6px solid #ce367f;
     }
 
-    .questionAnswerStoreWrap input[type=checkbox] + label:before {
+    .questionAnswerStoreWrap input[type=checkbox]+label:before {
         border-radius: 5px;
         top: 3px;
         transform: translateY(0);
     }
 
-    .questionAnswerStoreWrap input[type=checkbox]:checked + label:before {
+    .questionAnswerStoreWrap input[type=checkbox]:checked+label:before {
         content: "✓";
         background: #ce367f;
         border-color: #ce367f;
@@ -3163,7 +3133,8 @@
         color: #000;
     }
 
-    .radio-button-label-text, .checkbox-button-label-text {
+    .radio-button-label-text,
+    .checkbox-button-label-text {
         font-weight: 300;
         font-size: 16px;
     }
@@ -3242,8 +3213,7 @@
         transform: translateY(-2px);
     }
 
-    .newwssPageTop {
-    }
+    .newwssPageTop {}
 
     .newwssPageTop .secMarginBottom {
         margin-bottom: 50px;
@@ -3285,8 +3255,7 @@
         justify-content: center;
     }
 
-    .errorPageWrap .mainBodyContent {
-    }
+    .errorPageWrap .mainBodyContent {}
 
     .errorPageWrap .mainBodyContent .errorImg {
         max-width: 600px;
@@ -3294,8 +3263,7 @@
         margin: 0 auto 20px;
     }
 
-    .errorPageWrap .mainBodyContent .errorImg img {
-    }
+    .errorPageWrap .mainBodyContent .errorImg img {}
 
     .errorPageWrap .mainBodyContent p {
         margin-bottom: 25px;
@@ -3484,9 +3452,12 @@
         border-radius: 10px;
         position: relative;
         margin-bottom: 10px;
+        height: 250px;
     }
 
     .surImg img {
+        height: 100%;
+        width: 100%;
     }
 
     .surImg .comIcon {
@@ -3516,8 +3487,7 @@
         font-size: 28px;
     }
 
-    .surImg .comIcon .comIconInner p {
-    }
+    .surImg .comIcon .comIconInner p {}
 
     .modal-content button.close {
         z-index: 1;
@@ -3525,11 +3495,9 @@
         box-shadow: none;
     }
 
-    .signUpTab {
-    }
+    .signUpTab {}
 
-    .signUpTab nav {
-    }
+    .signUpTab nav {}
 
     .signUpTab nav .nav {
         justify-content: center;
@@ -3553,11 +3521,11 @@
         background: #ffb925;
     }
 
-    .loginForm .form-control + span.fa.fa-eye.toggle-password {
+    .loginForm .form-control+span.fa.fa-eye.toggle-password {
         cursor: pointer;
     }
 
-    .loginForm .form-control[type="text"] + span.fa.fa-eye.toggle-password:before {
+    .loginForm .form-control[type="text"]+span.fa.fa-eye.toggle-password:before {
         content: "\f070";
     }
 
@@ -3643,9 +3611,7 @@
         margin-bottom: 0;
     }
 
-    .menuItemInner ul li a:hover {
-
-    }
+    .menuItemInner ul li a:hover {}
 
     .bgW {
         background: #fff;
@@ -3659,18 +3625,15 @@
         background: transparent;
     }
 
-    .chooseFormWrap {
-    }
+    .chooseFormWrap {}
 
     .secPad {
         padding: 60px 0 100px;
     }
 
-    .secTop {
-    }
+    .secTop {}
 
-    .secTop .mstt {
-    }
+    .secTop .mstt {}
 
     .secTop .mst {
         margin-bottom: 20px;
@@ -3680,8 +3643,7 @@
         margin-bottom: 50px;
     }
 
-    .pricingTableWrap {
-    }
+    .pricingTableWrap {}
 
     .priceTableSingleItem {
         position: relative;
@@ -3721,8 +3683,7 @@
         left: -50%;
     }
 
-    .priceTableSingleItem .PriceItemInner {
-    }
+    .priceTableSingleItem .PriceItemInner {}
 
     .priceTableSingleItem .PriceItemInner .priceType {
         font-size: 20px;
@@ -3750,8 +3711,7 @@
         margin-bottom: 20px;
     }
 
-    .priceTableSingleItem .PriceItemInner .priceBtn .btn {
-    }
+    .priceTableSingleItem .PriceItemInner .priceBtn .btn {}
 
 
     .priceTableSingleItem.priceTableSingleItem1:before {
@@ -3770,16 +3730,13 @@
         margin-bottom: 60px;
     }
 
-    .enterpriseWrap {
-
-    }
+    .enterpriseWrap {}
 
     .enterpriseItem {
         padding: 0 20px;
     }
 
-    .enterItemInner {
-    }
+    .enterItemInner {}
 
     .enterItemInner .icon {
         margin-bottom: 30px;
@@ -3821,13 +3778,9 @@
         opacity: 1;
     }
 
-    .BusinessProblemWrap {
+    .BusinessProblemWrap {}
 
-    }
-
-    .businessLeftContent {
-
-    }
+    .businessLeftContent {}
 
     .businessLeftContent .leftSingleItem {
         margin-bottom: 30px;
@@ -4368,11 +4321,4 @@
             min-height: 80px;
         }
     }
-
-
 </style>
-
-
-
-
-

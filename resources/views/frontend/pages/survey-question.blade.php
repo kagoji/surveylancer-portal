@@ -659,12 +659,12 @@
                                                 <script>
                                                     /*$(document).ready(function() {
                                                         $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question_field img").on(
-                    "click",
-                    function() {
-                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok")
-                            .removeClass('hide');
-                    });
-            });*/
+                                                            "click",
+                                                            function() {
+                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok")
+                                                                    .removeClass('hide');
+                                                            });
+                                                    });*/
                                                 </script>
                                                 <button id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok"
                                                         class="new-button ok-button user-generated notranslate hide">
@@ -742,9 +742,9 @@
 
                                                         if (!$('#flashImgWrap').hasClass("overlay")) {
                                                             $('#countdown').html(`<div id="countdown-number"></div>
-                         <svg>
-                             <circle r="18" cx="20" cy="20"></circle>
-                         </svg>`);
+                                                                <svg>
+                                                                    <circle r="18" cx="20" cy="20"></circle>
+                                                                </svg>`);
                                                             $('#countdown').show();
                                                             $('#countdown-number').show();
                                                             var countdownNumberEl = document.getElementById('countdown-number');
@@ -961,64 +961,64 @@
                                             </div>
 
                                             @else {{-- single mcq Type QUestion --}}
-                                            <div class="question-click-shield" tabindex="-1"></div>
-                                            <div class="question-row clearfix overlay" tabindex="-1">
-                                                <div data-question-type="single_choice_vertical_two_col"
-                                                     data-rq-question-type="single_choice_vertical_two_col"
-                                                     class="question-container">
-                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field"
-                                                         data-qnumber="5"
-                                                         data-qdispnumber="5" data-question-id="617913915"
-                                                         class="question-single-choice-radio qn question vertical_two_col">
-                                                        <h3 class="screenreader-only">Question Title</h3>
-                                                        <fieldset class="question-fieldset" data-radio-button-group>
-                                                            <p class="quenstionCountdown">{{ $Questionary->question_position }}
-                                                                / {{ $numOfQuestion }}</p>
-                                                            <legend class="question-legend">
-                                                                <h4 id="question-title-617913915"
-                                                                    class="question-title-container"><span
-                                                                            class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}
-                                                                        <span class="question-dot">.</span></span><span
-                                                                            class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
-                                                                </h4>
-                                                            </legend>
-                                                            <div class="question-body clearfix notranslate ">
-                                                                <div class="answer-option-colanswer-option-col-2">
+                                                <div class="question-click-shield" tabindex="-1"></div>
+                                                <div class="question-row clearfix overlay" tabindex="-1">
+                                                    <div data-question-type="single_choice_vertical_two_col"
+                                                        data-rq-question-type="single_choice_vertical_two_col"
+                                                        class="question-container">
+                                                        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field"
+                                                            data-qnumber="5"
+                                                            data-qdispnumber="5" data-question-id="617913915"
+                                                            class="question-single-choice-radio qn question vertical_two_col">
+                                                            <h3 class="screenreader-only">Question Title</h3>
+                                                            <fieldset class="question-fieldset" data-radio-button-group>
+                                                                <p class="quenstionCountdown">{{ $Questionary->question_position }}
+                                                                    / {{ $numOfQuestion }}</p>
+                                                                <legend class="question-legend">
+                                                                    <h4 id="question-title-617913915"
+                                                                        class="question-title-container"><span
+                                                                                class="required-asterisk notranslate">*</span><span
+                                                                                class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                            <span class="question-dot">.</span></span><span
+                                                                                class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
+                                                                    </h4>
+                                                                </legend>
+                                                                <div class="question-body clearfix notranslate ">
+                                                                    <div class="answer-option-colanswer-option-col-2">
 
 
-                                                                    @for ($i = 1; $i <= 11; $i++)
-                                                                        @php
-                                                                            $options = 'question_option_' . $i;
-                                                                        @endphp
-                                                                        @if (isset($Questionary->$options) && !empty($Questionary->$options))
-                                                                            <div class="answer-option-cell">
-                                                                                <div data-sm-radio-button
-                                                                                     class="radio-button-container "
-                                                                                     aria-labelledby="question-title-617913915">
-                                                                                    <input
-                                                                                            name="question_{{ $Questionary->id }}[]"
-                                                                                            value="{{ $Questionary->$options }}_{{ $i }}"
-                                                                                            id="question_{{ $Questionary->id }}_{{ $i }}"
-                                                                                            aria-labelledby="question_{{ $Questionary->id }}_label"
-                                                                                            type="radio"
-                                                                                            role="radio"
-                                                                                            class="radio-button-input "
-                                                                                            aria-checked="{}"/><label
-                                                                                            data-sm-radio-button-label
-                                                                                            class="answer-label radio-button-label no-touch touch-sensitive clearfix"
-                                                                                            for="question_{{ $Questionary->id }}_{{ $i }}"><span
-                                                                                                class="radio-button-label-text question-body-font-theme user-generated
-                                ">{{ $Questionary->$options }}</span></label>
-                                                                                </div>
-                                                                            </div> @endif
-                                                                    @endfor
+                                                                        @for ($i = 1; $i <= 11; $i++)
+                                                                            @php
+                                                                                $options = 'question_option_' . $i;
+                                                                            @endphp
+                                                                            @if (isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                <div class="answer-option-cell">
+                                                                                    <div data-sm-radio-button
+                                                                                        class="radio-button-container "
+                                                                                        aria-labelledby="question-title-617913915">
+                                                                                        <input
+                                                                                                name="question_{{ $Questionary->id }}[]"
+                                                                                                value="{{ $Questionary->$options }}_{{ $i }}"
+                                                                                                id="question_{{ $Questionary->id }}_{{ $i }}"
+                                                                                                aria-labelledby="question_{{ $Questionary->id }}_label"
+                                                                                                type="radio"
+                                                                                                role="radio"
+                                                                                                class="radio-button-input "
+                                                                                                aria-checked="{}"/><label
+                                                                                                data-sm-radio-button-label
+                                                                                                class="answer-label radio-button-label no-touch touch-sensitive clearfix"
+                                                                                                for="question_{{ $Questionary->id }}_{{ $i }}"><span
+                                                                                                    class="radio-button-label-text question-body-font-theme user-generated">{{ $Questionary->$options }}</span></label>
+                                                                                    </div>
+                                                                                </div> 
+                                                                                @endif
+                                                                        @endfor
+                                                                    </div>
                                                                 </div>
-                                                            </div>
-                                                        </fieldset>
+                                                            </fieldset>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
                                             @endif
                                             @else
                                                 Missed Question option
@@ -1147,7 +1147,8 @@
                 </div>
             </div>
 
-
+        </div>
+    </div>
             @endsection
 
             @section('js')

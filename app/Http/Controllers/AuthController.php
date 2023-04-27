@@ -86,15 +86,15 @@ class AuthController extends Controller
 
         if (\Auth::attempt($credentials)) {
 
-            if(\Session::has('pre_login_url_before_auth') && \Session::get('pre_login_url_before_auth') != 'survey-login'){
-
-                $url = \Session::get('pre_login_url_before_auth');
-                \Session::forget('pre_login_url_before_auth');
-                return Redirect::to($url);
-            }
-
 
             if ((\Auth::user()->user_role == "surveyer" || \Auth::user()->user_role == "participate")) {
+
+                if(\Session::has('pre_login_url_before_auth') && \Session::get('pre_login_url_before_auth') != 'survey-login'){
+
+                    $url = \Session::get('pre_login_url_before_auth');
+                    \Session::forget('pre_login_url_before_auth');
+                    return Redirect::to($url);
+                }
 
                 return redirect('/profile')->with('success', 'Logged in successfully!!');
 
@@ -676,13 +676,25 @@ class AuthController extends Controller
             if (\Auth::check())
                 return redirect('/profile')->with('errormessage', 'Something wrong happened!');
 
+            
+
             $user_mobile = substr($request->user_mobile, -11);
+            $operator = System::MobileNumberVerifyed($request->user_mobile);
+
+            if (!is_numeric($user_mobile) || strlen($user_mobile) != 11 || $operator=='NO_MSISDN')
+                return redirect('/survey-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
+
+
             $current_user_info = \DB::table('users')->where('user_mobile', $user_mobile)->first();
 
             if (isset($current_user_info->id))
                 return redirect('/survey-login')->with('errormessage', 'You already have an account. Please log in to continue');
-            if (!is_numeric($user_mobile) || strlen($user_mobile) != 11)
-                return redirect('/survey-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
+            
+
+            #ParticipateRegister
+            $existing_participate_info = \DB::table('participate_tbl')->where('participate_mobile', $user_mobile)->first();
+            if (isset($existing_participate_info->id))
+                return redirect('/survey-login')->with('errormessage', 'You already have an account. Please log in to continue');
 
 
             #OTP Send Request
@@ -1013,7 +1025,7 @@ class AuthController extends Controller
 
             $now = date('Y-m-d h:i:s');
             $user_mobile = base64_decode($mobile);
-
+            \DB::beginTransaction();
             $participate_points_data = Common::profilePointsList();
 
             $survey_points_data = array(
@@ -1068,7 +1080,7 @@ class AuthController extends Controller
 
             ];
 
-            \DB::beginTransaction();
+            
             #Profile Update Point Calculate
             /*$update_point = 0;
 

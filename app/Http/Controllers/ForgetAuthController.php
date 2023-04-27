@@ -46,8 +46,18 @@ class ForgetAuthController extends Controller
             $user_mobile = substr($request->user_mobile, -11);
             $current_user_info = \DB::table('users')->where('user_mobile', $user_mobile)->first();
 
+            $operator = System::MobileNumberVerifyed($request->user_mobile);
+
+            if (!is_numeric($user_mobile) || strlen($user_mobile) != 11 || $operator=='NO_MSISDN')
+                return redirect('/survey-forget-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
+
             if (!isset($current_user_info->id))
-                return redirect('/survey-forget-otp')->with('errormessage', 'No account found of this mobile number: '.$user_mobile.'. Please Sign Up');
+                return redirect('/survey-forget-otp')->with('errormessage', 'No account found of this mobile number: '.$user_mobile.'. Please Sign In');
+
+            if ($current_user_info->user_role =='client')
+                return redirect('/survey-forget-otp')->with('errormessage', 'Please visit Client portal for Sign In');
+
+
             if (!is_numeric($user_mobile) || strlen($user_mobile) != 11)
                 return redirect('/survey-forget-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
 
