@@ -183,7 +183,8 @@ class CampaignParticipate extends Model
                                 $temp = explode('_', $answer);
                                 $option_key = end($temp);
                                 $option_name = 'question_answer_option_' . $option_key;
-                                $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
+                                if($option_key)
+                                    $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
                             }
                         }
 

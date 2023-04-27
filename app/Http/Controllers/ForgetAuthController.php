@@ -67,15 +67,15 @@ class ForgetAuthController extends Controller
             $today = date('Y-m-d');
             $expired_time = date("Y-m-d H:i:s", strtotime(date("Y-m-d H:i:s") . " +5 minutes"));
             $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('send_date', $today)->count();
-
-            if ($client_otp_info <= 10) {
+            //dd($client_otp_info);
+            if ($client_otp_info < 5) {
 
                 $client_otp = mt_rand(1000, 9999);
                 $message = 'Surveylancer verification code is ' . $client_otp;
 
                 $otp_send = OTP::SendSMS($user_mobile, $message);
 
-                $verify_status = ($otp_send) ? 1 : 0;
+                $verify_status =  0;
                 $client_otp_data_info = array(
                     'msisdn' => $user_mobile,
                     'operator' => '',
@@ -131,12 +131,16 @@ class ForgetAuthController extends Controller
 
             if (!empty($otp) && is_numeric($user_mobile) && strlen($user_mobile) == 11) {
 
-                $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)
+                $client_otp_info = OTP::where('msisdn', $user_mobile)
                     ->where('expired_time', '>=', $now)
+                    ->where('verify_status', 0)
                     ->orderBy('id', 'desc')
                     ->first();
 
                 if (isset($client_otp_info) && !empty($client_otp_info) && ($client_otp_info->secret_key == $otp)) {
+
+                    $client_otp_info->verify_status=1;
+                    $client_otp_info->save();
                     \Session::forget('user_forget_otp_mobile');
                     \Session::put('user_forget_change_password_mobile',$user_mobile);
 

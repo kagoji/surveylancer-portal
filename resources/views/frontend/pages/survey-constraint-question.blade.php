@@ -224,7 +224,7 @@
 
 
                                                 @elseif ($Questionary->answer_type=="dropdown") {{-- Dropdown Type QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div>
+                                                    {{-- <div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div> --}}
                                                     <div class="question-row clearfix overlay" tabindex="-1">
                                                         <div data-question-type="multiple_choice_vertical_two_col"
                                                                 data-rq-question-type="multiple_choice_vertical_two_col"
@@ -277,7 +277,7 @@
                                                     </div>
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1"></div>
+                                                    {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                                     <div class="question-row clearfix overlay" tabindex="-1">
                                                         <div data-question-type="open_ended_essay" data-rq-question-type="open_ended"
                                                             class="question-container">
@@ -350,7 +350,7 @@
                                                                                         value="{{$Questionary->$options}}_{{$i}}"
                                                                                         id="question_{{$Questionary->id}}_{{$i}}">
                                                                                         <label for="question_{{$Questionary->id}}_{{$i}}">
-                                                                                            <img src="https://cms.surveylancer.com/{{$Questionary->$options_image}}"
+                                                                                            <img src="{{$Questionary->$options_image}}"
                                                                                                     alt="{{$Questionary->$options}}"
                                                                                                     class="img-fluid">
                                                                                         </label>
@@ -376,8 +376,8 @@
                                                 </div>
 
                                                 @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1"
-                                                            style="height: 201px; width: 840px; display: block;"></div>
+                                                    {{-- <div class="question-click-shield" tabindex="-1"
+                                                            style="height: 201px; width: 840px; display: block;"></div> --}}
                                                     <div class="question-row clearfix overlay" tabindex="-1">
                                                         <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                                 data-rq-question-type="single_choice_vertical_two_col"
@@ -402,7 +402,7 @@
                                                                                 <div class="flashImgInner">
                                                                                     <div class="flashImg" id="flash_{{ $campaign_id }}_{{ $Questionary->question_position }}">
                                                                                         @if(!empty($Questionary->question_image))
-                                                                                        <img  src="https://cms.surveylancer.com/{{$Questionary->question_image}}"
+                                                                                        <img  src="{{$Questionary->question_image}}"
                                                                                                     alt="{{$Questionary->question_title}}"
                                                                                                     class="img-fluid">
                                                                                         @else
@@ -512,8 +512,8 @@
                                                     }
                                                 </script>
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
-                                                <div class="question-click-shield" tabindex="-1"
-                                                        style="height: 201px; width: 840px; display: block;"></div>
+                                                {{-- <div class="question-click-shield" tabindex="-1"
+                                                        style="height: 201px; width: 840px; display: block;"></div> --}}
                                                 <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row clearfix overlay" tabindex="-1">
                                                     <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
@@ -569,7 +569,7 @@
                                                 </div>
 
                                                 @else {{-- single mcq Type QUestion --}}
-                                                    <div class="question-click-shield" tabindex="-1"></div>
+                                                    {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                                     <div class="question-row clearfix overlay" tabindex="-1">
                                                         <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
@@ -767,12 +767,27 @@
                 console.log('donebtn');
                 var user_type = $('#survey_user_type').val();
 
-                if(user_type=='anonymous'){
-                    $("#myModal").modal("show");
+                var aggreeAll = $('#agreeAll').is(':checked');
+
+                console.log('aggreeAll',aggreeAll);
+
+                if(aggreeAll){
+                    if (user_type == 'anonymous') {
+                        $("#myModal").modal("show");
+                    } else {
+                        var redirect_url = '{{ url('/question/constraint/answer/submit') }}';
+                        window.location.href = redirect_url;
+                    }
                 }else{
-                    var redirect_url = '{{ url('/question/constraint/answer/submit') }}';
-                    window.location.href = redirect_url;
+                    alert("Please check agree all !!")
                 }
+
+                // if(user_type=='anonymous'){
+                //     $("#myModal").modal("show");
+                // }else{
+                //     var redirect_url = '{{ url('/question/constraint/answer/submit') }}';
+                //     window.location.href = redirect_url;
+                // }
 
 
 

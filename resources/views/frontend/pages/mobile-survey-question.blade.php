@@ -195,7 +195,7 @@
                                             @if ($Questionary->question_type == 'multi')
                                                 {{-- Multi QUestion Block --}}
 
-                                                <div class="question-click-shield" tabindex="-1"></div>
+                                                {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                                 <div class="question-row clearfix overlay" tabindex="-1">
                                                     <div data-question-type="multiple_choice_vertical_two_col"
                                                          data-rq-question-type="multiple_choice_vertical_two_col"
@@ -459,7 +459,7 @@
 
 
                                             @elseif ($Questionary->answer_type=="dropdown") {{-- Dropdown Type QUestion --}}
-                                            <div class="question-click-shield" tabindex="-1"></div>
+                                            {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                             <div class="question-row clearfix overlay" tabindex="-1">
                                                 <div data-question-type="multiple_choice_vertical_two_col"
                                                      data-rq-question-type="multiple_choice_vertical_two_col"
@@ -614,7 +614,7 @@
                                                                                            id="question_{{ $Questionary->id }}_{{ $i }}">
                                                                                     <label for="question_{{ $Questionary->id }}_{{ $i }}">
                                                                                         <img
-                                                                                                src="https://cms.surveylancer.com/{{ $Questionary->$options_image }}"
+                                                                                                src="{{ $Questionary->$options_image }}"
                                                                                                 alt="{{ $Questionary->$options }}"
                                                                                                 class="img-fluid">
                                                                                     </label>
@@ -675,7 +675,7 @@
                                                                                     <div class="flashImg">
 
                                                                                         @if (!empty($Questionary->question_image))
-                                                                                            <img src="https://cms.surveylancer.com/{{ $Questionary->question_image }}"
+                                                                                            <img src="{{ $Questionary->question_image }}"
                                                                                                  alt="{{ $Questionary->question_title }}"
                                                                                                  class="img-fluid">
                                                                                         @else
@@ -865,7 +865,7 @@
                                                 }
                                             </script>
                                             @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
-                                            <div class="question-click-shield" tabindex="-1"></div>
+                                            {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}"
                                                  class="question-row clearfix overlay" tabindex="-1">
                                                 <div data-question-type="single_choice_vertical_two_col"
@@ -932,7 +932,7 @@
                                             </div>
 
                                             @else {{-- single mcq Type QUestion --}}
-                                            <div class="question-click-shield" tabindex="-1"></div>
+                                            {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                             <div class="question-row clearfix overlay" tabindex="-1">
                                                 <div data-question-type="single_choice_vertical_two_col"
                                                      data-rq-question-type="single_choice_vertical_two_col"
@@ -1012,7 +1012,7 @@
                                                         <div class="checkBoxWrap">
                                                             <div class="checkboxHeader">
                                                                 <div class="checkboxItem">
-                                                                    <input type="checkbox" id="agreeAll" checked="">
+                                                                    <input type="checkbox" id="agreeAll" checked="" required>
                                                                     <label for="agreeAll">
                                                                         Agree All
                                                                     </label>

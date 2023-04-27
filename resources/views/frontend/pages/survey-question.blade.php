@@ -224,7 +224,7 @@
                                             @if ($Questionary->question_type == 'multi')
                                                 {{-- Multi QUestion Block --}}
 
-                                                <div class="question-click-shield" tabindex="-1"></div>
+                                                {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                                 <div class="question-row clearfix overlay" tabindex="-1">
                                                     <div data-question-type="multiple_choice_vertical_two_col"
                                                          data-rq-question-type="multiple_choice_vertical_two_col"
@@ -488,7 +488,7 @@
 
 
                                             @elseif ($Questionary->answer_type=="dropdown") {{-- Dropdown Type QUestion --}}
-                                            <div class="question-click-shield" tabindex="-1"></div>
+                                            {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                             <div class="question-row clearfix overlay" tabindex="-1">
                                                 <div data-question-type="multiple_choice_vertical_two_col"
                                                      data-rq-question-type="multiple_choice_vertical_two_col"
@@ -643,7 +643,7 @@
                                                                                            id="question_{{ $Questionary->id }}_{{ $i }}">
                                                                                     <label for="question_{{ $Questionary->id }}_{{ $i }}">
                                                                                         <img
-                                                                                                src="https://cms.surveylancer.com/{{ $Questionary->$options_image }}"
+                                                                                                src="{{ $Questionary->$options_image }}"
                                                                                                 alt="{{ $Questionary->$options }}"
                                                                                                 class="img-fluid">
                                                                                     </label>
@@ -704,7 +704,7 @@
                                                                                     <div class="flashImg">
 
                                                                                         @if (!empty($Questionary->question_image))
-                                                                                            <img src="https://cms.surveylancer.com/{{ $Questionary->question_image }}"
+                                                                                            <img src="{{ $Questionary->question_image }}"
                                                                                                  alt="{{ $Questionary->question_title }}"
                                                                                                  class="img-fluid">
                                                                                         @else
@@ -894,7 +894,7 @@
                                                 }
                                             </script>
                                             @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
-                                            <div class="question-click-shield" tabindex="-1"></div>
+                                            {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}"
                                                  class="question-row clearfix overlay" tabindex="-1">
                                                 <div data-question-type="single_choice_vertical_two_col"
@@ -961,7 +961,7 @@
                                             </div>
 
                                             @else {{-- single mcq Type QUestion --}}
-                                                <div class="question-click-shield" tabindex="-1"></div>
+                                                {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                                 <div class="question-row clearfix overlay" tabindex="-1">
                                                     <div data-question-type="single_choice_vertical_two_col"
                                                         data-rq-question-type="single_choice_vertical_two_col"
@@ -1041,7 +1041,7 @@
                                                         <div class="checkBoxWrap">
                                                             <div class="checkboxHeader">
                                                                 <div class="checkboxItem">
-                                                                    <input type="checkbox" id="agreeAll" checked="">
+                                                                    <input type="checkbox" id="agreeAll" checked="" required>
                                                                     <label for="agreeAll">
                                                                         Agree All
                                                                     </label>
@@ -1163,16 +1163,27 @@
                             var redirect_url = '{{ url('/') }}';
                             surveyFormSubmit(action_url, redirect_url);
                         });
+
                         // Ajax for our form
                         $('.done-button').on('click', function () {
 
                             var user_type = $('#survey_user_type').val();
 
-                            if (user_type == 'anonymous') {
-                                $("#myModal").modal("show");
-                            } else {
-                                surveyFormSubmit(action_url, redirect_url);
+                            var aggreeAll = $('#agreeAll').is(':checked');
+
+                            console.log('aggreeAll',aggreeAll);
+
+                            if(aggreeAll){
+                                if (user_type == 'anonymous') {
+                                    $("#myModal").modal("show");
+                                } else {
+                                    surveyFormSubmit(action_url, redirect_url);
+                                }
+                            }else{
+                                alert("Please check agree all !!")
                             }
+
+                            
 
                             $('.SurveySignBtn').on('click', function () {
                                 var redirect = $(this).data("rebtn");
@@ -1182,6 +1193,7 @@
                                 else redirect_url = '{{ route('survey-otp') }}';
 
                                 action_url = '{{ url('/question/answer/process') }}';
+                                console.log('action_url',action_url);
                                 $("#myModal").modal("hide");
                                 surveyFormSubmit(action_url, redirect_url);
 
@@ -1192,6 +1204,7 @@
                         function surveyFormSubmit(action_url, redirect_url) {
 
                             console.log("submit");
+                            console.log('action_url',action_url);
                             var formData = $('form.survey-form-data').serialize(); // form data as string
                             var formAction = action_url; // form handler url
                             var formMethod = $('form.survey-form-data').attr('method'); // GET, POST
@@ -1209,7 +1222,7 @@
                                 cache: false,
 
                                 beforeSend: function () {
-                                    console.log(formData);
+                                    console.log('formData',formData);
                                 },
 
                                 success: function (data) {

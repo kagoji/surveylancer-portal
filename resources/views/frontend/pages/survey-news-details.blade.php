@@ -45,7 +45,7 @@
         </style>
 
 <!-- I got these buttons from simplesharebuttons.com -->
-<div id="share-buttons">
+{{-- <div id="share-buttons">
  Share on <img src="{{asset('frontend/image/shaIcon.png')}}" style="width: 3%;">&nbsp;    
     
  
@@ -69,7 +69,7 @@
         <img src="https://simplesharebuttons.com/images/somacro/email.png" alt="Email" />
     </a>
 
-</div>
+</div> --}}
 
 
 

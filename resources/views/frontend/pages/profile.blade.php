@@ -221,7 +221,7 @@
                         <div class="userInfoTab">
                             <ul class="nav nav-pills" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
-                                    <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="far fa-user-circle"></i> Profile</a>
+                                    <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true"><i class="far fa-user-circle"></i> Profile ({{ (\Auth::check()&& \Auth::user()->user_role=='surveyer') ? 'Surveyer': 'Participate' }})</a>
                                 </li>
                                 @if(\Auth::check() && \Auth::user()->user_role=='surveyer')
 
@@ -645,6 +645,7 @@
                                     </div>
                                 </form>
                             </div>
+                        
                         @if(isset($assign_history))
                             <div class="tab-pane fade" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab">
                                 <div class="historyInfoContent whiteoverlay">
@@ -658,7 +659,7 @@
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $datas->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="{{ $datas->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $datas->campaign_title }}</b></h5>
@@ -697,7 +698,7 @@
                                                 <div class="col-md-12 col-sm-6 col-12">
                                                     <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
                                                         <div class="inputLabel">
-                                                            <img class="rounded-circle" alt="100x100" src="https://cms.surveylancer.com/{{ $data->campaign_image }}" data-holder-rendered="true">
+                                                            <img class="rounded-circle" alt="100x100" src="{{ $data->campaign_image }}" data-holder-rendered="true">
                                                         </div>
                                                         <div class="historyContent">
                                                             <h5 style="color:#CE367F;"><b>{{ $data->campaign_title }}</b></h5>
@@ -729,6 +730,11 @@
                                     </div>
                                 </div>
                             </div>
+                        @else
+                            <div class="col-12">
+                                <p class="mb-5 note">You have no Campaign history.</p>
+                            </div>
+                        
                         @endif
                         </div>
                     </div>
