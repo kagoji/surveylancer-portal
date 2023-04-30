@@ -602,7 +602,7 @@
 
 
         <div class="col-sm-3">
-          <img src="{{asset('frontend/image/burger.jpg')}}" class="img-responsive" style="width:90%;border-radius: 8px;height: 180px;" alt="Image">
+          <img src="{{asset('question_option_image-1626070025-1890366.jpg')}}" class="img-responsive" style="width:90%;border-radius: 8px;height: 180px;" alt="Image">
         </div>
 
 

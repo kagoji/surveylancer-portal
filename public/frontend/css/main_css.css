@@ -1,6 +1,12 @@
 body { background: #F8F8FA;}
 
-
+.collapse.in{
+    display: block !important;
+}
+.mmainNavBar{
+    overflow: hidden !important;
+    position: relative !important;
+}
 /*hr{ 
   
     border:         none;

@@ -1,6 +1,8 @@
 @extends('frontend.layouts.VisitorSurveyApp')
 @section('title', 'Survey Question')
 @section('content')
+
+
     <!-- Page Content -->
     <style type="text/css">
         input[type=radio]:checked + label {
@@ -608,12 +610,12 @@
                                                      data-question-type="single_choice_vertical_two_col"
                                                      data-rq-question-type="single_choice_vertical_two_col"
                                                      class="question-container">
-                                                    <div data-qnumber="{{ $Questionary->question_position }}"
+                                                    <div data-qnumber="{{$Questionary->question_position}}"
                                                          data-qdispnumber="{{ $Questionary->question_position }}"
                                                          data-question-id="{{ $Questionary->question_position }}"
-                                                         class=" question-single-choice-radio qn question vertical_two_col">
+                                                         class="question-single-choice-radio qn question vertical_two_col">
                                                         <h3 class="screenreader-only">Question Title</h3>
-                                                        <fieldset class=" question-fieldset" data-radio-button-group="">
+                                                        <fieldset class="question-fieldset" data-radio-button-group="">
                                                             <p class="quenstionCountdown">{{ $Questionary->question_position }}
                                                                 / {{ $numOfQuestion }}</p>
                                                             <legend class="question-legend">
@@ -625,7 +627,7 @@
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                 </h4>
                                                             </legend>
-                                                            <div class="question-body clearfix notranslate ">
+                                                            <div class="question-body clearfix notranslate">
                                                                 <div class="answer-option-colanswer-option-col-2">
                                                                     <div class="imgSelectQuestion">
                                                                         @for ($i = 1; $i <= 11; $i++)
@@ -636,8 +638,8 @@
                                                                             @endphp
                                                                             @if (isset($Questionary->$options) && !empty($Questionary->$options)
                                                                             && isset($Questionary->$options_image) && !empty($Questionary->$options_image))
-                                                                                <div class="imgSelectItem">
-                                                                                    <input type="radio"
+                                                                                {{--<div class="imgSelectItem">
+                                                                                    --}}{{--<input type="radio"
                                                                                            name="question_{{ $Questionary->id }}[]"
                                                                                            value="{{ $Questionary->$options }}_{{ $i }}"
                                                                                            id="question_{{ $Questionary->id }}_{{ $i }}">
@@ -646,8 +648,50 @@
                                                                                                 src="{{ $Questionary->$options_image }}"
                                                                                                 alt="{{ $Questionary->$options }}"
                                                                                                 class="img-fluid">
-                                                                                    </label>
-                                                                                </div> @endif
+                                                                                    </label>--}}{{--
+                                                                                    <input
+                                                                                            name="question_{{ $Questionary->id }}[]"
+                                                                                            value="{{ $Questionary->$options }}_{{ $i }}"
+                                                                                            id="question_{{ $Questionary->id }}_{{ $i }}"
+                                                                                            aria-labelledby="question_{{ $Questionary->id }}_label"
+                                                                                            type="radio"
+                                                                                            role="radio"
+                                                                                            class="radio-button-input "
+                                                                                            aria-checked="{}"/><label
+                                                                                            data-sm-radio-button-label
+                                                                                            class="answer-label radio-button-label no-touch touch-sensitive clearfix"
+                                                                                            for="question_{{ $Questionary->id }}_{{ $i }}"><span
+                                                                                                class="radio-button-label-text question-body-font-theme user-generated">{{ $Questionary->$options }}</span></label>
+                                                                                </div>--}}
+                                                                                <div class="imgSelectItem">
+                                                                                    <div data-sm-radio-button
+                                                                                         class="radio-button-container "
+                                                                                         aria-labelledby="question-title-617913915">
+                                                                                        <input
+                                                                                                name="question_{{ $Questionary->id }}[]"
+                                                                                                value="{{ $Questionary->$options }}_{{ $i }}"
+                                                                                                id="question_{{ $Questionary->id }}_{{ $i }}"
+                                                                                                aria-labelledby="question_{{ $Questionary->id }}_label"
+                                                                                                type="radio"
+                                                                                                role="radio"
+                                                                                                class="radio-button-input "
+                                                                                                aria-checked="{}"/>
+                                                                                        <label
+                                                                                                data-sm-radio-button-label
+                                                                                                class="answer-label radio-button-label no-touch touch-sensitive clearfix"
+                                                                                                for="question_{{ $Questionary->id }}_{{ $i }}">
+                                                                                            <img
+                                                                                                    src="{{ $Questionary->$options_image }}"
+                                                                                                    alt="{{ $Questionary->$options }}"
+                                                                                                    class="img-fluid">
+                                                                                        </label>
+                                                                                    </div>
+                                                                                </div>
+
+
+
+
+                                                                            @endif
                                                                         @endfor
 
                                                                     </div>
@@ -656,16 +700,16 @@
                                                         </fieldset>
                                                     </div>
                                                 </div>
-                                                <script>
-                                                    /*$(document).ready(function() {
-                                                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question_field img").on(
-                                                            "click",
-                                                            function() {
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok")
-                                                                    .removeClass('hide');
-                                                            });
-                                                    });*/
-                                                </script>
+                                                {{--<script>--}}
+                                                    {{--$(document).ready(function() {--}}
+                                                        {{--$("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question_field img").on(--}}
+                                                            {{--"click",--}}
+                                                            {{--function() {--}}
+                                                                {{--$("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok")--}}
+                                                                    {{--.removeClass('hide');--}}
+                                                            {{--});--}}
+                                                    {{--});--}}
+                                                {{--</script>--}}
                                                 <button id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok"
                                                         class="new-button ok-button user-generated notranslate hide">
                                                     OK

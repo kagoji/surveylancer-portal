@@ -9,6 +9,12 @@
         display: block;
         text-align: center;
     }
+    .close {
+        position: absolute !important;
+        top: 5px !important;
+        right: 15px !important;
+        transition: all 0.5s !important;
+    }
 </style>
 
 
@@ -232,7 +238,7 @@
             <!-- Modal Header -->
             <div class="modal-header">
                 <h4 class="modal-title"></h4>
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button type="button" class="close" style="top:5px; right: 15px" data-dismiss="modal">&times;</button>
             </div>
 
             <!-- Modal body -->
@@ -242,7 +248,7 @@
                    @if(\Auth::check())
                    Sorry, you don’t have enough points.
                    @else
-                    <p>Please <a style="color: #CE367F;" href="{{route('survey-login')}}">LOG IN</a> to purchase your gift.</p>
+                    <p style="text-align: center;">Please <a style="color: #CE367F;" href="{{route('survey-login')}}">LOG IN</a> to purchase your gift.</p>
                    @endif
                 </p>
             </div>
