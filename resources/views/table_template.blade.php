@@ -1,53 +1,50 @@
-
 <div class="container">
   @php
-  if($view_type=='history') {
+    if($view_type=='history') {
   @endphp
-  @if(isset($LancerHistory_details))
+    @if(isset($LancerHistory_details))
 
-  <h6>&nbsp;Survey Name: {{ $LancerHistory_det->campaign_title }}</h6>
-  <h6>&nbsp;Start Date: {{ $LancerHistory_det->campaign_start_date }}</h6>
-  <h6>&nbsp;End Date: {{ $LancerHistory_det->campaign_end_date }}</h6>
+      <h6>&nbsp;Survey Name: {{ $LancerHistory_det->campaign_title }}</h6>
+      <h6>&nbsp;Start Date: {{ $LancerHistory_det->campaign_start_date }}</h6>
+      <h6>&nbsp;End Date: {{ $LancerHistory_det->campaign_end_date }}</h6>
 
-  @foreach($LancerHistory_details as $data[0])
-  <div style="background-color: #F8F2F3;border-radius: 10px;">
-    <br>
-    <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $data[0]->question_answer_title }}</h6>
-    <h6 style="color: #00b386;">&nbsp;Answer:&nbsp;
-      @php
-      $camp_id=$data[0]->answer_campaign_id;
-      $question_position=$data[0]->answer_question_id;
-      $mbl=$data[0]->answer_participate_mobile;
-      $question_ans_counter=0;
-      @endphp
-      
+        @foreach($LancerHistory_details as $data[0])
+        <div style="background-color: #F8F2F3;border-radius: 10px;">
+          <br>
+          <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $data[0]->question_answer_title }}</h6>
+          <h6 style="color: #00b386;">&nbsp;Answer:&nbsp;
+            @php
+            $camp_id=$data[0]->answer_campaign_id;
+            $question_position=$data[0]->answer_question_id;
+            $mbl=$data[0]->answer_participate_mobile;
+            $question_ans_counter=0;
+            @endphp
 
-      @for ($i=1;$i<=11;$i++)
-          @php
-             $option= 'question_answer_option_'.$i;
-             if(isset($data[0]->$option) && !empty($data[0]->$option))
+
+            @for ($i=1;$i<=11;$i++) @php $option='question_answer_option_' .$i; if(isset($data[0]->$option) &&
+              !empty($data[0]->$option))
               $question_ans_counter
-          @endphp
+              @endphp
 
-          @if( isset($data[0]->$option) && !empty($data[0]->$option))
-            @if($question_ans_counter==0)
-                {{ $data[0]->$option }}
-                @php
-                  $question_ans_counter++;
-                @endphp
-            @else
-             , {{ $data[0]->$option }}
-            @endif
-          @endif
+              @if( isset($data[0]->$option) && !empty($data[0]->$option))
+              @if($question_ans_counter==0)
+              {{ $data[0]->$option }}
+              @php
+              $question_ans_counter++;
+              @endphp
+              @else
+              , {{ $data[0]->$option }}
+              @endif
+              @endif
 
-      @endfor
+              @endfor
 
-    </h6>
-    <br>
-  </div>
-  <br>
-  @endforeach
-  @endif
+          </h6>
+          <br>
+        </div>
+        <br>
+        @endforeach
+    @endif
   @php
   }
   @endphp
@@ -55,86 +52,90 @@
 
 
   @php
-  if($view_type=='assign-history') {
+    if($view_type=='assign-history') {
 
   @endphp
 
   @if(isset($result_numberOfQuestions))
-  @foreach($result_numberOfQuestions as $data[0])
+    @foreach($result_numberOfQuestions as $data[0])
 
-  @php
-  $question_id=$data[0]->answer_question_id
-  @endphp
-  <div style="background-color: #F8F2F3;border-radius: 10px;">
-    <br>
-    <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $question_name=$data[0]->question_answer_title }}</h6>
+      @php
+        $question_id=$data[0]->answer_question_id
+      @endphp
+      <div style="background-color: #F8F2F3;border-radius: 10px;">
+        <br>
+        <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $question_name=$data[0]->question_answer_title }}</h6>
 
-    @php
-    $count_option1=0;
-    $count_option2=0;
-    $count_option3=0;
-    $count_option4=0;
-
-
-    foreach($result_all_content as $datas[0])
+        @php
+        $count_option1=0;
+        $count_option2=0;
+        $count_option3=0;
+        $count_option4=0;
 
 
-    if($question_id==$datas[0]->answer_question_id){
+        foreach($result_all_content as $datas[0])
 
 
-    if($datas[0]->question_answer_option_1){
-
-    $count_option1=$count_option1+1;
-    $op_name1=$datas[0]->question_answer_option_1;
-
-    }
-    if($datas[0]->question_answer_option_2){
-
-    $count_option2=$count_option2+1;
-    $op_name2=$datas[0]->question_answer_option_2;
-
-    }
-    if($datas[0]->question_answer_option_3){
-
-    $count_option3=$count_option3+1;
-    $op_name3=$datas[0]->question_answer_option_3;
-
-    }
-    if($datas[0]->question_answer_option_4){
-
-    $count_option4=$count_option4+1;
-    $op_name4=$datas[0]->question_answer_option_4;
-
-    }
-
-    }
+        if($question_id==$datas[0]->answer_question_id){
 
 
-    $total= $count_option1 + $count_option2 + $count_option3 + $count_option4;
-    @endphp
-    <!-- Rana Vai Start:: -->
-    <!-- value01===@php echo number_format($count_option1*100/$total)." "; @endphp %
-value02===@php echo number_format($count_option2*100/$total)." "; @endphp %
-value03===@php echo number_format($count_option3*100/$total)." "; @endphp %
-value04===@php echo number_format($count_option4*100/$total)." "; @endphp % -->
+        if($datas[0]->question_answer_option_1){
 
-    <h6 style="color: #00b386;">&nbsp;Peoples Vote:</h6><br>
+            $count_option1=$count_option1+1;
+            $op_name1=$datas[0]->question_answer_option_1;
 
-    <h6> &nbsp;
-      <span style="background-color: #ffffff;margin: 5px;padding:5px;">A: <span style="color: #FFB925;">@php echo number_format($count_option1*100/$total)." "; @endphp %</span></span>
-      <span style="background-color: #ffffff;margin: 5px;padding:5px;">B: <span style="color: #FFB925;">@php echo number_format($count_option2*100/$total)." "; @endphp %</span></span>
-      <span style="background-color: #ffffff;margin: 5px;padding:5px;">C: <span style="color: #FFB925;">@php echo number_format($count_option3*100/$total)." "; @endphp %</span></span>
-      <span style="background-color: #ffffff;margin: 5px;padding:5px;">D: <span style="color: #FFB925;">@php echo number_format($count_option4*100/$total)." "; @endphp %</span></span>
-    </h6>
-&nbsp;
+        }
+        if($datas[0]->question_answer_option_2){
+
+            $count_option2=$count_option2+1;
+            $op_name2=$datas[0]->question_answer_option_2;
+
+        }
+        if($datas[0]->question_answer_option_3){
+
+          $count_option3=$count_option3+1;
+          $op_name3=$datas[0]->question_answer_option_3;
+
+        }
+        if($datas[0]->question_answer_option_4){
+
+        $count_option4=$count_option4+1;
+        $op_name4=$datas[0]->question_answer_option_4;
+
+        }
+
+        }
+
+
+        $total= $count_option1 + $count_option2 + $count_option3 + $count_option4;
+        @endphp
+        <!-- Rana Vai Start:: -->
+        <!-- value01===@php echo number_format($count_option1*100/$total)." "; @endphp %
+    value02===@php echo number_format($count_option2*100/$total)." "; @endphp %
+    value03===@php echo number_format($count_option3*100/$total)." "; @endphp %
+    value04===@php echo number_format($count_option4*100/$total)." "; @endphp % -->
+
+        <h6 style="color: #00b386;">&nbsp;Peoples Vote:</h6><br>
+
+        <h6> &nbsp;
+          <span style="background-color: #ffffff;margin: 5px;padding:5px;">A: <span style="color: #FFB925;">@php echo
+              number_format($count_option1*100/$total)." "; @endphp %</span></span>
+          <span style="background-color: #ffffff;margin: 5px;padding:5px;">B: <span style="color: #FFB925;">@php echo
+              number_format($count_option2*100/$total)." "; @endphp %</span></span>
+          <span style="background-color: #ffffff;margin: 5px;padding:5px;">C: <span style="color: #FFB925;">@php echo
+              number_format($count_option3*100/$total)." "; @endphp %</span></span>
+          <span style="background-color: #ffffff;margin: 5px;padding:5px;">D: <span style="color: #FFB925;">@php echo
+              number_format($count_option4*100/$total)." "; @endphp %</span></span>
+        </h6>
+        &nbsp;
 
 
 
-    <!-- Rana Vai end:: -->
-  </div>
-  <br>
+        <!-- Rana Vai end:: -->
+      </div>
+      <br>
 
-  @endforeach
+    @endforeach
 
   @endif
 
@@ -145,6 +146,3 @@ value04===@php echo number_format($count_option4*100/$total)." "; @endphp % -->
 
 
 </div>
-
-
-

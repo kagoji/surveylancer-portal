@@ -1145,6 +1145,7 @@ class SurveyController extends Controller
             $data['page_title'] = 'Surveylancer wants to know your opinion';
             $data['survey_campaign_info']['all_question'] = $survey_question;
 
+
             return view('frontend.pages.survey-constraint-question', $data);
 
         } catch (\Exception $e) {
@@ -1162,7 +1163,7 @@ class SurveyController extends Controller
     public function surveyConstraintAnswerProcess (Request $request)
     {
         try {
-
+      
             $now = date("Y-m-d H:i:s");
 
             $all_question_id = $request->answer_question_id;

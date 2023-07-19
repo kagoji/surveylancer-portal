@@ -12,6 +12,7 @@
                 $p_mobile=   $profile['surveyerinfo']->surveyer_mobile;
                 $p_gender=   $profile['surveyerinfo']->participate_gender;
                 $p_age=      $profile['surveyerinfo']->participate_age;
+                $p_dob=      $profile['participateinfo']->participate_date_of_birth;
                 $p_religion= $profile['surveyerinfo']->participate_religion;
                 $p_job=      $profile['surveyerinfo']->participate_occupation;
                 $p_email=    $profile['surveyerinfo']->surveyer_email;
@@ -36,7 +37,8 @@
                 $p_name=     $profile['participateinfo']->participate_name;
                 $p_mobile=   $profile['participateinfo']->participate_mobile;
                 $p_gender=   $profile['participateinfo']->participate_gender;
-                $p_age=      $profile['participateinfo']->participate_date_of_birth;
+                $p_age=      $profile['participateinfo']->participate_age;
+                $p_dob=      $profile['participateinfo']->participate_date_of_birth;
                 $p_religion= $profile['participateinfo']->participate_religion;
                 $p_job=      $profile['participateinfo']->participate_occupation;
                 $p_email=    $profile['participateinfo']->participate_email;

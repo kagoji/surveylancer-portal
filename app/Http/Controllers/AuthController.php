@@ -177,7 +177,6 @@ class AuthController extends Controller
                     $data['assign_history'] = $all_content;
                     $data['profile']["campaign_participate"] = $campaign_participate;
 
-
                 } else {
                     $participate_info = \DB::table('participate_tbl')
                         ->where('participate_mobile', 'LIKE', \Auth::user()->user_mobile)
@@ -346,7 +345,6 @@ class AuthController extends Controller
                     "participate_name_slug" => $name_slug,
                     "participate_email" => $request->surveyer_email,
                     "participate_age" => $request->surveyer_age,
-                    "participate_date_of_birth" => $request->surveyer_age,
                     "participate_district" => $request->surveyer_district,
                     "participate_post_code" => $request->surveyer_post_code,
                     "participate_address" => $request->surveyer_address,

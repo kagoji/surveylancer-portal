@@ -52,7 +52,7 @@ class ForgetAuthController extends Controller
                 return redirect('/survey-forget-otp')->with('errormessage', 'Please enter 11 Digit Mobile Number.');
 
             if (!isset($current_user_info->id))
-                return redirect('/survey-forget-otp')->with('errormessage', 'No account found of this mobile number: '.$user_mobile.'. Please Sign In');
+                return redirect('/survey-forget-otp')->with('errormessage', 'No account found of this mobile number: '.$user_mobile.'. Please Sign up');
 
             if ($current_user_info->user_role =='client')
                 return redirect('/survey-forget-otp')->with('errormessage', 'Please visit Client portal for Sign In');
@@ -79,7 +79,7 @@ class ForgetAuthController extends Controller
                 $client_otp_data_info = array(
                     'msisdn' => $user_mobile,
                     'operator' => '',
-                    'otp_for' => 'registration',
+                    'otp_for' => 'forget-password',
                     'secret_key' => $client_otp,
                     'send_date' => date('Y-m-d'),
                     'send_time' => $now,

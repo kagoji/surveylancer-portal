@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 
@@ -249,6 +251,33 @@ Route::get('/portal-cache-clear',function(){
 
 });
 
+
+Route::get('/mail-check',function(){
+    try{
+
+        $data=[];
+        \Mail::send('mails.medico.promo', $data, function($message) {
+
+            $message->to('reza@live-technologies.net', 'Ahmed Reza')->subject('24/7 Health care');
+            $message->to('faysal@live-ent.net', 'Kagoji')->subject('24/7 Health care');
+            $message->to('nazmul@medico.bio', 'Md. Noman')->subject('24/7 Health care');
+            //$message->cc(['milonsarker414@gmail.com','faysal@live-ent.net']);
+            $message->cc(['milonsarker414@gmail.com','faysal_cseku@yahoo.com']);
+            $message->from('livecheck0733@gmail.com','Medico');
+
+        });
+        
+        return view('mails.medico.promo', $data);
+
+        echo "Basic Email Sent. Check your inbox.";
+
+        echo "<br> System Email Sent. Check your inbox.";
+     
+       
+    }catch(\Exception $e){
+            echo $e->getMessage();
+        }
+});
 
 //END: Cache CLEAR
 
