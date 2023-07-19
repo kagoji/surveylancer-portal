@@ -1575,7 +1575,7 @@
     /*  ==========================       bannerWrap       =====================  */
     .bannerWrap {
         position: relative;
-        background: url("{{asset('frontend/image/burger.jpg')}}") no-repeat scroll top left / cover;
+        background: url("{{asset('question_option_image-1626070025-1890366.jpg')}}") no-repeat scroll top left / cover;
     }
 
     .bannerWrap:before {

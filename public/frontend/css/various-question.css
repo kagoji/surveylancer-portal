@@ -70,7 +70,7 @@
 .matrixTable.table tr {
 }
 
-.matrixTable.table tr th {
+.matrixTable.table tr th{
     font-size: 14px;
     text-align: center;
     vertical-align: middle;
@@ -84,12 +84,12 @@
     width: 250px;
 }
 
-.matrixTable.table tr td {
+.matrixTable.table tr td{
     vertical-align: middle;
     padding: 0 10px;
 }
 
-.matrixTable.table tr td .answer-option-cell {
+.matrixTable.table tr td .answer-option-cell{
     display: flex;
     justify-content: center;
 }
@@ -120,10 +120,22 @@
 .imgSelectQuestion .imgSelectItem input[type='radio']:checked + label {
     border-color: #333;
 }
-
-.imgSelectQuestion .imgSelectItem label:before {
+.questionAnswerStoreWrap .imgSelectQuestion input[type=checkbox]+label:before,
+.questionAnswerStoreWrap .imgSelectQuestion input[type=radio]+label:before{
     display: none !important;
 }
+
+
+/*-----Responsive CSS------*/
+@media(max-width: 1920px) {
+    .imgSelectQuestion .imgSelectItem input[type='radio']:checked + label {
+        border-color: #333;
+    }
+}
+
+/*.imgSelectQuestion .imgSelectItem label:before {*/
+    /*display: none !important;*/
+/*}*/
 
 .emojiSelectQuestion {
     display: flex;
