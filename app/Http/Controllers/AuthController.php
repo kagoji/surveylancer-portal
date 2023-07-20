@@ -122,13 +122,13 @@ class AuthController extends Controller
                     $surveyer_info = \DB::table('surveyer_tbl')
                         ->where('surveyer_tbl.surveyer_mobile', 'LIKE', \Auth::user()->user_mobile)
                         ->join('participate_tbl', 'participate_tbl.participate_mobile', '=', 'surveyer_tbl.surveyer_mobile')
-                        ->select('surveyer_tbl.*', 'participate_tbl.participate_age', 'participate_tbl.participate_gender', 'participate_tbl.participate_religion', 'participate_tbl.participate_occupation', 'participate_tbl.participate_school', 'participate_tbl.participate_collage', 'participate_tbl.participate_university', 'participate_tbl.participate_family_member', 'participate_tbl.participate_family_details', 'participate_tbl.participate_company', 'participate_tbl.participate_designation')
+                        ->select('surveyer_tbl.*', 'participate_tbl.participate_age', 'participate_tbl.participate_gender', 'participate_tbl.participate_religion', 'participate_tbl.participate_occupation', 'participate_tbl.participate_school', 'participate_tbl.participate_collage', 'participate_tbl.participate_university', 'participate_tbl.participate_family_member', 'participate_tbl.participate_family_details', 'participate_tbl.participate_company', 'participate_tbl.participate_designation','participate_tbl.participate_date_of_birth')
                         ->first();
                     if(!isset($surveyer_info->id))
                         throw new \Exception('Surveyer profile not found. Please contact with Help center.');
 
                     $data['profile']["surveyerinfo"] = $surveyer_info;
-
+                    
                     #AssignInfo
                     $surveyer_assign_info = SurveyerAssign::where('surveyer_assign_tbl.assign_surveyer_mobile', 'LIKE', \Auth::user()->user_mobile)
                         ->orderby('id', 'desc')

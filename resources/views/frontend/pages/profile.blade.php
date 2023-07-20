@@ -6,7 +6,6 @@
     @if(isset($profile))
         @if( \Auth::check()&& \Auth::user()->user_role=='surveyer')
             @php
-
                 $p_image=    $profile['surveyerinfo']->surveyer_profile_image;
                 $p_name=     $profile['surveyerinfo']->surveyer_name;
                 $p_mobile=   $profile['surveyerinfo']->surveyer_mobile;
