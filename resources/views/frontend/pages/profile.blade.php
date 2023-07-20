@@ -431,7 +431,7 @@
     <option {{ (isset($p_job) && $p_job == 'Scientist')?'selected' :''}}  value="Scientist">Scientist</option>
     <option {{ (isset($p_job) && $p_job == 'Shopkeeper')?'selected' :''}}  value="Shopkeeper">Shopkeeper</option>
     <option {{ (isset($p_job) && $p_job == 'Sports Person')?'selected' :''}}  value="Sports Person">Sports Person</option>
-    <option {{ (isset($p_job) && $p_job == 'student')?'selected' :''}}  value="student">Student</option>
+    <option {{ (isset($p_job) && $p_job == 'Student')?'selected' :''}}  value="Student">Student</option>
     <option {{ (isset($p_job) && $p_job == 'Teacher')?'selected' :''}}  value="Teacher">Teacher</option>
     <option {{ (isset($p_job) && $p_job == 'Video Jockey')?'selected' :''}}  value="Video Jockey">Video Jockey</option>
     <option {{ (isset($p_job) && $p_job == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
