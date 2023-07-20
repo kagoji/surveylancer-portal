@@ -330,9 +330,9 @@
                                                                         <select name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon" >
 
                                                                           <option value="">Select Your Gender</option>
-                                                                          <option {{ (isset($p_gender)&& $p_gender == 'Male')?'selected' :''}} value="Male">Male</option>
-                                                                          <option {{ (isset($p_gender)&& $p_gender == 'Female')?'selected' :''}} value="Female">Female</option>
-                                                                          <option {{ (isset($p_gender) && $p_gender == 'Others')?'selected' :''}} value="Others">Others</option>
+                                                                          <option {{ (isset($p_gender)&& strtolower($p_gender) == 'male')?'selected' :''}} value="male">Male</option>
+                                                                          <option {{ (isset($p_gender)&& strtolower($p_gender) == 'female')?'selected' :''}} value="female">Female</option>
+                                                                          <option {{ (isset($p_gender) && strtolower($p_gender) == 'others')?'selected' :''}} value="others">Others</option>
 
                                                                         </select>
                                                                     </div>
@@ -366,13 +366,13 @@
                                                                         <select name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon" >
 
                                                                             <option value="">&nbsp;Select Your Religion</option>
-                                                                            <option {{ (isset($p_religion) && $p_religion == 'islam')?'selected' :''}} value="islam">Islam</option>
+                                                                            <option {{ (isset($p_religion) && strtolower($p_religion) == 'islam')?'selected' :''}} value="islam">Islam</option>
 
-                                                                            <option {{ (isset($p_religion) && $p_religion  == 'christianity')?'selected' :''}} value="christianity">Christianity</option>
+                                                                            <option {{ (isset($p_religion) && strtolower($p_religion) == 'christianity')?'selected' :''}} value="christianity">Christianity</option>
 
-                                                                            <option {{ (isset($p_religion) && $p_religion  == 'Hinduism')?'selected' :''}} value="Hinduism">Hinduism</option>
-                                                                            <option {{ (isset($p_religion) && $p_religion  == 'buddhism')?'selected' :''}} value="buddhism">Buddhism</option>
-                                                                            <option {{ (isset($p_religion) && $p_religion  == 'others')?'selected' :''}} value="others">Others</option>
+                                                                            <option {{ (isset($p_religion) && strtolower($p_religion)  == 'hinduism')?'selected' :''}} value="hinduism">Hinduism</option>
+                                                                            <option {{ (isset($p_religion) && strtolower($p_religion)  == 'buddhism')?'selected' :''}} value="buddhism">Buddhism</option>
+                                                                            <option {{ (isset($p_religion) && strtolower($p_religion) == 'others')?'selected' :''}} value="others">Others</option>
 
                                                                         </select>
                                                                     </div>
@@ -398,52 +398,52 @@
     <option {{ (isset($p_job) && $p_job == 'Business')?'selected' :''}}  value="Business">Business/Entrepreneure</option>
     <option {{ (isset($p_job) && $p_job == 'Chef')?'selected' :''}}  value="Chef">Chef</option>
     <option {{ (isset($p_job) && $p_job == 'Copywriter')?'selected' :''}}  value="Copywriter">Copywriter</option>
-    <option {{ (isset($p_job) && $p_job == 'Customer_Care_Officer')?'selected' :''}}  value="Customer_Care_Officer">Customer Care Officer</option>
+    <option {{ (isset($p_job) && $p_job == 'Customer Care Officer')?'selected' :''}}  value="Customer Care Officer">Customer Care Officer</option>
     <option {{ (isset($p_job) && $p_job == 'Dancer')?'selected' :''}}  value="Dancer">Dancer</option>
     <option {{ (isset($p_job) && $p_job == 'Dentist')?'selected' :''}}  value="Dentist">Dentist</option>
     <option {{ (isset($p_job) && $p_job == 'Designer')?'selected' :''}}  value="Designer">Designer</option>
     <option {{ (isset($p_job) && $p_job == 'Director')?'selected' :''}}  value="Director">Director</option>
     <option {{ (isset($p_job) && $p_job == 'Doctor')?'selected' :''}}  value="Doctor">Doctor</option>
     <option {{ (isset($p_job) && $p_job == 'Engineer')?'selected' :''}}  value="Engineer">Engineer</option>
-    <option {{ (isset($p_job) && $p_job == 'Event_Manager')?'selected' :''}}  value="Event_Manager">Event Manager</option>
-    <option {{ (isset($p_job) && $p_job == 'Fashion_Designer')?'selected' :''}}  value="Fashion_Designer">Fashion Designer</option>
+    <option {{ (isset($p_job) && $p_job == 'Event Manager')?'selected' :''}}  value="Event Manager">Event Manager</option>
+    <option {{ (isset($p_job) && $p_job == 'Fashion Designer')?'selected' :''}}  value="Fashion Designer">Fashion Designer</option>
     <option {{ (isset($p_job) && $p_job == 'Freelancer')?'selected' :''}}  value="Freelancer">Freelancer</option>
-    <option {{ (isset($p_job) && $p_job == 'Govt_Service')?'selected' :''}}  value="Govt_Service">Govt Service</option>
+    <option {{ (isset($p_job) && $p_job == 'Govt Service')?'selected' :''}}  value="Govt_Service">Govt Service</option>
     <option {{ (isset($p_job) && $p_job == 'House_wife')?'selected' :''}}  value="House_wife">House wife</option>
     <option {{ (isset($p_job) && $p_job == 'Instructor')?'selected' :''}}  value="Instructor">Instructor</option>
-    <option {{ (isset($p_job) && $p_job == 'IT_Specialist')?'selected' :''}}  value="IT_Specialist">IT Specialist</option>
+    <option {{ (isset($p_job) && $p_job == 'IT Specialist')?'selected' :''}}  value="IT Specialist">IT Specialist</option>
     <option {{ (isset($p_job) && $p_job == 'Journalist')?'selected' :''}}  value="Journalist">Journalist</option>
     <option {{ (isset($p_job) && $p_job == 'Lawyer')?'selected' :''}}  value="Lawyer">Lawyer</option>
     <option {{ (isset($p_job) && $p_job == 'Librarian')?'selected' :''}}  value="Librarian">Librarian</option>
     <option {{ (isset($p_job) && $p_job == 'Mechanic')?'selected' :''}}  value="Mechanic">Mechanic</option>
     <option {{ (isset($p_job) && $p_job == 'Merchandiser')?'selected' :''}}  value="Merchandiser">Merchandiser</option>
     <option {{ (isset($p_job) && $p_job == 'Musician')?'selected' :''}}  value="Musician">Musician</option>
-    <option {{ (isset($p_job) && $p_job == 'News_Presenter')?'selected' :''}}  value="News_Presenter">News Presenter</option>
+    <option {{ (isset($p_job) && $p_job == 'News Presenter')?'selected' :''}}  value="News Presenter">News Presenter</option>
     <option {{ (isset($p_job) && $p_job == 'NGO')?'selected' :''}}  value="NGO">NGO</option>
     <option {{ (isset($p_job) && $p_job == 'Nurse')?'selected' :''}}  value="Nurse">Nurse</option>
     <option {{ (isset($p_job) && $p_job == 'Pharmacist')?'selected' :''}}  value="Pharmacist">Pharmacist</option>
     <option {{ (isset($p_job) && $p_job == 'Photographer')?'selected' :''}}  value="Photographer">Photographer</option>
     <option {{ (isset($p_job) && $p_job == 'Plumber')?'selected' :''}}  value="Plumber">Plumber</option>
-    <option {{ (isset($p_job) && $p_job == 'Radio_Jockey')?'selected' :''}}  value="Radio_Jockey">Radio Jockey</option>
+    <option {{ (isset($p_job) && $p_job == 'Radio Jockey')?'selected' :''}}  value="Radio Jockey">Radio Jockey</option>
     <option {{ (isset($p_job) && $p_job == 'Researcher')?'selected' :''}}  value="Researcher">Researcher</option>
     <option {{ (isset($p_job) && $p_job == 'Sailor')?'selected' :''}}  value="Sailor">Sailor</option>
     <option {{ (isset($p_job) && $p_job == 'Salesman')?'selected' :''}}  value="Salesman">Salesman/Clerk</option>
     <option {{ (isset($p_job) && $p_job == 'Scientist')?'selected' :''}}  value="Scientist">Scientist</option>
     <option {{ (isset($p_job) && $p_job == 'Shopkeeper')?'selected' :''}}  value="Shopkeeper">Shopkeeper</option>
-    <option {{ (isset($p_job) && $p_job == 'Sports_Person')?'selected' :''}}  value="Sports_Person">Sports Person</option>
+    <option {{ (isset($p_job) && $p_job == 'Sports Person')?'selected' :''}}  value="Sports Person">Sports Person</option>
     <option {{ (isset($p_job) && $p_job == 'student')?'selected' :''}}  value="student">Student</option>
     <option {{ (isset($p_job) && $p_job == 'Teacher')?'selected' :''}}  value="Teacher">Teacher</option>
-    <option {{ (isset($p_job) && $p_job == 'Video_Jockey')?'selected' :''}}  value="Video_Jockey">Video Jockey</option>
+    <option {{ (isset($p_job) && $p_job == 'Video Jockey')?'selected' :''}}  value="Video Jockey">Video Jockey</option>
     <option {{ (isset($p_job) && $p_job == 'Writer')?'selected' :''}}  value="Writer">Writer</option>
-    <option {{ (isset($p_job) && $p_job == 'Skilled_Worker')?'selected' :''}}  value="Skilled_Worker">Skilled Worker</option>
-    <option {{ (isset($p_job) && $p_job == 'Supervisor_Foreman')?'selected' :''}}  value="Supervisor_Foreman">Supervisor/Foreman</option>
-    <option {{ (isset($p_job) && $p_job == 'House_Land_Rent_income')?'selected' :''}}  value="House_Land_Rent_income">House/Land Rent income</option>
-    <option {{ (isset($p_job) && $p_job == 'Officer_Executive')?'selected' :''}}  value="Officer_Executive">Officer/Jr. Executive</option>
-    <option {{ (isset($p_job) && $p_job == 'Senior_Officer')?'selected' :''}}  value="Senior_Officer">Senior Officer</option>
-    <option {{ (isset($p_job) && $p_job == 'Management_High_Official')?'selected' :''}}  value="Management_High_Official">Management_High_Official</option>
-    <option {{ (isset($p_job) && $p_job == 'Government_Employee')?'selected' :''}}  value="Government_Employee">Government Employee</option>
-    <option {{ (isset($p_job) && $p_job == 'Self_Employed')?'selected' :''}}  value="Self_Employed">Self Employed (Doctor/Engineer/Lawyer)</option>
-    <option {{ (isset($p_job) && $p_job == 'Agricluture_Farming')?'selected' :''}}  value="Agricluture_Farming">Agricluture/Farming</option>
+    <option {{ (isset($p_job) && $p_job == 'Skilled Worker')?'selected' :''}}  value="Skilled Worker">Skilled Worker</option>
+    <option {{ (isset($p_job) && $p_job == 'Supervisor/Foreman')?'selected' :''}}  value="Supervisor/Foreman">Supervisor/Foreman</option>
+    <option {{ (isset($p_job) && $p_job == 'House/Land Rent income')?'selected' :''}}  value="House/Land Rent income">House/Land Rent income</option>
+    <option {{ (isset($p_job) && $p_job == 'Officer Executive')?'selected' :''}}  value="Officer Executive">Officer/Jr. Executive</option>
+    <option {{ (isset($p_job) && $p_job == 'Senior Officer')?'selected' :''}}  value="Senior Officer">Senior Officer</option>
+    <option {{ (isset($p_job) && $p_job == 'Management High Official')?'selected' :''}}  value="Management High Official">Management High Official</option>
+    <option {{ (isset($p_job) && $p_job == 'Government Employee')?'selected' :''}}  value="Government Employee">Government Employee</option>
+    <option {{ (isset($p_job) && $p_job == 'Self Employed')?'selected' :''}}  value="Self Employed">Self Employed (Doctor/Engineer/Lawyer)</option>
+    <option {{ (isset($p_job) && $p_job == 'Agricluture/Farming')?'selected' :''}}  value="Agricluture/Farming">Agricluture/Farming</option>
     <option {{ (isset($p_job) && $p_job == 'Unemployed')?'selected' :''}}  value="Unemployed">Unemployed</option>
 
                                                                     </select>
