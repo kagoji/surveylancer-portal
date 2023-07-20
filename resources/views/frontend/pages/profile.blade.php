@@ -12,7 +12,7 @@
                 $p_mobile=   $profile['surveyerinfo']->surveyer_mobile;
                 $p_gender=   $profile['surveyerinfo']->participate_gender;
                 $p_age=      $profile['surveyerinfo']->participate_age;
-                $p_dob=      $profile['participateinfo']->participate_date_of_birth;
+                $p_dob=      $profile['surveyerinfo']->participate_date_of_birth;
                 $p_religion= $profile['surveyerinfo']->participate_religion;
                 $p_job=      $profile['surveyerinfo']->participate_occupation;
                 $p_email=    $profile['surveyerinfo']->surveyer_email;
