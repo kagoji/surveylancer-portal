@@ -262,7 +262,7 @@ class HomeController extends Controller
     }
 
 
-    /**
+    /** 
      * About Us Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
@@ -278,6 +278,25 @@ class HomeController extends Controller
             System::ErrorLogWrite($message);
             return redirect('/404')->with('error_message', $message);
         }
+    }
+
+    /**
+     * Privacy Policy Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function privacyPolicyPage()
+    {
+        try {
+
+            $data['page_title'] = $this->page_title;
+            return view('frontend.pages.privacy-policy', $data);
+        } catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+
     }
 
     /**

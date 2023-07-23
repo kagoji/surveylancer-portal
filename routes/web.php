@@ -32,6 +32,9 @@ Route::get('/how-to-learn','HomeController@howToLearnPage')->name('how_to_learn'
 #about_us aboutUsPage
 Route::get('/about-us','HomeController@aboutUsPage')->name('about_us');
 
+#privacyPolicy Page
+Route::get('/privacy-policy','HomeController@privacyPolicyPage')->name('privacyPolicy');
+
 #Reward
 Route::get('/reward','HomeController@rewardPage')->name('reward');
 
