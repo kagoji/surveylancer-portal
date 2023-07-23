@@ -1,5 +1,5 @@
 @extends('frontend.layouts.SurveyApp1')
-@section('title', 'How to Earn')
+@section('title', 'Privacy Policy')
 @section('content')
     <!-- Page Content -->
     <div class="todoTopContent SurveyCategoryWrap pb-0" id="SurveyCategoryWrap">
