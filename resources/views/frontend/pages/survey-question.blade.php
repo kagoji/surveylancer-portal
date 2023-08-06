@@ -199,16 +199,18 @@
 
                                         @foreach ($survey_campaign_info['all_question'] as $key => $Questionary)
                                             @php
-                                                if ($Questionary->answer_type != 'matrix') {
-                                                    $is_matrix = 0;
-                                                }
-                                                #Matrix ReInit
-                                                else {
-                                                    if (!empty($Questionary->matrix_question_set) && !in_array($Questionary->matrix_question_set, $is_set)) {
-                                                        $is_set = [];
-                                                        $matrix_size_count = -1;
+
+                                                $serial = $key+1;
+                                                    if ($Questionary->answer_type != 'matrix') {
+                                                        $is_matrix = 0;
                                                     }
-                                                }
+                                                    #Matrix ReInit
+                                                    else {
+                                                        if (!empty($Questionary->matrix_question_set) && !in_array($Questionary->matrix_question_set, $is_set)) {
+                                                            $is_set = [];
+                                                            $matrix_size_count = -1;
+                                                        }
+                                                    }
                                             @endphp
 
                                             <input type="hidden" name="answer_question_id[]"
@@ -245,7 +247,7 @@
                                                                     <h4 id="question-title-1046553673"
                                                                         class="question-title-container"><span
                                                                                 class="required-asterisk notranslate">*</span><span
-                                                                                class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                                class="question-number notranslate">{{ $serial }}
                                                                             <span class="question-dot">. </span></span><span
                                                                                 class="user-generated notranslate">
                                                                             {{ $Questionary->question_title }}</span>
@@ -323,7 +325,7 @@
                                                                 {{ $numOfQuestion }}</p>
                                                             <h4 class="question-title-container"><span
                                                                         class="required-asterisk notranslate">*</span><span
-                                                                        class="question-number notranslate">&nbsp;{{ $Questionary->question_position }}
+                                                                        class="question-number notranslate">&nbsp;{{ $serial }}
                                                                     <span
                                                                             class="question-dot">.</span></span><span
                                                                         class="user-generated notranslate">{{ $Questionary->question_title }}</span>
@@ -398,7 +400,7 @@
                                                                     <h4 class="question-title-container">
                                                                                 <span
                                                                                         class="required-asterisk notranslate">*</span><span
-                                                                                class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                                class="question-number notranslate">{{ $serial }}
                                                                             <span
                                                                                     class="question-dot">.
                                                                                     </span></span><span
@@ -507,7 +509,7 @@
                                                             <legend class="question-legend">
                                                                 <h4 class="question-title-container">
                                                                     <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                            class="question-number notranslate">{{ $serial }}
                                                                         <span
                                                                                 class="question-dot">. </span></span><span
                                                                             class="user-generated notranslate">{{ $Questionary->question_title }}</span>
@@ -570,7 +572,7 @@
                                                             <h4 id="question-title-617913912"
                                                                 class="question-title-container"><span
                                                                         class="required-asterisk notranslate">*</span><span
-                                                                        class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                        class="question-number notranslate">{{ $serial }}
                                                                     <span
                                                                             class="question-dot">.</span></span><span
                                                                         class="user-generated notranslate">{{ $Questionary->question_title }}</span>
@@ -621,7 +623,7 @@
                                                             <legend class="question-legend">
                                                                 <h4 class="question-title-container">
                                                                     <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                            class="question-number notranslate">{{ $serial }}
                                                                         <span
                                                                                 class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
@@ -859,7 +861,7 @@
                                                             <legend class="question-legend">
                                                                 <h4 class="question-title-container">
                                                                     <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                            class="question-number notranslate">{{ $serial }}
                                                                         <span
                                                                                 class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
@@ -955,7 +957,7 @@
                                                             <legend class="question-legend">
                                                                 <h4 class="question-title-container">
                                                                     <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                            class="question-number notranslate">{{ $serial }}
                                                                         <span
                                                                                 class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
@@ -1022,7 +1024,7 @@
                                                                     <h4 id="question-title-617913915"
                                                                         class="question-title-container"><span
                                                                                 class="required-asterisk notranslate">*</span><span
-                                                                                class="question-number notranslate">{{ $Questionary->question_position }}
+                                                                                class="question-number notranslate">{{ $serial }}
                                                                             <span class="question-dot">.</span></span><span
                                                                                 class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>
