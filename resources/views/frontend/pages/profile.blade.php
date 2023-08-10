@@ -65,6 +65,7 @@
             $all_zipcodes=  \App\Model\District::where('districts.district_name','LIKE',$p_district)
             ->leftJoin('postcodes','districts.id','=','postcodes.district_id')
             ->select('postcodes.postCode')->get();
+
         @endphp
 
     @endif
@@ -522,7 +523,7 @@
                                                                         Upazila
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
+                                                                        <select name="surveyer_zone" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
                                                                             <option value="">Select Upazila</option>
                                                                             @if(!empty($all_upzilas))
                                                                                 @foreach($all_upzilas as $key =>$list)
