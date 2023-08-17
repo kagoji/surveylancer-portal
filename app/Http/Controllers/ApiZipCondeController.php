@@ -83,7 +83,6 @@ class ApiZipCondeController extends Controller
 
     public function getUpojilaCodeByDistrictId(Request $request)
     {
-
         try {
 
            $items= District::where('districts.district_name','LIKE',$request->district)
@@ -118,22 +117,25 @@ class ApiZipCondeController extends Controller
 
         try {
 
-            $items= District::where('districts.district_name','LIKE',$request->district)
+            /*$items= District::where('districts.district_name','LIKE',$request->district)
             ->leftJoin('upazilas','districts.id','=','upazilas.district_id')
-            ->select('upazilas.upazila_name')->get();
+            ->select('upazilas.upazila_name')->get();*/
+
+            $items = \DB::table('postcodes')->where('district_id',$request->district)->orderBy('postOffice')->get();
 
 
             ?>
 
                 <div class="formInfo d-flex align-items-center">
                     <div class="inputLabel">
-                        Upazila
+                        Police Station
                     </div>
                     <div class="userInputField">
-                        <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
-                        <option value="">Select Upazila</option>
+<!--                        <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">-->
+                        <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon">
+                        <option value="">Select Police Station</option>
                           <?php foreach ($items as $item) { ?>
-                            <option value="<?php echo $item->upazila_name; ?>"><?php echo $item->upazila_name ?></option>
+                            <option value="<?php echo $item->postCode; ?>"><?php echo $item->postOffice.'('.$item->postCode.')' ?></option>
                         <?php } ?>
 
                         </select>

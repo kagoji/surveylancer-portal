@@ -58,9 +58,12 @@
         @endif
 
         @php
-            $all_upzilas = \App\Model\District::where('districts.district_name','LIKE',$p_district)
+            $all_upzilas_bk = \App\Model\District::where('districts.district_name','LIKE',$p_district)
             ->leftJoin('upazilas','districts.id','=','upazilas.district_id')
             ->select('upazilas.upazila_name')->get();
+
+            $get_district = \DB::table('districts')->where('district_name','LIKE',$p_district)->first();
+            $all_upzilas = \DB::table('postcodes')->where('district_id',$get_district->id)->orderBy('postOffice')->get();
 
             $all_zipcodes=  \App\Model\District::where('districts.district_name','LIKE',$p_district)
             ->leftJoin('postcodes','districts.id','=','postcodes.district_id')
@@ -505,7 +508,7 @@
                                                                             <option value="">Select District</option>
                                                                             @if(!empty($all_district))
                                                                                 @foreach($all_district as $key =>$list)
-                                                                                    <option {{ (isset($p_district) && $p_district == $list->district_name)?'selected' :''}} value="{{$list->district_name}}">{{ucfirst($list->district_name)}}</option>
+                                                                                    <option {{ (isset($p_district) && $p_district == $list->district_name)?'selected' :''}} value="{{$list->id}}">{{ucfirst($list->district_name)}}</option>
                                                                                 @endforeach
                                                                             @endif
 
@@ -520,14 +523,15 @@
                                                             <div class="col-md-12 col-sm-12 col-12" id="postalCode">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">
-                                                                        Upazila
+                                                                        Police Station
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <select name="surveyer_zone" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">
-                                                                            <option value="">Select Upazila</option>
+                                                                        {{--<select name="surveyer_zone" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">--}}
+                                                                        <select name="surveyer_zone" id="postal_code_select" class="userInput form-control border-info placeicon">
+                                                                            <option value="">Select Police Station</option>
                                                                             @if(!empty($all_upzilas))
                                                                                 @foreach($all_upzilas as $key =>$list)
-                                                                                    <option {{ (isset($p_address) && $p_address == $list->upazila_name)?'selected' :''}} value="{{$list->upazila_name}}">{{ucfirst($list->upazila_name)}}</option>
+                                                                                    <option {{ (isset($p_address) && $p_address == $list->postCode)?'selected' :''}} value="{{$list->postCode}}">{{ucfirst($list->postOffice)}}({{$list->postCode}})</option>
                                                                                 @endforeach
                                                                             @endif
 
@@ -536,7 +540,7 @@
                                                                 </div>
 
                                                             </div>
-                                                            <div class="col-md-12 col-sm-12 col-12" id="zipcode">
+                                                            {{--<div class="col-md-12 col-sm-12 col-12" id="zipcode">
                                                                 <div class="formInfo d-flex align-items-center">
                                                                     <div class="inputLabel">Zip Code</div>
                                                                     <div id ="zipcodeInput" class="userInputField">
@@ -551,7 +555,7 @@
                                                                         </select>
                                                                     </div>
                                                                 </div>
-                                                            </div>
+                                                            </div>--}}
 
                                                         </div>
                                                     </div>
@@ -795,6 +799,7 @@
             axios.get(site_url+'/get-upozila-ForProfile/'+value)
                 .then(function (response) {
                     // handle success
+                    console.log(response);
                     if(response){
 
                         document.getElementById('postalCode').innerHTML = response.data;

@@ -207,7 +207,7 @@ class AuthController extends Controller
                 }
 
 
-                $data['all_district'] = District::select('district_name')->get();
+                $data['all_district'] = District::select('id','district_name')->get();
                 $data['page_title'] = $this->page_title;
                return view('frontend.pages.profile', $data);
 
@@ -322,14 +322,16 @@ class AuthController extends Controller
 
                 $slug = explode(' ', strtolower($request->surveyer_name));
                 $name_slug = implode('-', $slug);
+                $getDistrictName = \DB::table('districts')->where('id',$request->surveyer_district)->first();
 
                 $profile_update_surveyer =
                     [
                         "surveyer_name" => $request->surveyer_name,
                         'surveyer_name_slug' => $name_slug,
                         "surveyer_email" => $request->surveyer_email,
-                        "surveyer_district" => $request->surveyer_district,
-                        "surveyer_post_code" => $request->surveyer_post_code,
+                        "surveyer_district" => $getDistrictName->district_name,
+//                        "surveyer_post_code" => $request->surveyer_post_code,
+                        "surveyer_post_code" => $request->surveyer_zone,
                         "surveyer_address" => $request->surveyer_address,
                         "surveyer_nid" => $request->surveyer_nid,
                         "surveyer_zone" => $request->surveyer_zone,
@@ -345,8 +347,9 @@ class AuthController extends Controller
                     "participate_name_slug" => $name_slug,
                     "participate_email" => $request->surveyer_email,
                     "participate_age" => $request->surveyer_age,
-                    "participate_district" => $request->surveyer_district,
-                    "participate_post_code" => $request->surveyer_post_code,
+                    "participate_district" => $getDistrictName->district_name,
+                    "participate_post_code" => $request->surveyer_zone,
+//                    "participate_post_code" => $request->surveyer_post_code,
                     "participate_address" => $request->surveyer_address,
                     "participate_nid" => $request->surveyer_nid,
                     "participate_gender" => $request->surveyer_gender,
