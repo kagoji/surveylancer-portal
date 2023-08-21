@@ -30,7 +30,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="carousel-item active" style="background-image: url('https://surveylancer.com/frontend/image/hand_sanitizer.jpg')">
                 <div class="carousel-cap">
                     <div class="container">
@@ -119,7 +119,7 @@
                 </div>
             </div>
 
-            
+
         </div>
         <div class="container controlarPoint">
             <div class="row">

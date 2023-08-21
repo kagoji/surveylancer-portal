@@ -36,7 +36,6 @@ class HomeController extends Controller
     {
         try {
 
-
             #CategoryInfo
             $get_category_info = Cache::remember('home_category_info', 30, function () {
                 $category_info = Category::where('category_status', '1')->get();
@@ -96,6 +95,14 @@ class HomeController extends Controller
 
             #END NEWS
 
+            #slider info
+
+            $all_slider= \App\Model\Slider::getAllSliderContent();
+
+            $data['all_sliders'] = $all_slider;
+
+            #end slider info
+
             #CampaignVisited
             $is_visited = [];
             if (\Auth::check()) {
@@ -109,6 +116,11 @@ class HomeController extends Controller
             $data['is_visited'] = $is_visited;
             $data['headerActive'] = 'homeActive';
             $data['page_title'] = $this->page_title;
+
+
+
+//            echo '<pre>';
+//            print_r($all_slider);exit;
 
             return view('home', $data);
 

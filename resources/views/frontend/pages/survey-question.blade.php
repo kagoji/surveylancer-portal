@@ -350,7 +350,7 @@
                                                                                        value="{{ $Questionary->$options }}_{{ $i }}"
                                                                                        id="question_{{ $Questionary->id }}_{{ $i }}">
                                                                                 <label
-                                                                                        for="question_{{ $Questionary->id }}_{{ $i }}">{{ $i - 1 }}</label>
+                                                                                        for="question_{{ $Questionary->id }}_{{ $i }}">{{ $i }}</label>
                                                                             @endif
                                                                         @endfor
 
