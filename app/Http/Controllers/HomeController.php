@@ -179,12 +179,23 @@ class HomeController extends Controller
 
             $survey_category_campaign = Cache::remember('survey_category_campaign_' . $categoryName, 30, function () use ($categoryName) {
 
-                $campaign_list = Category::where('category_tbl.category_name', 'LIKE', '%' . $categoryName . '%')
+                /*$campaign_list = Category::where('category_tbl.category_name', 'LIKE', '%' . $categoryName . '%')
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->Where(function ($query) {
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
                             ->where('campaign_tbl.is_kiosk', '!=', '1')
+                            ->where('campaign_tbl.is_hidden_campaign','!=', 1);
+                    })
+                    ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
+                    ->orderBy('campaign_tbl.id', 'DESC')
+                    ->get();*/
+
+                $campaign_list = Category::where('category_tbl.category_name', 'LIKE', '%' . $categoryName . '%')
+                    ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->Where(function ($query) {
+                        $query->where('campaign_tbl.campaign_status', 1)
+                            ->where('campaign_tbl.is_kiosk', 0)
                             ->where('campaign_tbl.is_hidden_campaign','!=', 1);
                     })
                     ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
@@ -196,13 +207,19 @@ class HomeController extends Controller
 
             #SurveyAssignTaskList
             if(\Auth::check() && \Auth::user()->user_role=='surveyer')
-              $data['task_assign'] = SurveyerAssign::getSurveyerTaskAssignList(\Auth::user()->user_mobile);
+                $data['task_assign'] = SurveyerAssign::getSurveyerTaskAssignList(\Auth::user()->user_mobile);
 
             $data['categoryName'] = $categoryName;
             $data['is_visited'] = $is_visited;
             $data['all_category'] = $survey_category_list_with_count;
             $data['categoryContents'] = $survey_category_campaign;
             $data['page_title'] = $this->page_title;
+
+
+
+//            echo '<pre>';
+//            print_r($data);
+//            exit;
 
 
             return view('frontend.pages.survey', $data);
@@ -274,7 +291,7 @@ class HomeController extends Controller
     }
 
 
-    /** 
+    /**
      * About Us Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
@@ -473,7 +490,7 @@ class HomeController extends Controller
             $data['page_title'] = $this->page_title;
 
 
-           return view('frontend.pages.survey-news-details', $data);
+            return view('frontend.pages.survey-news-details', $data);
 
 
         } catch (\Exception $e) {

@@ -102,7 +102,8 @@
     display: flex;
 }
 
-.imgSelectQuestion .imgSelectItem {
+.imgSelectQuestion .imgSelectItem img {
+    height: 75px;
 }
 
 .imgSelectQuestion .imgSelectItem label {

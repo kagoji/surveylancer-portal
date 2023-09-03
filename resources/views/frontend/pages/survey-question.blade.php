@@ -341,6 +341,7 @@
                                                                     <div class="likeItem">
 
                                                                         @for ($i = 11; $i >= 1; $i--)
+                                                                        {{--@for ($i = 1; $i <= 11; $i++)--}}
                                                                             @php
                                                                                 $options = 'question_option_' . $i;
                                                                             @endphp
@@ -1056,7 +1057,7 @@
                                                                                                 for="question_{{ $Questionary->id }}_{{ $i }}"><span
                                                                                                     class="radio-button-label-text question-body-font-theme user-generated">{{ $Questionary->$options }}</span></label>
                                                                                     </div>
-                                                                                </div> 
+                                                                                </div>
                                                                                 @endif
                                                                         @endfor
                                                                     </div>
@@ -1229,7 +1230,7 @@
                                 alert("Please check agree all !!")
                             }
 
-                            
+
 
                             $('.SurveySignBtn').on('click', function () {
                                 var redirect = $(this).data("rebtn");
