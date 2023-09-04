@@ -438,6 +438,12 @@ class HomeController extends Controller
 
             $data['rewardInfo'] = $portal_gift_info;
             $data['page_title'] = $this->page_title;
+
+            /*echo '<pre>';
+            print_r($data);
+            exit;*/
+
+
             return view('frontend.pages.reward' , $data);
         } catch (\Exception $e) {
 

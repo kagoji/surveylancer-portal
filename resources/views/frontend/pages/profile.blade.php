@@ -321,7 +321,7 @@
                                                                     </div>
                                                                     <!-- aita nicher class form-control userInput -->
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_name) ? $p_name: '') }}">
+                                                                        <input onkeypress="submitButtonEnable()" class="userInput" name="surveyer_name" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_name) ? $p_name: '') }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -331,7 +331,7 @@
                                                                         Gender
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <select name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon" >
+                                                                        <select onchange="submitButtonEnable()" name="surveyer_gender" id="cars" class="userInput form-control border-info placeicon" >
 
                                                                           <option value="">Select Your Gender</option>
                                                                           <option {{ (isset($p_gender)&& strtolower($p_gender) == 'male')?'selected' :''}} value="male">Male</option>
@@ -350,7 +350,7 @@
                                                                         Age
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <select name="surveyer_age" id="cars" class="userInput form-control border-info placeicon" >
+                                                                        <select onchange="submitButtonEnable()" name="surveyer_age" id="cars" class="userInput form-control border-info placeicon" >
                                                                           <option value="">&nbsp;Select Age</option>
                                                                           <option {{ (isset($p_age) && $p_age == '0-18')?'selected' :''}} value="0-18">0-18</option>
                                                                           <option {{ (isset($p_age) && $p_age == '19-25')?'selected' :''}} value="19-25">19-25</option>
@@ -367,7 +367,7 @@
                                                                         Religion
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <select name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon" >
+                                                                        <select onchange="submitButtonEnable()" name="surveyer_religion" id="cars" class="userInput form-control border-info placeicon" >
 
                                                                             <option value="">&nbsp;Select Your Religion</option>
                                                                             <option {{ (isset($p_religion) && strtolower($p_religion) == 'islam')?'selected' :''}} value="islam">Islam</option>
@@ -390,7 +390,7 @@
                                                                     </div>
                                                                     <div class="userInputField">
 
-                                                                    <select name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
+                                                                    <select onchange="submitButtonEnable()" name="surveyer_occupation" id="cars" class="userInput form-control border-info placeicon" >
                                                                         <option value="">&nbsp;Select Occupation</option>
     <option {{ (isset($p_job) && $p_job == 'Accountant')?'selected' :''}}  value="Accountant">Accountant</option>
     <option {{ (isset($p_job) && $p_job == 'Actor')?'selected' :''}}  value="Actor">Actor</option>
@@ -464,7 +464,7 @@
                                                                         NID
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ isset($p_nid) ? $p_nid: '' }}">
+                                                                        <input onkeypress="submitButtonEnable()" class="userInput" name="surveyer_nid" type="text" class="form-control border-info placeicon fas" value="{{ isset($p_nid) ? $p_nid: '' }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -491,7 +491,7 @@
                                                                         Email
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_email" type="email" class="form-control border-info placeicon fas" value="{{ isset($p_email) ? $p_email: '' }}">
+                                                                        <input class="userInput" onkeypress="submitButtonEnable()" name="surveyer_email" type="email" class="form-control border-info placeicon fas" value="{{ isset($p_email) ? $p_email: '' }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -527,7 +527,7 @@
                                                                     </div>
                                                                     <div class="userInputField">
                                                                         {{--<select name="surveyer_zone" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">--}}
-                                                                        <select name="surveyer_zone" id="postal_code_select" class="userInput form-control border-info placeicon">
+                                                                        <select onchange="submitButtonEnable()" name="surveyer_zone" id="postal_code_select" class="userInput form-control border-info placeicon">
                                                                             <option value="">Select Police Station</option>
                                                                             @if(!empty($all_upzilas))
                                                                                 @foreach($all_upzilas as $key =>$list)
@@ -567,7 +567,7 @@
                                                                         School
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_school) ? $p_school: '') }}">
+                                                                        <input class="userInput" onkeypress="submitButtonEnable()" name="surveyer_school" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_school) ? $p_school: '') }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -577,7 +577,7 @@
                                                                         College
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_collage" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_college) ? $p_college: '') }}">
+                                                                        <input class="userInput" onkeypress="submitButtonEnable()" name="surveyer_collage" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_college) ? $p_college: '') }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -587,7 +587,7 @@
                                                                         University
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_versity) ? $p_versity: '') }}">
+                                                                        <input class="userInput" onkeypress="submitButtonEnable()" name="surveyer_university" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_versity) ? $p_versity: '') }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -601,7 +601,7 @@
                                                                         Company Name
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_company) ? $p_company: '') }}">
+                                                                        <input class="userInput" onkeypress="submitButtonEnable()" name="surveyer_company_name" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_company) ? $p_company: '') }}">
 
                                                                     </div>
                                                                 </div>
@@ -612,7 +612,7 @@
                                                                         Designation
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_employ) ? $p_employ: '') }}">
+                                                                        <input class="userInput" onkeypress="submitButtonEnable()" name="surveyer_company_designation" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_employ) ? $p_employ: '') }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -626,7 +626,7 @@
                                                                         Family Member
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="{{ isset($p_member) ? $p_member: '' }}">
+                                                                        <input class="userInput" onkeypress="submitButtonEnable()" name="surveyer_family_member" type="text" class="form-control border-info placeicon fas" value="{{ isset($p_member) ? $p_member: '' }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -636,7 +636,7 @@
                                                                         Family details
                                                                     </div>
                                                                     <div class="userInputField">
-                                                                        <input class="userInput" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_details) ? $p_details: '') }}">
+                                                                        <input class="userInput" onkeypress="submitButtonEnable()" name="surveyer_family_details" type="text" class="form-control border-info placeicon fas" value="{{ ucfirst(isset($p_details) ? $p_details: '') }}">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -647,7 +647,7 @@
                                         </div>
                                     </div>
                                     <div class="updateBtn">
-                                        <button type="submit" name="" class="btn">Update Profile</button>
+                                        <button type="submit" disabled="disabled" id="btnProfile" name="" class="btn">Update Profile</button>
                                     </div>
                                 </form>
                             </div>
@@ -787,6 +787,12 @@
             //  $(".myModal").modal();
         });
     });
+
+
+    function submitButtonEnable() {
+        $("#btnProfile").attr("disabled", false);
+    }
+    $("#district").on('change', submitButtonEnable);
 
 
     function getSubDistrictCodeForProfile(value) {
