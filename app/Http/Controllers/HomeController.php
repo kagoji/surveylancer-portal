@@ -140,17 +140,19 @@ class HomeController extends Controller
 
     public function surveyListPage(Request $request)
     {
-        try {
+//        try {
 
             #CategoryListWithCount
-            $survey_category_list_with_count = Cache::remember('survey_category_list_with_count', 30, function () {
 
+            $survey_category_list_with_count = Cache::remember('survey_category_list_with_count', 30, function () {
+                $current_date = date("Y-m-d");
                 $category_list = Category::where('category_tbl.category_status', 1)
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
-                    ->Where(function ($query) {
+                    ->Where(function ($query) use ($current_date) {
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.is_kiosk', 0)
-                            ->where('campaign_tbl.is_hidden_campaign','!=', 1);
+                            ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                            ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                     })
                     ->select(\DB::raw('COUNT(campaign_tbl.id) as total_active_campaign'), 'category_tbl.id as category_id', 'category_tbl.category_name', 'category_tbl.category_image')
                     ->groupBy('category_tbl.id')
@@ -177,8 +179,10 @@ class HomeController extends Controller
                 $categoryName = isset($survey_category_list_with_count[0]->category_name) ? $survey_category_list_with_count[0]->category_name : '';
             }
 
-            $survey_category_campaign = Cache::remember('survey_category_campaign_' . $categoryName, 30, function () use ($categoryName) {
 
+
+            $survey_category_campaign = Cache::remember('survey_category_campaign_' . $categoryName, 30, function () use ($categoryName) {
+                $current_date = date("Y-m-d");
                 /*$campaign_list = Category::where('category_tbl.category_name', 'LIKE', '%' . $categoryName . '%')
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->Where(function ($query) {
@@ -193,10 +197,11 @@ class HomeController extends Controller
 
                 $campaign_list = Category::where('category_tbl.category_name', 'LIKE', '%' . $categoryName . '%')
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
-                    ->Where(function ($query) {
+                    ->Where(function ($query) use ($current_date) {
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.is_kiosk', 0)
-                            ->where('campaign_tbl.is_hidden_campaign','!=', 1);
+                            ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                            ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                     })
                     ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
                     ->orderBy('campaign_tbl.id', 'DESC')
@@ -225,12 +230,12 @@ class HomeController extends Controller
             return view('frontend.pages.survey', $data);
 
 
-        } catch (\Exception $e) {
+        /*} catch (\Exception $e) {
 
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             return redirect('/404')->with('error_message', $message);
-        }
+        }*/
 
     }
 
