@@ -37,6 +37,16 @@ class SurveyController extends Controller
         try {
 
             $campaign_id = base64_decode($campaign_id);
+            $current_date = date("Y-m-d");
+            $campaign_validation = \DB::table('campaign_tbl')
+                ->where('campaign_tbl.id', $campaign_id)
+                ->where('campaign_tbl.campaign_status', 1)
+                ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
+                ->get();
+            if (count($campaign_validation)==0) {
+                throw new \Exception( 'Invalid Campaign');
+            }
 
             if (!strpos($campaign_id, "_")) {
                 throw new \Exception( 'Invalid Campaign');
