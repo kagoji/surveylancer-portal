@@ -54,7 +54,7 @@ class SurveyController extends Controller
                 ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                 ->first();
 
-            if (count($campaign_validation)==0) {
+            if (!isset($campaign_validation->id)) {
                 throw new \Exception( 'The campaign has been concluded.');
             }
 
@@ -522,7 +522,7 @@ class SurveyController extends Controller
                 ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                 ->first();
 
-            if (count($campaign_validation)==0) {
+            if (!isset($campaign_validation->id)) {
                 throw new \Exception( 'The campaign has been concluded.');
             }
 
@@ -736,7 +736,7 @@ class SurveyController extends Controller
                 ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                 ->first();
 
-            if (count($campaign_validation)==0) {
+            if (!isset($campaign_validation->id)) {
                 throw new \Exception( 'The campaign has been concluded.');
             }
 
@@ -1121,7 +1121,7 @@ class SurveyController extends Controller
                 ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                 ->first();
 
-            if (count($campaign_validation)==0) {
+            if (!isset($campaign_validation->id)) {
                 throw new \Exception( 'The campaign has been concluded.');
             }
 
@@ -1365,7 +1365,7 @@ class SurveyController extends Controller
                 ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                 ->first();
 
-            if (count($campaign_validation)==0) {
+            if (!isset($campaign_validation->id)) {
                 throw new \Exception( 'The campaign has been concluded.');
             }
 
@@ -1451,7 +1451,7 @@ class SurveyController extends Controller
                 ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                 ->first();
 
-            if (count($campaign_validation)==0) {
+            if (!isset($campaign_validation->id)) {
                 throw new \Exception( 'The campaign has been concluded.');
             }
 
