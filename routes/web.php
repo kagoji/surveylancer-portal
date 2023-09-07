@@ -155,7 +155,7 @@ Route::get('/all', function() {
     //qprint_r($participate_registration_info);
 
 
-    $campaign_id = base64_decode('bWF6XzMx');
+    $campaign_id = base64_decode('bWF6XzMz');
     dd($campaign_id);
 
           /*  if (!strpos($campaign_id, "_")) {

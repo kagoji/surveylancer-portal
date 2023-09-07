@@ -37,21 +37,25 @@ class SurveyController extends Controller
         try {
 
             $campaign_id = base64_decode($campaign_id);
+            
+
+            if (!strpos($campaign_id, "_")) {
+                throw new \Exception( 'Invalid Campaign');
+            } else {
+                $campaign_id = explode("_", $campaign_id)[1];
+            }
+
+            #CampaignLiveCheck
             $current_date = date("Y-m-d");
             $campaign_validation = \DB::table('campaign_tbl')
                 ->where('campaign_tbl.id', $campaign_id)
                 ->where('campaign_tbl.campaign_status', 1)
                 ->where('campaign_tbl.is_hidden_campaign','!=', 1)
                 ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
-                ->get();
-            if (count($campaign_validation)==0) {
-                throw new \Exception( 'Invalid Campaign');
-            }
+                ->first();
 
-            if (!strpos($campaign_id, "_")) {
-                throw new \Exception( 'Invalid Campaign');
-            } else {
-                $campaign_id = explode("_", $campaign_id)[1];
+            if (count($campaign_validation)==0) {
+                throw new \Exception( 'The campaign has been concluded.');
             }
 
             #Checking
@@ -90,11 +94,6 @@ class SurveyController extends Controller
 
             });
 
-//            echo '<pre>';
-//            print_r($portal_campaign_info);
-//            exit;
-//
-//            return $portal_campaign_info;
 
             if (!isset($portal_campaign_info['campaign_info']->id))
                 throw new \Exception('Invalid Campaign');
@@ -514,7 +513,18 @@ class SurveyController extends Controller
                 $campaign_id = explode("_", $campaign_id)[1];
             }
 
+            #CampaignLiveCheck
+            $current_date = date("Y-m-d");
+            $campaign_validation = \DB::table('campaign_tbl')
+                ->where('campaign_tbl.id', $campaign_id)
+                ->where('campaign_tbl.campaign_status', 1)
+                ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
+                ->first();
 
+            if (count($campaign_validation)==0) {
+                throw new \Exception( 'The campaign has been concluded.');
+            }
 
             #CampaingFisibilityCheck
             $select_campaign = \DB::table('campaign_tbl')->where('id', $campaign_id)->where('campaign_status', '1')->orderby('id', 'desc')->first();
@@ -715,6 +725,19 @@ class SurveyController extends Controller
                 throw new \Exception( 'Invalid Campaign');
             } else {
                 $campaign_id = explode("_", $campaign_id)[1];
+            }
+
+            #CampaignLiveCheck
+            $current_date = date("Y-m-d");
+            $campaign_validation = \DB::table('campaign_tbl')
+                ->where('campaign_tbl.id', $campaign_id)
+                ->where('campaign_tbl.campaign_status', 1)
+                ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
+                ->first();
+
+            if (count($campaign_validation)==0) {
+                throw new \Exception( 'The campaign has been concluded.');
             }
 
 
@@ -1089,6 +1112,19 @@ class SurveyController extends Controller
             } else {
                 $campaign_id = explode("_", $campaign_id)[1];
             }
+            #CampaignLiveCheck
+            $current_date = date("Y-m-d");
+            $campaign_validation = \DB::table('campaign_tbl')
+                ->where('campaign_tbl.id', $campaign_id)
+                ->where('campaign_tbl.campaign_status', 1)
+                ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
+                ->first();
+
+            if (count($campaign_validation)==0) {
+                throw new \Exception( 'The campaign has been concluded.');
+            }
+
 
             #Checking
             if (\Auth::check()) {
@@ -1320,6 +1356,19 @@ class SurveyController extends Controller
                 $campaign_id = explode("_", $campaign_id)[1];
             }
 
+            #CampaignLiveCheck
+            $current_date = date("Y-m-d");
+            $campaign_validation = \DB::table('campaign_tbl')
+                ->where('campaign_tbl.id', $campaign_id)
+                ->where('campaign_tbl.campaign_status', 1)
+                ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
+                ->first();
+
+            if (count($campaign_validation)==0) {
+                throw new \Exception( 'The campaign has been concluded.');
+            }
+
             #Checking
             if (\Auth::check()) {
                 $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_mobile', \Auth::user()->user_mobile)->first();
@@ -1392,6 +1441,20 @@ class SurveyController extends Controller
             } else {
                 $campaign_id = explode("_", $campaign_id)[1];
             }
+
+            #CampaignLiveCheck
+            $current_date = date("Y-m-d");
+            $campaign_validation = \DB::table('campaign_tbl')
+                ->where('campaign_tbl.id', $campaign_id)
+                ->where('campaign_tbl.campaign_status', 1)
+                ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
+                ->first();
+
+            if (count($campaign_validation)==0) {
+                throw new \Exception( 'The campaign has been concluded.');
+            }
+
 
             $user_id = base64_decode($user_id);
 

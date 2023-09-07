@@ -46,11 +46,12 @@ class HomeController extends Controller
             #START SLIDER
             $get_top_slider_info = Cache::remember('home_top_slider_info', 30, function () {
 
-
+                $current_date = date("Y-m-d");
                 $all_content = Campaign::where('campaign_tbl.campaign_status', 1)
                     ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
                     ->where('campaign_tbl.is_kiosk', 0)
                     ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_image', 'category_tbl.id', 'category_tbl.category_name','campaign_tbl.is_conditional_question')
                     ->orderBy('campaign_tbl.id', 'DESC')
@@ -64,10 +65,11 @@ class HomeController extends Controller
 
             #DataSlider
             $home_campaign_slider_detail = Cache::remember('home_campaign_slider_detail', 30, function () {
-
+                $current_date = date("Y-m-d");
                 $all_content = Campaign::where('campaign_status', 1)
                     ->where('campaign_tbl.is_kiosk', 0)
                     ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                     ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
                     ->select('id AS campaign_id', 'campaign_category', 'campaign_title', 'campaign_name', 'campaign_requester_name', 'campaign_start_date', 'campaign_end_date', 'campaign_image', 'campaign_description', 'campaign_target_user', 'campaign_for', 'campaign_status','campaign_tbl.is_conditional_question')
                     ->orderBy('id', 'DESC')->get();
