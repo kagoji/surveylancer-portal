@@ -322,14 +322,14 @@ class AuthController extends Controller
 
                 $slug = explode(' ', strtolower($request->surveyer_name));
                 $name_slug = implode('-', $slug);
-                $getDistrictName = \DB::table('districts')->where('id',$request->surveyer_district)->first();
-
+                $getDistrict = \DB::table('districts')->where('id',$request->surveyer_district)->first();
+                $getDistrictName = (!isset($getDistrict->id)) ? '' : $getDistrict->district_name;
                 $profile_update_surveyer =
                     [
                         "surveyer_name" => $request->surveyer_name,
                         'surveyer_name_slug' => $name_slug,
                         "surveyer_email" => $request->surveyer_email,
-                        "surveyer_district" => $getDistrictName->district_name,
+                        "surveyer_district" => $getDistrictName,
 //                        "surveyer_post_code" => $request->surveyer_post_code,
                         "surveyer_post_code" => $request->surveyer_zone,
                         "surveyer_address" => $request->surveyer_address,
@@ -347,7 +347,7 @@ class AuthController extends Controller
                     "participate_name_slug" => $name_slug,
                     "participate_email" => $request->surveyer_email,
                     "participate_age" => $request->surveyer_age,
-                    "participate_district" => $getDistrictName->district_name,
+                    "participate_district" => $getDistrictName,
                     "participate_post_code" => $request->surveyer_zone,
 //                    "participate_post_code" => $request->surveyer_post_code,
                     "participate_address" => $request->surveyer_address,

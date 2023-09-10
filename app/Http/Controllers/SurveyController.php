@@ -51,6 +51,7 @@ class SurveyController extends Controller
                 ->where('campaign_tbl.id', $campaign_id)
                 ->where('campaign_tbl.campaign_status', 1)
                 ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
                 ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                 ->first();
 
@@ -79,6 +80,7 @@ class SurveyController extends Controller
                     ->where('campaign_tbl.id', $campaign_id)
                     ->where('campaign_tbl.campaign_status', 1)
                     ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+
                     ->where('campaign_tbl.is_conditional_question','!=', 1)
                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')

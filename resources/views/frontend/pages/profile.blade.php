@@ -505,7 +505,7 @@
                                                                         <select name="surveyer_district" id="district"
                                                                                 onchange="getSubDistrictCodeForProfile(this.value)"
                                                                                 class="userInput form-control border-info placeicon">
-                                                                            <option value="">Select District</option>
+                                                                            <option value="0">Select District</option>
                                                                             @if(!empty($all_district))
                                                                                 @foreach($all_district as $key =>$list)
                                                                                     <option {{ (isset($p_district) && $p_district == $list->district_name)?'selected' :''}} value="{{$list->id}}">{{ucfirst($list->district_name)}}</option>
@@ -807,9 +807,8 @@
                     // handle success
                     console.log(response);
                     if(response){
-
                         document.getElementById('postalCode').innerHTML = response.data;
-                        document.getElementById('zipcodeInput').innerHTML = '<input class="userInput" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="" readonly>';
+                        // document.getElementById('zipcodeInput').innerHTML = '<input class="userInput" name="surveyer_post_code" type="text" class="form-control border-info placeicon fas" value="" readonly>';
                     }
                 })
                 .catch(function (error) {

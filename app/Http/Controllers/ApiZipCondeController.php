@@ -121,28 +121,47 @@ class ApiZipCondeController extends Controller
             ->leftJoin('upazilas','districts.id','=','upazilas.district_id')
             ->select('upazilas.upazila_name')->get();*/
 
-            $items = \DB::table('postcodes')->where('district_id',$request->district)->orderBy('postOffice')->get();
+            $items = isset($request->district)?\DB::table('postcodes')->where('district_id',$request->district)->orderBy('postOffice')->get():'';
 
-
-            ?>
+            if(count($items)>0) {
+                ?>
 
                 <div class="formInfo d-flex align-items-center">
                     <div class="inputLabel">
                         Police Station
                     </div>
                     <div class="userInputField">
-<!--                        <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">-->
-                        <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon">
-                        <option value="">Select Police Station</option>
-                          <?php foreach ($items as $item) { ?>
-                            <option value="<?php echo $item->postCode; ?>"><?php echo $item->postOffice.'('.$item->postCode.')' ?></option>
-                        <?php } ?>
+                        <!--                        <select name="surveyer_address" id="postal_code_select" class="userInput form-control border-info placeicon" onchange="getZipCodeForProfile(this.value)">-->
+                        <select name="surveyer_address" id="postal_code_select"
+                                class="userInput form-control border-info placeicon">
+                            <option value="">Select Police Station</option>
+                            <?php foreach ($items as $item) { ?>
+                                <option value="<?php echo $item->postCode; ?>"><?php echo $item->postOffice . '(' . $item->postCode . ')' ?></option>
+                            <?php } ?>
 
                         </select>
+                    </div>
                 </div>
-            </div>
 
-            <?php
+                <?php
+            }else{
+
+                ?>
+
+                <div class="formInfo d-flex align-items-center">
+                    <div class="inputLabel">
+                        Police Station
+                    </div>
+                    <div class="userInputField">
+                        <select name="surveyer_address" id="postal_code_select"
+                                class="userInput form-control border-info placeicon">
+                            <option value="">Select Police Station</option>
+                        </select>
+                    </div>
+                </div>
+
+<?php
+            }
         } catch (\Exception $e) {
 
             return $e->getMessage();
