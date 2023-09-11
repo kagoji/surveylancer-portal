@@ -156,6 +156,22 @@ class HomeController extends Controller
                             ->where('campaign_tbl.is_hidden_campaign','!=', 1)
                             ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
+                        if (\Auth::check()){
+                            if ( \Auth::user()->user_role == 'surveyer'){
+                                $query->where('campaign_tbl.campaign_for', 'surveyer');
+                            }
+                        }
+                        if (\Auth::check()){
+                            if ( \Auth::user()->user_role == 'participate'){
+                                $query->where('campaign_tbl.campaign_for', 'individual');
+                            }
+                        }
+                        /*->where('campaign_target_user','<=', function($query)
+                            {
+                                $query->select(DB::raw(1))
+                                    ->from('campaign_participate_tbl')
+                                    ->whereRaw('campaign_tbl.id = campaign_participate_tbl.participate_campaign_id')
+                            });*/
                     })
                     ->select(\DB::raw('COUNT(campaign_tbl.id) as total_active_campaign'), 'category_tbl.id as category_id', 'category_tbl.category_name', 'category_tbl.category_image')
                     ->groupBy('category_tbl.id')
@@ -206,13 +222,32 @@ class HomeController extends Controller
                             ->where('campaign_tbl.is_hidden_campaign','!=', 1)
                             ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
+                        if (\Auth::check()){
+                            if ( \Auth::user()->user_role == 'surveyer'){
+                                $query->where('campaign_tbl.campaign_for', 'surveyer');
+                            }
+                        }
+                        if (\Auth::check()){
+                            if ( \Auth::user()->user_role == 'participate'){
+                                $query->where('campaign_tbl.campaign_for', 'individual');
+                            }
+                        }
+                            /*->where('campaign_target_user','<=', function($query)
+                            {
+                                $query->select(DB::raw(1))
+                                    ->from('campaign_participate_tbl')
+                                    ->whereRaw('campaign_tbl.id = campaign_participate_tbl.participate_campaign_id')
+                            });*/
                     })
                     ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
                     ->orderBy('campaign_tbl.id', 'DESC')
+//                    ->toSql();
                     ->get();
                 return $campaign_list;
 
             });
+
+//            return $campaign_list;
 
             #SurveyAssignTaskList
             if(\Auth::check() && \Auth::user()->user_role=='surveyer')
