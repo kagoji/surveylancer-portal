@@ -18,6 +18,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Redirect;
 use Mockery\Exception;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Artisan;
 
 class AuthController extends Controller
 {
@@ -86,7 +88,6 @@ class AuthController extends Controller
 
         if (\Auth::attempt($credentials)) {
 
-
             if ((\Auth::user()->user_role == "surveyer" || \Auth::user()->user_role == "participate")) {
 
                 // if(\Session::has('pre_login_url_before_auth') && \Session::get('pre_login_url_before_auth') != 'survey-login'){
@@ -95,6 +96,12 @@ class AuthController extends Controller
                 //     \Session::forget('pre_login_url_before_auth');
                 //     return Redirect::to($url);
                 // }
+
+                Artisan::call('config:cache');
+                Artisan::call('cache:clear');
+                Artisan::call('view:clear');
+
+
 
                 return redirect('/profile')->with('success', 'Logged in successfully!!');
 
@@ -233,6 +240,9 @@ class AuthController extends Controller
     {
         if (\Auth::check()) {
             \Auth::logout();
+//            $exitCode = Artisan::call('config:cache');
+//            $exitCode = Artisan::call('cache:clear');
+//            $exitCode = Artisan::call('view:clear');
 
             if(\Session::has('pre_login_url_after_auth') && \Session::get('pre_login_url_after_auth') != 'survey-login'){
 
@@ -240,6 +250,9 @@ class AuthController extends Controller
                 \Session::forget('pre_login_url_after_auth');
                 return  Redirect::to($url);
             }
+            Artisan::call('config:cache');
+            Artisan::call('cache:clear');
+            Artisan::call('view:clear');
 
             return \Redirect::to('/survey-login');
         } else {

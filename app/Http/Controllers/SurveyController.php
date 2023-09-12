@@ -59,6 +59,31 @@ class SurveyController extends Controller
                 throw new \Exception( 'The campaign has been concluded.');
             }
 
+
+            if (\Auth::check() && isset($campaign_validation->id)) {
+                if(\Auth::user()->user_mobile){
+                    $total_surveyer_participant = \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+                        ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile', '!=', Null)
+                        ->count();
+
+                    if ($total_surveyer_participant <= $campaign_validation->campaign_target_user){
+                        throw new \Exception( 'The campaign target user fulfill.');
+                    }
+
+                }
+                if(\Auth::user()->user_mobile){
+                    $total_valid_participate = \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+                        ->where('campaign_participate_tbl.campaign_participate_mobile', '!=', Null)
+                        ->count();
+
+                    if ($total_valid_participate <= $campaign_validation->campaign_target_user){
+                        throw new \Exception( 'The campaign target user fulfill.');
+                    }
+                }
+            }
+
+
+
             #Checking
             if (\Auth::check()) {
                 $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_mobile', \Auth::user()->user_mobile)->first();
