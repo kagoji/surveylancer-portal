@@ -145,7 +145,6 @@ class HomeController extends Controller
 //        try {
 
             #CategoryListWithCount
-
             $survey_category_list_with_count = Cache::remember('survey_category_list_with_count', 30, function () {
                 $current_date = date("Y-m-d");
                 $category_list = Category::where('category_tbl.category_status', 1)

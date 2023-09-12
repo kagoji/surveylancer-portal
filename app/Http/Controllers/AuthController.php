@@ -97,7 +97,7 @@ class AuthController extends Controller
                 //     return Redirect::to($url);
                 // }
 
-                Artisan::call('config:cache');
+//                Artisan::call('config:cache');
                 Artisan::call('cache:clear');
                 Artisan::call('view:clear');
 
@@ -240,9 +240,8 @@ class AuthController extends Controller
     {
         if (\Auth::check()) {
             \Auth::logout();
-//            $exitCode = Artisan::call('config:cache');
-//            $exitCode = Artisan::call('cache:clear');
-//            $exitCode = Artisan::call('view:clear');
+            Artisan::call('cache:clear');
+            Artisan::call('view:clear');
 
             if(\Session::has('pre_login_url_after_auth') && \Session::get('pre_login_url_after_auth') != 'survey-login'){
 
@@ -250,9 +249,6 @@ class AuthController extends Controller
                 \Session::forget('pre_login_url_after_auth');
                 return  Redirect::to($url);
             }
-            Artisan::call('config:cache');
-            Artisan::call('cache:clear');
-            Artisan::call('view:clear');
 
             return \Redirect::to('/survey-login');
         } else {
