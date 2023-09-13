@@ -681,7 +681,9 @@ class AuthController extends Controller
      */
     public function OtpSendRequest(Request $request)
     {
-        try {
+//        try {
+
+
 
             if (\Auth::check())
                 return redirect('/profile')->with('errormessage', 'Something wrong happened!');
@@ -751,11 +753,11 @@ class AuthController extends Controller
             }
 
 
-        } catch (\Exception $e) {
+        /*} catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             return redirect('/404')->with('error_message', $e->getMessage());
-        }
+        }*/
     }
 
     /**
@@ -764,7 +766,7 @@ class AuthController extends Controller
      */
     public function OtpVerifyRequest(Request $request)
     {
-        try {
+//        try {
 
             if (\Auth::check())
                 return redirect('/profile')->with('errormessage', 'Something wrong happened!');
@@ -848,12 +850,12 @@ class AuthController extends Controller
             } else return redirect('/survey-otp')->with('errormessage', "Invalid Mobile No");
 
 
-        } catch (\Exception $e) {
+        /*} catch (\Exception $e) {
             \DB::rollback();
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             return redirect('/404')->with('error_message', $e->getMessage());
-        }
+        }*/
     }
 
 
@@ -901,6 +903,7 @@ class AuthController extends Controller
                 'surveyer_name' => 'required|max:30',
                 'surveyer_email' => 'required|email',
                 'password' => 'required|min:4',
+                'participate_district' => 'required',
             );
 
             $v = \Validator::make(\Request::all(), $rules);
@@ -935,6 +938,8 @@ class AuthController extends Controller
                 "participate_name" => $request->surveyer_name,
                 "participate_name_slug" => $surveyer_name_slug,
                 "participate_email" => $request->surveyer_email,
+                "participate_district" => $request->participate_district,
+                "participate_zone" => $request->post_code,
                 "participate_join_date" => date('Y-m-d'),
                 'updated_at' => $now,
 
@@ -975,6 +980,8 @@ class AuthController extends Controller
             $user_data['email'] = $request->surveyer_email;
             $user_data['password'] = bcrypt($request->password);
             $user_data['plain_password'] = $request->password;
+            $user_data['district'] = $request->participate_district;
+            $user_data['post_code'] = $request->post_code;
             $user_data['updated_at'] = $now;
 
             $update_participate = User::where('user_mobile', $user_mobile)->update($user_data);
@@ -1014,8 +1021,8 @@ class AuthController extends Controller
                 'surveyer_email' => 'required|email',
                 'surveyer_age' => 'required',
                 'surveyer_district' => 'required',
-                'surveyer_zone' => 'required',
-                'surveyer_post_code' => 'required',
+//                'surveyer_zone' => 'required',
+                'post_code' => 'required',
                 'surveyer_address' => 'required',
                 'surveyer_nid' => 'required|numeric|unique:surveyer_tbl',
                 'surveyer_gender' => 'required',
@@ -1059,10 +1066,10 @@ class AuthController extends Controller
                     "surveyer_email" => $request->surveyer_email,
                     "surveyer_mobile" => $user_mobile,
                     "surveyer_district" => $request->surveyer_district,
-                    "surveyer_post_code" => $request->surveyer_post_code,
+                    "surveyer_post_code" => $request->post_code,
                     "surveyer_address" => $request->surveyer_address,
                     "surveyer_nid" => $request->surveyer_nid,
-                    "surveyer_zone" => $request->surveyer_zone,
+                    "surveyer_zone" => $request->post_code,
                     "surveyer_join_date" => date('Y-m-d'),
                     'created_at' => $now,
                 ];
@@ -1079,13 +1086,13 @@ class AuthController extends Controller
                 "participate_join_date" => date('Y-m-d'),
                 "participate_age" => $request->surveyer_age,
                 "participate_district" => $request->surveyer_district,
-                "participate_post_code" => $request->surveyer_post_code,
+                "participate_post_code" => $request->post_code,
                 "participate_address" => $request->surveyer_address,
                 "participate_nid" => $request->surveyer_nid,
                 "participate_gender" => $request->surveyer_gender,
                 "participate_religion" => $request->surveyer_religion,
                 "participate_occupation" => $request->surveyer_occupation,
-                "participate_zone" => $request->surveyer_zone,
+                "participate_zone" => $request->post_code,
                 'updated_at' => $now,
 
             ];
@@ -1128,6 +1135,8 @@ class AuthController extends Controller
             $user_data['password'] = bcrypt($request->password);
             $user_data['plain_password'] = $request->password;
             $user_data['surveyer_id'] = $update_surveyer;
+            $user_data['district'] = $request->surveyer_district;
+            $user_data['post_code'] = $request->post_code;
             $user_data['user_role'] = 'surveyer';
             $user_data['updated_at'] = $now;
 

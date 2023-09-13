@@ -111,6 +111,42 @@ class ApiZipCondeController extends Controller
             return $e->getMessage();
         }
     }
+    public function getPostalCodeByDistrictId(Request $request)
+        {
+            try {
+
+
+               $items= District::where('districts.district_name','LIKE',$request->district)
+                        ->leftJoin('upazilas','districts.id','=','upazilas.district_id')
+                        ->select('upazilas.upazila_name')->get();
+
+                $items= District::where('districts.district_name','LIKE',$request->district)
+                    ->leftJoin('postcodes','districts.id','=','postcodes.district_id')
+                    ->select('postcodes.postOffice','postcodes.postCode')->get();
+
+                ?>
+                <div class="col-11 px-0">
+                    <div class="inputField">
+                        <label class="inputTitle">Polish Station</label>
+
+                        <select name="post_code" id="postal_code_select"
+                                class="form-control border-info fas">
+                                <option value="">Select Polish Station</option>
+                            <?php foreach ($items as $item) { ?>
+                                <option value="<?php echo $item->postCode; ?>"><?php echo $item->postOffice ?>(<?php echo $item->postCode ?>)</option>
+                            <?php } ?>
+                        </select>
+
+                    </div>
+                </div>
+
+
+                <?php
+            } catch (\Exception $e) {
+
+                return $e->getMessage();
+            }
+        }
 
     public function getUpojilaCodeByDistrictIdForProfile(Request $request)
     {

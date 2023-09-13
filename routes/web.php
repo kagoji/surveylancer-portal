@@ -85,6 +85,7 @@ Route::get('/question/classified/{campaign_id}','SurveyController@surveyClassifi
 
 #Zip Code for SignUp
 Route::get('get-upozila/{district}','ApiZipCondeController@getUpojilaCodeByDistrictId');
+Route::get('get-postcode/{district}','ApiZipCondeController@getPostalCodeByDistrictId');
 Route::get('get-zip-code/{upazila}/{district}','ApiZipCondeController@getZipCodeByDistrictId');
 
 ##Zip Code for Profile

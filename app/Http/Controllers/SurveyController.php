@@ -36,6 +36,7 @@ class SurveyController extends Controller
     {
         try {
 
+
             $campaign_id = base64_decode($campaign_id);
             
 
@@ -47,6 +48,32 @@ class SurveyController extends Controller
 
             #CampaignLiveCheck
             $current_date = date("Y-m-d");
+
+        $campaign_validation_zone = \DB::table('campaign_tbl')
+            ->where('campaign_tbl.id', $campaign_id)
+            ->where('campaign_tbl.campaign_status', 1)
+            ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+            ->where('campaign_tbl.campaign_zone','!=', '')
+            ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
+            ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
+            ->first();
+
+        if(isset($campaign_validation_zone->id)){
+            if(\Auth::check()){
+                $zone_validation = \DB::table('campaign_tbl')
+                    ->where('campaign_tbl.id', $campaign_id)
+                    ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
+                    ->first();
+                if(!isset($zone_validation->id)){
+                    return redirect()->back()->with('message','Your zone is not eligible for this Campaign ');
+                }
+            }else{
+                return redirect('/survey-login')->with('message','Please login or Registration for this campaign');
+            }
+        }
+
+
+
             $campaign_validation = \DB::table('campaign_tbl')
                 ->where('campaign_tbl.id', $campaign_id)
                 ->where('campaign_tbl.campaign_status', 1)
@@ -61,27 +88,26 @@ class SurveyController extends Controller
 
 
             if (\Auth::check() && isset($campaign_validation->id)) {
-                if(\Auth::user()->user_mobile){
-                    $total_surveyer_participant = \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+                if(\Auth::user()->user_role == 'surveyer'){
+                    $total_surveyer_participant = DB::table('campaign_participate_tbl')->where('participate_campaign_id', $campaign_id)
                         ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile', '!=', Null)
                         ->count();
 
-                    if ($total_surveyer_participant <= $campaign_validation->campaign_target_user){
-                        throw new \Exception( 'The campaign target user fulfill.');
+                    if ($total_surveyer_participant >= $campaign_validation->campaign_target_user){
+                        return redirect()->back()->with('message','The campaign participant numbers have been met.');
                     }
 
                 }
-                if(\Auth::user()->user_mobile){
-                    $total_valid_participate = \App\CampaignParticipate::where('participate_campaign_id', $campaign_id)
+                if(\Auth::user()->user_role == 'participate'){
+                    $total_valid_participate = DB::table('campaign_participate_tbl')->where('participate_campaign_id', $campaign_id)
                         ->where('campaign_participate_tbl.campaign_participate_mobile', '!=', Null)
                         ->count();
 
-                    if ($total_valid_participate <= $campaign_validation->campaign_target_user){
-                        throw new \Exception( 'The campaign target user fulfill.');
+                    if ($total_valid_participate >= $campaign_validation->campaign_target_user){
+                        return redirect()->back()->with('message','The campaign participant numbers have been met.');
                     }
                 }
             }
-
 
 
             #Checking

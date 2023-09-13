@@ -165,6 +165,34 @@
                                             </div>
                                         </div>
 
+                                        <div class="form-group row justify-content-center px-3 loginForm">
+                                            <div class="col-11 px-0">
+                                                <div class="inputField">
+                                                    <label class="inputTitle">District</label>
+
+                                                    <select name="participate_district" id="district"
+                                                            onchange="getSubDistrictPostCode(this.value)"
+                                                            class="form-control border-info fas" required>
+                                                        <option value="">Select District</option>
+
+                                                        @if(!empty($all_district))
+                                                            @foreach($all_district as $key =>$list)
+                                                                <option value="{{$list->district_name}}">{{$list->district_name}}</option>
+                                                            @endforeach
+                                                        @endif
+
+                                                    </select>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row justify-content-center px-3 loginForm" style="display: none" id="postalCode">
+
+                                        </div>
+                                        <div class="form-group row justify-content-center px-3 loginForm" style="display: none" id="zipcode">
+                                        </div>
+
                                         <!-- Log in Button -->
                                         <br>
                                         <div class="form-group row justify-content-center px-3">
@@ -265,7 +293,7 @@
                                                     <label class="inputTitle">District</label>
 
                                                     <select name="surveyer_district" id="district"
-                                                            onchange="getSubDistrictCode(this.value)"
+                                                            onchange="getSubDistrictPostalCodeSurvy(this.value)"
                                                             class="form-control border-info fas" required>
                                                         <option value="">Select District</option>
 
@@ -281,7 +309,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="form-group row justify-content-center px-3 loginForm" style="display: none" id="postalCode">
+                                        <div class="form-group row justify-content-center px-3 loginForm" style="display: none" id="postalCodeSur">
 
                                         </div>
                                         <div class="form-group row justify-content-center px-3 loginForm" style="display: none" id="zipcode">
@@ -557,6 +585,55 @@
                     // always executed
                 });
         }
+
+        function getSubDistrictPostalCodeSurvy(value) {
+
+            console.log(value);
+            document.getElementById('district');
+            var site_url = '{{url('/')}}';
+            axios.get(site_url+'/get-postcode/'+value)
+                .then(function (response) {
+                    // handle success
+                    if(response){
+
+                        document.getElementById('postalCodeSur').style.display = 'flex';
+                        document.getElementById('postalCodeSur').innerHTML = response.data;
+
+                    }
+                })
+                .catch(function (error) {
+                    // handle error
+                    console.log(error);
+                })
+                .then(function () {
+                    // always executed
+                });
+        }
+
+
+    function getSubDistrictPostCode(value) {
+
+                console.log(value);
+                document.getElementById('district');
+                var site_url = '{{url('/')}}';
+                axios.get(site_url+'/get-postcode/'+value)
+                    .then(function (response) {
+                        // handle success
+                        if(response){
+
+                            document.getElementById('postalCode').style.display = 'flex';
+                            document.getElementById('postalCode').innerHTML = response.data;
+
+                        }
+                    })
+                    .catch(function (error) {
+                        // handle error
+                        console.log(error);
+                    })
+                    .then(function () {
+                        // always executed
+                    });
+            }
 
         function myFunction() {
             var x = document.getElementById("myInput");
