@@ -66,10 +66,23 @@ class SurveyController extends Controller
             #CampaingZoneChecking
             if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
                 if(\Auth::check()){
-                    $zone_validation = \DB::table('campaign_tbl')
+
+                    if(isset($campaign_validation->campaign_postcode) && !empty($campaign_validation->campaign_postcode)){
+
+                        $zone_validation = \DB::table('campaign_tbl')
+                        ->where('campaign_tbl.id', $campaign_id)
+                        ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
+                        ->where('campaign_tbl.campaign_postcode','like', "%".\Auth::user()->post_code."%")
+                        ->first();
+
+                    }else{
+                        $zone_validation = \DB::table('campaign_tbl')
                         ->where('campaign_tbl.id', $campaign_id)
                         ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
                         ->first();
+                    }
+                    
+                    
                     if(!isset($zone_validation->id)){
                         throw new \Exception('Your zone is not eligible for this Campaign ');
                     }
@@ -791,10 +804,21 @@ class SurveyController extends Controller
             #CampaingZoneChecking
             if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
                 if(\Auth::check()){
-                    $zone_validation = \DB::table('campaign_tbl')
+                    if(isset($campaign_validation->campaign_postcode) && !empty($campaign_validation->campaign_postcode)){
+
+                        $zone_validation = \DB::table('campaign_tbl')
+                        ->where('campaign_tbl.id', $campaign_id)
+                        ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
+                        ->where('campaign_tbl.campaign_postcode','like', "%".\Auth::user()->post_code."%")
+                        ->first();
+
+                    }else{
+                        $zone_validation = \DB::table('campaign_tbl')
                         ->where('campaign_tbl.id', $campaign_id)
                         ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
                         ->first();
+                    }
+
                     if(!isset($zone_validation->id)){
                         throw new \Exception('Your zone is not eligible for this Campaign ');
                     }
@@ -1215,10 +1239,20 @@ class SurveyController extends Controller
             #CampaingZoneChecking
             if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
                 if(\Auth::check()){
-                    $zone_validation = \DB::table('campaign_tbl')
+                    if(isset($campaign_validation->campaign_postcode) && !empty($campaign_validation->campaign_postcode)){
+
+                        $zone_validation = \DB::table('campaign_tbl')
+                        ->where('campaign_tbl.id', $campaign_id)
+                        ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
+                        ->where('campaign_tbl.campaign_postcode','like', "%".\Auth::user()->post_code."%")
+                        ->first();
+
+                    }else{
+                        $zone_validation = \DB::table('campaign_tbl')
                         ->where('campaign_tbl.id', $campaign_id)
                         ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
                         ->first();
+                    }
                     if(!isset($zone_validation->id)){
                         throw new \Exception('Your zone is not eligible for this Campaign ');
                     }
@@ -1502,10 +1536,22 @@ class SurveyController extends Controller
             #CampaignZoneCheck
             if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
                 if(\Auth::check()){
-                    $zone_validation = \DB::table('campaign_tbl')
+
+                    if(isset($campaign_validation->campaign_postcode) && !empty($campaign_validation->campaign_postcode)){
+
+                        $zone_validation = \DB::table('campaign_tbl')
+                        ->where('campaign_tbl.id', $campaign_id)
+                        ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
+                        ->where('campaign_tbl.campaign_postcode','like', "%".\Auth::user()->post_code."%")
+                        ->first();
+
+                    }else{
+                        $zone_validation = \DB::table('campaign_tbl')
                         ->where('campaign_tbl.id', $campaign_id)
                         ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
                         ->first();
+                    }
+                    
                     if(!isset($zone_validation->id)){
                         throw new \Exception('Your zone is not eligible for this Campaign ');
                     }
