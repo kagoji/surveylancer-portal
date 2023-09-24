@@ -157,12 +157,12 @@ class HomeController extends Controller
                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                         if (\Auth::check()){
                             if ( \Auth::user()->user_role == 'surveyer'){
-                                $query->where('campaign_tbl.campaign_for', 'surveyer');
+                                $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
                             }
                         }
                         if (\Auth::check()){
                             if ( \Auth::user()->user_role == 'participate'){
-                                $query->where('campaign_tbl.campaign_for', 'individual');
+                                $query->wherein('campaign_tbl.campaign_for', ['individual','both']);
                             }
                         }
                         /*->where('campaign_target_user','<=', function($query)
@@ -223,12 +223,12 @@ class HomeController extends Controller
                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                         if (\Auth::check()){
                             if ( \Auth::user()->user_role == 'surveyer'){
-                                $query->where('campaign_tbl.campaign_for', 'surveyer');
+                                $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
                             }
                         }
                         if (\Auth::check()){
                             if ( \Auth::user()->user_role == 'participate'){
-                                $query->where('campaign_tbl.campaign_for', 'individual');
+                                $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
                             }
                         }
                             /*->where('campaign_target_user','<=', function($query)
