@@ -214,7 +214,7 @@ class AuthController extends Controller
                 }
 
 
-                $data['all_district'] = District::select('id','district_name')->get();
+                $data['all_district'] = District::select('id','district_name')->orderBy('district_name','DESC')->get();
                 $data['page_title'] = $this->page_title;
                return view('frontend.pages.profile', $data);
 
