@@ -940,6 +940,7 @@ class AuthController extends Controller
                 "participate_email" => $request->surveyer_email,
                 "participate_district" => $request->participate_district,
                 "participate_zone" => $request->post_code,
+                "participate_post_code" => $request->post_code,
                 "participate_join_date" => date('Y-m-d'),
                 'updated_at' => $now,
 
@@ -1070,6 +1071,7 @@ class AuthController extends Controller
                     "surveyer_address" => $request->surveyer_address,
                     "surveyer_nid" => $request->surveyer_nid,
                     "surveyer_zone" => $request->post_code,
+                    "surveyer_post_code" => $request->post_code,
                     "surveyer_join_date" => date('Y-m-d'),
                     'created_at' => $now,
                 ];
