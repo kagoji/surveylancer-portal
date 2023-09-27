@@ -289,7 +289,7 @@ class HomeController extends Controller
 
             $get_news_info = Cache::remember('home_news_list_' . $page, 30, function () {
 
-                $all_news_data = News::orderBy('updated_at', 'DESC')->paginate(9);
+                $all_news_data = News::orderBy('updated_at', 'DESC')->where('news_status',1)->paginate(9);
                 $all_news_data->setPath(url('/news'));
                 $pagination = $all_news_data->render();
                 $response['perPage'] = $all_news_data->perPage();
