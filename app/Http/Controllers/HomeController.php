@@ -157,12 +157,12 @@ class HomeController extends Controller
                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                         if (\Auth::check()){
                             if ( \Auth::user()->user_role == 'surveyer'){
-                                $query->where('campaign_tbl.campaign_for', 'surveyer');
+                                $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
                             }
                         }
                         if (\Auth::check()){
                             if ( \Auth::user()->user_role == 'participate'){
-                                $query->where('campaign_tbl.campaign_for', 'individual');
+                                $query->wherein('campaign_tbl.campaign_for', ['individual','both']);
                             }
                         }
                         /*->where('campaign_target_user','<=', function($query)
@@ -223,12 +223,12 @@ class HomeController extends Controller
                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                         if (\Auth::check()){
                             if ( \Auth::user()->user_role == 'surveyer'){
-                                $query->where('campaign_tbl.campaign_for', 'surveyer');
+                                $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
                             }
                         }
                         if (\Auth::check()){
                             if ( \Auth::user()->user_role == 'participate'){
-                                $query->where('campaign_tbl.campaign_for', 'individual');
+                                $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
                             }
                         }
                             /*->where('campaign_target_user','<=', function($query)
@@ -289,7 +289,7 @@ class HomeController extends Controller
 
             $get_news_info = Cache::remember('home_news_list_' . $page, 30, function () {
 
-                $all_news_data = News::orderBy('updated_at', 'DESC')->paginate(9);
+                $all_news_data = News::orderBy('updated_at', 'DESC')->where('news_status',1)->paginate(9);
                 $all_news_data->setPath(url('/news'));
                 $pagination = $all_news_data->render();
                 $response['perPage'] = $all_news_data->perPage();

@@ -531,7 +531,7 @@
                                                                             <option value="">Select Police Station</option>
                                                                             @if(!empty($all_upzilas))
                                                                                 @foreach($all_upzilas as $key =>$list)
-                                                                                    <option {{ (isset($p_address) && $p_address == $list->postCode)?'selected' :''}} value="{{$list->postCode}}">{{ucfirst($list->postOffice)}}({{$list->postCode}})</option>
+                                                                                    <option {{ (isset($p_postCode) && $p_postCode == $list->postCode)?'selected' :''}} value="{{$list->postCode}}">{{ucfirst($list->postOffice)}}({{$list->postCode}})</option>
                                                                                 @endforeach
                                                                             @endif
 
@@ -683,6 +683,17 @@
                                             </div>
                                             <br>
                                             @endforeach
+                                            @else
+                                                <div style="background-color: #F8F2F3;border-radius: 10px;" class="singleItem row">
+                                                    <div class="col-md-12 col-sm-6 col-12">
+                                                        <div style="margin-top: 20px;margin-bottom: 20px;" class="historyItem formInfo d-flex align-items-center">
+
+                                                            <div class="historyContent">
+                                                                <h5 style="color:#CE367F;"><b>You have no History-ToDo</b></h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                         @endif
 
                                         </div>
