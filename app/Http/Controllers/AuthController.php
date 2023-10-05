@@ -479,7 +479,7 @@ class AuthController extends Controller
 
                 $user_data['name'] = ucwords($request->surveyer_name);
                 $user_data['name_slug'] = $name_slug;
-                $user_data['district'] = $request->surveyer_district;
+                $user_data['district'] = $getDistrictName;
                 $user_data['post_code'] = $request->surveyer_zone;
                 $user_data['updated_at'] = $now;
                 $update_participate = User::where('user_mobile', \Auth::user()->user_mobile)->update($user_data);
