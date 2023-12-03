@@ -66,12 +66,18 @@ class SurveyController extends Controller
                 ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                 ->first();
 
+            $zone_count = explode(",", $campaign_validation->campaign_zone);
+
+//            echo '<pre>';
+//            print_r($campaign_validation);exit;
+
+
             if (!isset($campaign_validation->id)) {
                 throw new \Exception( 'The campaign has been concluded.');
             }
 
             #CampaingZoneChecking
-            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
+            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone) && count($zone_count)!=64){
                 if(\Auth::check()){
 
                     if(isset($campaign_validation->campaign_postcode) && !empty($campaign_validation->campaign_postcode)){

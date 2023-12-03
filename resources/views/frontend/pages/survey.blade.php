@@ -129,7 +129,7 @@
                         @if(isset($data->is_conditional_question)&& ($data->is_conditional_question==1))
                             <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/constraint/$campaign_id")}}'>
                         @else
-                            <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/$campaign_id")}}'>
+                            <a class="surCatSingleItem" onclick="clickFunc" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
                         @endif
                   @endif
 
@@ -137,12 +137,12 @@
                 @if(isset($data->is_conditional_question)&& ($data->is_conditional_question==1))
                     <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/constraint/$campaign_id")}}'>
                 @else
-                    <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/$campaign_id")}}'>
+                    <a class="surCatSingleItem" onclick="clickFunc" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
                 @endif
               @endif
 
                     <!-- <a class="surCatSingleItem" href='#'> -->
-                    <div class="sliderItem">
+                    <div class="sliderItem" onclick="districtCheck()">
                       <div class="surImg">
                         <img style="border-radius: 10px;" src="{{ $data->campaign_image }}" class="img-fluid" alt="Image">
                         <div class="comIcon">
@@ -329,7 +329,21 @@
         window.location.href = site_url+'/question/'+campaign_id_maz+'?is_disclose=1'; //  j route e pathaba
     });
   });
+
+  const clickFunc = () => {
+      event.preventDefault();
+      console.log("checki")
+      alert("THIIS CLICK");
+  }
 </script>
+
+    <script>
+
+           function districtCheck() {
+               alert('ok');
+           }
+
+    </script>
 @endif
 
 
