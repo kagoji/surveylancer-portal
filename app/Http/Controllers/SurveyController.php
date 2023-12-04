@@ -77,7 +77,8 @@ class SurveyController extends Controller
             }
 
             #CampaingZoneChecking
-            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone) && count($zone_count)!=64){
+//            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
+            if($campaign_validation->is_login_required==1){
                 if(\Auth::check()){
 
                     if(isset($campaign_validation->campaign_postcode) && !empty($campaign_validation->campaign_postcode)){
@@ -858,7 +859,8 @@ class SurveyController extends Controller
             }
 
             #CampaingZoneChecking
-            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
+//            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
+            if($campaign_validation->is_login_required==1){
                 if(\Auth::check()){
                     if(isset($campaign_validation->campaign_postcode) && !empty($campaign_validation->campaign_postcode)){
 
@@ -1293,7 +1295,8 @@ class SurveyController extends Controller
 
 
             #CampaingZoneChecking
-            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
+//            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
+                if($campaign_validation->is_login_required==1){
                 if(\Auth::check()){
                     if(isset($campaign_validation->campaign_postcode) && !empty($campaign_validation->campaign_postcode)){
 
@@ -1590,7 +1593,8 @@ class SurveyController extends Controller
 
 
             #CampaignZoneCheck
-            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
+//            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
+            if($campaign_validation->is_login_required==1){
                 if(\Auth::check()){
 
                     if(isset($campaign_validation->campaign_postcode) && !empty($campaign_validation->campaign_postcode)){
