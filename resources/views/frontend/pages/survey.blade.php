@@ -129,7 +129,7 @@
                         @if(isset($data->is_conditional_question)&& ($data->is_conditional_question==1))
                             <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/constraint/$campaign_id")}}'>
                         @else
-                            <a class="surCatSingleItem" onclick="clickFunc" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
+                            <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
                         @endif
                   @endif
 
@@ -137,7 +137,7 @@
                 @if(isset($data->is_conditional_question)&& ($data->is_conditional_question==1))
                     <a class="surCatSingleItem" style="text-decoration: none;"href='{{url("question/constraint/$campaign_id")}}'>
                 @else
-                    <a class="surCatSingleItem" onclick="clickFunc" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
+                    <a class="surCatSingleItem" style="text-decoration: none;" href='{{url("question/$campaign_id")}}'>
                 @endif
               @endif
 
@@ -330,11 +330,7 @@
     });
   });
 
-  const clickFunc = () => {
-      event.preventDefault();
-      console.log("checki")
-      alert("THIIS CLICK");
-  }
+
 </script>
 
     <script>
