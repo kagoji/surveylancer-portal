@@ -69,7 +69,7 @@ Route::post('/survey/show-details','AuthController@surveyShowDetailsPage');
 
 
 #QuestionPage
-Route::get('/question/{campaign_id}','SurveyController@surveyQuestionPage')->name('surveyQuestionPage');
+Route::get('/question/{campaign_id}','SurveyController@question')->name('surveyQuestionPage');
 Route::post('/question/answer/anonymous','SurveyController@surveyQuestionSubmitForAnonymous');
 Route::post('/question/answer/participate','SurveyController@surveyQuestionSubmitForParticipate');
 Route::post('/question/answer/process','SurveyController@surveyQuestionAnswerReceived');

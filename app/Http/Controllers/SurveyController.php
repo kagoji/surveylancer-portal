@@ -32,8 +32,10 @@ class SurveyController extends Controller
      * Survey Question Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function surveyQuestionPage($campaign_id)
+    public function question($campaign_id)
     {
+
+//        return 'eeer';
         try {
 
             $campaign_id = base64_decode($campaign_id);
@@ -66,7 +68,7 @@ class SurveyController extends Controller
                 ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                 ->first();
 
-            $zone_count = explode(",", $campaign_validation->campaign_zone);
+//            $zone_count = explode(",", $campaign_validation->campaign_zone);
 
 //            echo '<pre>';
 //            print_r($campaign_validation);exit;
