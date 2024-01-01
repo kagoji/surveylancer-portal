@@ -335,9 +335,9 @@
 
     <script>
 
-           function districtCheck() {
+           /*function districtCheck() {
                alert('ok');
-           }
+           }*/
 
     </script>
 @endif
