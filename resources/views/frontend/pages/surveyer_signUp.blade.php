@@ -83,12 +83,25 @@
                     </div>
                 </div>
 
+
+
+
+
+
+
+
                 <div class="col-sm-6 col-12 loginFormContent">
 
                     <div>
                         <br><br>
                         <h2 style="color: #ffffff;text-align: center;"><strong>Sign Up</strong></h2>
                         <br><br>
+
+                        @if(session('type'))
+                            <?php $data_type = session('type') ?>
+                        @else
+                            <?php $data_type = 'sdssds' ?>
+                        @endif
 
                         <div class="signUpTab">
                             <nav>
@@ -524,13 +537,40 @@
         </div>
     </div>
 
+<script>
+    var srv_data = '<?php echo $data_type; ?>';
+    if(srv_data=='surveyer'){
+        var element = document.getElementById("Freelancer-tab");
+        var element2 = document.getElementById("Surveyer-tab");
+        var element3 = document.getElementById("Freelancer");
+        var element4 = document.getElementById("Surveyer");
+        element.classList.remove("active");
+        element3.classList.remove("active");
+        element2.classList.add("active");
+        element2.classList.add("show");
+        element4.classList.add("active");
+        element4.classList.add("show");
+        // $('#nav-tab a[href="#Surveyer"]').tab('show');
+        document.querySelector('[href="#Surveyer"]').click();
 
+    }
+    /*else{
+        var element = document.getElementById("Freelancer-tab");
+        var element2 = document.getElementById("Surveyer-tab");
+        element2.classList.remove("actove");
+        element.classList.add("actove");
+    }
+    var element = document.getElementById("Freelancer-tab");
+    element.classList.remove("myClass");
+    alert(Freelancer-tab);*/
+</script>
 
 @endsection
 
 @section("js")
 
     <script src="{{asset('/frontend/js/axios.min.js')}}"></script>
+
     <script>
 
         function getZipCode(value) {

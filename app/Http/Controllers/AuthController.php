@@ -1037,8 +1037,11 @@ class AuthController extends Controller
 
             $v = \Validator::make(\Request::all(), $rules);
 
+//            echo 'kjkjk';exit;
+
             if ($v->fails()) {
                 return redirect('/survey-sign-up/' . $mobile)
+                    ->with('type', "surveyer")
                     ->withErrors($v)
                     ->withInput();
             }

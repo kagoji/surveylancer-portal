@@ -139,7 +139,13 @@
                 <input name="user_mobile" type="text"  class=" form-control border-info placeicon fas" required="" value="{{\Session::has('user_otp_mobile')?\Session::get('user_otp_mobile'):''}}" hidden>
 
                 <div class="form-group row justify-content-center px-3">
-                  <div class="col-12 px-0 text-center"> <button type="submit" name="" class="resendOtp">Resend CODE</button>
+                  {{--<div class="col-12 px-0 text-center"> <button type="submit" name="" class="resendOtp">Resend CODE</button>--}}
+                  <div class="col-12 px-0 text-center"> <span style="color: white; font-weight: 600" id="countdown" class="countdown"></span> <button style="display: none" id="resendOtp" class="resendOtp">Resend CODE</button>
+
+
+
+                    {{--<div class="alreadyHaveAnAccount text-center"> Resent OTP <span style="color: #bf4488; font-weight: 600" id="countdown" class="countdown"></span><span hidden class="re-send" id="re-send"><a href="/resend-register-otp">click here</a></span></div>--}}
+
                   </div>
                 </div>
 
@@ -163,6 +169,68 @@
     </div>
   </div>
 </div>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script>
+  /*var timer1 = "0:00";
+  var timer2 = "1:01";
+  var interval = setInterval(function() {
+
+
+      var timer = timer2.split(':');
+      //by parsing integer, I avoid all extra string processing
+      var minutes = parseInt(timer[0], 10);
+      var seconds = parseInt(timer[1], 10);
+      --seconds;
+      minutes = (seconds < 0) ? --minutes : minutes;
+      if (minutes == 0 && seconds == 0)
+      // {
+          clearInterval(interval);
+      // }
+      seconds = (seconds < 0) ? 59 : seconds;
+      seconds = (seconds < 10) ? '0' + seconds : seconds;
+      //minutes = (minutes < 10) ?  minutes : minutes;
+      $('.countdown').html(minutes + ':' + seconds);
+      timer2 = minutes + ':' + seconds;
+  }, 10);*/
+
+
+  var timer1 = "0:00";
+  var timer2 = "1:01";
+  // var timer2 = "0:10";
+  var interval = setInterval(function() {
+
+
+    var timer = timer2.split(':');
+    //by parsing integer, I avoid all extra string processing
+    var minutes = parseInt(timer[0], 10);
+    var seconds = parseInt(timer[1], 10);
+    --seconds;
+    minutes = (seconds < 0) ? --minutes : minutes;
+    if (minutes == 0 && seconds == 0) clearInterval(interval);
+    seconds = (seconds < 0) ? 59 : seconds;
+    seconds = (seconds < 10) ? '0' + seconds : seconds;
+    // minutes = (minutes < 10) ?  minutes : minutes;
+    $('.countdown').html(minutes + ':' + seconds);
+    timer2 = minutes + ':' + seconds;
+  }, 1000);
+
+  setInterval(function() {
+    if(timer2 == timer1) {
+      // alert('ok');
+      // $('#countdown').hide();
+      // $('#re-send').show();
+      // $('.resendOtp').show();
+
+      $("#countdown").css("display", "none");
+      $("#resendOtp").css("display", "inline-block");
+    }
+    $('.countdown').html(timer2);
+  }, 1000);
+
+
+</script>
 
 
 @endsection
