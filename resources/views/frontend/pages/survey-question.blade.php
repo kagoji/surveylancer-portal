@@ -108,6 +108,14 @@
 
     @endphp
 
+    <?php
+/*    public function getNumber($number){
+            return $number;
+        }
+
+
+    */?>
+
     <div class="questionAnswerStoreWrap translate survey-body modern-browser">
         <div class="container">
             <div class="row">
@@ -148,6 +156,8 @@
                 </div>
             </div>
 
+            <p>{!! shout('this is how to use autoloading correctly!!') !!}</p>
+
             <div class="row">
                 <div class="col-sm-12 col-12">
                     <article class="survey-page survey-page-white auto-scroll">
@@ -174,7 +184,7 @@
                                         <div class="sliderText">
                                             <h5>{{ $survey_campaign_info['campaign_info']->category_name }}
                                             </h5>
-                                            <h3>{{ $survey_campaign_info['campaign_info']->campaign_title }}</h3>
+                                            <h3>{{ $survey_campaign_info['campaign_info']->campaign_title }} </h3>
                                             <p>
                                                 Duration:
                                                 {{ $survey_campaign_info['campaign_info']->campaign_start_date }}
@@ -200,7 +210,9 @@
                                         @foreach ($survey_campaign_info['all_question'] as $key => $Questionary)
                                             @php
 
-                                                $serial = $key+1;
+                                                $serial_new = $key+1;
+
+                                                $serial = $survey_campaign_info['campaign_info']->language === 'bn' ? en2bnNumber($serial_new) : $serial_new;
                                                     if ($Questionary->answer_type != 'matrix') {
                                                         $is_matrix = 0;
                                                     }
@@ -336,8 +348,8 @@
                                                         <div class="likelyQuestion">
                                                             <div class="likelyQuestionInner">
                                                                 <h6 class="likelyPara">
-                                                                    <span>NOT AT ALL LIKELY</span>
-                                                                    <span>EXTREMELY LIKELY</span>
+                                                                    <span>{{ $survey_campaign_info['campaign_info']->language === 'bn' ? 'পছন্দ না' : 'NOT AT ALL LIKELY' }}</span>
+                                                                    <span>{{ $survey_campaign_info['campaign_info']->language === 'bn' ? 'খুব পছন্দ' : 'EXTREMELY LIKELY' }}</span>
                                                                 </h6>
                                                                 <div class="likelyWrap">
                                                                     <div class="likeItem">
@@ -353,7 +365,7 @@
                                                                                        value="{{ $Questionary->$options }}_{{ $i }}"
                                                                                        id="question_{{ $Questionary->id }}_{{ $i }}">
                                                                                 <label
-                                                                                        for="question_{{ $Questionary->id }}_{{ $i }}">{{ $i }}</label>
+                                                                                        for="question_{{ $Questionary->id }}_{{ $i }}">{{ $survey_campaign_info['campaign_info']->language === 'bn' ? en2bnNumber($i) : $i }}</label>
                                                                             @endif
                                                                         @endfor
 

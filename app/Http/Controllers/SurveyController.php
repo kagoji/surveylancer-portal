@@ -36,6 +36,7 @@ class SurveyController extends Controller
     {
 
 //        return 'eeer';
+//        echo en2bnNumber(11231154);exit;
         try {
 
             $campaign_id = base64_decode($campaign_id);
@@ -45,6 +46,8 @@ class SurveyController extends Controller
             } else {
                 $campaign_id = explode("_", $campaign_id)[1];
             }
+
+//            echo $campaign_id; exit;
 
 //            return $this->demoSurveyQuestionPage($campaign_id);
 
