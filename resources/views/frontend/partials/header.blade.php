@@ -69,7 +69,7 @@
                                             class="{{ isset($page_title) && $page_title=='reward' ? 'menus_itm_highlight' : '' }}"> <i
                                                 class="flaticon-ribbon"></i> REWARD &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a>
                                 </li>
-                                <li class="nav-item"> <a href="{{route('cv-management')}}" class="nav-lin"><span class="{{ $headerActive=='cv-management' ? 'menus_itm_highlight' : '' }}"> <i class="flaticon-ribbon"></i> CV-BULDER &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a></li>
+                                <li class="nav-item"> <a href="{{route('cv-management')}}" class="nav-lin"><span class=""> <i class="flaticon-ribbon"></i> CV-BULDER &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></a></li>
 
                             @if(\Auth::check())
                                 @php
