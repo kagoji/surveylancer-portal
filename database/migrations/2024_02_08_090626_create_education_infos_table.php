@@ -14,7 +14,7 @@ class CreateEducationInfosTable extends Migration
     public function up()
     {
         Schema::create('education_infos', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
             $table->integer('cv_id')->default(0);
             $table->string('level_of_education')->nullable();
             $table->string('board')->nullable();

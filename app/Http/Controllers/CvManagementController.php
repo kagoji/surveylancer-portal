@@ -9,6 +9,7 @@ use App\ProfessionalInfo;
 use App\ReferanceInfo;
 use App\TrainingInfo;
 use Illuminate\Http\Request;
+use Auth;
 
 class CvManagementController extends Controller
 {
@@ -23,7 +24,17 @@ class CvManagementController extends Controller
         // $data['headerActive']='about_usActive';
         // $data['page_title'] = $this->page_title;
         // return view('cv.index' , $data);
-        return view('cv.index');
+        if(\Auth::check()){
+            $userId = Auth::id();
+            $cvDetail = CvInfo::where('user_id', $userId)->first();
+            if(isset($cvDetail)){
+                return redirect()->route('cv-detail', ['cvId' =>$cvDetail->id]);
+            }else{
+                return view('cv.index');
+            }            
+        }else{
+            return view('cv.index');
+        }        
     }
 
     public function cvSunmmit(Request $request)
@@ -120,6 +131,20 @@ class CvManagementController extends Controller
         $OtherInfo->save();
 
 
+        if(\Auth::check()){
+            $userId = Auth::id();
+            CvInfo::where('id', $cvId)
+            ->update([
+                'user_id' => $userId,
+            ]);
+            $totalInfo = CvInfo::find($cvId);
+            return redirect()->route('cv-detail', ['cvId' =>$cvId]);
+        }else{
+            return redirect()->route('survey-otp');
+            // return view('cv.index');
+        }    
+
+
 
         $totalInfo = CvInfo::find($cvId);
 //        echo '<pre>';
@@ -128,6 +153,12 @@ class CvManagementController extends Controller
 
         return view('cv.resume-preview',compact('totalInfo'));
 
+    }
+
+    public function cvEdit($id)
+    {
+        $totalInfo = CvInfo::find($id);
+        return view('cv.cv-edit',compact('totalInfo'));
     }
 
     public function cvUpdate(Request $request)
@@ -311,9 +342,5 @@ class CvManagementController extends Controller
         return view('cv.resume-preview-pdf',compact('totalInfo'));
     }
 
-    public function cvEdit($id)
-    {
-        $totalInfo = CvInfo::find($id);
-        return view('cv.cv-edit',compact('totalInfo'));
-    }
+   
 }

@@ -14,7 +14,7 @@ class CreateTrainingInfosTable extends Migration
     public function up()
     {
         Schema::create('training_infos', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
             $table->integer('cv_id')->default(0);
             $table->string('training_title')->nullable();
             $table->string('country')->nullable();

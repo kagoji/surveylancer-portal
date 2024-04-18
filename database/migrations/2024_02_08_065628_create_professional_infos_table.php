@@ -14,7 +14,7 @@ class CreateProfessionalInfosTable extends Migration
     public function up()
     {
         Schema::create('professional_infos', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
             $table->integer('cv_id')->default(0);
             $table->string('company_name')->nullable();
             $table->string('designation')->nullable();

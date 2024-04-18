@@ -14,7 +14,7 @@ class CreateReferanceInfosTable extends Migration
     public function up()
     {
         Schema::create('referance_infos', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
             $table->integer('cv_id')->default(0);
             $table->string('ref_fast_name')->nullable();
             $table->string('ref_last_name')->nullable();

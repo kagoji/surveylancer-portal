@@ -14,7 +14,7 @@ class CreateOtherInfosTable extends Migration
     public function up()
     {
         Schema::create('other_infos', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
             $table->integer('cv_id')->default(0);
             $table->string('skills')->nullable();
             $table->string('career_objective')->nullable();

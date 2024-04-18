@@ -14,7 +14,7 @@ class CreateSkillInfosTable extends Migration
     public function up()
     {
         Schema::create('skill_infos', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
             $table->integer('cv_id')->default(0);
             $table->string('skill_name')->nullable();
             $table->string('where_learn')->nullable();
