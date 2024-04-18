@@ -140,6 +140,8 @@ class CvManagementController extends Controller
             $totalInfo = CvInfo::find($cvId);
             return redirect()->route('cv-detail', ['cvId' =>$cvId]);
         }else{
+            // $request->session()->put('key', $cvId);
+            session()->put('cv_id', $cvId);
             return redirect()->route('survey-otp');
             // return view('cv.index');
         }    

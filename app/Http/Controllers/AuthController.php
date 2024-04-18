@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\CvInfo;
 use App\Model\Campaign;
 use App\Model\CampaignParticipate;
 use App\Model\Common;
@@ -823,7 +824,19 @@ class AuthController extends Controller
                             $login_data['created_at'] = $now;
 
                             $login_data_insert = \App\User::insert($login_data);
-
+                            
+                            
+                            // #cv Bulder varification 
+                            $lastUseredData = \App\User::latest()->first();                            
+                            if (session()->exists('cv_id')) {
+                                $cvId = session('cv_id');
+                                $userId = $lastUseredData->id;
+                                CvInfo::where('id', $cvId)
+                                ->update([
+                                    'user_id' => $userId,
+                                ]);
+                            }
+                            // # end cv Bulder varification  
 
                             if (!$participate_registration_info || !$login_data_insert) {
                                 $error = 1;
