@@ -205,6 +205,22 @@ Route::get('/all', function() {
 return 'DONE'; //Return anything
 })->middleware('web');
 
+#START: CV Bulder
+// Route::get('/cv/management', function () {
+//     return view('cv.index');
+// });
+Route::get('cv-management', 'CvManagementController@cvManage')->name('cv-management');
+Route::post('/cv-submit', 'CvManagementController@cvSunmmit')->name('cv-submit');
+Route::post('/cv-update', 'CvManagementController@cvUpdate')->name('cv-update');
+Route::get('/cv-detail/{cv_id}', 'CvManagementController@cvDetail')->name('cv-detail');
+Route::get('/cv-download/{cv_id}', 'CvManagementController@cvDownload')->name('cv-download');
+Route::get('/cv-edit/{cv_id}', 'CvManagementController@cvEdit')->name('cv-edit');
+
+Route::get('/resume-preview', function () {
+    return view('resume-preview1');
+});
+#END: CV Bulder
+
 Route::get('/user-remove',function(){
 
     try {

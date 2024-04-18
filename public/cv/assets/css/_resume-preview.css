@@ -1,0 +1,275 @@
+/*
+-------------------
+resume-preview-wrap
+-------------------
+*/
+.resume-preview-wrap{
+	padding: 40px 40px;
+	background: #fff;
+}
+.table {
+    margin-bottom: 0;
+}
+.personal-img{
+	max-width: 130px;
+	width: 100%;
+}
+.resume-preview-wrap > table > tbody > tr{
+	padding-bottom: 30px;
+	display: block;
+}
+
+.preview-training table tbody tr td,
+.preview-skills table tbody tr td,
+.preview-work table tbody tr td,
+.preview-education table tbody tr td,
+.preview-personal table tbody tr td,
+.resume-preview-wrap > table > tbody > tr > td{
+	padding: 0;
+	border: 0;
+}
+.personal-contact{
+	padding-left: 10px;
+}
+.personal-contact span{
+	display: inline-block;
+	vertical-align: baseline;
+	font-size: 14px;
+	line-height: 1;
+	color: #CE367F;
+	font-weight: 500;
+}
+.personal-contact h4{
+	margin-bottom: 15px;
+}
+.personal-contact ul{
+	padding-bottom: 10px;
+}
+.personal-contact ul li {
+    font-size: 14px;
+    line-height: 1;
+    color: #212121;
+    float: left;
+    position: relative;
+    padding: 5px 30px 5px 30px;
+}
+.personal-contact ul li img{
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	-ms-transform: translateY(-50%);
+	-webkit-transform: translateY(-50%);
+}
+.preview-head{
+	margin-bottom: 15px;
+	position: relative;
+	z-index: 2;
+} 
+.preview-head span{
+	background: #fff;
+	padding-right: 20px;
+}
+.preview-head:after {
+    content: '';
+    position: absolute;
+    left:0;
+    top: 6px;
+    width: 100%;
+    height: 2px;
+    background: #f4f4f4;
+    z-index: -1;
+}
+.preview-profile p{
+	text-align: justify;
+}
+.preview-training table tbody tr,
+.preview-work table tbody tr,
+.preview-education table tbody tr,
+.preview-personal table tbody tr{
+	padding-bottom: 10px;
+	display: block;
+}
+.preview-training table tbody tr td,
+.preview-education table tbody tr td,
+.preview-personal table tbody tr td{
+	display: inline-block;
+	vertical-align: baseline;
+}
+.preview-training table tbody tr td:first-child,
+.preview-work table tbody tr td:first-child,
+.preview-education table tbody tr td:first-child,
+.preview-personal table tbody tr td:first-child{
+	width: 25%;
+	float: left;
+	font-size: 14px;
+	line-height: 22px;
+	color: #CE367F;
+}
+.preview-training table tbody tr td strong,
+.preview-work table tbody tr td strong,
+.preview-personal table tbody tr td strong,
+.preview-education table tbody tr td strong{
+	display: inline-block;
+	vertical-align: baseline;
+	font-size: 16px;
+	line-height: 1;
+	color: #212121;
+	font-weight: 500;
+}
+.preview-education table tbody tr td p{
+	margin-bottom: 0;
+	font-size: 12px;
+	color: #212121;
+	padding-top: 5px;
+}
+.preview-education table tbody tr td:first-child{
+	vertical-align: top;
+}
+.preview-skills table tbody tr td {
+    padding-bottom: 10px;
+}
+.preview-skills table tbody tr td span{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+	position: relative;
+	padding-left: 20px;
+}
+.preview-skills table tbody tr td span:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    border: 2px solid#CE367F;
+    border-radius: 5px;
+}
+.preview-training table tbody tr{
+	padding-bottom: 15px;
+}
+.preview-training table tbody tr td strong{
+	display:block;
+	padding-bottom: 10px;
+}
+.preview-training table tbody tr td span {
+    display: block;
+    width: 50%;
+    float: left;
+    font-size: 12px;
+    line-height: 1;
+    color: #212121;
+}
+.preview-training table tbody tr td:last-child{
+	width: 75%;
+}
+.cv-Continue-btn {
+    text-align: right;
+    padding-top: 50px;
+    padding-bottom: 60px;
+}
+.cv-preview-btn button{
+	max-width: 145px;
+	width: 100%;
+}
+.cv-Continue-btn button {
+    background: #D34E8E;
+    border: 2px solid#D34E8E;
+    padding: 15px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    line-height: 1;
+    color: #fff;
+    font-weight: 500;
+    margin-left: 15px;
+}
+.cv-preview-btn button:first-of-type {
+    background: #D34E8E;
+    color: #fff;
+    float: left;
+    margin: 0;
+}
+.cv-preview-btn button:last-of-type{
+	background: transparent;
+	color:#D34E8E;
+}
+.cv-preview-btn button:hover:last-of-type{
+	background: #D34E8E;
+	color:#fff;
+}
+.cv-preview-btn button:hover:first-of-type{
+	background: transparent;
+	color:#D34E8E;
+}
+
+/*
+------------------
+ Responsive Css
+------------------
+*/
+@media(max-width:767px){
+	.resume-banner-wrp h1 {
+	    font-size: 35px;
+	}
+	.resume-preview-wrap {
+	    padding: 40px 20px 20px;
+	}
+	.resume-preview-wrap > table > tbody > tr {
+	    padding-bottom: 20px;
+	}
+	.personal-contact ul li {
+	    padding: 5px 20px 5px 25px;
+	}
+	.personal-contact {
+	    padding-left: 0;
+	}
+	.personal-cv td:first-child{
+		width: 130px !important;
+		padding-right: 10px;
+	}
+	.cv-Continue-btn {
+	    padding: 50px 10px 60px;
+	}
+}
+@media(max-width:575px){
+	.preview-profile p {
+	    font-size: 14px;
+	}
+	.preview-training table tbody tr td:first-child,
+	.preview-work table tbody tr td:first-child,
+	.preview-education table tbody tr td:first-child,
+	.preview-personal table tbody tr td:first-child {
+	    width: 30%;
+	    font-size: 13px;
+	}
+	.preview-education table tbody tr td:last-child{
+		width: 70%;
+	}
+	.resume-preview-wrap {
+	    padding: 30px 10px 20px;
+	}
+	.preview-training table tbody tr td:first-child {
+	    width:15%;
+	    font-size: 13px;
+	}
+	.preview-training table tbody tr td:last-child {
+	    width:85%;
+	    font-size: 13px;
+	}
+	.preview-training table tbody tr td strong,
+	.preview-work table tbody tr td strong,
+	.preview-personal table tbody tr td strong,
+	.preview-education table tbody tr td strong {
+	    font-size: 15px;
+	}
+	.personal-contact ul li img {
+	    max-width: 15px;
+	    width: 100%;
+	}
+	.personal-contact ul li {
+	    padding: 5px 10px 5px 18px;
+	    font-size: 13px;
+	}
+}
+

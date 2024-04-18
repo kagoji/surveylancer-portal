@@ -1,0 +1,155 @@
+/**
+Commons
+*/
+
+body {
+/*    background: #fafafa;*/
+    color: #323238;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.container{
+	max-width: 1200px;
+	width: 100%;
+}
+.first:first-child{
+	padding-left: 0;
+	margin-left: 0;
+}
+.last:last-child{
+	padding-right: 0;
+	margin-right: 0;
+}
+img{
+	max-width: 100%;
+	height: auto;
+}
+
+.reset-list,
+.ulc{
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.block-750{
+	max-width:750px;
+	width: 100%;
+	margin: 0 auto;
+}
+.inline-bg{
+	background-size: cover!important;
+	background-repeat: no-repeat!important;
+	background-position: center center!important;
+}
+
+.hide-md{
+	display: block!important;
+}
+.show-md{
+	display: none!important;
+}
+.hide-xs{
+	display: block!important;
+}
+.show-xs{
+	display: none!important;
+}
+
+.divider{
+	line-height: 0;
+	font-size: 0;
+}
+.overlay-link{
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 10;
+}
+
+
+/**
+Selects
+*/
+form .bootstrap-select{
+    text-transform: uppercase;
+	color: #710023;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 19px;
+	width: 100%!important;
+}
+form .bootstrap-select button{
+	background: transparent;
+	border: 0;
+	color: #710023;
+	text-transform: uppercase;
+	font-size: 16px;
+}
+form .bootstrap-select .caret{
+	border: 0;
+}
+form .bootstrap-select .caret::before {
+	content: "\f107";
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 600;
+    text-decoration: inherit;
+    color: #710023;
+    font-size: 22px;
+    padding-right: 0;
+    position: absolute;
+    top: -6px;
+    right: 2px;
+    line-height: 15px;
+}
+form .bootstrap-select.open .caret::before{
+	content: "\f106";
+}
+form .open > .dropdown-toggle.btn-default:hover,
+form .btn-default.active, form .btn-default:active, 
+form .open > .dropdown-toggle.btn-default{
+    color: #710023;
+    background-color: transparent;
+    border: 0;
+}
+form .btn-default:hover,
+form .btn-default:focus,
+.btn-default.active.focus, .btn-default.active:focus, 
+.btn-default.active:hover, .btn-default:active.focus, 
+.btn-default:active:focus, .btn-default:active:hover, 
+.open>.dropdown-toggle.btn-default.focus, 
+.open>.dropdown-toggle.btn-default:focus,
+.open>.dropdown-toggle.btn-default:hover{
+    color: #710023;
+    background-color: transparent;
+    border: 0;
+    outline: 0!important;
+}
+form .bootstrap-select .dropdown-toggle:focus{
+	outline: 0!important;
+}
+form  .dropdown-menu{
+    margin: 0;
+    background-color: #cabb9f;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 12px 0 10px;
+}
+form  .dropdown-menu li{
+    position: relative;
+    margin-bottom: 6px;
+}
+form  .dropdown-menu li a{
+	padding-top: 6px;
+	color: #fff;
+}
+.dropdown-menu>.active>a, 
+.dropdown-menu>.active>a:focus, 
+.dropdown-menu>.active>a:hover{
+	background-color: #15B615;;
+}
+

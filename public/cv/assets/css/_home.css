@@ -1,0 +1,699 @@
+/*
+---------------------
+	resume-sec-wrp
+---------------------
+*/
+.resume-main-block{
+	background: #fafafa;
+}
+.resume-banner-wrp{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 160px !important;
+}
+.resume-banner-wrp h1{
+	margin: 0;
+	text-transform: uppercase;
+	color: #fff;
+}
+
+/*
+-------------------
+   Tabs Css
+-------------------
+*/
+.nav-tabs {
+    padding: 30px 10px;
+    list-style: none;
+    border-radius: 0;
+    margin: 0;
+    position: relative;
+    z-index: 10;
+    display: table;
+    margin: 0 auto;
+    border-bottom: 0;
+}
+ul.nav-tabs:after {
+    content: '';
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    width: 85%;
+    height: 1px;
+    background: #ce367f;
+    text-align: center;
+    transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    z-index: -1;
+}
+.nav-tabs li{
+/*    width: 20%;*/
+    padding: 0 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.5s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.nav-tabs li a{
+    width: 100px;
+    height: 100px;
+    padding: 30px 10px;
+    text-align: center;
+    background-color:#fff5f2 !important;
+    cursor: pointer !important;
+    transition: 0.5s;
+    border-radius: 12px;
+    border: none !important;
+    margin: 0 !important;
+    position: relative;
+    z-index: 99999 !important;
+}
+.nav-tabs li.active a{
+	background:#CE367F !important;
+	box-shadow:0px 9px 19.9px 0px rgba(0, 0, 0, 0.25);
+}
+.nav-tabs li a.complete-active span,
+.nav-tabs li.active a span{
+	color: #fff !important;
+}
+.nav-tabs li a.complete-active{
+    background: #312D60 !important;
+}
+.nav-tabs li a p{
+	display:none;
+}
+.nav-tabs li a.complete-active p {
+    margin: 0;
+    width: 20px;
+    height: 20px;
+    color: #fff;
+    background: #CE367F;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 20px;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+	display:block;
+}
+.nav-tabs li a.complete-active svg,
+.nav-tabs li.active a .tab-menu svg{
+	fill: #ffffff !important;
+}
+.tab-menu p{
+    color: #CE367F;
+}
+.tab-menu{
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+	-ms-transform: translate(-50%,-50%);
+	-webkit-transform: translate(-50%,-50%);
+	z-index: -1;
+}
+.tab-menu span {
+    display: block;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 500;
+    color: #CE367F;
+}
+
+.resume-tabs-wrp.panel-default>.panel-heading {
+    background-color: #fff !important;
+    border-color: inherit !important;
+    padding: 0;
+    border-bottom: 0;
+    padding-top: 0;
+    border-radius: 0;
+}
+.resume-tabs-wrp.panel {
+    border: 0 !important;
+    background: transparent;
+    box-shadow: none;
+    margin-bottom: 0;
+}
+.tabpanel-innr {
+    padding: 30px 30px 0;
+    background: #fff;
+    border-radius: 12px;
+    margin-top: 50px;
+    margin-bottom: 40px;
+}
+
+/*
+-------------------
+  Photo Upload Css
+-------------------
+*/
+.resume-upload-wrp {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid#e1e1e6;
+}
+.upload-img{
+	padding-right: 30px;
+}
+.upload-img img{
+	width: 155px;
+	height: 160px;
+}
+.control-fileupload input[type=file]{
+	width: 0;
+}
+.upload-btn span{
+	float: left;
+	height: 60px;
+}
+.upload-btn button,
+.upload-btn label {
+    font-size: 16px;
+    line-height: 1;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 20px 50px;
+    background: #d34e8e;
+    border: 2px solid#d34e8e !important;
+}
+.upload-btn label:hover{
+	background: transparent;
+	color:#d34e8e !important;
+}
+.upload-btn button{
+	background: transparent;
+	color: #d34e8e;
+	margin-left: 15px;
+}
+.upload-btn button:hover{
+	background:#d34e8e !important;
+	color: #fff;
+	border-color:#d34e8e !important;
+}
+
+/*
+-----------------
+  All Form Css
+-----------------
+*/
+.cv-input-field{
+    margin-bottom: 30px;
+}
+.cv-input-field label{
+    display: block;
+    font-size: 16px;
+    line-height: 1;
+    color: #323238;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.cv-input-field textarea,
+.cv-input-field input[type='date'],
+.cv-input-field input[type='number'],
+.cv-input-field input[type='email'],
+.cv-input-field input[type='text']{
+    width: 100%;
+    height: 50px;
+    border: 1px solid#CFD3D4;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1;
+    color: #312D60;
+}
+.cv-input-field textarea{
+    height: 160px;
+    resize: none;
+}
+.cv-input-field select:focus,
+.cv-input-field textarea:focus,
+.cv-input-field input[type='number']:focus,
+.cv-input-field input[type='email']:focus,
+.cv-input-field input[type='text']:focus{
+    border-color: #D34E8E !important;
+}
+.cv-input-field select {
+    width: 100%;
+    height: 50px;
+    border: 1px solid#CFD3D4;
+    border-radius: 8px;
+    padding: 10px 15px 10px 10px;
+    font-size: 16px;
+    line-height: 1;
+    color: #312D60;
+    background: url(../images/chevron-down.png);
+    background-repeat: no-repeat;
+    background-size: 16px 10px;
+    background-position: 96% center;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+.country-number-fld select{
+    width: 20%;
+}
+.country-number-fld input {
+    width: 78% !important;
+    float: right;
+}
+.cv-input-field select:focus,
+.cv-input-field select:focus-visible{
+    border: 0;
+/*    outline: none;*/
+    border-color: #D34E8E;
+}
+
+
+
+/*
+---------------
+  Tabs 2
+---------------
+*/
+.tabpanel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 40px;
+}
+.tabpanel-head h5{
+    margin: 0;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1;
+    color: #312D60;
+}
+.tabpanel-head a{
+    display: inline-block;
+    vertical-align: baseline;
+    text-decoration: none;
+    font-size: 12px;
+    line-height: 1;
+    color: #CE367F;
+}
+.cv-add-btn{
+    padding-bottom: 30px;
+}
+.cv-add-btn button{
+    width: 100%;
+    font-size: 16px;
+    line-height: 1;
+    color: #CE367F;
+    font-weight: 500;
+    padding: 15px 20px;
+    border: 2px solid#CE367F;
+    border-radius: 16px;
+}
+.cv-add-btn button:hover{
+    background:#CE367F;
+    color: #fff;
+}
+
+/*
+-------------------------
+ Input type checkbox Css
+-------------------------
+*/
+/* The container */
+.inputtype-checkbox .container {
+    display: block;
+    position: relative;
+    padding-left: 40px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    color:#83898C;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    line-height: 22px;
+    text-transform: capitalize;
+    margin-top: 10px;
+}
+
+/* Hide the browser's default checkbox */
+.inputtype-checkbox .container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Create a custom checkbox */
+.inputtype-checkbox .checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 24px;
+    width: 24px;
+    background-color: #fff;
+    border: 2px solid #EDEDED;
+    border-radius: 8px;
+}
+
+/* On mouse-over, add a grey background color */
+/*.inputtype-checkbox .container:hover input ~ .checkmark {
+  background-color: #D34E8E;
+}*/
+/* When the checkbox is checked, add a blue background */
+.inputtype-checkbox .container input:checked ~ .checkmark {
+  background-color: #D34E8E;
+  border: 2px solid #CE367F;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.inputtype-checkbox .checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.inputtype-checkbox .container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.inputtype-checkbox .container .checkmark:after {
+    left: 6px;
+    top: 1px;
+    width: 8px;
+    height: 14px;
+    border: solid #fff;
+    border-width: 0 3px 3px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+.inputtype-checkbox .container:hover .checkmark:after{
+    border-color: #fff !important;
+}
+
+/*
+------------------
+ Tags Area Css
+------------------
+*/
+.tag-area ul {
+    margin-block-start: 0;
+    margin-block-end: 0;
+    padding-inline-start: 0px;
+}
+
+.tag-area li {
+    list-style: none;
+}
+
+.tag-area {
+    padding: 7px 10px;
+    outline: none;
+    width: 100%;
+    border: 1px solid #CFD3D4;
+    border-radius: 8px;
+    transition: all 0.2s;
+    cursor: text;
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.tag-area ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.tag-area .active {
+    border: 1px solid #D34E8E !important;
+}
+
+.tag-area .tag {
+    padding-left: 0;
+    background: #fff;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0.5rem;
+    text-transform: uppercase;
+}
+
+.tag-area .tag-input {
+    padding: 0.5rem;
+    outline: none;
+    border: none;
+    width: 150px;
+    margin-left: 0;
+    background: transparent;
+    font-size: 16px;
+    color: #ABAFB1;
+    text-transform: uppercase;
+}
+
+.cross {
+    cursor: pointer;
+    display: flex;
+    margin-left: 0.5rem;
+    justify-content: center;
+    align-items: center;
+    padding: 1.3rem;
+    transform: rotate(45deg);
+    border-radius: 50%;
+    background: #ce367f;
+}
+
+.cross:hover {
+    background: #ce367f;
+}
+
+.cross::before {
+    content: "";
+    width: 2px;
+    height: 16px;
+    position: absolute;
+    background: #fff;
+}
+
+.cross::after {
+    content: "";
+    height: 2px;
+    width: 16px;
+    position: absolute;
+    background: #fff;
+}
+
+
+
+/*
+-------------------
+  Steps Form Css
+-------------------
+*/
+.nav-tabs-innr{
+    background: #fff;
+}
+#msform fieldset {
+    background: #fafafa;
+    border: 0 none;
+    padding-bottom: 100px;
+}
+
+#msform fieldset:not(:first-of-type) {
+    display: none
+}
+
+
+
+/*
+------------------
+ cv-Continue-btn
+------------------
+*/
+#msform .action-button-previous,
+#msform .action-button{
+    background: #D34E8E;
+    border: 2px solid#D34E8E;
+    padding: 15px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    line-height: 1;
+    color: #fff;
+    font-weight: 500;
+    margin-left: 15px;
+}
+#msform .action-button{
+    float: right;
+}
+#msform .action-button-previous{
+    background: transparent;
+    color: #312D60;
+    float: left;
+    margin-left: 0;
+}
+#msform .action-button-previous:hover{
+    background: #CE367F;
+    color: #fff;
+}
+#msform .action-button:hover{
+    background:transparent;
+    color: #CE367F;
+}
+input:disabled{
+    background-color: #f2f2f2 !important;
+    color: #999 !important;
+    cursor: not-allowed !important;
+}
+/*button[disabled]{*/
+/*    cursor: default;*/
+/*}*/
+
+
+
+/*
+------------------
+  Responsive Css
+------------------
+*/
+@media(max-width:1199px){
+
+}
+@media(max-width:991px){
+    .nav-tabs li {
+        padding: 0 20px;
+    }
+}
+@media(max-width:767px){
+    .nav-tabs li a {
+        width: 80px;
+        height: 80px;
+        padding: 20px 5px;
+    }
+    .nav-tabs li {
+        width: 20%;
+        padding: 0 10px;
+    }
+    .tab-menu span {
+        font-size: 13px;
+    }
+    .resume-tabs-wrp.panel-default>.panel-heading {
+        padding: 0 10px 0;
+    }
+    ul.nav-tabs:after{
+        top: 65px;
+    }
+    .nav-tabs {
+        padding: 20px 10px;
+    }
+    .tabpanel-innr {
+        padding: 20px 20px 0;
+        margin: 20px 10px 30px;
+    }
+    .upload-btn button,
+    .upload-btn label {
+        font-size: 15px;
+        padding: 15px 35px;
+    }
+    .upload-btn span {
+        height: 30px;
+    }
+    .cv-input-field {
+        margin-bottom: 20px;
+    }
+    #msform .action-button {
+        margin-right: 15px;
+    }
+}
+@media(max-width:575px){
+        .tab-menu span {
+            font-size: 11px;
+        }
+        .nav-tabs li {
+            width: 20%;
+            padding: 0 5px;
+        }
+        .tab-menu svg{
+            max-width: 20px;
+            width: 100%;
+        }
+        .upload-img img {
+            width: 130px;
+            height: 130px;
+        }
+        .upload-btn button,
+        .upload-btn label {
+            font-size: 14px;
+            padding: 12px 20px;
+        }
+        .cv-input-field select {
+            height: 40px;
+            padding: 10px 15px 10px 10px;
+            font-size: 16px;
+            background-size: 12px 7px;
+            background-position: 96% center;
+        }
+        .cv-input-field textarea,
+        .cv-input-field input[type='date'],
+        .cv-input-field input[type='number'],
+        .cv-input-field input[type='email'],
+        .cv-input-field input[type='text'] {
+            height: 40px;
+            padding: 10px 10px;
+            font-size: 15px;
+        }
+        .nav-tabs li a.complete-active p {
+            width: 15px;
+            height: 15px;
+            font-size: 11px;
+            line-height: 16px;
+            top: 4px;
+            right: 4px;
+        }
+
+}
+@media(max-width:479px){
+    .tab-menu span {
+        font-size: 10px;
+    }
+    .nav-tabs li a {
+        width: 60px;
+        height: 60px;
+        padding: 10px 5px;
+    }
+    .tab-menu svg {
+        max-width: 18px;
+        width: 100%;
+    }
+    ul.nav-tabs:after {
+        top: 48px;
+    }
+    .upload-img {
+        padding-right: 4px;
+    }
+    .upload-btn button,
+    .upload-btn label {
+        font-size: 12px;
+        padding: 10px 10px;
+        margin-left: 10px;
+    }
+    .upload-img img {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+
+
+
