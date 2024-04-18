@@ -20,6 +20,7 @@ yarn-error.log
 
 
 /public/images/
+/public/cv/common/profile_image/
 /public/videos/
 /public/hls/
 /public/audio/

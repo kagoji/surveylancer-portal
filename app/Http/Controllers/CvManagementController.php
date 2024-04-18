@@ -10,6 +10,8 @@ use App\ReferanceInfo;
 use App\TrainingInfo;
 use Illuminate\Http\Request;
 use Auth;
+use DB;
+use App\Model\System;
 
 class CvManagementController extends Controller
 {
@@ -21,6 +23,7 @@ class CvManagementController extends Controller
     }
 
     public function cvManage(){
+        try{
         // $data['headerActive']='about_usActive';
         // $data['page_title'] = $this->page_title;
         // return view('cv.index' , $data);
@@ -28,17 +31,24 @@ class CvManagementController extends Controller
             $userId = Auth::id();
             $cvDetail = CvInfo::where('user_id', $userId)->first();
             if(isset($cvDetail)){
-                return redirect()->route('cv-detail', ['cvId' =>$cvDetail->id]);
+                $enCvId = base64_encode($cvDetail->id);
+                return redirect()->route('cv-detail', ['cvId' => $enCvId]);
             }else{
                 return view('cv.index');
             }            
         }else{
             return view('cv.index');
-        }        
+        }   
+    } catch (\Exception $e) {
+        $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+        System::ErrorLogWrite($message);
+        return redirect('/404')->with('error_message', $e->getMessage());
+    }     
     }
 
     public function cvSunmmit(Request $request)
     {
+        try{
 //        echo 'ssdsds';exit;
 //        echo '<pre>';
 //        print_r($request->input('skill'));
@@ -138,20 +148,27 @@ class CvManagementController extends Controller
                 'user_id' => $userId,
             ]);
             $totalInfo = CvInfo::find($cvId);
-            return redirect()->route('cv-detail', ['cvId' =>$cvId]);
+            $enCvId = base64_encode($cvId);
+            return redirect()->route('cv-detail', ['cvId' =>$enCvId]);
         }else{
             // $request->session()->put('key', $cvId);
             session()->put('cv_id', $cvId);
-            return redirect()->route('survey-otp');
+            return redirect()->route('survey-login');
             // return view('cv.index');
-        }    
+        }   
+        } catch (\Exception $e) {
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $e->getMessage());
+        }
 
 
 
         $totalInfo = CvInfo::find($cvId);
 //        echo '<pre>';
 //        print_r($totalInfo->getProfessionInfo) ;
-        return redirect()->route('cv-detail', ['cvId' =>$cvId]);
+        $enCvId = base64_encode($cvId);
+        return redirect()->route('cv-detail', ['cvId' =>$enCvId]);
 
         return view('cv.resume-preview',compact('totalInfo'));
 
@@ -159,12 +176,20 @@ class CvManagementController extends Controller
 
     public function cvEdit($id)
     {
-        $totalInfo = CvInfo::find($id);
+        try{
+            $cv_id = base64_decode($id);
+        $totalInfo = CvInfo::find($cv_id);
         return view('cv.cv-edit',compact('totalInfo'));
+    } catch (\Exception $e) {
+        $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+        System::ErrorLogWrite($message);
+        return redirect('/404')->with('error_message', $e->getMessage());
+    }
     }
 
     public function cvUpdate(Request $request)
     {
+        try{
 //        echo 'ssdsds';exit;
     //    echo '<pre>';
     //    print_r($request->input('skill'));
@@ -195,7 +220,9 @@ class CvManagementController extends Controller
         $cvInfo->present_address = $request->presentAddress;
         $cvInfo->permanent_address = $request->permanentAddress;
         $cvInfo->user_status = 0;
+        if($request->hasFile('profileImage')){
         $cvInfo->user_profile_image = $profile_image;
+        }
         $cvInfo->save();
 
         $cvId = $cvInfo->id; 
@@ -309,15 +336,28 @@ class CvManagementController extends Controller
         $totalInfo = CvInfo::find($cvId);
 //        echo '<pre>';
 //        print_r($totalInfo->getProfessionInfo) ;
-        return redirect()->route('cv-detail', ['cvId' =>$cvId]);
+        $enCvId = base64_encode($cvId);
+        return redirect()->route('cv-detail', ['cvId' =>$enCvId]);
 
         return view('cv.resume-preview',compact('totalInfo'));
+    } catch (\Exception $e) {
+        $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+        System::ErrorLogWrite($message);
+        return redirect('/404')->with('error_message', $e->getMessage());
+    }
 
     }
 
     public function CvDetail($cvId){
-        $totalInfo = CvInfo::find($cvId);
+        try{
+            $id = base64_decode($cvId);
+        $totalInfo = CvInfo::find($id);
         return view('cv.resume-preview',compact('totalInfo'));
+    } catch (\Exception $e) {
+        $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+        System::ErrorLogWrite($message);
+        return redirect('/404')->with('error_message', $e->getMessage());
+    }
     }
 
 
@@ -340,8 +380,15 @@ class CvManagementController extends Controller
 
     public function cvDownload($id)
     {
-        $totalInfo = CvInfo::find($id);
+        try{
+            $cv_id = base64_decode($id);
+        $totalInfo = CvInfo::find($cv_id);
         return view('cv.resume-preview-pdf',compact('totalInfo'));
+    } catch (\Exception $e) {
+        $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+        System::ErrorLogWrite($message);
+        return redirect('/404')->with('error_message', $e->getMessage());
+    }
     }
 
    

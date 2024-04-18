@@ -60,6 +60,64 @@
     </svg>
 </head>
 <body>
+    <header class="header">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="header-innr">
+                <div class="logo">
+                  <a href="#">
+                    <img src="{{asset('cv/assets/images/logo.png')}}" alt="Logo" />
+                  </a>
+                </div>
+                <div class="header-rgt">
+                  <div class="nav-menu">
+                    <div id="toggleButton" style=""><i class="fa fa-bars" aria-hidden="true"></i></div>
+                    <ul id="menu" class="clearfix reset-list">
+                      <li><a href="{{url('/')}}">HOME</a></li>
+                      <li><a href="{{route('surveyListPage')}}">SURVEY</a></li>
+                      <li><a href="{{route('news')}}">NEWS</a></li>
+                      <li><a href="{{route('how_to_learn')}}">HOW TO EARN</a></li>
+                      <li><a href="{{route('about_us')}}">ABOUT US</a></li>
+                      <li><a href="{{route('reward')}}">REWARD</a></li>
+                      <li><a href="#" class="active">CV-Bulder</a></li>
+                    </ul>
+                  </div>
+                  {{-- <div class="login">
+                    <a href="#">Login</a>
+                  </div> --}}
+
+
+                  {{-- @if(\Auth::check())
+                  @php
+                      \Session::put('pre_login_url_after_auth',\Request::fullUrl());
+                  @endphp
+                  <li class="nav-item"><a href="{{route('survey_logout')}}" class="loginBtn nav-lin">
+                          <button type="button" class="btn btn-warning"><span
+                                  class="menus_itm_highlight"> <i
+                                      class="flaticon-logout"></i> LOG OUT</span></button>
+                      </a>
+                  </li>
+              @else
+                  @php
+                      \Session::put('pre_login_url_before_auth',\Request::fullUrl());
+                  @endphp
+                  <li class="nav-item"><a href="{{route('survey-login')}}" class="loginBtn nav-lin">
+                          <button type="button" class="btn btn-warning">
+                              <span style="font-size: 12px;"
+                                    class="menus_itm_highlight"> <i
+                                          class="flaticon-enter"></i> LOG IN</span></button>
+                      </a>
+                  </li>
+              @endif --}}
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
 
 @yield('content')
 
@@ -72,6 +130,22 @@
 <script src="{{asset('cv/assets/slick.slider/slick.js')}}"></script>
 <script src="{{asset('cv/assets/js/wow.min.js')}}"></script>
 <script src="{{asset('cv/assets/js/main.js')}}"></script>
+
+<script type="text/javascript">
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var toggleButton = document.getElementById('toggleButton');
+        var menu = document.getElementById('menu');
+  
+        toggleButton.addEventListener('click', function() {
+            if (menu.classList.contains('active')) {
+                menu.classList.remove('active');
+            } else {
+                menu.classList.add('active');
+            }
+        });
+    });
+   </script>
 
 @yield('js')
 

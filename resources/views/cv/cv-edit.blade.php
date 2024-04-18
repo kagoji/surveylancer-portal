@@ -5,7 +5,7 @@
       <div class="row">
         <div class="col-sm-12">
           <div class="resume-main-block">
-             <div class="resume-banner-wrp inline-bg" style="{{asset('background:url(cv/assets/images/banner.png)')}}">
+             <div class="resume-banner-wrp inline-bg" style="background-image: url('{{ asset('cv/assets/images/banner.png') }}');">
                 <h1>Resume</h1>
              </div><!-- End Off resume-banner-wrp -->
 

@@ -241,8 +241,8 @@
                   </table>
                </div>
                <div class="cv-Continue-btn cv-preview-btn">
-                   <a href="/cv-download/{{$totalInfo->id}}"><button id="download-pdfs">Download</button></a>
-                   <a style="float: right" href="/cv-edit/{{$totalInfo->id}}"><button>Edit</button></a>
+                   <a href="/cv-download/{{base64_encode($totalInfo->id)}}"><button id="download-pdfs">Download</button></a>
+                   <a style="float: right" href="/cv-edit/{{base64_encode($totalInfo->id)}}"><button>Edit</button></a>
                 </div>
              </div><!--End Of block-680 -->
           </div><!-- End Of resume-main-block -->

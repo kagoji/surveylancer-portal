@@ -1,6 +1,131 @@
 /**
 Start header
 */
+.header{
+	background: #1F1C3A;
+	padding: 10px 0;
+	margin-bottom: 50px;
+	position: fixed;
+	left: 0;
+	right: 0;
+	top: 0;
+	z-index: 9999;
+}
+.header-innr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo a{
+	display: inline-block;
+	vertical-align: baseline;
+	text-decoration: none;
+	max-width: 220px;
+	width: 100%;
+}
+.header-rgt{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.nav-menu ul li{
+	float: left;
+	padding: 0 20px;
+}
+.nav-menu ul li a{
+	display: inline-block;
+	vertical-align: baseline;
+	text-decoration: none;
+	color: #fff;
+	font-size: 12px;
+	line-height: 1;
+	font-weight: 400;
+	text-transform: uppercase;
+}
+.nav-menu ul li a:hover,
+.nav-menu ul li a.active{
+	color:#CE367F;
+}
+.login a{
+	display: inline-block;
+	vertical-align: baseline;
+	text-decoration: none;
+}
+.login a{
+	display: inline-block;
+	vertical-align: baseline;
+	text-decoration: none;
+	font-size: 12px;
+	line-height: 1;
+	color: #CE367F;
+	background: #f89e1c;
+	text-transform: uppercase;
+	padding: 13px 30px;
+	border-radius: 5px;
+}
+.login a:hover{
+	opacity: 0.8;
+	color: #fff;
+}
+.resume-sec-wrp{
+	padding-top: 120px;
+}
+#toggleButton{
+	display: none;
+}
+@media(max-width:991px){
+	.nav-menu ul li {
+	    padding: 0 10px;
+	}
+	.login a {
+	    padding: 10px 20px;
+	}
+}
+
+@media(max-width:767px){
+	.nav-menu ul li {
+	    padding: 10px 0;
+	    float: none;
+	}
+	.header-innr{
+		position: relative;
+	}
+	.nav-menu ul{
+	    position: absolute;
+	    left: 0;
+	    right: 0;
+	    top: 100%;
+	    background: #1F1C3A;
+	    padding: 30px 20px;
+	    margin-left: -15px;
+	    margin-right: -15px;
+	}
+	.nav-menu ul{
+		display: none;
+	}
+	.nav-menu ul.active{
+		display: block;
+	}
+	#toggleButton{
+		padding-right: 10px;
+		display: block;
+	}
+	#toggleButton i{
+		font-size: 25px;
+		line-height: 1;
+		color: #fff;
+	}
+}
+
+@media(max-width:479px){
+	.logo a {
+	    max-width: 180px;
+	    width: 100%;
+	}
+	.resume-sec-wrp {
+	    padding-top: 80px;
+	}
+}
 
 
 

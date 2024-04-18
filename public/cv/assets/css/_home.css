@@ -122,6 +122,7 @@ ul.nav-tabs:after {
     line-height: 1;
     font-weight: 500;
     color: #CE367F;
+    padding-top: 5px;
 }
 
 .resume-tabs-wrp.panel-default>.panel-heading {
