@@ -144,7 +144,7 @@ class CvManagementController extends Controller
         $OtherInfo->save();
 
         $enCvId = base64_encode($cvId);
-            return redirect()->route('cv-detail', ['cvId' =>$enCvId]);
+            // return redirect()->route('cv-detail', ['cvId' =>$enCvId]);
 
 
         if(\Auth::check()){

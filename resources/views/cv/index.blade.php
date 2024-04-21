@@ -112,19 +112,20 @@
                             <div class="col-sm-6">
                               <div class="cv-input-field">
                                 <label>Father’s Name <span style="color: red">*</span></label>
-                                <input onchange="preButtonEnable()" type="text" name="fatherName" placeholder="Father’s Name....">
+                                <input onchange="preButtonEnable()" type="text" id="fatherName" name="fatherName" placeholder="Father’s Name....">
                               </div>
                             </div>
                             <div class="col-sm-6">
                               <div class="cv-input-field">
                                 <label>Mother’s Name <span style="color: red">*</span></label>
-                                <input onchange="preButtonEnable()" type="text" name="motherName" placeholder="Mother’s Name....">
+                                <input onchange="preButtonEnable()" type="text" id="motherName" name="motherName" placeholder="Mother’s Name....">
                               </div>
                             </div>
                             <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Gender <span style="color: red">*</span></label>
                                   <select onchange="preButtonEnable()" name="gender" class="custom-select" id="gender">
+                                    <option value="">Select</option>  
                                     <option value="Male">Male</option>
                                     <option value="Female">Female</option>
                                   </select>
@@ -133,13 +134,14 @@
                             <div class='col-sm-6'>
                               <div class="cv-input-field">
                                  <label>Date of Birth <span style="color: red">*</span></label>
-                                 <input onchange="preButtonEnable()" type="date" id="birthday" name="dateOfBirth">
+                                 <input onchange="preButtonEnable()" type="date" id="dateOfBirth" name="dateOfBirth">
                               </div>
                             </div>
                             <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Religion <span style="color: red">*</span></label>
-                                  <select onchange="preButtonEnable()" name="religion" class="custom-select" id="inputGroupSelect01">
+                                  <select onchange="preButtonEnable()" name="religion" class="custom-select" id="religion">
+                                    <option value="">Select</option>  
                                     <option value="Islam">Islam</option>
                                     <option value="Hindhu">Hindhu</option>
                                   </select>
@@ -149,6 +151,7 @@
                               <div class="cv-input-field">
                                   <label>Marital Status </label>
                                   <select onchange="preButtonEnable()" name="maritalStatus"  class="custom-select" id="inputGroupSelect01">                                    
+                                    <option value="">Select</option>  
                                     <option value="Unmarried">Unmarried</option>
                                     <option value="Married">Married</option>
                                   </select>
@@ -157,7 +160,7 @@
                             <div class="col-md-12">
                               <div class="cv-input-field">
                                   <label>Nationality <span style="color: red">*</span></label>
-                                   <input onchange="preButtonEnable()" type="text" name="nationality" placeholder="EX: Bangladeshi">
+                                   <input onchange="preButtonEnable()" type="text" name="nationality" id="nationality" placeholder="EX: Bangladeshi">
                               </div>
                             </div>
                             <div class="col-md-12">
@@ -175,14 +178,14 @@
                               <div class="col-md-12">
                               <div class="cv-input-field">
                                   <label>Phone Number <span style="color: red">*</span></label>
-                                   <input onchange="preButtonEnable()" type="text" name="phoneNumber" placeholder="Ex: 8801XXXXX">
+                                   <input onchange="preButtonEnable()" type="text" name="phoneNumber" id="phoneNumber" placeholder="Ex: 8801XXXXX">
                               </div>
                             </div>
 
                             <div class="col-md-12">
                               <div class="cv-input-field">
-                                  <label>Prasent Address</label>
-                                   <input onchange="preButtonEnable()" type="text" name="presentAddress" placeholder="Present Address">
+                                  <label>Prasent Address <span style="color: red">*</span></label>
+                                   <input onchange="preButtonEnable()" type="text" id="presentAddress" name="presentAddress" placeholder="Present Address">
                               </div>
                             </div>
                             <div class="col-md-12">
@@ -218,6 +221,7 @@
                                               <div class="cv-input-field">
                                                   <label>Board <span style="color: red">*</span></label>
                                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="board">
+                                                    <option value="">Select</option>
                                                     <option value="Borisal">Borisal</option>
                                                     <option value="Chattogram">Chattogram</option>                                                      
                                                       <option value="Cumilla">Cumilla</option>
@@ -242,8 +246,9 @@
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Result Type <span style="color: red">*</span></label>
-                                                  <select onchange="eduButtonEnable()" class="custom-select" name="resultType[]" id="inputGroupSelect01">
-                                                      <option value="GRADE">GRADE</option>
+                                                  <select onchange="eduButtonEnable()" class="custom-select" name="resultType[]" id="result_type">
+                                                    <option value="">Select</option>  
+                                                    <option value="GRADE">GRADE</option>
                                                       <option value="CLASS">CLASS</option>
                                                   </select>
                                               </div>
@@ -251,19 +256,19 @@
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Result <span style="color: red">*</span></label>
-                                                  <input onchange="eduButtonEnable()" type="text" name="result[]" placeholder="Result">
+                                                  <input onchange="eduButtonEnable()" type="text" name="result[]" id="result" placeholder="Result">
                                               </div>
                                           </div>
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Year of Passing <span style="color: red">*</span></label>
-                                                  <input onchange="eduButtonEnable()" type="text" name="passingYear[]" placeholder="Year of Passing">
+                                                  <input onchange="eduButtonEnable()" type="text" name="passingYear[]" id="passing_year" placeholder="Year of Passing">
                                               </div>
                                           </div>
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Duration <span style="color: red">*</span></label>
-                                                  <input onchange="eduButtonEnable()" type="text" name="duration[]" placeholder="Duration">
+                                                  <input onchange="eduButtonEnable()" type="text" name="duration[]" id="duration" placeholder="Duration">
                                               </div>
                                           </div>
                                       </div>
@@ -284,6 +289,7 @@
                                               <div class="cv-input-field">
                                                   <label>Board</label>
                                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="inputGroupSelect01">
+                                                    <option value="">Select</option>  
                                                     <option value="Borisal">Borisal</option>
                                                     <option value="Chattogram">Chattogram</option>                                                      
                                                       <option value="Cumilla">Cumilla</option>
@@ -309,7 +315,8 @@
                                               <div class="cv-input-field">
                                                   <label>Result Type</label>
                                                   <select onchange="eduButtonEnable()" name="resultType[]" class="custom-select" id="inputGroupSelect01">
-                                                      <option value="GRADE">GRADE</option>
+                                                    <option value="">Select</option>  
+                                                    <option value="GRADE">GRADE</option>
                                                       <option value="CLASS">Class</option>
                                                   </select>
                                               </div>
@@ -625,15 +632,29 @@
 
         var firstNameElement = document.getElementById("firstName");
         var lastNameElement = document.getElementById("lastName");
+        var fatherNameElement = document.getElementById("fatherName");
+        var motherNameElement = document.getElementById("motherName");
         var genderElement = document.getElementById("gender");
+        var dateOfBirthElement = document.getElementById("dateOfBirth");
+        var religionElement = document.getElementById("religion");
+        var nationalityElement = document.getElementById("nationality");
+        var phoneNumberElement = document.getElementById("phoneNumber");
+        var presentAddressElement = document.getElementById("presentAddress");
 
         // Get the value of the input element
         var firstName = firstNameElement.value;
         var lastName = lastNameElement.value;
+        var fatherName = fatherNameElement.value;
+        var motherName = motherNameElement.value;
         var gender = genderElement.value;
+        var dateOfBirth = dateOfBirthElement.value;
+        var religion = religionElement.value;
+        var nationality = nationalityElement.value;
+        var phoneNumber = phoneNumberElement.value;
+        var presentAddress = presentAddressElement.value;
 
         // alert(firstName);
-        if(firstName!='' && lastName!='' && gender!='' ){
+        if(firstName!='' && lastName!='' && gender!='' && fatherName!='' && motherName!='' && dateOfBirth!='' && religion!='' && nationality!='' && phoneNumber!='' && presentAddress!=''){
             var button = document.getElementById("btPersonal");
             button.disabled = false;
             // alert('ok');
@@ -651,13 +672,24 @@
         var boardElement = document.getElementById("board");
         var instituteNameElement = document.getElementById("institute_name");
 
+
+        var resultTypeElement = document.getElementById("result_type");
+        var resultElement = document.getElementById("result");
+        var passingYearElement = document.getElementById("passing_year");
+        var durationElement = document.getElementById("duration");
+
         // Get the value of the input element
         var levelOfEducation = levelOfEducationElement.value;
         var board = boardElement.value;
         var instituteName = instituteNameElement.value;
 
+        var resultType = resultTypeElement.value;
+        var result = resultElement.value;
+        var passingYear = passingYearElement.value;
+        var duration = durationElement.value;
+
         // alert(levelOfEducation);
-        if(levelOfEducation!='' && board!='' && instituteName!='' ){
+        if(levelOfEducation!='' && board!='' && instituteName!='' && resultType!='' && result!='' && passingYear!='' && duration!='' ){
             var eduButton = document.getElementById("btEducation");
             eduButton.disabled = false;
             // alert('ok');
@@ -673,14 +705,16 @@
         var companyNameElement = document.getElementById("company_name1");
         var designationElement = document.getElementById("designation1");
         var keyResponsibilityElement = document.getElementById("key_responsibility1");
+        var jabStartDateElement = document.getElementById("jab_start_date1");
 
         // Get the value of the input element
         var companyName = companyNameElement.value;
         var designation = designationElement.value;
         var keyResponsibility = keyResponsibilityElement.value;
+        var jabStartDate = jabStartDateElement.value;
 
         // alert(companyName);
-        if(companyName!='' && designation!='' && keyResponsibility!='' ){
+        if(companyName!='' && designation!='' && keyResponsibility!='' && jabStartDate!='' ){
             var workButton = document.getElementById("btWork");
             workButton.disabled = false;
             // alert('ok');
@@ -742,7 +776,6 @@
 
     function careerObjectiveChange(){
         var selectedValue = $('#careerObjective').val();
-        alert(selectedValue);
         if(selectedValue=='Other'){
             $('#objectiveDiv').show();
         }else{
