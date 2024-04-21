@@ -726,22 +726,23 @@ console.log(job_start_date_new);
 
 
             function jobDateControl(id){
-                // alert(value);
                 if(id==1){
                     var checkboxValue = document.getElementById('jobContinue1');
                     if(checkboxValue.checked){
-                        $("#jab_end_date1").value('');
+                        $("#jab_end_date1").val('');
                         $("#jab_end_date1").prop('readonly', true);
                     }else{
+                        $("#jab_end_date"+btnValue).val('');
                         $("#jab_end_date1").prop('readonly', false);
                     }                    
                 }else{
                     var btnValue = $('#workDivBtn').data('myval');
                     var checkboxValue =  document.getElementById("jobContinue"+btnValue);
                     if(checkboxValue.checked){  
-                        $("#jab_end_date"+btnValue).value('');                      
+                        $("#jab_end_date"+btnValue).val('');                      
                         $("#jab_end_date"+btnValue).prop('readonly', true);
                     }else{
+                        $("#jab_end_date"+btnValue).val('');
                         $("#jab_end_date"+btnValue).prop('readonly', false);
                     }                    
                 }                
