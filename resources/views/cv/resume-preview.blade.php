@@ -144,7 +144,23 @@
                                  }
                                  ?>
                                     <tr>
-                                      <td>{{$profession->is_current}}{{$profession->date_of_join?date('Y', strtotime($profession->date_of_join)):''}} to {{($profession->is_current==1)?'Continue': $profession->date_of_leave ? date('Y', strtotime($profession->date_of_leave)):''}}</td>
+                                      <td>{{$profession->date_of_join?date('Y', strtotime($profession->date_of_join)):''}} to 
+                                        
+                                        <?php
+                                          if($profession->is_current==1){
+                                            echo 'Continue';
+                                          }else{
+                                            if(isset($profession->date_of_leave)){
+                                              echo date('Y', strtotime($profession->date_of_leave));
+                                            }else{
+                                              echo '';
+                                            }
+                                          }
+                                          
+                                          
+                                          ?>
+                                        
+                                        {{-- {{($profession->is_current==1)?'Continue': $profession->date_of_leave ? date('Y', strtotime($profession->date_of_leave)):''}}</td> --}}
                                       <td><strong>{{$profession->designation??''}} at {{$profession->company_name??''}}</strong></td>
                                     </tr>
                                  @endforeach

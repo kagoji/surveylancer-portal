@@ -275,12 +275,13 @@ class CvManagementController extends Controller
             $professionInfo->designation = $request->designation[$j];
             $professionInfo->date_of_join = $request->jobStartDate[$j];
             $professionInfo->date_of_leave = $request->jobEndDate[$j];
-            $professionInfo->responsibility = $request->keyResponsibility[$j];
-            if(isset($request->jobContinue[$j])){
-                $professionInfo->is_current = $request->jobContinue[$j];
-            }            
+            $professionInfo->responsibility = $request->keyResponsibility[$j];            
+            if( $request->jobEndDate[$j]==''){
+                $professionInfo->is_current = 1;
+            }else{
+                $professionInfo->is_current = 0;
+            }          
             $professionInfo->save();
-
             }else{
             $professionInfo = new ProfessionalInfo();
             $professionInfo = ProfessionalInfo::find($request->work_id[$j]);
@@ -290,9 +291,14 @@ class CvManagementController extends Controller
             $professionInfo->date_of_join = $request->jobStartDate[$j];
             $professionInfo->date_of_leave = $request->jobEndDate[$j];
             $professionInfo->responsibility = $request->keyResponsibility[$j];
-            if(isset($request->jobContinue[$j])){
-                $professionInfo->is_current = $request->jobContinue[$j];
-            }   
+            // if(isset($request->jobContinue[$j])){
+            //     $professionInfo->is_current = $request->jobContinue[$j];
+            // } 
+            if( $request->jobEndDate[$j]==''){
+                $professionInfo->is_current = 1;
+            }else{
+                $professionInfo->is_current = 0;
+            }    
             $professionInfo->save();
 
             }

@@ -128,7 +128,7 @@
                             <div class='col-sm-6'>
                               <div class="cv-input-field">
                                  <label>Date of Birth</label>
-                                 <input onchange="preButtonEnable()" type="date" id="birthday" name="dateOfBirth">
+                                 <input onchange="preButtonEnable()" max="<?php echo date('Y-m-d'); ?>" type="date" id="birthday" name="dateOfBirth">
                               </div>
                             </div>
                             <div class="col-sm-6">
@@ -315,16 +315,16 @@
                                           </div>
                                           <div class='col-sm-6'>
                                               <div class="cv-input-field">
-                                                  <label>Starting Date</label>
-                                                  <input onchange="workButtonEnable()" type="date" value="{{$profession->date_of_join??''}}" id="jab_start_date1" name="jobStartDate[]">
+                                                  <label>Starting Date <span style="color: red">*</span></label>
+                                                  <input onchange="jobDateRestrict()" type="date" value="{{$profession->date_of_join??''}}" id="jab_start_date{{$key+1}}" name="jobStartDate[]">
                                               </div>
                                           </div>
                                           <div class='col-sm-6'>
                                               <div class="cv-input-field inputtype-checkbox">
                                                   <label>End Date</label>
-                                                  <input onchange="workButtonEnable()" type="date" value="{{$profession->date_of_leave??''}}" id="jab_end_date1" name="jobEndDate[]">
+                                                  <input onchange="workButtonEnable()" type="date" value="{{$profession->date_of_leave??''}}" id="jab_end_date{{$key+1}}" name="jobEndDate[]">
                                                   <label class="container">Continuing
-                                                      <input <?php echo $totalInfo->is_current==1?'selected':'' ?> name="jobContinue[]" value="1" type="checkbox">
+                                                      <input  id="jobContinue{{$key+1}}" onclick="jobDateControl({{$key+1}})"{{ $profession->is_current==1?'checked':'' }} name="jobContinue[]" value="1" type="checkbox">
                                                       <span class="checkmark"></span>
                                                   </label>
                                               </div>
@@ -615,6 +615,57 @@
 
     }
 
+
+    $("#jab_start_date1").change(function() {
+                var job_start_date = $("#jab_start_date1").val();
+                $("#jab_end_date1").prop('disabled', false);
+                $("#jab_end_date1").attr("min", job_start_date);
+            });
+
+            
+            function jobDateRestrict(){
+                var btnWorkValue = $('#workDivBtn').data('myval');
+                var job_start_date_new = $("#jab_start_date"+btnWorkValue).val();
+console.log(job_start_date_new);
+
+                $("#jab_end_date"+btnWorkValue).prop('disabled', false);
+                $("#jab_end_date"+btnWorkValue).attr("min", job_start_date_new);
+            }
+
+            // $("#jab_start_date"+btnWorkValue).change(function() {
+            //     alert(btnWorkValue);
+            //     var job_start_date_new = $("#jab_start_date"+btnWorkValue).val();
+            //     $("#jab_end_date"+btnWorkValue).prop('disabled', false);
+            //     $("#jab_end_date"+btnWorkValue).attr("min", job_start_date_new);
+            // });
+
+
+            function jobDateControl(id){
+                // alert(value);
+                if(id==0){
+                    var btnValue = $('#workDivBtn').data('myval');
+                    var checkboxValue =  document.getElementById("jobContinue"+btnValue);
+                    if(checkboxValue.checked){  
+                        $("#jab_end_date"+btnValue).val('')                           
+                        $("#jab_end_date"+btnValue).prop('readonly', true);
+                    }else{
+                        $("#jab_end_date"+btnValue).val('')     
+                        $("#jab_end_date"+btnValue).prop('readonly', false);
+                    }                      
+                }else{
+                    // var btnValue = $('#workDivBtn').data('myval');
+                    var btnValue = id;
+                    var checkboxValue =  document.getElementById("jobContinue"+btnValue);
+                    if(checkboxValue.checked){ 
+                        $("#jab_end_date"+btnValue).val('')                       
+                        $("#jab_end_date"+btnValue).prop('readonly', true);
+                    }else{
+                        $("#jab_end_date"+btnValue).val('')     
+                        $("#jab_end_date"+btnValue).prop('readonly', false);
+                    }                    
+                }                
+            }
+
     function skillButtonEnable(){
 
         var trainingTitleElement = document.getElementById("training_title");
@@ -789,15 +840,15 @@
                       <div class='col-sm-6'>
                           <div class="cv-input-field">
                               <label>Starting Date</label>
-                              <input type="date" id="birthday" name="jobStartDate[]">
+                              <input type="date" onchange="jobDateRestrict()" id="jab_start_date${btnValue}"  name="jobStartDate[]">
                           </div>
                       </div>
                       <div class='col-sm-6'>
                           <div class="cv-input-field inputtype-checkbox">
                               <label>End Date</label>
-                              <input type="date" id="birthday" name="jobEndDate[]">
+                              <input type="date" disabled id="jab_end_date${btnValue}" name="jobEndDate[]">
                               <label class="container">Continuing
-                                  <input name="jobContinue[]" type="checkbox" value="1">
+                                  <input name="jobContinue[]" id="jobContinue${btnValue}" onclick="jobDateControl(0)" type="checkbox" value="1">
                                   <span class="checkmark"></span>
                               </label>
                           </div>
