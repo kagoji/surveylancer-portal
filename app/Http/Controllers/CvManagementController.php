@@ -50,10 +50,10 @@ class CvManagementController extends Controller
     {
         try{
 //        echo 'ssdsds';exit;
-//        echo '<pre>';
-//        print_r($request->input('skill'));
-//        print_r($request->all());
-//        exit;
+    //    echo '<pre>';
+    //    print_r($request->input('skill'));
+    //    print_r($request->all());
+    //    exit;
 //        dd($request);
 
         if($request->hasFile('profileImage')) {
@@ -107,7 +107,9 @@ class CvManagementController extends Controller
             $professionInfo->date_of_join = $request->jobStartDate[$j];
             $professionInfo->date_of_leave = $request->jobEndDate[$j];
             $professionInfo->responsibility = $request->keyResponsibility[$j];
-            $professionInfo->is_current = '';
+            if(isset($request->jobContinue[$j])){
+                $professionInfo->is_current = $request->jobContinue[$j];
+            }  
             $professionInfo->save();
         }
 
@@ -138,7 +140,11 @@ class CvManagementController extends Controller
         $OtherInfo->cv_id = $cvId;
         $OtherInfo->skills = $request->skills;
         $OtherInfo->career_objective = $request->careerObjective;
+        $OtherInfo->other_career_objective = $request->careerObjectiveOther;
         $OtherInfo->save();
+
+        $enCvId = base64_encode($cvId);
+            return redirect()->route('cv-detail', ['cvId' =>$enCvId]);
 
 
         if(\Auth::check()){
@@ -189,7 +195,7 @@ class CvManagementController extends Controller
 
     public function cvUpdate(Request $request)
     {
-        try{
+        // try{
 //        echo 'ssdsds';exit;
     //    echo '<pre>';
     //    print_r($request->input('skill'));
@@ -270,7 +276,9 @@ class CvManagementController extends Controller
             $professionInfo->date_of_join = $request->jobStartDate[$j];
             $professionInfo->date_of_leave = $request->jobEndDate[$j];
             $professionInfo->responsibility = $request->keyResponsibility[$j];
-            $professionInfo->is_current = '';
+            if(isset($request->jobContinue[$j])){
+                $professionInfo->is_current = $request->jobContinue[$j];
+            }            
             $professionInfo->save();
 
             }else{
@@ -282,7 +290,9 @@ class CvManagementController extends Controller
             $professionInfo->date_of_join = $request->jobStartDate[$j];
             $professionInfo->date_of_leave = $request->jobEndDate[$j];
             $professionInfo->responsibility = $request->keyResponsibility[$j];
-            $professionInfo->is_current = '';
+            if(isset($request->jobContinue[$j])){
+                $professionInfo->is_current = $request->jobContinue[$j];
+            }   
             $professionInfo->save();
 
             }
@@ -329,6 +339,7 @@ class CvManagementController extends Controller
         $OtherInfo->cv_id = $cvId;
         $OtherInfo->skills = $request->skills;
         $OtherInfo->career_objective = $request->careerObjective;
+        $OtherInfo->other_career_objective = $request->careerObjectiveOther;
         $OtherInfo->save();
 
 
@@ -340,11 +351,11 @@ class CvManagementController extends Controller
         return redirect()->route('cv-detail', ['cvId' =>$enCvId]);
 
         return view('cv.resume-preview',compact('totalInfo'));
-    } catch (\Exception $e) {
-        $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
-        System::ErrorLogWrite($message);
-        return redirect('/404')->with('error_message', $e->getMessage());
-    }
+    // } catch (\Exception $e) {
+    //     $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+    //     System::ErrorLogWrite($message);
+    //     return redirect('/404')->with('error_message', $e->getMessage());
+    // }
 
     }
 

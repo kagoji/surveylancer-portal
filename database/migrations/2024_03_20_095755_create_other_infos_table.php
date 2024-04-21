@@ -18,6 +18,7 @@ class CreateOtherInfosTable extends Migration
             $table->integer('cv_id')->default(0);
             $table->string('skills')->nullable();
             $table->string('career_objective')->nullable();
+            $table->string('other_career_objective')->nullable();
             $table->timestamps();
         });
     }

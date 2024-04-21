@@ -83,13 +83,13 @@
                           <div class="row">
                             <div class="col-sm-12">
                               <div class="resume-upload-wrp">
-                                 <div class="upload-img">
-                                   <img src="{{asset('cv/assets/images/upload-img.png')}}">
+                                 <div class="upload-img" >
+                                   <img id="upImage" src="{{asset('cv/assets/images/upload-img.png')}}">
                                  </div>
                                  <div class="upload-btn clearfix">
                                     <span class="control-fileupload">
                                       <label class="btn" for="profileImage">Upload</label>
-                                      <input type="file" name="profileImage" id="profileImage">
+                                      <input type="file" name="profileImage" onchange="show_image(1)" id="profileImage">
                                     </span>
 {{--                                    <button class="btn btn-danger">Remove</button>--}}
                                  </div>
@@ -123,7 +123,7 @@
                             </div>
                             <div class="col-sm-6">
                               <div class="cv-input-field">
-                                  <label>Gender</label>
+                                  <label>Gender <span style="color: red">*</span></label>
                                   <select onchange="preButtonEnable()" name="gender" class="custom-select" id="gender">
                                     <option value="Male">Male</option>
                                     <option value="Female">Female</option>
@@ -132,13 +132,13 @@
                             </div>
                             <div class='col-sm-6'>
                               <div class="cv-input-field">
-                                 <label>Date of Birth</label>
+                                 <label>Date of Birth <span style="color: red">*</span></label>
                                  <input onchange="preButtonEnable()" type="date" id="birthday" name="dateOfBirth">
                               </div>
                             </div>
                             <div class="col-sm-6">
                               <div class="cv-input-field">
-                                  <label>Religion</label>
+                                  <label>Religion <span style="color: red">*</span></label>
                                   <select onchange="preButtonEnable()" name="religion" class="custom-select" id="inputGroupSelect01">
                                     <option value="Islam">Islam</option>
                                     <option value="Hindhu">Hindhu</option>
@@ -147,47 +147,47 @@
                             </div>
                             <div class="col-sm-6">
                               <div class="cv-input-field">
-                                  <label>Marital Status</label>
-                                  <select onchange="preButtonEnable()" name="maritalStatus"  class="custom-select" id="inputGroupSelect01">
-                                    <option value="Married">Married</option>
+                                  <label>Marital Status </label>
+                                  <select onchange="preButtonEnable()" name="maritalStatus"  class="custom-select" id="inputGroupSelect01">                                    
                                     <option value="Unmarried">Unmarried</option>
+                                    <option value="Married">Married</option>
                                   </select>
                               </div>
                             </div>
                             <div class="col-md-12">
                               <div class="cv-input-field">
-                                  <label>Nationality</label>
-                                   <input onchange="preButtonEnable()" type="text" name="nationality" placeholder="Nationality....">
+                                  <label>Nationality <span style="color: red">*</span></label>
+                                   <input onchange="preButtonEnable()" type="text" name="nationality" placeholder="EX: Bangladeshi">
                               </div>
                             </div>
                             <div class="col-md-12">
                               <div class="cv-input-field">
                                   <label>National ID</label>
-                                   <input onchange="preButtonEnable()" type="text" name="nationalId" placeholder="National ID....">
+                                   <input onchange="preButtonEnable()" type="text" name="nationalId" placeholder="Ex: 12345">
                               </div>
                             </div>
                             <div class="col-md-12">
                               <div class="cv-input-field">
                                   <label>E-mail</label>
-                                   <input onchange="preButtonEnable()" type="email" name="email" placeholder="E-mail....">
+                                   <input onchange="preButtonEnable()" type="email" name="email" placeholder="E-mail">
                               </div>
                             </div>
                               <div class="col-md-12">
                               <div class="cv-input-field">
-                                  <label>Phone Number</label>
-                                   <input onchange="preButtonEnable()" type="text" name="phoneNumber" placeholder="phone Number">
+                                  <label>Phone Number <span style="color: red">*</span></label>
+                                   <input onchange="preButtonEnable()" type="text" name="phoneNumber" placeholder="Ex: 8801XXXXX">
                               </div>
                             </div>
 
                             <div class="col-md-12">
                               <div class="cv-input-field">
-                                  <label>Address</label>
+                                  <label>Prasent Address</label>
                                    <input onchange="preButtonEnable()" type="text" name="presentAddress" placeholder="Present Address">
                               </div>
                             </div>
                             <div class="col-md-12">
                               <div class="cv-input-field">
-                                  <label>Address</label>
+                                  <label>Permanent Address <span style="color: red">*</span></label>
                                    <input onchange="preButtonEnable()" type="text" name="permanentAddress" placeholder="Permanent Address">
                               </div>
                             </div>
@@ -211,15 +211,24 @@
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Level of Education <span style="color: red">*</span></label>
-                                                  <input onchange="eduButtonEnable()" type="text" id="level_of_education" name="levelOfEducation[]" placeholder="Level of Education">
+                                                  <input onchange="eduButtonEnable()" type="text" id="level_of_education" name="levelOfEducation[]" placeholder="Ex: SSC">
                                               </div>
                                           </div>
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Board <span style="color: red">*</span></label>
                                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="board">
+                                                    <option value="Borisal">Borisal</option>
+                                                    <option value="Chattogram">Chattogram</option>                                                      
+                                                      <option value="Cumilla">Cumilla</option>
                                                       <option value="Dhaka">Dhaka</option>
-                                                      <option value="Borisal">Borisal</option>
+                                                      <option value="Dinajpur">Dinajpur</option>
+                                                      <option value="Jashore">Jashore</option>
+                                                      <option value="Moimensingh">Moimensingh</option>
+                                                      <option value="Rajshahi">Rajshahi</option>
+                                                      <option value="Sylhet">Sylhet</option>
+                                                      <option value="Madrasah">Madrasah</option>
+                                                      <option value="Technical">Technical</option>
                                                   </select>
                                               </div>
                                           </div>
@@ -227,34 +236,33 @@
                                           <div class="col-md-12">
                                               <div class="cv-input-field">
                                                   <label>Institute Name <span style="color: red">*</span></label>
-                                                  <input onchange="eduButtonEnable()" type="text" name="instituteName[]" id="institute_name" placeholder="Institute Name">
+                                                  <input onchange="eduButtonEnable()" type="text" name="instituteName[]" id="institute_name" placeholder="Ex: SSC Institute Name">
                                               </div>
                                           </div>
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Result Type <span style="color: red">*</span></label>
                                                   <select onchange="eduButtonEnable()" class="custom-select" name="resultType[]" id="inputGroupSelect01">
-                                                      <option value="CGPA">CGPA</option>
-                                                      <option value="CGPA">CGPA</option>
-                                                      <option value="CGPA">CGPA</option>
+                                                      <option value="GRADE">GRADE</option>
+                                                      <option value="CLASS">CLASS</option>
                                                   </select>
                                               </div>
                                           </div>
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
-                                                  <label>Result</label>
+                                                  <label>Result <span style="color: red">*</span></label>
                                                   <input onchange="eduButtonEnable()" type="text" name="result[]" placeholder="Result">
                                               </div>
                                           </div>
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
-                                                  <label>Year of Passing</label>
+                                                  <label>Year of Passing <span style="color: red">*</span></label>
                                                   <input onchange="eduButtonEnable()" type="text" name="passingYear[]" placeholder="Year of Passing">
                                               </div>
                                           </div>
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
-                                                  <label>Duration</label>
+                                                  <label>Duration <span style="color: red">*</span></label>
                                                   <input onchange="eduButtonEnable()" type="text" name="duration[]" placeholder="Duration">
                                               </div>
                                           </div>
@@ -269,15 +277,24 @@
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Level of Education</label>
-                                                  <input onchange="eduButtonEnable()" type="text" name="levelOfEducation[]" placeholder="Level of Education">
+                                                  <input onchange="eduButtonEnable()" type="text" name="levelOfEducation[]" placeholder="EX: SSC">
                                               </div>
                                           </div>
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Board</label>
                                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="inputGroupSelect01">
+                                                    <option value="Borisal">Borisal</option>
+                                                    <option value="Chattogram">Chattogram</option>                                                      
+                                                      <option value="Cumilla">Cumilla</option>
                                                       <option value="Dhaka">Dhaka</option>
-                                                      <option value="Borisal">Borisal</option>
+                                                      <option value="Dinajpur">Dinajpur</option>
+                                                      <option value="Jashore">Jashore</option>
+                                                      <option value="Moimensingh">Moimensingh</option>
+                                                      <option value="Rajshahi">Rajshahi</option>
+                                                      <option value="Sylhet">Sylhet</option>
+                                                      <option value="Madrasah">Madrasah</option>
+                                                      <option value="Technical">Technical</option>
                                                   </select>
                                               </div>
                                           </div>
@@ -292,7 +309,7 @@
                                               <div class="cv-input-field">
                                                   <label>Result Type</label>
                                                   <select onchange="eduButtonEnable()" name="resultType[]" class="custom-select" id="inputGroupSelect01">
-                                                      <option value="CGPA">CGPA</option>
+                                                      <option value="GRADE">GRADE</option>
                                                       <option value="CLASS">Class</option>
                                                   </select>
                                               </div>
@@ -359,7 +376,7 @@
                                           </div>
                                           <div class='col-sm-6'>
                                               <div class="cv-input-field">
-                                                  <label>Starting Date</label>
+                                                  <label>Starting Date <span style="color: red">*</span></label>
                                                   <input onchange="workButtonEnable()" type="date" id="jab_start_date1" name="jobStartDate[]">
                                               </div>
                                           </div>
@@ -439,19 +456,19 @@
                              </div>
                              <div class="col-sm-12">
                                <div class="cv-input-field">
-                                  <label>Training Title <span style="color: red">*</span></label>
+                                  <label>Training Title</label>
                                    <input onchange="skillButtonEnable()" type="text" name="trainingTitle" id="training_title" placeholder="Training Title">
                                 </div>
                              </div>
                              <div class="col-sm-6">
                                <div class="cv-input-field">
-                                  <label>Institute Name <span style="color: red">*</span></label>
+                                  <label>Institute Name </label>
                                    <input onchange="skillButtonEnable()" type="text" name="trainingInstituteName" id="institute_name" placeholder="Institute Name">
                                 </div>
                              </div>
                              <div class="col-sm-6">
                                <div class="cv-input-field">
-                                  <label>Country <span style="color: red">*</span></label>
+                                  <label>Country </label>
                                   <select onchange="skillButtonEnable()" class="custom-select" name="trainingCountry" id="skill_country">
                                     <option value="Bangladesh">Bangladesh</option>
                                     <option value="India">India</option>
@@ -469,6 +486,15 @@
                                <div class="cv-input-field">
                                   <label>Training Year</label>
                                   <select onchange="skillButtonEnable()" class="custom-select" name="trainingYear" id="inputGroupSelect01">
+                                    <option value="">Select</option>
+                                    <option value="2014">2014</option>
+                                    <option value="2015">2015</option>
+                                    <option value="2016">2016</option>
+                                    <option value="2017">2017</option>
+                                    <option value="2018">2018</option>
+                                    <option value="2019">2019</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2021">2021</option>
                                     <option value="2022">2022</option>
                                     <option value="2023">2023</option>
                                     <option value="2024">2024</option>
@@ -511,7 +537,7 @@
                             </div>
                           </div>
                           <input type="button" name="previous" class="previous action-button-previous" value="Previous" />
-                          <input type="button" disabled name="next" class="next action-button" id="btSkill" value="Continue" />
+                          <input type="button" name="next" class="next action-button" id="btSkill" value="Continue" />
                       </fieldset>
                       <!-- Fieldset Start -->
                       <fieldset class="block-750">
@@ -519,10 +545,24 @@
                               <div class="row">
                                   <div id="mainRefDiv">
                                       <div id="refDiv1">
-                                          <div class="col-md-12">
+                                        <div class="col-md-12">
+                                            <div class="cv-input-field">
+                                               <label>Career Objective</label>
+                                               <select onchange="careerObjectiveChange()" id="careerObjective" class="custom-select" name="careerObjective">
+                                                 <option value="">Select</option>
+                                                 <option value="To work in an organization which provides me with ample opportunities to enhance my skills and knowledge along with contributing to the growth of the organisation.">To work in an organization which provides me with ample opportunities to enhance my skills and knowledge along with contributing to the growth of the organisation.</option>
+                                                 <option value="To explore the challenges and opportunities of real job environment and to work alone and with 
+                                                 other to achieve personal as well as organization goal with merit, diversity and commitment.">To explore the challenges and opportunities of real job environment and to work alone and with 
+                                                 other to achieve personal as well as organization goal with merit, diversity and commitment.</option>
+                                                 <option value="To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.">To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.</option>                                                
+                                                 <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+                                          </div>
+                                          <div class="col-md-12" id="objectiveDiv" hidden>
                                               <div class="cv-input-field">
-                                                  <label>Career Objective</label>
-                                                  <textarea name="careerObjective" placeholder="Write your text here"></textarea>
+                                                  {{-- <label>Career Objective</label> --}}
+                                                  <textarea name="careerObjectiveOther" placeholder="Write your text here"></textarea>
                                               </div>
                                           </div>
                                           <div class="col-md-12">
@@ -654,25 +694,25 @@
 
     function skillButtonEnable(){
 
-        var trainingTitleElement = document.getElementById("training_title");
-        var instituteNameElement = document.getElementById("institute_name");
-        var skillCountryElement = document.getElementById("skill_country");
+        // var trainingTitleElement = document.getElementById("training_title");
+        // var instituteNameElement = document.getElementById("institute_name");
+        // var skillCountryElement = document.getElementById("skill_country");
 
-        // Get the value of the input element
-        var trainingTitle = trainingTitleElement.value;
-        var instituteName = instituteNameElement.value;
-        var skillCountry = skillCountryElement.value;
+        // // Get the value of the input element
+        // var trainingTitle = trainingTitleElement.value;
+        // var instituteName = instituteNameElement.value;
+        // var skillCountry = skillCountryElement.value;
 
-        // alert(firstName);
-        if(trainingTitle!='' && instituteName!='' && skillCountry!='' ){
-            var skillButton = document.getElementById("btSkill");
-            skillButton.disabled = false;
-            // alert('ok');
-        }else{
-            var skillButton = document.getElementById("btSkill");
-            skillButton.disabled = true;
-            // alert('not ok')
-        }
+        // // alert(firstName);
+        // if(trainingTitle!='' && instituteName!='' && skillCountry!='' ){
+        //     var skillButton = document.getElementById("btSkill");
+        //     skillButton.disabled = false;
+        //     // alert('ok');
+        // }else{
+        //     var skillButton = document.getElementById("btSkill");
+        //     skillButton.disabled = true;
+        //     // alert('not ok')
+        // }
 
     }
 
@@ -700,6 +740,16 @@
 
     }
 
+    function careerObjectiveChange(){
+        var selectedValue = $('#careerObjective').val();
+        alert(selectedValue);
+        if(selectedValue=='Other'){
+            $('#objectiveDiv').show();
+        }else{
+            $('#objectiveDiv').hide();
+        }
+    }
+
 
     $(document).on('click', '#eduDivBtn', function() {
         var btnValue = $('#eduDivBtn').data('myval'); //getter
@@ -716,15 +766,24 @@
                           <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Level of Education</label>
-                                  <input onchange="eduButtonEnable()" type="text" name="levelOfEducation[]" placeholder="Level of Education">
+                                  <input onchange="eduButtonEnable()" type="text" name="levelOfEducation[]" placeholder="EX:SSC">
                               </div>
                           </div>
                           <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Board</label>
                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="inputGroupSelect01">
-                                      <option value="Dhaka">Dhaka</option>
-                                      <option value="Borisal">Borisal</option>
+                                    <option value="Borisal">Borisal</option>
+                                                    <option value="Chattogram">Chattogram</option>                                                      
+                                                      <option value="Cumilla">Cumilla</option>
+                                                      <option value="Dhaka">Dhaka</option>
+                                                      <option value="Dinajpur">Dinajpur</option>
+                                                      <option value="Jashore">Jashore</option>
+                                                      <option value="Moimensingh">Moimensingh</option>
+                                                      <option value="Rajshahi">Rajshahi</option>
+                                                      <option value="Sylhet">Sylhet</option>
+                                                      <option value="Madrasah">Madrasah</option>
+                                                      <option value="Technical">Technical</option>
                                   </select>
                               </div>
                           </div>
@@ -732,15 +791,14 @@
                           <div class="col-md-12">
                               <div class="cv-input-field">
                                   <label>Institute Name</label>
-                                  <input onchange="eduButtonEnable()" type="text" name="instituteName[]" placeholder="Institute Name">
+                                  <input onchange="eduButtonEnable()" type="text" name="instituteName[]" placeholder="Ex: SSC Institute Name">
                               </div>
                           </div>
                           <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Result Type</label>
                                   <select onchange="eduButtonEnable()" name="resultType[]" class="custom-select" id="inputGroupSelect01">
-                                      <option value="CGPA">CGPA</option>
-                                      <option value="CGPA">CGPA</option>
+                                      <option value="GRADE">GRADE</option>
                                       <option value="CGPA">CGPA</option>
                                   </select>
                               </div>
@@ -1072,6 +1130,17 @@ return true;
 
 
 
+ </script>
+
+ <script>
+    function show_image(id) {
+        var file_id = '#profileImage';
+        var image_id = 'upImage';
+        var file = $(file_id + "[type=file]").get(0).files[0];
+        if (file) {
+            document.getElementById(image_id).src = URL.createObjectURL(file)
+        }
+    }
  </script>
 
 @endsection

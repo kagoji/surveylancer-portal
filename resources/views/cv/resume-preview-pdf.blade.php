@@ -89,7 +89,7 @@
                               </li>
                               <li>
                                 <img src="{{asset('cv/assets/images/birth-day-icon.png')}}" alt="Birth Day Icon">
-                                  {{date('j F, Y', strtotime($totalInfo->date_of_birth))}}
+                                {{$totalInfo->date_of_birth?date('j F, Y', strtotime($totalInfo->date_of_birth)):''}}
                               </li>
                               <li>
                                 <img src="{{asset('cv/assets/images/single-icon.png')}}" alt="Single Icon">
@@ -119,7 +119,7 @@
                         <td>
                           <div class="preview-profile">
                             <h5 class="preview-head"><span>Profile</span></h5>
-                              <p>{{$totalInfo->getOtherInfo->career_objective??''}}</p>
+                            <p>{{$totalInfo->getOtherInfo->career_objective=='Other'?$totalInfo->getOtherInfo->other_career_objective:$totalInfo->getOtherInfo->career_objective}}</p>
 {{--                            <p>Graphic designer with +8 years of experience in branding and print design. Skilled at Adobe Creative Suite (Photoshop, Illustrator, InDesign) as well as sketching and hand drawing. Supervised 23 print design projects that resulted in an increase of 32% in savings.</p>--}}
                           </div>
                         </td>
@@ -162,6 +162,11 @@
                               <table class="table">
                                  <tbody>
                                  @foreach($totalInfo->getEducationInfo as $education)
+                                 <?php 
+                                 if($education->institute_name==null){
+                                    Continue;
+                                 }
+                                 ?>
                                     <tr>
                                       <td>{{$education->passing_year}}</td>
                                       <td>
@@ -189,8 +194,13 @@
                               <table class="table">
                                  <tbody>
                                  @foreach($totalInfo->getProfessionInfo as $profession)
+                                 <?php 
+                                 if($profession->company_name==null){
+                                    Continue;
+                                 }
+                                 ?>
                                     <tr>
-                                      <td>{{date('Y', strtotime($profession->date_of_join))??''}} to {{date('Y', strtotime($profession->date_of_leave))??''}}</td>
+                                      <td>{{$profession->date_of_join?date('Y', strtotime($profession->date_of_join)):''}} to {{$profession->is_current?'Continue': $profession->date_of_leave?date('Y', strtotime($profession->date_of_leave)):''}}</td>
                                       <td><strong>{{$profession->designation??''}} at {{$profession->company_name??''}}</strong></td>
                                     </tr>
                                  @endforeach
@@ -242,6 +252,11 @@
                               <table class="table">
                                  <tbody>
                                  @foreach($totalInfo->getTrainingInfo as $training)
+                                 <?php 
+                                 if($training->training_title==null){
+                                    Continue;
+                                 }
+                                 ?>
                                     <tr>
                                       <td>{{$training->training_year}} </td>
                                       <td>
@@ -271,6 +286,11 @@
                               <table class="table">
                                  <tbody>
                                  @foreach($totalInfo->getReferanceInfo as $key => $referance)
+                                 <?php 
+                                 if($referance->ref_fast_name==null){
+                                    Continue;
+                                 }
+                                 ?>
                                     <tr>
                                       <td>{{$key+1}} </td>
                                       <td>

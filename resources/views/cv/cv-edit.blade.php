@@ -79,12 +79,12 @@
                             <div class="col-sm-12">
                               <div class="resume-upload-wrp">
                                  <div class="upload-img">
-                                   <img src="{{$totalInfo->user_profile_image??''}}">
+                                   <img id="upImage" src="{{$totalInfo->user_profile_image??''}}">
                                  </div>
                                  <div class="upload-btn clearfix">
                                     <span class="control-fileupload">
                                       <label class="btn" for="profileImage">Upload</label>
-                                      <input type="file" name="profileImage" id="profileImage">
+                                      <input type="file" name="profileImage"  onchange="show_image(1)" id="profileImage">
                                     </span>
 {{--                                    <button class="btn btn-danger">Remove</button>--}}
                                  </div>
@@ -218,9 +218,18 @@
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Board <span style="color: red">*</span></label>
-                                                  <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="board">
-                                                      <option <?php echo $totalInfo->board=='Dhaka'?'selected':'' ?> value="Dhaka">Dhaka</option>
+                                                  <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="board">                                                      
                                                       <option <?php echo $totalInfo->board=='Borisal'?'selected':'' ?> value="Borisal">Borisal</option>
+                                                      <option <?php echo $totalInfo->board=='Chattogram'?'selected':'' ?> value="Chattogram">Chattogram</option>
+                                                      <option <?php echo $totalInfo->board=='Cumilla'?'selected':'' ?> value="Cumilla">Cumilla</option>
+                                                      <option <?php echo $totalInfo->board=='Dhaka'?'selected':'' ?> value="Dhaka">Dhaka</option>
+                                                      <option <?php echo $totalInfo->board=='Dinajpur'?'selected':'' ?> value="Dinajpur">Dinajpur</option>
+                                                      <option <?php echo $totalInfo->board=='Jashore'?'selected':'' ?> value="Jashore">Jashore</option>
+                                                      <option <?php echo $totalInfo->board=='Moimensingh'?'selected':'' ?> value="Moimensingh">Moimensingh</option>
+                                                      <option <?php echo $totalInfo->board=='Rajshahi'?'selected':'' ?> value="Rajshahi">Rajshahi</option>
+                                                      <option <?php echo $totalInfo->board=='Sylhet'?'selected':'' ?> value="Sylhet">Sylhet</option>
+                                                      <option <?php echo $totalInfo->board=='Madrasah'?'selected':'' ?> value="Madrasah">Madrasah</option>
+                                                      <option <?php echo $totalInfo->board=='Technical'?'selected':'' ?> value="Technical">Technical</option>                                                      
                                                   </select>
                                               </div>
                                           </div>
@@ -235,7 +244,7 @@
                                               <div class="cv-input-field">
                                                   <label>Result Type <span style="color: red">*</span></label>
                                                   <select onchange="eduButtonEnable()" class="custom-select" name="resultType[]" id="inputGroupSelect01">
-                                                      <option <?php echo $totalInfo->religion=='CGPA'?'selected':'' ?> value="CGPA">CGPA</option>
+                                                      <option <?php echo $totalInfo->religion=='GRADE'?'selected':'' ?> value="GRADE">GRADE</option>
                                                       <option <?php echo $totalInfo->religion=='CLASS'?'selected':'' ?> value="CLASS">Class</option>
                                                   </select>
                                               </div>
@@ -377,6 +386,14 @@
                                <div class="cv-input-field">
                                   <label>Training Year</label>
                                   <select onchange="skillButtonEnable()" class="custom-select" name="trainingYear" id="inputGroupSelect01">
+                                    <option <?php echo $totalInfo->training_year=='2014'?'selected':'' ?> value="2014">2014</option>
+                                    <option <?php echo $totalInfo->training_year=='2015'?'selected':'' ?> value="2015">2015</option>
+                                    <option <?php echo $totalInfo->training_year=='2016'?'selected':'' ?> value="2016">2016</option>
+                                    <option <?php echo $totalInfo->training_year=='2017'?'selected':'' ?> value="2017">2017</option>
+                                    <option <?php echo $totalInfo->training_year=='2018'?'selected':'' ?> value="2018">2018</option>
+                                    <option <?php echo $totalInfo->training_year=='2019'?'selected':'' ?> value="2019">2019</option>
+                                    <option <?php echo $totalInfo->training_year=='2020'?'selected':'' ?> value="2020">2020</option>
+                                    <option <?php echo $totalInfo->training_year=='2021'?'selected':'' ?> value="2021">2021</option>
                                     <option <?php echo $totalInfo->training_year=='2022'?'selected':'' ?> value="2022">2022</option>
                                     <option <?php echo $totalInfo->training_year=='2023'?'selected':'' ?> value="2023">2023</option>
                                     <option <?php echo $totalInfo->training_year=='2024'?'selected':'' ?> value="2024">2024</option>
@@ -428,13 +445,42 @@
                           <div class="tabpanel-innr">
                               <div class="row">
                                   <div id="mainRefDiv">
+
+                                    <?php 
+                                        $op1 = $totalInfo->getOtherInfo->career_objective=='To work in an organization which provides me with ample opportunities to enhance my skills and knowledge along with contributing to the growth of the organisation.'?'selected':'';
+                                        $op2 = $totalInfo->getOtherInfo->career_objective=='To explore the challenges and opportunities of real job environment and to work alone and with 
+                                             other to achieve personal as well as organization goal with merit, diversity and commitment.'?'selected':'';
+                                        $op3 = $totalInfo->getOtherInfo->career_objective=='To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.'?'selected':'';
+                                        
+                                        ?>
+
+                                    <div class="col-md-12">
+                                        <div class="cv-input-field">
+                                           <label>Career Objective</label>
+                                           <select onchange="careerObjectiveChange()" id="careerObjective" class="custom-select" name="careerObjective">
+                                             <option value="">Select</option>
+                                             <option {{ $op1 }} value="To work in an organization which provides me with ample opportunities to enhance my skills and knowledge along with contributing to the growth of the organisation.">To work in an organization which provides me with ample opportunities to enhance my skills and knowledge along with contributing to the growth of the organisation.</option>
+                                             <option {{ $op2 }} value="To explore the challenges and opportunities of real job environment and to work alone and with 
+                                             other to achieve personal as well as organization goal with merit, diversity and commitment.">To explore the challenges and opportunities of real job environment and to work alone and with 
+                                             other to achieve personal as well as organization goal with merit, diversity and commitment.</option>
+                                             <option {{ $op3 }} value="To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.">To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.</option>                                                
+                                             <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                      </div>
+                                      <div class="col-md-12" id="objectiveDiv" {{$totalInfo->getOtherInfo->career_objective=='Other'?'':'hidden'}} >
+                                          <div class="cv-input-field">
+                                              {{-- <label>Career Objective</label> --}}
+                                              <textarea name="careerObjectiveOther" placeholder="Write your text here">{{$totalInfo->getOtherInfo->other_career_objective??''}}</textarea>
+                                          </div>
+                                      </div>
                                       
-                                          <div class="col-md-12">
+                                          {{-- <div class="col-md-12">
                                               <div class="cv-input-field">
                                                   <label>Career Objective</label>
                                                   <textarea name="careerObjective" placeholder="Write your text here">{{$totalInfo->getOtherInfo->career_objective??''}}</textarea>
                                               </div>
-                                          </div>
+                                          </div> --}}
 
                                           <?php $totalRef = count($totalInfo->getReferanceInfo) ?>
                                           
@@ -617,6 +663,16 @@
 
     }
 
+    function careerObjectiveChange(){
+        var selectedValue = $('#careerObjective').val();
+        alert(selectedValue);
+        if(selectedValue=='Other'){
+            $('#objectiveDiv').show();
+        }else{
+            $('#objectiveDiv').hide();
+        }
+    }
+
 
     $(document).on('click', '#eduDivBtn', function() {
         var btnValue = $('#eduDivBtn').data('myval'); //getter
@@ -634,15 +690,24 @@
                           <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Level of Education</label>
-                                  <input onchange="eduButtonEnable()" type="text" name="levelOfEducation[]" placeholder="Level of Education">
+                                  <input onchange="eduButtonEnable()" type="text" name="levelOfEducation[]" placeholder="Ex: SSC">
                               </div>
                           </div>
                           <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Board</label>
                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="inputGroupSelect01">
-                                      <option value="Dhaka">Dhaka</option>
-                                      <option value="Borisal">Borisal</option>
+                                    <option value="Borisal">Borisal</option>
+                                                    <option value="Chattogram">Chattogram</option>                                                      
+                                                      <option value="Cumilla">Cumilla</option>
+                                                      <option value="Dhaka">Dhaka</option>
+                                                      <option value="Dinajpur">Dinajpur</option>
+                                                      <option value="Jashore">Jashore</option>
+                                                      <option value="Moimensingh">Moimensingh</option>
+                                                      <option value="Rajshahi">Rajshahi</option>
+                                                      <option value="Sylhet">Sylhet</option>
+                                                      <option value="Madrasah">Madrasah</option>
+                                                      <option value="Technical">Technical</option>
                                   </select>
                               </div>
                           </div>
@@ -650,15 +715,14 @@
                           <div class="col-md-12">
                               <div class="cv-input-field">
                                   <label>Institute Name</label>
-                                  <input onchange="eduButtonEnable()" type="text" name="instituteName[]" placeholder="Institute Name">
+                                  <input onchange="eduButtonEnable()" type="text" name="instituteName[]" placeholder="Ex: SSC Institute Name">
                               </div>
                           </div>
                           <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Result Type</label>
                                   <select onchange="eduButtonEnable()" name="resultType[]" class="custom-select" id="inputGroupSelect01">
-                                      <option value="CGPA">CGPA</option>
-                                      <option value="CGPA">CGPA</option>
+                                      <option value="GRADE">GRADE</option>
                                       <option value="CGPA">CGPA</option>
                                   </select>
                               </div>
@@ -992,6 +1056,17 @@ return true;
 
 
 
+ </script>
+
+<script>
+    function show_image(id) {
+        var file_id = '#profileImage';
+        var image_id = 'upImage';
+        var file = $(file_id + "[type=file]").get(0).files[0];
+        if (file) {
+            document.getElementById(image_id).src = URL.createObjectURL(file)
+        }
+    }
  </script>
 
 @endsection
