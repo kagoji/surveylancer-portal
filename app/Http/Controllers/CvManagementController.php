@@ -48,7 +48,7 @@ class CvManagementController extends Controller
 
     public function cvSunmmit(Request $request)
     {
-        try{
+        // try{
 //        echo 'ssdsds';exit;
     //    echo '<pre>';
     //    print_r($request->input('skill'));
@@ -87,13 +87,13 @@ class CvManagementController extends Controller
         for ($i=0;$i<$eduCount;$i++){
             $educationInfo = new EducationInfo();
             $educationInfo->cv_id = $cvId;
-            $educationInfo->level_of_education = $request->levelOfEducation[$i];
-            $educationInfo->board = $request->board[$i];
-            $educationInfo->institute_name = $request->instituteName[$i];
-            $educationInfo->result_type = $request->resultType[$i];
-            $educationInfo->result = $request->result[$i];
-            $educationInfo->passing_year = $request->passingYear[$i];
-            $educationInfo->duration = $request->duration[$i];
+            $educationInfo->level_of_education = $request->levelOfEducation[$i]??'';
+            $educationInfo->board = $request->board[$i]??'';
+            $educationInfo->institute_name = $request->instituteName[$i]??'';
+            $educationInfo->result_type = $request->resultType[$i]??'';
+            $educationInfo->result = $request->result[$i]??'';
+            $educationInfo->passing_year = $request->passingYear[$i]??'';
+            $educationInfo->duration = $request->duration[$i]??'';
             $educationInfo->save();
         }
 
@@ -102,26 +102,28 @@ class CvManagementController extends Controller
         for ($j=0;$j<$professionCount;$j++){
             $professionInfo = new ProfessionalInfo();
             $professionInfo->cv_id = $cvId;
-            $professionInfo->company_name = $request->companyName[$j];
-            $professionInfo->designation = $request->designation[$j];
-            $professionInfo->date_of_join = $request->jobStartDate[$j];
-            $professionInfo->date_of_leave = $request->jobEndDate[$j];
-            $professionInfo->responsibility = $request->keyResponsibility[$j];
-            if(isset($request->jobContinue[$j])){
-                $professionInfo->is_current = $request->jobContinue[$j];
-            }  
+            $professionInfo->company_name = $request->companyName[$j]??'';
+            $professionInfo->designation = $request->designation[$j]??'';
+            $professionInfo->date_of_join = $request->jobStartDate[$j]??'';
+            $professionInfo->date_of_leave = $request->jobEndDate[$j]??'';
+            $professionInfo->responsibility = $request->keyResponsibility[$j]??'';
+            if( $request->jobEndDate[$j]==''){
+                $professionInfo->is_current = 1;
+            }else{
+                $professionInfo->is_current = 0;
+            }   
             $professionInfo->save();
         }
 
         $trainingInfo = new TrainingInfo();
         $trainingInfo->cv_id = $cvId;
-        $trainingInfo->training_title = $request->trainingTitle;
-        $trainingInfo->institute_name = $request->trainingInstituteName;
-        $trainingInfo->country = $request->trainingCountry;
-        $trainingInfo->topic_cover = $request->trainingCovered;
-        $trainingInfo->training_year = $request->trainingYear;
-        $trainingInfo->duration = $request->trainingDuration;
-        $trainingInfo->location = $request->trainingLocation;
+        $trainingInfo->training_title = $request->trainingTitle??'';
+        $trainingInfo->institute_name = $request->trainingInstituteName??'';
+        $trainingInfo->country = $request->trainingCountry??'';
+        $trainingInfo->topic_cover = $request->trainingCovered??'';
+        $trainingInfo->training_year = $request->trainingYear??'';
+        $trainingInfo->duration = $request->trainingDuration??'';
+        $trainingInfo->location = $request->trainingLocation??'';
         $trainingInfo->save();
 
 
@@ -129,18 +131,18 @@ class CvManagementController extends Controller
         for ($k=0;$k<$refCount;$k++) {
             $referanceInfo = new ReferanceInfo();
             $referanceInfo->cv_id = $cvId;
-            $referanceInfo->ref_fast_name = $request->refFirstName[$k];
-            $referanceInfo->ref_last_name = $request->refLastName[$k];
-            $referanceInfo->ref_designation = $request->refDesignation[$k];
-            $referanceInfo->ref_contact_number = $request->refContactNumber[$k];
+            $referanceInfo->ref_fast_name = $request->refFirstName[$k]??'';
+            $referanceInfo->ref_last_name = $request->refLastName[$k]??'';
+            $referanceInfo->ref_designation = $request->refDesignation[$k]??'';
+            $referanceInfo->ref_contact_number = $request->refContactNumber[$k]??'';
             $referanceInfo->save();
         }
 
         $OtherInfo = new OtherInfo();
         $OtherInfo->cv_id = $cvId;
-        $OtherInfo->skills = $request->skills;
-        $OtherInfo->career_objective = $request->careerObjective;
-        $OtherInfo->other_career_objective = $request->careerObjectiveOther;
+        $OtherInfo->skills = $request->skills??'';
+        $OtherInfo->career_objective = $request->careerObjective??'';
+        $OtherInfo->other_career_objective = $request->careerObjectiveOther??'';
         $OtherInfo->save();
 
         $enCvId = base64_encode($cvId);
@@ -162,11 +164,11 @@ class CvManagementController extends Controller
             return redirect()->route('survey-login');
             // return view('cv.index');
         }   
-        } catch (\Exception $e) {
-            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
-            System::ErrorLogWrite($message);
-            return redirect('/404')->with('error_message', $e->getMessage());
-        }
+        // } catch (\Exception $e) {
+        //     $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+        //     System::ErrorLogWrite($message);
+        //     return redirect('/404')->with('error_message', $e->getMessage());
+        // }
 
 
 
@@ -211,20 +213,20 @@ class CvManagementController extends Controller
 
         $cvInfo = new CvInfo();
         $cvInfo = CvInfo::find($request->cv_id);
-        $cvInfo->fast_name = $request->firstName;
-        $cvInfo->last_name = $request->lastName;
-        $cvInfo->father_name = $request->fatherName;
-        $cvInfo->mother_name = $request->motherName;
-        $cvInfo->email = $request->email;
-        $cvInfo->phone_number = $request->phoneNumber;
-        $cvInfo->date_of_birth = $request->dateOfBirth;
-        $cvInfo->gender = $request->gender;
-        $cvInfo->religion = $request->religion;
-        $cvInfo->marital_status = $request->maritalStatus;
-        $cvInfo->nationality = $request->nationality;
-        $cvInfo->nid = $request->nationalId;
-        $cvInfo->present_address = $request->presentAddress;
-        $cvInfo->permanent_address = $request->permanentAddress;
+        $cvInfo->fast_name = $request->firstName??'';
+        $cvInfo->last_name = $request->lastName??'';
+        $cvInfo->father_name = $request->fatherName??'';
+        $cvInfo->mother_name = $request->motherName??'';
+        $cvInfo->email = $request->email??'';
+        $cvInfo->phone_number = $request->phoneNumber??'';
+        $cvInfo->date_of_birth = $request->dateOfBirth??'';
+        $cvInfo->gender = $request->gender??'';
+        $cvInfo->religion = $request->religion??'';
+        $cvInfo->marital_status = $request->maritalStatus??'';
+        $cvInfo->nationality = $request->nationality??'';
+        $cvInfo->nid = $request->nationalId??'';
+        $cvInfo->present_address = $request->presentAddress??'';
+        $cvInfo->permanent_address = $request->permanentAddress??'';
         $cvInfo->user_status = 0;
         if($request->hasFile('profileImage')){
         $cvInfo->user_profile_image = $profile_image;
@@ -240,25 +242,25 @@ class CvManagementController extends Controller
             if($request->edu_id[$i]==0){
             $educationInfo = new EducationInfo();
             $educationInfo->cv_id = $cvId;
-            $educationInfo->level_of_education = $request->levelOfEducation[$i];
-            $educationInfo->board = $request->board[$i];
-            $educationInfo->institute_name = $request->instituteName[$i];
-            $educationInfo->result_type = $request->resultType[$i];
-            $educationInfo->result = $request->result[$i];
-            $educationInfo->passing_year = $request->passingYear[$i];
-            $educationInfo->duration = $request->duration[$i];
+            $educationInfo->level_of_education = $request->levelOfEducation[$i]??'';
+            $educationInfo->board = $request->board[$i]??'';
+            $educationInfo->institute_name = $request->instituteName[$i]??'';
+            $educationInfo->result_type = $request->resultType[$i]??'';
+            $educationInfo->result = $request->result[$i]??'';
+            $educationInfo->passing_year = $request->passingYear[$i]??'';
+            $educationInfo->duration = $request->duration[$i]??'';
             $educationInfo->save();
             }else{
             $educationInfo = new EducationInfo();
             $educationInfo = EducationInfo::find($request->edu_id[$i]);
             $educationInfo->cv_id = $cvId;
-            $educationInfo->level_of_education = $request->levelOfEducation[$i];
-            $educationInfo->board = $request->board[$i];
-            $educationInfo->institute_name = $request->instituteName[$i];
-            $educationInfo->result_type = $request->resultType[$i];
-            $educationInfo->result = $request->result[$i];
-            $educationInfo->passing_year = $request->passingYear[$i];
-            $educationInfo->duration = $request->duration[$i];
+            $educationInfo->level_of_education = $request->levelOfEducation[$i]??'';
+            $educationInfo->board = $request->board[$i]??'';
+            $educationInfo->institute_name = $request->instituteName[$i]??'';
+            $educationInfo->result_type = $request->resultType[$i]??'';
+            $educationInfo->result = $request->result[$i]??'';
+            $educationInfo->passing_year = $request->passingYear[$i]??'';
+            $educationInfo->duration = $request->duration[$i]??'';
             $educationInfo->save();
 
             }
@@ -271,11 +273,11 @@ class CvManagementController extends Controller
             if($request->work_id[$j]==0){
             $professionInfo = new ProfessionalInfo();
             $professionInfo->cv_id = $cvId;
-            $professionInfo->company_name = $request->companyName[$j];
-            $professionInfo->designation = $request->designation[$j];
-            $professionInfo->date_of_join = $request->jobStartDate[$j];
-            $professionInfo->date_of_leave = $request->jobEndDate[$j];
-            $professionInfo->responsibility = $request->keyResponsibility[$j];            
+            $professionInfo->company_name = $request->companyName[$j]??'';
+            $professionInfo->designation = $request->designation[$j]??'';
+            $professionInfo->date_of_join = $request->jobStartDate[$j]??'';
+            $professionInfo->date_of_leave = $request->jobEndDate[$j]??'';
+            $professionInfo->responsibility = $request->keyResponsibility[$j]??'';            
             if( $request->jobEndDate[$j]==''){
                 $professionInfo->is_current = 1;
             }else{
@@ -286,11 +288,11 @@ class CvManagementController extends Controller
             $professionInfo = new ProfessionalInfo();
             $professionInfo = ProfessionalInfo::find($request->work_id[$j]);
             $professionInfo->cv_id = $cvId;
-            $professionInfo->company_name = $request->companyName[$j];
-            $professionInfo->designation = $request->designation[$j];
-            $professionInfo->date_of_join = $request->jobStartDate[$j];
-            $professionInfo->date_of_leave = $request->jobEndDate[$j];
-            $professionInfo->responsibility = $request->keyResponsibility[$j];
+            $professionInfo->company_name = $request->companyName[$j]??'';
+            $professionInfo->designation = $request->designation[$j]??'';
+            $professionInfo->date_of_join = $request->jobStartDate[$j]??'';
+            $professionInfo->date_of_leave = $request->jobEndDate[$j]??'';
+            $professionInfo->responsibility = $request->keyResponsibility[$j]??'';
             // if(isset($request->jobContinue[$j])){
             //     $professionInfo->is_current = $request->jobContinue[$j];
             // } 
@@ -308,13 +310,13 @@ class CvManagementController extends Controller
         $trainingInfo = new TrainingInfo();
         $trainingInfo = TrainingInfo::where('cv_id', $request->cv_id)->first();
         $trainingInfo->cv_id = $cvId;
-        $trainingInfo->training_title = $request->trainingTitle;
-        $trainingInfo->institute_name = $request->trainingInstituteName;
-        $trainingInfo->country = $request->trainingCountry;
-        $trainingInfo->topic_cover = $request->trainingCovered;
-        $trainingInfo->training_year = $request->trainingYear;
-        $trainingInfo->duration = $request->trainingDuration;
-        $trainingInfo->location = $request->trainingLocation;
+        $trainingInfo->training_title = $request->trainingTitle??'';
+        $trainingInfo->institute_name = $request->trainingInstituteName??'';
+        $trainingInfo->country = $request->trainingCountry??'';
+        $trainingInfo->topic_cover = $request->trainingCovered??'';
+        $trainingInfo->training_year = $request->trainingYear??'';
+        $trainingInfo->duration = $request->trainingDuration??'';
+        $trainingInfo->location = $request->trainingLocation??'';
         $trainingInfo->save();
 
 
@@ -323,19 +325,19 @@ class CvManagementController extends Controller
             if($request->ref_id[$k]==0){
             $referanceInfo = new ReferanceInfo();
             $referanceInfo->cv_id = $cvId;
-            $referanceInfo->ref_fast_name = $request->refFirstName[$k];
-            $referanceInfo->ref_last_name = $request->refLastName[$k];
-            $referanceInfo->ref_designation = $request->refDesignation[$k];
-            $referanceInfo->ref_contact_number = $request->refContactNumber[$k];
+            $referanceInfo->ref_fast_name = $request->refFirstName[$k]??'';
+            $referanceInfo->ref_last_name = $request->refLastName[$k]??'';
+            $referanceInfo->ref_designation = $request->refDesignation[$k]??'';
+            $referanceInfo->ref_contact_number = $request->refContactNumber[$k]??'';
             $referanceInfo->save();
             }else{
             $referanceInfo = new ReferanceInfo();
             $referanceInfo = ReferanceInfo::find($request->ref_id[$k]);
             $referanceInfo->cv_id = $cvId;
-            $referanceInfo->ref_fast_name = $request->refFirstName[$k];
-            $referanceInfo->ref_last_name = $request->refLastName[$k];
-            $referanceInfo->ref_designation = $request->refDesignation[$k];
-            $referanceInfo->ref_contact_number = $request->refContactNumber[$k];
+            $referanceInfo->ref_fast_name = $request->refFirstName[$k]??'';
+            $referanceInfo->ref_last_name = $request->refLastName[$k]??'';
+            $referanceInfo->ref_designation = $request->refDesignation[$k]??'';
+            $referanceInfo->ref_contact_number = $request->refContactNumber[$k]??'';
             $referanceInfo->save();
             }           
         }

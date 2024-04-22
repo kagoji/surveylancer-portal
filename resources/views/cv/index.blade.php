@@ -2,6 +2,10 @@
 
 @section('content')
 
+<link rel="stylesheet" href="{{asset('cv/assets/css/bootstrap-select.min.css')}}">
+
+
+
 {{-- @extends('frontend.layouts.CommonApp')
 @section('title', 'About Us')
 @section('content') --}}
@@ -392,7 +396,7 @@
                                           <div class='col-sm-6'>
                                               <div class="cv-input-field inputtype-checkbox">
                                                   <label>End Date</label>
-                                                  <input onchange="workButtonEnable()" disabled type="date" id="jab_end_date1" name="jobEndDate[]">
+                                                  <input onchange="workButtonEnable()" readonly type="date" id="jab_end_date1" name="jobEndDate[]">
                                                   <label class="container">Continuing
                                                       <input name="jobContinue[]" id="jobContinue1" onclick="jobDateControl(1)" value="1" type="checkbox">
                                                       <span class="checkmark"></span>
@@ -434,7 +438,7 @@
                                           <div class='col-sm-6'>
                                               <div class="cv-input-field inputtype-checkbox">
                                                   <label>End Date</label>
-                                                  <input type="date" disabled name="jobEndDate[]" id="jab_end_date2">
+                                                  <input type="date" readonly name="jobEndDate[]" id="jab_end_date2">
                                                   <label class="container">Continuing
                                                       <input name="jobContinue[]" id="jobContinue2" onclick="jobDateControl(0)" type="checkbox" value="1">
                                                       <span class="checkmark"></span>
@@ -555,7 +559,7 @@
                                   <div id="mainRefDiv">
                                       <div id="refDiv1">
                                         <div class="col-md-12">
-                                            <div class="cv-input-field">
+                                            {{-- <div class="cv-input-field">
                                                <label>Career Objective</label>
                                                <select onchange="careerObjectiveChange()" id="careerObjective" class="custom-select" name="careerObjective">
                                                  <option value="">Select</option>
@@ -566,7 +570,20 @@
                                                  <option value="To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.">To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.</option>                                                
                                                  <option value="Other">Other</option>
                                                 </select>
-                                            </div>
+                                            </div> --}}
+
+                                            <div class="select-dep form-group cv-input-field">
+                                                <label >Career Objective</label>
+                                                <div class="select-dep">
+                                                  <select name="careerObjective" onchange="careerObjectiveChange()" id="careerObjective" class="selectpicker form-control" title="Select">
+                                                    <option value="To work in an organization which provides me with ample opportunities to enhance my skills and knowledge along with contributing to the growth of the organisation.">To work in an organization which provides me with ample opportunities to enhance my skills and knowledge along with contributing to the growth of the organisation.</option>
+                                                    <option value="2">To explore the challenges and opportunities of real job environment and to work alone and with 
+                                                        other to achieve personal as well as organization goal with merit, diversity and commitment.</option>
+                                                    <option value="To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.">To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                                </div>
+                                              </div>
                                           </div>
                                           <div class="col-md-12" id="objectiveDiv" hidden>
                                               <div class="cv-input-field">
@@ -628,6 +645,7 @@
 
 
 @section('js')
+<script src="{{asset('cv/assets/js/bootstrap-select.js')}}"></script>
 <script type="text/javascript">
 
     function preButtonEnable(){
@@ -705,7 +723,7 @@
 
     $("#jab_start_date1").change(function() {
                 var job_start_date = $("#jab_start_date1").val();
-                $("#jab_end_date1").prop('disabled', false);
+                $("#jab_end_date1").prop('readonly', false);
                 $("#jab_end_date1").attr("min", job_start_date);
             });
 
@@ -713,9 +731,7 @@
             function jobDateRestrict(){
                 var btnWorkValue = $('#workDivBtn').data('myval');
                 var job_start_date_new = $("#jab_start_date"+btnWorkValue).val();
-console.log(job_start_date_new);
-
-                $("#jab_end_date"+btnWorkValue).prop('disabled', false);
+                $("#jab_end_date"+btnWorkValue).prop('readonly', false);
                 $("#jab_end_date"+btnWorkValue).attr("min", job_start_date_new);
             }
 
