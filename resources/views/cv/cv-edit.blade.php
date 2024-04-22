@@ -130,7 +130,7 @@
                             <div class='col-sm-6'>
                               <div class="cv-input-field">
                                  <label>Date of Birth</label>
-                                 <input onchange="preButtonEnable()" max="<?php echo date('Y-m-d'); ?>" type="date" id="birthday" name="dateOfBirth">
+                                 <input onchange="preButtonEnable()" value="{{$totalInfo->date_of_birth??''}}" max="<?php echo date('Y-m-d'); ?>" type="date" id="birthday" name="dateOfBirth">
                               </div>
                             </div>
                             <div class="col-sm-6">
@@ -735,7 +735,6 @@ console.log(job_start_date_new);
 
     function careerObjectiveChange(){
         var selectedValue = $('#careerObjective').val();
-        alert(selectedValue);
         if(selectedValue=='Other'){
             $('#objectiveDiv').show();
         }else{
