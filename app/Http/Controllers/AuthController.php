@@ -89,7 +89,6 @@ class AuthController extends Controller
 
         if (\Auth::attempt($credentials)) {
 
-
            // #cv Bulder varification 
             $userId = \Auth::id();                            
             if (session()->exists('cv_id')) {
@@ -110,6 +109,9 @@ class AuthController extends Controller
                     'user_id' => $userId,
                 ]);
                 } 
+
+                $enCvId = base64_encode($cvId);
+                return redirect()->route('cv-detail', ['cvId' =>$enCvId]);                
             }
            // # end cv Bulder varification  
 

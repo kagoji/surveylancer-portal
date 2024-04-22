@@ -80,6 +80,9 @@
                       <li><a href="{{route('how_to_learn')}}">HOW TO EARN</a></li>
                       <li><a href="{{route('about_us')}}">ABOUT US</a></li>
                       <li><a href="{{route('reward')}}">REWARD</a></li>
+                      @if(\Auth::check())
+                      <li><a href="{{route('profile')}}">PROFILE</a></li>
+                      @endif
                       <li><a href="#" class="active">CV-Bulder</a></li>
                     </ul>
                   </div>
