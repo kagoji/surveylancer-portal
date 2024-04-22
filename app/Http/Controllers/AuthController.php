@@ -89,6 +89,31 @@ class AuthController extends Controller
 
         if (\Auth::attempt($credentials)) {
 
+
+           // #cv Bulder varification 
+            $userId = \Auth::id();                            
+            if (session()->exists('cv_id')) {
+                $cvId = session('cv_id');   
+                $cvCheck = CvInfo::where('id', $cvId)->first();
+                if(isset($cvCheck)){
+                    CvInfo::where('user_id', $userId)
+                    ->update([
+                        'user_id' => '',
+                    ]);
+                    CvInfo::where('id', $cvId)
+                ->update([
+                    'user_id' => $userId,
+                ]);
+                }else{
+                    CvInfo::where('id', $cvId)
+                ->update([
+                    'user_id' => $userId,
+                ]);
+                } 
+            }
+           // # end cv Bulder varification  
+
+
             if ((\Auth::user()->user_role == "surveyer" || \Auth::user()->user_role == "participate")) {
 
                 // if(\Session::has('pre_login_url_before_auth') && \Session::get('pre_login_url_before_auth') != 'survey-login'){
@@ -959,7 +984,6 @@ class AuthController extends Controller
                 "participate_post_code" => $request->post_code,
                 "participate_join_date" => date('Y-m-d'),
                 'updated_at' => $now,
-
             ];
 
             $slug = explode(' ', strtolower($request->surveyer_name));
