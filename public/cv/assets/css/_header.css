@@ -41,6 +41,7 @@ Start header
 	line-height: 1;
 	font-weight: 400;
 	text-transform: uppercase;
+	font-family: 'Yantramanav', sans-serif;
 }
 .nav-menu ul li a:hover,
 .nav-menu ul li a.active{

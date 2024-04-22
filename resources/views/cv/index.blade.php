@@ -141,9 +141,11 @@
                               <div class="cv-input-field">
                                   <label>Religion <span style="color: red">*</span></label>
                                   <select onchange="preButtonEnable()" name="religion" class="custom-select" id="religion">
-                                    <option value="">Select</option>  
+                                    <option value="">Select</option>
+                                    <option value="Buddhism">Buddhism</option>
+                                    <option value="Christianity">Christianity</option> 
+                                    <option value="Hinduism">Hinduism</option> 
                                     <option value="Islam">Islam</option>
-                                    <option value="Hindhu">Hindhu</option>
                                   </select>
                               </div>
                             </div>
@@ -184,7 +186,7 @@
 
                             <div class="col-md-12">
                               <div class="cv-input-field">
-                                  <label>Prasent Address <span style="color: red">*</span></label>
+                                  <label>Present Address <span style="color: red">*</span></label>
                                    <input onchange="preButtonEnable()" type="text" id="presentAddress" name="presentAddress" placeholder="Present Address">
                               </div>
                             </div>
@@ -222,7 +224,7 @@
                                                   <label>Board <span style="color: red">*</span></label>
                                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="board">
                                                     <option value="">Select</option>
-                                                    <option value="Borisal">Borisal</option>
+                                                    <option value="Barishal">Barishal</option>
                                                     <option value="Chattogram">Chattogram</option>                                                      
                                                       <option value="Cumilla">Cumilla</option>
                                                       <option value="Dhaka">Dhaka</option>
@@ -290,13 +292,13 @@
                                                   <label>Board</label>
                                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="inputGroupSelect01">
                                                     <option value="">Select</option>  
-                                                    <option value="Borisal">Borisal</option>
+                                                    <option value="Barishal">Barishal</option>
                                                     <option value="Chattogram">Chattogram</option>                                                      
                                                       <option value="Cumilla">Cumilla</option>
                                                       <option value="Dhaka">Dhaka</option>
                                                       <option value="Dinajpur">Dinajpur</option>
                                                       <option value="Jashore">Jashore</option>
-                                                      <option value="Moimensingh">Moimensingh</option>
+                                                      <option value="Mymensingh">Mymensingh</option>
                                                       <option value="Rajshahi">Rajshahi</option>
                                                       <option value="Sylhet">Sylhet</option>
                                                       <option value="Madrasah">Madrasah</option>
@@ -854,13 +856,14 @@ console.log(job_start_date_new);
                               <div class="cv-input-field">
                                   <label>Board</label>
                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="inputGroupSelect01">
-                                    <option value="Borisal">Borisal</option>
+                                    <option value="">Select</option>  
+                                    <option value="Barishal">Barishal</option>
                                                     <option value="Chattogram">Chattogram</option>                                                      
                                                       <option value="Cumilla">Cumilla</option>
                                                       <option value="Dhaka">Dhaka</option>
                                                       <option value="Dinajpur">Dinajpur</option>
                                                       <option value="Jashore">Jashore</option>
-                                                      <option value="Moimensingh">Moimensingh</option>
+                                                      <option value="Mymensingh">Mymensingh</option>
                                                       <option value="Rajshahi">Rajshahi</option>
                                                       <option value="Sylhet">Sylhet</option>
                                                       <option value="Madrasah">Madrasah</option>

@@ -134,9 +134,11 @@
                             <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Religion</label>
-                                  <select onchange="preButtonEnable()" name="religion" class="custom-select" id="inputGroupSelect01">
+                                  <select onchange="preButtonEnable()" name="religion" class="custom-select" id="inputGroupSelect01">                                    
+                                    <option <?php echo $totalInfo->religion=='Buddhism'?'selected':'' ?> value="Buddhism">Buddhism</option>
+                                    <option <?php echo $totalInfo->religion=='Christianity'?'selected':'' ?> value="Christianity">Christianity</option> 
+                                    <option <?php echo $totalInfo->religion=='Hinduism'?'selected':'' ?> value="Hinduism">Hinduism</option> 
                                     <option <?php echo $totalInfo->religion=='Islam'?'selected':'' ?> value="Islam">Islam</option>
-                                    <option <?php echo $totalInfo->religion=='Hindhu'?'selected':'' ?> value="Hindhu">Hindhu</option>
                                   </select>
                               </div>
                             </div>
@@ -176,13 +178,13 @@
 
                             <div class="col-md-12">
                               <div class="cv-input-field">
-                                  <label>Address</label>
+                                  <label>Present Address</label>
                                    <input onchange="preButtonEnable()" type="text" value="{{$totalInfo->present_address}}" name="presentAddress" placeholder="Present Address">
                               </div>
                             </div>
                             <div class="col-md-12">
                               <div class="cv-input-field">
-                                  <label>Address</label>
+                                  <label>Permanent Address</label>
                                    <input onchange="preButtonEnable()" type="text" value="{{$totalInfo->permanent_address}}" name="permanentAddress" placeholder="Permanent Address">
                               </div>
                             </div>
@@ -219,13 +221,13 @@
                                               <div class="cv-input-field">
                                                   <label>Board <span style="color: red">*</span></label>
                                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="board">                                                      
-                                                      <option <?php echo $totalInfo->board=='Borisal'?'selected':'' ?> value="Borisal">Borisal</option>
+                                                      <option <?php echo $totalInfo->board=='Barishal'?'selected':'' ?> value="Barishal">Barishal</option>
                                                       <option <?php echo $totalInfo->board=='Chattogram'?'selected':'' ?> value="Chattogram">Chattogram</option>
                                                       <option <?php echo $totalInfo->board=='Cumilla'?'selected':'' ?> value="Cumilla">Cumilla</option>
                                                       <option <?php echo $totalInfo->board=='Dhaka'?'selected':'' ?> value="Dhaka">Dhaka</option>
                                                       <option <?php echo $totalInfo->board=='Dinajpur'?'selected':'' ?> value="Dinajpur">Dinajpur</option>
                                                       <option <?php echo $totalInfo->board=='Jashore'?'selected':'' ?> value="Jashore">Jashore</option>
-                                                      <option <?php echo $totalInfo->board=='Moimensingh'?'selected':'' ?> value="Moimensingh">Moimensingh</option>
+                                                      <option <?php echo $totalInfo->board=='Mymensingh'?'selected':'' ?> value="Mymensingh">Mymensingh</option>
                                                       <option <?php echo $totalInfo->board=='Rajshahi'?'selected':'' ?> value="Rajshahi">Rajshahi</option>
                                                       <option <?php echo $totalInfo->board=='Sylhet'?'selected':'' ?> value="Sylhet">Sylhet</option>
                                                       <option <?php echo $totalInfo->board=='Madrasah'?'selected':'' ?> value="Madrasah">Madrasah</option>
@@ -748,17 +750,18 @@ console.log(job_start_date_new);
                               <div class="cv-input-field">
                                   <label>Board</label>
                                   <select onchange="eduButtonEnable()" name="board[]" class="custom-select" id="inputGroupSelect01">
-                                    <option value="Borisal">Borisal</option>
-                                                    <option value="Chattogram">Chattogram</option>                                                      
-                                                      <option value="Cumilla">Cumilla</option>
-                                                      <option value="Dhaka">Dhaka</option>
-                                                      <option value="Dinajpur">Dinajpur</option>
-                                                      <option value="Jashore">Jashore</option>
-                                                      <option value="Moimensingh">Moimensingh</option>
-                                                      <option value="Rajshahi">Rajshahi</option>
-                                                      <option value="Sylhet">Sylhet</option>
-                                                      <option value="Madrasah">Madrasah</option>
-                                                      <option value="Technical">Technical</option>
+                                    <option value="">Select</option>  
+                                    <option value="Barishal">Barishal</option>
+                                    <option value="Chattogram">Chattogram</option>                                                      
+                                    <option value="Cumilla">Cumilla</option>
+                                    <option value="Dhaka">Dhaka</option>
+                                    <option value="Dinajpur">Dinajpur</option>
+                                    <option value="Jashore">Jashore</option>
+                                    <option value="Mymensingh">Mymensingh</option>
+                                    <option value="Rajshahi">Rajshahi</option>
+                                    <option value="Sylhet">Sylhet</option>
+                                    <option value="Madrasah">Madrasah</option>
+                                    <option value="Technical">Technical</option>
                                   </select>
                               </div>
                           </div>
