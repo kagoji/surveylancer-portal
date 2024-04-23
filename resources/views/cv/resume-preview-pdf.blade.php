@@ -126,13 +126,15 @@
                         </td>
                       </tr>
                       <tr>
+                        @if($totalInfo->getOtherInfo->career_objective!=null)
                         <td>
                           <div class="preview-profile">
-                            <h5 class="preview-head"><span>Profile</span></h5>
+                            <h5 class="preview-head"><span>Career Objective</span></h5>
                               <p>{{$totalInfo->getOtherInfo->career_objective=='Other'?$totalInfo->getOtherInfo->other_career_objective:$totalInfo->getOtherInfo->career_objective}}</p>
 {{--                            <p>Graphic designer with +8 years of experience in branding and print design. Skilled at Adobe Creative Suite (Photoshop, Illustrator, InDesign) as well as sketching and hand drawing. Supervised 23 print design projects that resulted in an increase of 32% in savings.</p>--}}
                           </div>
                         </td>
+                        @endif
                       </tr>
                       <tr>
                         <td style="display:block;">

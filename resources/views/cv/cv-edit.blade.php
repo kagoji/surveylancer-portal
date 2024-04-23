@@ -86,7 +86,7 @@
                                  <div class="upload-btn clearfix">
                                     <span class="control-fileupload">
                                       <label class="btn" for="profileImage">Upload</label>
-                                      <input type="file" name="profileImage"  onchange="show_image(1)" id="profileImage">
+                                      <input type="file" accept="image/*" name="profileImage"  onchange="show_image(1)" id="profileImage">
                                     </span>
 {{--                                    <button class="btn btn-danger">Remove</button>--}}
                                  </div>
@@ -539,7 +539,7 @@
                                              other to achieve personal as well as organization goal with merit, diversity and commitment.">To explore the challenges and opportunities of real job environment and to work alone and with 
                                              other to achieve personal as well as organization goal with merit, diversity and commitment.</option>
                                              <option {{ $op3 }} value="To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.">To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.</option>                                                
-                                             <option value="Other">Other</option>
+                                             <option <?php echo $totalInfo->getOtherInfo->career_objective=='Other'?'selected':''; ?> value="Other">Other</option>
                                             </select>
                                             </div>
                                           </div>
@@ -701,9 +701,10 @@
 
             
             function jobDateRestrict(){
+                
                 var btnWorkValue = $('#workDivBtn').data('myval');
                 var job_start_date_new = $("#jab_start_date"+btnWorkValue).val();
-console.log(job_start_date_new);
+                console.log(job_start_date_new);
 
                 $("#jab_end_date"+btnWorkValue).prop('readonly', false);
                 $("#jab_end_date"+btnWorkValue).attr("min", job_start_date_new);
@@ -923,7 +924,7 @@ console.log(job_start_date_new);
                       <div class='col-sm-6'>
                           <div class="cv-input-field inputtype-checkbox">
                               <label>End Date</label>
-                              <input type="date" disabled id="jab_end_date${btnValue}" name="jobEndDate[]">
+                              <input type="date" readonly id="jab_end_date${btnValue}" name="jobEndDate[]">
                               <label class="container">Continuing
                                   <input name="jobContinue[]" id="jobContinue${btnValue}" onclick="jobDateControl(0)" type="checkbox" value="1">
                                   <span class="checkmark"></span>

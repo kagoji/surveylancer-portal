@@ -83,7 +83,7 @@
                       @if(\Auth::check())
                       <li><a href="{{route('profile')}}">PROFILE</a></li>
                       @endif
-                      <li><a href="#" class="active">CV-BUILDER</a></li>
+                      <li><a href="{{route('cv-management')}}" class="active">CV-BUILDER</a></li>
                     </ul>
                   </div>
                   {{-- <div class="login">

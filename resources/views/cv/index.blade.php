@@ -93,7 +93,7 @@
                                  <div class="upload-btn clearfix">
                                     <span class="control-fileupload">
                                       <label class="btn" for="profileImage">Upload</label>
-                                      <input type="file" name="profileImage" onchange="show_image(1)" id="profileImage">
+                                      <input type="file" accept="image/*" name="profileImage" onchange="show_image(1)" id="profileImage">
                                     </span>
 {{--                                    <button class="btn btn-danger">Remove</button>--}}
                                  </div>
@@ -234,7 +234,7 @@
                                                       <option value="Dhaka">Dhaka</option>
                                                       <option value="Dinajpur">Dinajpur</option>
                                                       <option value="Jashore">Jashore</option>
-                                                      <option value="Moimensingh">Moimensingh</option>
+                                                      <option value="Mymensingh">Mymensingh</option>
                                                       <option value="Rajshahi">Rajshahi</option>
                                                       <option value="Sylhet">Sylhet</option>
                                                       <option value="Madrasah">Madrasah</option>
@@ -302,7 +302,7 @@
                                                       <option value="Dhaka">Dhaka</option>
                                                       <option value="Dinajpur">Dinajpur</option>
                                                       <option value="Jashore">Jashore</option>
-                                                      <option value="Moimensingh">Moimensingh</option>
+                                                      <option value="Mymensingh">Mymensingh</option>
                                                       <option value="Rajshahi">Rajshahi</option>
                                                       <option value="Sylhet">Sylhet</option>
                                                       <option value="Madrasah">Madrasah</option>
@@ -576,7 +576,8 @@
                                                 <div class="select-dep">
                                                   <select name="careerObjective" onchange="careerObjectiveChange()" id="careerObjective" class="selectpicker form-control" title="Select">
                                                     <option value="To work in an organization which provides me with ample opportunities to enhance my skills and knowledge along with contributing to the growth of the organisation.">To work in an organization which provides me with ample opportunities to enhance my skills and knowledge along with contributing to the growth of the organisation.</option>
-                                                    <option value="2">To explore the challenges and opportunities of real job environment and to work alone and with 
+                                                    <option value="To explore the challenges and opportunities of real job environment and to work alone and with 
+                                                    other to achieve personal as well as organization goal with merit, diversity and commitment.">To explore the challenges and opportunities of real job environment and to work alone and with 
                                                         other to achieve personal as well as organization goal with merit, diversity and commitment.</option>
                                                     <option value="To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.">To utilize my technical skills for achieving the target and developing the best performance in the organization. I would like to implement my innovative ideas, skills and creativity for accomplishing the projects.</option>
                                                     <option value="Other">Other</option>
