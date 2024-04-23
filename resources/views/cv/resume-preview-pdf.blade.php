@@ -80,36 +80,46 @@
                         </td>
                         <td colspan="10">
                           <div class="personal-contact">
-                            <span>Graphic Designer</span>
+                            <?php 
+                                 $latest_designation = '';
+                                 foreach($totalInfo->getProfessionInfo as $profession){
+                                 if($profession->company_name==null){
+                                    Continue;
+                                 }
+                                 $latest_designation = $profession->designation;
+                                }
+                                 ?>
+                                 
+                            <span>{{$latest_designation}}</span>
                             <h4>{{$totalInfo->fast_name.' '.$totalInfo->last_name}}</h4>
                             <ul class="clearfix reset-list">
                               <li>
                                 <img src="{{asset('cv/assets/images/gender-icon.png')}}" alt="Gender Icon">
-                                {{$totalInfo->gender}}
+                                {{$totalInfo->gender??''}}
                               </li>
                               <li>
                                 <img src="{{asset('cv/assets/images/birth-day-icon.png')}}" alt="Birth Day Icon">
-                                {{$totalInfo->date_of_birth?date('j F, Y', strtotime($totalInfo->date_of_birth)):''}}
+                                  {{$totalInfo->date_of_birth?date('j F, Y', strtotime($totalInfo->date_of_birth)):''}}
                               </li>
                               <li>
                                 <img src="{{asset('cv/assets/images/single-icon.png')}}" alt="Single Icon">
-                                {{$totalInfo->marital_status}}
+                                {{$totalInfo->marital_status??''}}
                               </li>
                             </ul>
                             <ul class="clearfix reset-list">
                               <li>
                                 <img src="{{asset('cv/assets/images/phone-icon.png')}}" alt="Phone Icon">
-                                  {{$totalInfo->phone_number}}
+                                  {{$totalInfo->phone_number??''}}
                               </li>
                               <li>
                                 <img src="{{asset('cv/assets/images/email-icon.png')}}" alt="Email Icon">
-                                  {{$totalInfo->email}}
+                                  {{$totalInfo->email??''}}
                               </li>
                             </ul>
                             <ul class="clearfix reset-list">
                               <li>
                                 <img src="{{asset('cv/assets/images/address-icon.png')}}" alt="Address Icon">
-                                  {{$totalInfo->present_address}}
+                                  {{$totalInfo->present_address??''}}
                               </li>
                             </ul>
                           </div>
@@ -119,7 +129,7 @@
                         <td>
                           <div class="preview-profile">
                             <h5 class="preview-head"><span>Profile</span></h5>
-                            <p>{{$totalInfo->getOtherInfo->career_objective=='Other'?$totalInfo->getOtherInfo->other_career_objective:$totalInfo->getOtherInfo->career_objective}}</p>
+                              <p>{{$totalInfo->getOtherInfo->career_objective=='Other'?$totalInfo->getOtherInfo->other_career_objective:$totalInfo->getOtherInfo->career_objective}}</p>
 {{--                            <p>Graphic designer with +8 years of experience in branding and print design. Skilled at Adobe Creative Suite (Photoshop, Illustrator, InDesign) as well as sketching and hand drawing. Supervised 23 print design projects that resulted in an increase of 32% in savings.</p>--}}
                           </div>
                         </td>
@@ -129,29 +139,29 @@
                           <div class="preview-personal">
                               <h5 class="preview-head"><span>Personal</span></h5>
                               <table class="table">
-                                 <tbody>
-                                    <tr>
-                                      <td>Father’s name</td>
-                                      <td><strong>{{$totalInfo->father_name}}</strong></td>
-                                    </tr>
-                                    <tr>
-                                      <td>Mother’s name</td>
-                                      <td><strong>{{$totalInfo->mother_name}}</strong></td>
-                                    </tr>
-                                    <tr>
-                                      <td>Nationality</td>
-                                      <td><strong>{{$totalInfo->nationality}}</strong></td>
-                                    </tr>
-                                    <tr>
-                                      <td>National ID</td>
-                                      <td><strong>{{$totalInfo->nid}}</strong></td>
-                                    </tr>
-                                    <tr>
-                                      <td>Religion</td>
-                                      <td><strong>{{$totalInfo->religion}}</strong></td>
-                                    </tr>
-                                 </tbody>
-                              </table>
+                                <tbody>
+                                   <tr>
+                                     <td>Father’s name</td>
+                                     <td><strong>{{$totalInfo->father_name??''}}</strong></td>
+                                   </tr>
+                                   <tr>
+                                     <td>Mother’s name</td>
+                                     <td><strong>{{$totalInfo->mother_name??''}}</strong></td>
+                                   </tr>
+                                   <tr>
+                                     <td>Nationality</td>
+                                     <td><strong>{{$totalInfo->nationality??''}}</strong></td>
+                                   </tr>
+                                   <tr>
+                                     <td>National ID</td>
+                                     <td><strong>{{$totalInfo->nid??''}}</strong></td>
+                                   </tr>
+                                   <tr>
+                                     <td>Religion</td>
+                                     <td><strong>{{$totalInfo->religion??''}}</strong></td>
+                                   </tr>
+                                </tbody>
+                             </table>
                           </div>
                         </td>
                       </tr>
@@ -160,30 +170,30 @@
                           <div class="preview-education">
                               <h5 class="preview-head"><span>Education</span></h5>
                               <table class="table">
-                                 <tbody>
-                                 @foreach($totalInfo->getEducationInfo as $education)
-                                 <?php 
-                                 if($education->institute_name==null){
-                                    Continue;
-                                 }
-                                 ?>
-                                    <tr>
-                                      <td>{{$education->passing_year}}</td>
-                                      <td>
-                                        <strong>{{$education->institute_name}}</strong>
-                                        <p>{{$education->level_of_education}}, Duration: {{$education->duration}}, {{$education->result_type}}: {{$education->result}}</p>
-                                      </td>
-                                    </tr>
-                                 @endforeach
-                                    {{--<tr>
-                                      <td>2007 – 2012</td>
-                                      <td>
-                                        <strong>Stamford University</strong>
-                                        <p>Master of Graphic Design, GPA: 3.8/4.0</p>
-                                      </td>
-                                    </tr>--}}
-                                 </tbody>
-                              </table>
+                                <tbody>
+                                @foreach($totalInfo->getEducationInfo as $education)
+                                <?php 
+                                if($education->institute_name==null){
+                                   Continue;
+                                }
+                                ?>
+                                   <tr>
+                                     <td>{{$education->passing_year??''}}</td>
+                                     <td>
+                                       <strong>{{$education->institute_name??''}}</strong>
+                                       <p>{{$education->level_of_education??''}}, Duration: {{$education->duration??''}}, {{$education->result_type??''}}: {{$education->result??''}}</p>
+                                     </td>
+                                   </tr>
+                                @endforeach
+                                   {{--<tr>
+                                     <td>2007 – 2012</td>
+                                     <td>
+                                       <strong>Stamford University</strong>
+                                       <p>Master of Graphic Design, GPA: 3.8/4.0</p>
+                                     </td>
+                                   </tr>--}}
+                                </tbody>
+                             </table>
                           </div>
                         </td>
                       </tr>
@@ -192,124 +202,150 @@
                           <div class="preview-work">
                               <h5 class="preview-head"><span>Work</span></h5>
                               <table class="table">
-                                 <tbody>
-                                 @foreach($totalInfo->getProfessionInfo as $profession)
-                                 <?php 
-                                 if($profession->company_name==null){
-                                    Continue;
-                                 }
-                                 ?>
-                                    <tr>
-                                      <td>{{$profession->date_of_join?date('Y', strtotime($profession->date_of_join)):''}} to {{$profession->is_current?'Continue': $profession->date_of_leave?date('Y', strtotime($profession->date_of_leave)):''}}</td>
-                                      <td><strong>{{$profession->designation??''}} at {{$profession->company_name??''}}</strong></td>
-                                    </tr>
-                                 @endforeach
-                                    {{--<tr>
-                                      <td>2015 – 2017</td>
-                                      <td><strong>Graphic Designer at FireWeb</strong></td>
-                                    </tr>
-                                    <tr>
-                                      <td>2018 – 2019</td>
-                                      <td><strong>Graphic Designer at 5Tech</strong></td>
-                                    </tr>--}}
-                                 </tbody>
-                              </table>
+                                <tbody>
+                                @foreach($totalInfo->getProfessionInfo as $profession)
+                                <?php 
+                                if($profession->company_name==null){
+                                   Continue;
+                                }
+                                ?>
+                                   <tr>
+                                     <td>{{$profession->date_of_join?date('Y', strtotime($profession->date_of_join)):''}} to 
+                                       
+                                       <?php
+                                         if($profession->is_current==1){
+                                           echo 'Continue';
+                                         }else{
+                                           if(isset($profession->date_of_leave)){
+                                             echo date('Y', strtotime($profession->date_of_leave));
+                                           }else{
+                                             echo '';
+                                           }
+                                         }
+                                         
+                                         
+                                         ?>
+                                       
+                                       {{-- {{($profession->is_current==1)?'Continue': $profession->date_of_leave ? date('Y', strtotime($profession->date_of_leave)):''}}</td> --}}
+                                     <td><strong>{{$profession->designation??''}} at {{$profession->company_name??''}}</strong></td>
+                                   </tr>
+                                @endforeach
+                                   {{--<tr>
+                                     <td>2015 – 2017</td>
+                                     <td><strong>Graphic Designer at FireWeb</strong></td>
+                                   </tr>
+                                   <tr>
+                                     <td>2018 – 2019</td>
+                                     <td><strong>Graphic Designer at 5Tech</strong></td>
+                                   </tr>--}}
+                                </tbody>
+                             </table>
                           </div>
                         </td>
                        </tr>
+                       <?php if($totalInfo->getOtherInfo->skills!=null){ ?>
                        <tr>
                         <td style="display:block;">
                           <div class="preview-skills">
                               <h5 class="preview-head"><span>Skills</span></h5>
                               <table class="table">
-                                  <?php
+                                <?php
+                                if($totalInfo->getOtherInfo->skills==null){
+                                  $skill_arr = [];
+                                }else{
                                   $skills= $totalInfo->getOtherInfo->skills;
-                                  $skill_arr = explode(" ",$skills);
-                                  ?>
+                                $skill_arr = explode(" ",$skills);
+                                }                                  
+                                ?>
 
-                                 <tbody>
-                                    <tr>
-                                        @for($l=0;$l<count($skill_arr);$l++)
-                                      <td><span>{{$skill_arr[$l]}}</span></td>
-                                        @endfor
-                                     {{-- <td><span>After Effects</span></td>
-                                      <td><span>Sketch</span></td>
-                                      <td><span>HTML/CSS</span></td>
-                                        <td><span>Photoshop</span></td>
-                                        <td><span>Indesign</span></td>
-                                        <td><span>Illustrator</span></td>--}}
-                                    </tr>
+                               <tbody>
+                                  <tr>
+                                      @for($l=0;$l<count($skill_arr);$l++)
+                                    <td><span>{{$skill_arr[$l]}}</span></td>
+                                      @endfor
+                                   {{-- <td><span>After Effects</span></td>
+                                    <td><span>Sketch</span></td>
+                                    <td><span>HTML/CSS</span></td>
+                                      <td><span>Photoshop</span></td>
+                                      <td><span>Indesign</span></td>
+                                      <td><span>Illustrator</span></td>--}}
+                                  </tr>
 
-                                 </tbody>
-                              </table>
+                               </tbody>
+                            </table>
                           </div>
                         </td>
                        </tr>
+                       <?php } 
+                       
+                       if(count($totalInfo->getTrainingInfo)>0){
+                       ?>
                        <tr>
                         <td style="display:block;">
                           <div class="preview-training">
                               <h5 class="preview-head"><span>Training</span></h5>
                               <table class="table">
-                                 <tbody>
-                                 @foreach($totalInfo->getTrainingInfo as $training)
-                                 <?php 
-                                 if($training->training_title==null){
-                                    Continue;
-                                 }
-                                 ?>
-                                    <tr>
-                                      <td>{{$training->training_year}} </td>
-                                      <td>
-                                        <strong>{{$training->training_title}}</strong>
-                                        <span>Institute : {{$training->institute_name}} </span>
-                                        <span>Duration : {{$training->duration}}</span>
-                                      </td>
-                                    </tr>
-                                 @endforeach
-                                    {{--<tr>
-                                      <td>2009 </td>
-                                      <td>
-                                        <strong>Design System</strong>
-                                        <span>Institute : Hallmark</span>
-                                        <span>Duration : 06 Months</span>
-                                      </td>
-                                    </tr>--}}
-                                 </tbody>
-                              </table>
+                                <tbody>
+                                @foreach($totalInfo->getTrainingInfo as $training)
+                                <?php 
+                                if($training->training_title==null){
+                                   Continue;
+                                }
+                                ?>
+                                   <tr>
+                                     <td>{{$training->training_year}} </td>
+                                     <td>
+                                       <strong>{{$training->training_title??''}}</strong>
+                                       <span>Institute : {{$training->institute_name??''}} </span>
+                                       <span>Duration : {{$training->duration??''}}</span>
+                                     </td>
+                                   </tr>
+                                @endforeach
+                                   {{--<tr>
+                                     <td>2009 </td>
+                                     <td>
+                                       <strong>Design System</strong>
+                                       <span>Institute : Hallmark</span>
+                                       <span>Duration : 06 Months</span>
+                                     </td>
+                                   </tr>--}}
+                                </tbody>
+                             </table>
                           </div>
                         </td>
                        </tr>
+                       <?php } ?>
                        <tr>
                         <td style="display:block;">
                           <div class="preview-training">
                               <h5 class="preview-head"><span>Reference</span></h5>
                               <table class="table">
-                                 <tbody>
-                                 @foreach($totalInfo->getReferanceInfo as $key => $referance)
-                                 <?php 
-                                 if($referance->ref_fast_name==null){
-                                    Continue;
-                                 }
-                                 ?>
-                                    <tr>
-                                      <td>{{$key+1}} </td>
-                                      <td>
-                                        <strong>{{$referance->ref_fast_name.' '.$referance->ref_last_name}}</strong>
-                                        <span>{{$referance->ref_designation}}</span>
-                                        <span>Contact : {{$referance->ref_contact_number}}</span>
-                                      </td>
-                                    </tr>
-                                 @endforeach
-                                    {{--<tr>
-                                      <td>02 </td>
-                                      <td>
-                                        <strong>Mahbubur Rahman</strong>
-                                        <span>Advocate</span>
-                                        <span>Contact : 0123 456789</span>
-                                      </td>
-                                    </tr>--}}
-                                 </tbody>
-                              </table>
+                                <tbody>
+                                @foreach($totalInfo->getReferanceInfo as $key => $referance)
+                                <?php 
+                                if($referance->ref_fast_name==null){
+                                   Continue;
+                                }
+                                ?>
+                                   <tr>
+                                     <td>{{$key+1}} </td>
+                                     <td>
+                                       <strong>{{$referance->ref_fast_name.' '.$referance->ref_last_name}}</strong>
+                                       <span>{{$referance->ref_designation??''}}</span>
+                                       <span>Contact : {{$referance->ref_contact_number??''}}</span>
+                                     </td>
+                                   </tr>
+                                @endforeach
+                                   {{--<tr>
+                                     <td>02 </td>
+                                     <td>
+                                       <strong>Mahbubur Rahman</strong>
+                                       <span>Advocate</span>
+                                       <span>Contact : 0123 456789</span>
+                                     </td>
+                                   </tr>--}}
+                                </tbody>
+                             </table>
                           </div>
                         </td>
                        </tr>

@@ -107,7 +107,7 @@ class CvManagementController extends Controller
             $professionInfo->date_of_join = $request->jobStartDate[$j]??'';
             $professionInfo->date_of_leave = $request->jobEndDate[$j]??'';
             $professionInfo->responsibility = $request->keyResponsibility[$j]??'';
-            if( $request->jobEndDate[$j]==''){
+            if( $request->jobEndDate[$j]=='' && $request->jobStartDate[$j]!=''){
                 $professionInfo->is_current = 1;
             }else{
                 $professionInfo->is_current = 0;
@@ -115,6 +115,7 @@ class CvManagementController extends Controller
             $professionInfo->save();
         }
 
+        if($request->trainingTitle!=''){
         $trainingInfo = new TrainingInfo();
         $trainingInfo->cv_id = $cvId;
         $trainingInfo->training_title = $request->trainingTitle??'';
@@ -125,6 +126,7 @@ class CvManagementController extends Controller
         $trainingInfo->duration = $request->trainingDuration??'';
         $trainingInfo->location = $request->trainingLocation??'';
         $trainingInfo->save();
+        }
 
 
         $refCount = count($request->refFirstName);
@@ -197,7 +199,7 @@ class CvManagementController extends Controller
 
     public function cvUpdate(Request $request)
     {
-        // try{
+        try{
 //        echo 'ssdsds';exit;
     //    echo '<pre>';
     //    print_r($request->input('skill'));
@@ -278,7 +280,7 @@ class CvManagementController extends Controller
             $professionInfo->date_of_join = $request->jobStartDate[$j]??'';
             $professionInfo->date_of_leave = $request->jobEndDate[$j]??'';
             $professionInfo->responsibility = $request->keyResponsibility[$j]??'';            
-            if( $request->jobEndDate[$j]==''){
+            if( $request->jobStartDate[$j]!=null && $request->jobEndDate[$j]==''){
                 $professionInfo->is_current = 1;
             }else{
                 $professionInfo->is_current = 0;
@@ -296,7 +298,7 @@ class CvManagementController extends Controller
             // if(isset($request->jobContinue[$j])){
             //     $professionInfo->is_current = $request->jobContinue[$j];
             // } 
-            if( $request->jobEndDate[$j]==''){
+            if( $request->jobStartDate[$j]!=null && $request->jobEndDate[$j]==''){
                 $professionInfo->is_current = 1;
             }else{
                 $professionInfo->is_current = 0;
@@ -306,6 +308,8 @@ class CvManagementController extends Controller
             }
             
         }
+
+        if($request->trainingTitle!=''){
 
         $trainingInfo = new TrainingInfo();
         $trainingInfo = TrainingInfo::where('cv_id', $request->cv_id)->first();
@@ -318,6 +322,7 @@ class CvManagementController extends Controller
         $trainingInfo->duration = $request->trainingDuration??'';
         $trainingInfo->location = $request->trainingLocation??'';
         $trainingInfo->save();
+        }
 
 
         $refCount = count($request->refFirstName);
@@ -359,11 +364,11 @@ class CvManagementController extends Controller
         return redirect()->route('cv-detail', ['cvId' =>$enCvId]);
 
         return view('cv.resume-preview',compact('totalInfo'));
-    // } catch (\Exception $e) {
-    //     $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
-    //     System::ErrorLogWrite($message);
-    //     return redirect('/404')->with('error_message', $e->getMessage());
-    // }
+    } catch (\Exception $e) {
+        $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+        System::ErrorLogWrite($message);
+        return redirect('/404')->with('error_message', $e->getMessage());
+    }
 
     }
 

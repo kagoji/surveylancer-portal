@@ -375,8 +375,7 @@
                                   <label>Country <span style="color: red">*</span></label>
                                   <select onchange="skillButtonEnable()" class="custom-select" name="trainingCountry" id="skill_country">
                                     <option <?php echo $totalInfo->country=='Bangladesh'?'selected':'' ?> value="Bangladesh">Bangladesh</option>
-                                    <option <?php echo $totalInfo->country=='India'?'selected':'' ?> value="India">India</option>
-                                    <option <?php echo $totalInfo->country=='Singapur'?'selected':'' ?> value="Singapur">Singapur</option>
+                                    
                                   </select>
                                </div>
                              </div>

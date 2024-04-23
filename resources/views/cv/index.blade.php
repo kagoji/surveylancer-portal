@@ -177,8 +177,8 @@
                             </div>
                             <div class="col-md-12">
                               <div class="cv-input-field">
-                                  <label>E-mail</label>
-                                   <input onchange="preButtonEnable()" type="email" name="email" placeholder="E-mail">
+                                  <label>E-mail <span style="color: red">*</span></label>
+                                   <input onchange="preButtonEnable()" type="email" id="email" name="email" placeholder="E-mail">
                               </div>
                             </div>
                               <div class="col-md-12">
@@ -302,7 +302,7 @@
                                                       <option value="Dhaka">Dhaka</option>
                                                       <option value="Dinajpur">Dinajpur</option>
                                                       <option value="Jashore">Jashore</option>
-                                                      <option value="Mymensingh">Mymensingh</option>
+                                                      <option value="Moimensingh">Moimensingh</option>
                                                       <option value="Rajshahi">Rajshahi</option>
                                                       <option value="Sylhet">Sylhet</option>
                                                       <option value="Madrasah">Madrasah</option>
@@ -483,9 +483,8 @@
                                <div class="cv-input-field">
                                   <label>Country </label>
                                   <select onchange="skillButtonEnable()" class="custom-select" name="trainingCountry" id="skill_country">
-                                    <option value="Bangladesh">Bangladesh</option>
-                                    <option value="India">India</option>
-                                    <option value="Singapur">Singapur</option>
+                                    <option value="">Select</option>   
+                                    <option value="Bangladesh">Bangladesh</option>                                        
                                   </select>
                                </div>
                              </div>
@@ -617,8 +616,8 @@
                                           </div>
                                           <div class='col-sm-12'>
                                               <div class="cv-input-field">
-                                                  <label>Contact Number</label>
-                                                  <input onchange="othButtonEnable()" type="text" name="refContactNumber[]" placeholder="Contact Number">
+                                                  <label>Contact Number <span style="color: red">*</span></label>
+                                                  <input onchange="othButtonEnable()" type="text" id="refContactNumber" name="refContactNumber[]" placeholder="Contact Number">
                                               </div>
                                           </div>
                                       </div>
@@ -632,7 +631,7 @@
                               </div>
                           </div>
                           <input type="button" name="previous" class="previous action-button-previous" value="Previous" />
-                          <input type="submit" disabled name="next" class="next action-button" id="btReference" value="Continue" />
+                          <input type="submit" disabled name="next" class="next action-button" id="btReference" value="Submit" />
                       </fieldset>
                 </form>
           </div><!-- End Of resume-main-block -->
@@ -659,6 +658,7 @@
         var religionElement = document.getElementById("religion");
         var nationalityElement = document.getElementById("nationality");
         var phoneNumberElement = document.getElementById("phoneNumber");
+        var emailElement = document.getElementById("email");
         var presentAddressElement = document.getElementById("presentAddress");
 
         // Get the value of the input element
@@ -671,10 +671,11 @@
         var religion = religionElement.value;
         var nationality = nationalityElement.value;
         var phoneNumber = phoneNumberElement.value;
+        var email = emailElement.value;
         var presentAddress = presentAddressElement.value;
 
         // alert(firstName);
-        if(firstName!='' && lastName!='' && gender!='' && fatherName!='' && motherName!='' && dateOfBirth!='' && religion!='' && nationality!='' && phoneNumber!='' && presentAddress!=''){
+        if(firstName!='' && lastName!='' && gender!='' && fatherName!='' && motherName!='' && dateOfBirth!='' && religion!='' && nationality!='' && phoneNumber!='' && email!='' && presentAddress!=''){
             var button = document.getElementById("btPersonal");
             button.disabled = false;
             // alert('ok');
@@ -821,14 +822,16 @@
         var refFirstNameElement = document.getElementById("refFirstName");
         var refLastNameElement = document.getElementById("refLastName");
         var refDesignationElement = document.getElementById("refDesignation");
+        var refContactNumberElement = document.getElementById("refContactNumber");
 
         // Get the value of the input element
         var refFirstName = refFirstNameElement.value;
         var refLastName = refLastNameElement.value;
         var refDesignation = refDesignationElement.value;
+        var refContactNumber = refContactNumberElement.value;
 
         // alert(firstName);
-        if(refFirstName!='' && refLastName!='' && refDesignation!='' ){
+        if(refFirstName!='' && refLastName!='' && refDesignation!='' && refContactNumber !='' ){
             var referenceButton = document.getElementById("btReference");
             referenceButton.disabled = false;
             // alert('ok');

@@ -24,12 +24,23 @@
                         </td>
                         <td colspan="10">
                           <div class="personal-contact">
-                            <span>Graphic Designer</span>
+                            
+                                 <?php 
+                                 $latest_designation = '';
+                                 foreach($totalInfo->getProfessionInfo as $profession){
+                                 if($profession->company_name==null){
+                                    Continue;
+                                 }
+                                 $latest_designation = $profession->designation;
+                                }
+                                 ?>
+
+                            <span>{{$latest_designation}}</span>
                             <h4>{{$totalInfo->fast_name.' '.$totalInfo->last_name}}</h4>
                             <ul class="clearfix reset-list">
                               <li>
                                 <img src="{{asset('cv/assets/images/gender-icon.png')}}" alt="Gender Icon">
-                                {{$totalInfo->gender}}
+                                {{$totalInfo->gender??''}}
                               </li>
                               <li>
                                 <img src="{{asset('cv/assets/images/birth-day-icon.png')}}" alt="Birth Day Icon">
@@ -37,23 +48,23 @@
                               </li>
                               <li>
                                 <img src="{{asset('cv/assets/images/single-icon.png')}}" alt="Single Icon">
-                                {{$totalInfo->marital_status}}
+                                {{$totalInfo->marital_status??''}}
                               </li>
                             </ul>
                             <ul class="clearfix reset-list">
                               <li>
                                 <img src="{{asset('cv/assets/images/phone-icon.png')}}" alt="Phone Icon">
-                                  {{$totalInfo->phone_number}}
+                                  {{$totalInfo->phone_number??''}}
                               </li>
                               <li>
                                 <img src="{{asset('cv/assets/images/email-icon.png')}}" alt="Email Icon">
-                                  {{$totalInfo->email}}
+                                  {{$totalInfo->email??''}}
                               </li>
                             </ul>
                             <ul class="clearfix reset-list">
                               <li>
                                 <img src="{{asset('cv/assets/images/address-icon.png')}}" alt="Address Icon">
-                                  {{$totalInfo->present_address}}
+                                  {{$totalInfo->present_address??''}}
                               </li>
                             </ul>
                           </div>
@@ -76,23 +87,23 @@
                                  <tbody>
                                     <tr>
                                       <td>Father’s name</td>
-                                      <td><strong>{{$totalInfo->father_name}}</strong></td>
+                                      <td><strong>{{$totalInfo->father_name??''}}</strong></td>
                                     </tr>
                                     <tr>
                                       <td>Mother’s name</td>
-                                      <td><strong>{{$totalInfo->mother_name}}</strong></td>
+                                      <td><strong>{{$totalInfo->mother_name??''}}</strong></td>
                                     </tr>
                                     <tr>
                                       <td>Nationality</td>
-                                      <td><strong>{{$totalInfo->nationality}}</strong></td>
+                                      <td><strong>{{$totalInfo->nationality??''}}</strong></td>
                                     </tr>
                                     <tr>
                                       <td>National ID</td>
-                                      <td><strong>{{$totalInfo->nid}}</strong></td>
+                                      <td><strong>{{$totalInfo->nid??''}}</strong></td>
                                     </tr>
                                     <tr>
                                       <td>Religion</td>
-                                      <td><strong>{{$totalInfo->religion}}</strong></td>
+                                      <td><strong>{{$totalInfo->religion??''}}</strong></td>
                                     </tr>
                                  </tbody>
                               </table>
@@ -112,10 +123,10 @@
                                  }
                                  ?>
                                     <tr>
-                                      <td>{{$education->passing_year}}</td>
+                                      <td>{{$education->passing_year??''}}</td>
                                       <td>
-                                        <strong>{{$education->institute_name}}</strong>
-                                        <p>{{$education->level_of_education}}, Duration: {{$education->duration}}, {{$education->result_type}}: {{$education->result}}</p>
+                                        <strong>{{$education->institute_name??''}}</strong>
+                                        <p>{{$education->level_of_education??''}}, Duration: {{$education->duration??''}}, {{$education->result_type??''}}: {{$education->result??''}}</p>
                                       </td>
                                     </tr>
                                  @endforeach
@@ -142,6 +153,9 @@
                                  if($profession->company_name==null){
                                     Continue;
                                  }
+
+                                 $latest_designation = $profession->designation;
+
                                  ?>
                                     <tr>
                                       <td>{{$profession->date_of_join?date('Y', strtotime($profession->date_of_join)):''}} to 
@@ -177,14 +191,19 @@
                           </div>
                         </td>
                        </tr>
+                       <?php if($totalInfo->getOtherInfo->skills!=null){ ?>
                        <tr>
                         <td style="display:block;">
                           <div class="preview-skills">
                               <h5 class="preview-head"><span>Skills</span></h5>
                               <table class="table">
                                   <?php
-                                  $skills= $totalInfo->getOtherInfo->skills;
+                                  if($totalInfo->getOtherInfo->skills==null){
+                                    $skill_arr = [];
+                                  }else{
+                                    $skills= $totalInfo->getOtherInfo->skills;
                                   $skill_arr = explode(" ",$skills);
+                                  }                                  
                                   ?>
 
                                  <tbody>
@@ -205,10 +224,14 @@
                           </div>
                         </td>
                        </tr>
+                       <?php } 
+                       
+                       if(count($totalInfo->getTrainingInfo)>0){
+                       ?>
                        <tr>
                         <td style="display:block;">
                           <div class="preview-training">
-                              <h5 class="preview-head"><span>Training</span></h5>
+                              <h5 class="preview-head"><span>Training {{count($totalInfo->getTrainingInfo)}}</span></h5>
                               <table class="table">
                                  <tbody>
                                  @foreach($totalInfo->getTrainingInfo as $training)
@@ -220,9 +243,9 @@
                                     <tr>
                                       <td>{{$training->training_year}} </td>
                                       <td>
-                                        <strong>{{$training->training_title}}</strong>
-                                        <span>Institute : {{$training->institute_name}} </span>
-                                        <span>Duration : {{$training->duration}}</span>
+                                        <strong>{{$training->training_title??''}}</strong>
+                                        <span>Institute : {{$training->institute_name??''}} </span>
+                                        <span>Duration : {{$training->duration??''}}</span>
                                       </td>
                                     </tr>
                                  @endforeach
@@ -239,6 +262,7 @@
                           </div>
                         </td>
                        </tr>
+                       <?php } ?>
                        <tr>
                         <td style="display:block;">
                           <div class="preview-training">
@@ -255,8 +279,8 @@
                                       <td>{{$key+1}} </td>
                                       <td>
                                         <strong>{{$referance->ref_fast_name.' '.$referance->ref_last_name}}</strong>
-                                        <span>{{$referance->ref_designation}}</span>
-                                        <span>Contact : {{$referance->ref_contact_number}}</span>
+                                        <span>{{$referance->ref_designation??''}}</span>
+                                        <span>Contact : {{$referance->ref_contact_number??''}}</span>
                                       </td>
                                     </tr>
                                  @endforeach
