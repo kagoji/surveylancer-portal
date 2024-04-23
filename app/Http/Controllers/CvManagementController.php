@@ -208,7 +208,7 @@ class CvManagementController extends Controller
 
     public function cvUpdate(Request $request)
     {
-        try{
+        // try{
 //        echo 'ssdsds';exit;
     //    echo '<pre>';
     //    print_r($request->input('skill'));
@@ -326,17 +326,34 @@ class CvManagementController extends Controller
 
         if($request->trainingTitle!=''){
 
-        $trainingInfo = new TrainingInfo();
-        $trainingInfo = TrainingInfo::where('cv_id', $request->cv_id)->first();
-        $trainingInfo->cv_id = $cvId;
-        $trainingInfo->training_title = $request->trainingTitle??'';
-        $trainingInfo->institute_name = $request->trainingInstituteName??'';
-        $trainingInfo->country = $request->trainingCountry??'';
-        $trainingInfo->topic_cover = $request->trainingCovered??'';
-        $trainingInfo->training_year = $request->trainingYear??'';
-        $trainingInfo->duration = $request->trainingDuration??'';
-        $trainingInfo->location = $request->trainingLocation??'';
-        $trainingInfo->save();
+            $trainingIdentify = TrainingInfo::where('cv_id', $request->cv_id)->first();
+
+            if(isset($trainingIdentify)){
+                $trainingInfo = new TrainingInfo();
+                $trainingInfo = TrainingInfo::where('cv_id', $request->cv_id)->first();
+                $trainingInfo->cv_id = $cvId;
+                $trainingInfo->training_title = $request->trainingTitle??'';
+                $trainingInfo->institute_name = $request->trainingInstituteName??'';
+                $trainingInfo->country = $request->trainingCountry??'';
+                $trainingInfo->topic_cover = $request->trainingCovered??'';
+                $trainingInfo->training_year = $request->trainingYear??'';
+                $trainingInfo->duration = $request->trainingDuration??'';
+                $trainingInfo->location = $request->trainingLocation??'';
+                $trainingInfo->save();
+            }else{
+                $trainingInfo = new TrainingInfo();
+                $trainingInfo->cv_id = $cvId;
+                $trainingInfo->training_title = $request->trainingTitle??'';
+                $trainingInfo->institute_name = $request->trainingInstituteName??'';
+                $trainingInfo->country = $request->trainingCountry??'';
+                $trainingInfo->topic_cover = $request->trainingCovered??'';
+                $trainingInfo->training_year = $request->trainingYear??'';
+                $trainingInfo->duration = $request->trainingDuration??'';
+                $trainingInfo->location = $request->trainingLocation??'';
+                $trainingInfo->save();
+            }
+
+        
         }
 
 
@@ -382,11 +399,11 @@ class CvManagementController extends Controller
         return redirect()->route('cv-detail', ['cvId' =>$enCvId]);
 
         return view('cv.resume-preview',compact('totalInfo'));
-    } catch (\Exception $e) {
-        $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
-        System::ErrorLogWrite($message);
-        return redirect('/404')->with('error_message', $e->getMessage());
-    }
+    // } catch (\Exception $e) {
+    //     $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+    //     System::ErrorLogWrite($message);
+    //     return redirect('/404')->with('error_message', $e->getMessage());
+    // }
 
     }
 

@@ -356,7 +356,7 @@
                                  <a href="#"><i class="fa fa-trash" aria-hidden="true"></i> Remove</a>
                                 </div>
                              </div>
-                             @foreach($totalInfo->getTrainingInfo as $key=>$training)
+                             @forelse($totalInfo->getTrainingInfo as $key=>$training)
                              <div id="trainingDiv{{$key+1}}">
                              <div class="col-sm-12">
                                <div class="cv-input-field">
@@ -416,7 +416,66 @@
                                </div>
                              </div>
                              </div>
-                             @endforeach
+                             @empty
+                             <div class="col-sm-12">
+                                <div class="cv-input-field">
+                                   <label>Training Title</label>
+                                    <input onchange="skillButtonEnable()" type="text" name="trainingTitle" id="training_title" placeholder="Training Title">
+                                 </div>
+                              </div>
+                              <div class="col-sm-6">
+                                <div class="cv-input-field">
+                                   <label>Institute Name </label>
+                                    <input onchange="skillButtonEnable()" type="text" name="trainingInstituteName" id="institute_name" placeholder="Institute Name">
+                                 </div>
+                              </div>
+                              <div class="col-sm-6">
+                                <div class="cv-input-field">
+                                   <label>Country </label>
+                                   <select onchange="skillButtonEnable()" class="custom-select" name="trainingCountry" id="skill_country">
+                                     <option value="">Select</option>   
+                                     <option value="Bangladesh">Bangladesh</option>                                        
+                                   </select>
+                                </div>
+                              </div>
+                              <div class='col-sm-6'>
+                                 <div class="cv-input-field">
+                                    <label>Training Covered</label>
+                                    <input onchange="skillButtonEnable()" type="text" name="trainingCovered" placeholder="Training Covered">
+                                 </div>
+                              </div>
+                              <div class="col-sm-6">
+                                <div class="cv-input-field">
+                                   <label>Training Year</label>
+                                   <select onchange="skillButtonEnable()" class="custom-select" name="trainingYear" id="inputGroupSelect01">
+                                     <option value="">Select</option>
+                                     <option value="2014">2014</option>
+                                     <option value="2015">2015</option>
+                                     <option value="2016">2016</option>
+                                     <option value="2017">2017</option>
+                                     <option value="2018">2018</option>
+                                     <option value="2019">2019</option>
+                                     <option value="2020">2020</option>
+                                     <option value="2021">2021</option>
+                                     <option value="2022">2022</option>
+                                     <option value="2023">2023</option>
+                                     <option value="2024">2024</option>
+                                   </select>
+                                </div>
+                              </div>
+                              <div class='col-sm-6'>
+                                 <div class="cv-input-field">
+                                    <label>Duration</label>
+                                    <input onchange="skillButtonEnable()" type="text"  name="trainingDuration" placeholder="Duration">
+                                 </div>
+                              </div>
+                              <div class="col-sm-6">
+                                <div class="cv-input-field">
+                                   <label>Location</label>
+                                    <input onchange="skillButtonEnable()" type="text" name="trainingLocation" placeholder="Location">
+                                </div>
+                              </div>
+                            @endforelse
                              {{--<div class='col-sm-12'>
                                 <div class="cv-input-field" style="border-bottom:1px solid#e1e1e6; padding-bottom: 30px;">
                                    <label>Institute Name</label>
