@@ -85,6 +85,9 @@ class CvManagementController extends Controller
 
         $eduCount = count($request->levelOfEducation);
         for ($i=0;$i<$eduCount;$i++){
+            if($request->levelOfEducation[$i]==null){
+                continue;
+            }
             $educationInfo = new EducationInfo();
             $educationInfo->cv_id = $cvId;
             $educationInfo->level_of_education = $request->levelOfEducation[$i]??'';
@@ -100,6 +103,9 @@ class CvManagementController extends Controller
 
         $professionCount = count($request->companyName);
         for ($j=0;$j<$professionCount;$j++){
+            if($request->companyName[$j]==null){
+                continue;
+            }
             $professionInfo = new ProfessionalInfo();
             $professionInfo->cv_id = $cvId;
             $professionInfo->company_name = $request->companyName[$j]??'';
@@ -131,6 +137,9 @@ class CvManagementController extends Controller
 
         $refCount = count($request->refFirstName);
         for ($k=0;$k<$refCount;$k++) {
+            if($request->refFirstName[$k]==null){
+                continue;
+            }
             $referanceInfo = new ReferanceInfo();
             $referanceInfo->cv_id = $cvId;
             $referanceInfo->ref_fast_name = $request->refFirstName[$k]??'';
@@ -241,6 +250,9 @@ class CvManagementController extends Controller
 
         $eduCount = count($request->levelOfEducation);
         for ($i=0;$i<$eduCount;$i++){
+            if($request->levelOfEducation[$i]==null){
+                continue;
+            }
             if($request->edu_id[$i]==0){
             $educationInfo = new EducationInfo();
             $educationInfo->cv_id = $cvId;
@@ -272,6 +284,9 @@ class CvManagementController extends Controller
 
         $professionCount = count($request->companyName);
         for ($j=0;$j<$professionCount;$j++){
+            if($request->companyName[$j]==null){
+                continue;
+            }
             if($request->work_id[$j]==0){
             $professionInfo = new ProfessionalInfo();
             $professionInfo->cv_id = $cvId;
@@ -327,6 +342,9 @@ class CvManagementController extends Controller
 
         $refCount = count($request->refFirstName);
         for ($k=0;$k<$refCount;$k++) {
+            if($request->refFirstName[$k]==null){
+                continue;
+            }
             if($request->ref_id[$k]==0){
             $referanceInfo = new ReferanceInfo();
             $referanceInfo->cv_id = $cvId;

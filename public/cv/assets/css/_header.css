@@ -31,13 +31,14 @@ Start header
 .nav-menu ul li{
 	float: left;
 	padding: 0 20px;
+	line-height: 100%;
 }
 .nav-menu ul li a{
 	display: inline-block;
 	vertical-align: baseline;
 	text-decoration: none;
 	color: #fff;
-	font-size: 12px;
+	font-size: 11px;
 	line-height: 1;
 	font-weight: 400;
 	text-transform: uppercase;
