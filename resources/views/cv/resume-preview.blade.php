@@ -19,7 +19,7 @@
                         <td width="150">
                           <div class="personal-img">
 {{--                             <img src="assets/images/personal-img.png">--}}
-                             <img src="{{$totalInfo->user_profile_image}}">
+                             <img src="{{$totalInfo->user_profile_image??''}}">
                           </div>
                         </td>
                         <td colspan="10">
@@ -150,7 +150,11 @@
                               <h5 class="preview-head"><span>Work</span></h5>
                               <table class="table">
                                  <tbody>
-                                 @foreach($totalInfo->getProfessionInfo as $profession)
+                                  <?php 
+                                    $orderProfessionalInfo = $totalInfo->getProfessionInfo->sortByDesc('date_of_join');
+                                    
+                                    ?>
+                                 @foreach($orderProfessionalInfo as $profession)
                                  <?php 
                                  if($profession->company_name==null){
                                     Continue;
@@ -174,7 +178,7 @@
                                           }
                                           
                                           
-                                          ?>
+                                          ?></td>
                                         
                                         {{-- {{($profession->is_current==1)?'Continue': $profession->date_of_leave ? date('Y', strtotime($profession->date_of_leave)):''}}</td> --}}
                                       <td><strong>{{$profession->designation??''}} at {{$profession->company_name??''}}</strong></td>
@@ -204,7 +208,7 @@
                                     $skill_arr = [];
                                   }else{
                                     $skills= $totalInfo->getOtherInfo->skills;
-                                  $skill_arr = explode(" ",$skills);
+                                  $skill_arr = explode(",",$skills);
                                   }                                  
                                   ?>
 
@@ -233,7 +237,7 @@
                        <tr>
                         <td style="display:block;">
                           <div class="preview-training">
-                              <h5 class="preview-head"><span>Training {{count($totalInfo->getTrainingInfo)}}</span></h5>
+                              <h5 class="preview-head"><span>Training</span></h5>
                               <table class="table">
                                  <tbody>
                                  @foreach($totalInfo->getTrainingInfo as $training)
@@ -302,11 +306,14 @@
                     </tbody>
                   </table>
                </div>
+               @if(\Auth::check())
                <div class="cv-Continue-btn cv-preview-btn">
                    <a href="/cv-download/{{base64_encode($totalInfo->id)}}"><button id="download-pdfs">Download</button></a>
                    <a style="float: right" href="/cv-edit/{{base64_encode($totalInfo->id)}}"><button>Edit</button></a>
                 </div>
+                @endif
              </div><!--End Of block-680 -->
+             
           </div><!-- End Of resume-main-block -->
         </div>
       </div>

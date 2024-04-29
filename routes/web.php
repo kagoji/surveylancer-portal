@@ -52,6 +52,7 @@ Route::post('/survey-otp-verify', 'AuthController@OtpVerifyRequest')->name('surv
 Route::get('/survey-sign-up/{mobile}','AuthController@surveySignUpPage')->name('survey-signUp');
 Route::post('/survey-sign-up/participate/{mobile}','AuthController@surveySignUpParticipate');
 Route::post('/survey-sign-up/surveyer/{mobile}','AuthController@surveySignUpSurveyer');
+Route::get('cv-builder-logout','AuthController@cvBuilderLogout')->name('cv_builder_logout');
 
 #ForgetOTP
 Route::get('/survey-forget-otp', 'ForgetAuthController@forgetOtpPage');

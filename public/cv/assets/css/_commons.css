@@ -11,7 +11,7 @@ body {
 }
 
 .container{
-	max-width: 1200px;
+	max-width: 1140px;
 	width: 100%;
 }
 .first:first-child{
@@ -68,6 +68,21 @@ img{
 	right: 0;
 	bottom: 0;
 	z-index: 10;
+}
+
+.template .form-check-inline{
+	position: relative;
+	padding-left: 20px;
+	margin-right: 30px;
+}
+.template .form-check-inline input {
+	position: absolute;
+	left: 0;
+	top: 0;
+	margin-top: 2px;
+}
+.template .form-check-inline label{
+	margin-bottom: 0
 }
 
 

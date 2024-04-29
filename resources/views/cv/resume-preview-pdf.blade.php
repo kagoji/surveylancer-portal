@@ -205,7 +205,11 @@
                               <h5 class="preview-head"><span>Work</span></h5>
                               <table class="table">
                                 <tbody>
-                                @foreach($totalInfo->getProfessionInfo as $profession)
+                                  <?php 
+                                    $orderProfessionalInfo = $totalInfo->getProfessionInfo->sortByDesc('date_of_join');
+                                    
+                                    ?>
+                                @foreach($orderProfessionalInfo as $profession)
                                 <?php 
                                 if($profession->company_name==null){
                                    Continue;
@@ -256,7 +260,7 @@
                                   $skill_arr = [];
                                 }else{
                                   $skills= $totalInfo->getOtherInfo->skills;
-                                $skill_arr = explode(" ",$skills);
+                                $skill_arr = explode(",",$skills);
                                 }                                  
                                 ?>
 

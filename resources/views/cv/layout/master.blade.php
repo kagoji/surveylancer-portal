@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{asset('frontend/image/favicon.png')}}"/>
 
     
 
@@ -14,6 +15,7 @@
 
     <link rel="stylesheet" type="text/css" href="{{asset('cv/assets/slick.slider/slick-theme.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('cv/assets/slick.slider/slick.css')}}">
+    <link href="{{asset('frontend/css/gfont-css-5.css')}}  " rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" type="text/css" href="{{asset('cv/assets/fonts/custom-fonts.css')}}">
@@ -66,8 +68,8 @@
             <div class="col-md-12">
               <div class="header-innr">
                 <div class="logo">
-                  <a href="#">
-                    <img src="{{asset('cv/assets/images/logo.png')}}" alt="Logo" />
+                  <a href="/">
+                    <img src="{{asset('frontend/image/surveylancerlogo.png')}}" alt="Logo" />
                   </a>
                 </div>
                 <div class="header-rgt">
@@ -91,12 +93,12 @@
                   </div> --}}
 
 
-                  {{-- @if(\Auth::check())
+                  @if(\Auth::check())
                   @php
                       \Session::put('pre_login_url_after_auth',\Request::fullUrl());
                   @endphp
-                  <li class="nav-item"><a href="{{route('survey_logout')}}" class="loginBtn nav-lin">
-                          <button type="button" class="btn btn-warning"><span
+                  <li class="nav-item"><a href="{{route('cv_builder_logout')}}" class="loginBtn nav-lin">
+                          <button type="button" class="login btn-warning"><span
                                   class="menus_itm_highlight"> <i
                                       class="flaticon-logout"></i> LOG OUT</span></button>
                       </a>
@@ -106,13 +108,13 @@
                       \Session::put('pre_login_url_before_auth',\Request::fullUrl());
                   @endphp
                   <li class="nav-item"><a href="{{route('survey-login')}}" class="loginBtn nav-lin">
-                          <button type="button" class="btn btn-warning">
+                          <button type="button" class="login btn-warning">
                               <span style="font-size: 12px;"
                                     class="menus_itm_highlight"> <i
                                           class="flaticon-enter"></i> LOG IN</span></button>
                       </a>
                   </li>
-              @endif --}}
+              @endif
 
 
                 </div>

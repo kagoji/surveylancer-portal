@@ -204,9 +204,268 @@ resume-preview-wrap
 }
 
 /*
+--------------------
+ It Resume Css
+--------------------
+*/
+.it-cv-img {
+    position: relative;
+    padding: 0 30px;
+    max-width: 160px;
+    width: 100%;
+}
+.it-cv-img span {
+    display: inline-block;
+    vertical-align: baseline;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+}
+.it-cv-img span:last-of-type {
+    right: 0;
+    left: auto;
+}
+.it-cv-img > img {
+    width: 100%;
+    max-width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+.it-cv{
+	display: flex !important;
+	justify-content: left;
+	align-items: center;
+}
+.it-contact{
+	padding-left: 15px;
+}
+.it-contact h4{
+	color:#264093;
+	margin: 0;
+	font-size: 41px;
+	line-height: 1;
+	margin-bottom: 5px;
+	font-family: "Space Mono", monospace;
+}
+.it-contact p{
+	font-size: 23px;
+	line-height: 1;
+	color:#3C3C3B;
+	margin-bottom: 0;
+	font-family: "Space Mono", monospace;
+}
+/*
+-----------------
+ It Contact Info
+-----------------
+*/
+.it-contact-info span {
+    display: block;
+    font-size: 16px;
+    line-height: 24px;
+    color: #933C8F;
+    font-weight: 400;
+    font-family: "Space Mono", monospace;
+}
+.it-profile p{
+	font-family: "Space Mono", monospace;
+	padding-left: 100px;
+	padding-left: 45px;
+}
+.skills-it h5,
+.work-experience-it h5,
+.it__education h5,
+.it-personal h5,
+.it-profile h5{
+	display: inline-block;
+	font-size: 16px;
+	line-height: 1;
+	color: #264093;
+	font-family: "Space Mono", monospace;
+	font-weight: 700 !important;
+	margin-bottom: 10px;
+}
+.it-personal table{
+	padding-left: 45px;
+}
+.it-personal table tbody tr td:first-child {
+    width: 30%;
+    padding-left: 45px;
+    position: relative;
+}
+.it-personal table tbody tr td strong,
+.it-personal table tbody tr td{
+	color: #933C8F !important;
+	font-family: "Space Mono", monospace;
+}
+.it__education table tbody tr td {
+    font-family: "Space Mono", monospace;
+    color: #933C8F !important;
+    padding: 0;
+    border: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    display: inline-block;
+    vertical-align: baseline;
+}
+.it__education table tbody tr td:first-child{
+	padding-left: 45px;
+	padding-right: 10px;
+}
+.it__education table tbody tr:last-child td{
+	color:#3C3C3B !important;
+}
+.work-experience-it table tbody tr td:first-child{
+	padding-left: 45px;
+	color: #34A936;
+}
+.skills-it table tbody tr td,
+.work-experience-it table tbody tr td{
+	display: inline-block;
+	vertical-align: baseline;
+	padding: 0;
+	border: 0;
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	line-height: 1.4;
+	color:#933C8F;
+}
+.skills-it table tbody tr td{
+	padding-left: 45px;
+}
+.work-experience-it table tbody tr td:last-child{
+	padding-left: 10px;
+}
+
+/*
+---------------------
+ Account Resume Css
+---------------------
+*/
+.profile-card{
+	background-color: #CE367F !important;
+	padding: 20px;
+	display: block;
+	box-shadow: rgba(0, 0, 0, 0.04);
+	border-radius: 24px;
+}
+.account-lft{
+	width: 45%;
+	float: left;
+}
+.profile-card tbody tr td{
+	border: 0;
+	display: block;
+}
+.profile-info td img{
+	width: 65px;
+	height: 65px;
+	border-radius: 50%;
+}
+.profile-info td h5{
+	font-family: "Poppins", sans-serif;
+	font-size: 14px;
+	line-height: 1;
+	color: #fff;
+	font-weight: 500;
+	margin-bottom: 5px;
+}
+.profile-info td h4{
+	font-size: 20px;
+	line-height: 1;
+	color: #fff;
+}
+.profile-info{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+}
+.account-info td p{
+	color: #fff;
+	font-size: 14px;
+	line-height: 1;
+}
+.personal-info h4,
+.about-text h4{
+	font-size: 16px;
+	line-height: 1;
+	color: #fff;
+	margin-bottom: 10px;
+	font-family: "Poppins", sans-serif;
+}
+.about-text{
+	display: block;
+}
+.personal-info p,
+.about-text p{
+	font-size: 14px;
+	line-height: 1.4;
+	color: #fff;
+	text-align: justify;
+	font-family: "Poppins", sans-serif;
+}
+.personal-info h5{
+	color: #fff;
+	font-size: 15px;
+	line-height: 1;
+	font-weight: 500;
+	margin-bottom: 10px;
+	font-family: "Poppins", sans-serif;
+}
+.skill-text td{
+	display: inline-block !important;
+	vertical-align: baseline !important;
+	font-size: 14px;
+	line-height: 1;
+	color: #fff;
+}
+.account-rgt{
+	width: 55%;
+	float: right;
+}
+.account-content td {
+    border-top: 0 !important;
+    padding-left: 40px !important;
+}
+.account-content h4{
+	font-size: 16px;
+	line-height: 1;
+	color: #323232;
+	font-weight: 600;
+	margin-bottom: 10px;
+	font-family: "Poppins", sans-serif;
+}
+.account-content span{
+	display: inline-block;
+	vertical-align: baseline;
+	font-size: 12px;
+	line-height: 1;
+	color: #CE367F;
+	font-family: "Poppins", sans-serif;
+	padding-bottom: 14px;
+}
+.account-content h5{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+	font-weight: 500;
+	margin-bottom: 15px;
+	font-family: "Poppins", sans-serif;
+}
+.account-content p{
+	font-size: 12px;
+	line-height: 1;
+	color: #212121;
+	margin-bottom: 8px;
+	font-family: "Poppins", sans-serif;
+}
+/*
 ------------------
  Responsive Css
-------------------
+------------------ 
 */
 @media(max-width:767px){
 	.resume-banner-wrp h1 {

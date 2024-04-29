@@ -461,28 +461,31 @@
                       <fieldset class="block-750">
                           <div class="tabpanel-innr">
                             <div class="row">
+                                <div id="mainTrainingDiv">
+                                    <div id="trainingDiv1">
                              <div class="col-md-12">
                                <div class="tabpanel-head">
                                  <h5>Training</h5>
-                                 <a href="#"><i class="fa fa-trash" aria-hidden="true"></i> Remove</a>
+                                 {{-- <a href="#"><i class="fa fa-trash" aria-hidden="true"></i> Remove</a> --}}
                                 </div>
                              </div>
+                             
                              <div class="col-sm-12">
                                <div class="cv-input-field">
                                   <label>Training Title</label>
-                                   <input onchange="skillButtonEnable()" type="text" name="trainingTitle" id="training_title" placeholder="Training Title">
+                                   <input onchange="skillButtonEnable()" type="text" name="trainingTitle[]" id="training_title" placeholder="Training Title">
                                 </div>
                              </div>
                              <div class="col-sm-6">
                                <div class="cv-input-field">
                                   <label>Institute Name </label>
-                                   <input onchange="skillButtonEnable()" type="text" name="trainingInstituteName" id="institute_name" placeholder="Institute Name">
+                                   <input onchange="skillButtonEnable()" type="text" name="trainingInstituteName[]" id="institute_name" placeholder="Institute Name">
                                 </div>
                              </div>
                              <div class="col-sm-6">
                                <div class="cv-input-field">
                                   <label>Country </label>
-                                  <select onchange="skillButtonEnable()" class="custom-select" name="trainingCountry" id="skill_country">
+                                  <select onchange="skillButtonEnable()" class="custom-select" name="trainingCountry[]" id="skill_country">
                                     <option value="">Select</option>   
                                     <option value="Bangladesh">Bangladesh</option>                                        
                                   </select>
@@ -491,13 +494,13 @@
                              <div class='col-sm-6'>
                                 <div class="cv-input-field">
                                    <label>Training Covered</label>
-                                   <input onchange="skillButtonEnable()" type="text" name="trainingCovered" placeholder="Training Covered">
+                                   <input onchange="skillButtonEnable()" type="text" name="trainingCovered[]" placeholder="Training Covered">
                                 </div>
                              </div>
                              <div class="col-sm-6">
                                <div class="cv-input-field">
                                   <label>Training Year</label>
-                                  <select onchange="skillButtonEnable()" class="custom-select" name="trainingYear" id="inputGroupSelect01">
+                                  <select onchange="skillButtonEnable()" class="custom-select" name="trainingYear[]" id="inputGroupSelect01">
                                     <option value="">Select</option>
                                     <option value="2014">2014</option>
                                     <option value="2015">2015</option>
@@ -516,15 +519,18 @@
                              <div class='col-sm-6'>
                                 <div class="cv-input-field">
                                    <label>Duration</label>
-                                   <input onchange="skillButtonEnable()" type="text"  name="trainingDuration" placeholder="Duration">
+                                   <input onchange="skillButtonEnable()" type="text"  name="trainingDuration[]" placeholder="Duration">
                                 </div>
                              </div>
                              <div class="col-sm-6">
                                <div class="cv-input-field">
                                   <label>Location</label>
-                                   <input onchange="skillButtonEnable()" type="text" name="trainingLocation" placeholder="Location">
+                                   <input onchange="skillButtonEnable()" type="text" name="trainingLocation[]" placeholder="Location">
                                </div>
                              </div>
+                            </div>
+                                </div>
+                            
                              {{--<div class='col-sm-12'>
                                 <div class="cv-input-field" style="border-bottom:1px solid#e1e1e6; padding-bottom: 30px;">
                                    <label>Institute Name</label>
@@ -540,10 +546,15 @@
                                   </ul>
                                </div>
                              </div>--}}
-                                <div class="col-sm-6">
+                                <div class="col-sm-12">
                                     <div class="cv-input-field">
                                         <label>Skill</label>
-                                        <input onchange="skillButtonEnable()" type="text" name="skills" placeholder="Skill">
+                                        <input onchange="skillButtonEnable()" type="text" name="skills" placeholder="Eg: Skill1, Skill2, Skill3">
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="cv-add-btn">
+                                        <button type="button" id="trainingDivBtn" data-myval="1">Add Another</button>
                                     </div>
                                 </div>
                             </div>
@@ -627,6 +638,41 @@
                                           <div class="cv-add-btn">
                                               <button type="button" id="refDivBtn" data-myval="1">Add Another</button>
                                           </div>
+                                      </div>
+                                      <div class="col-sm-12">
+                                        <style>
+                                            /* .template .form-check-inline{
+                                                position: relative;
+                                                padding-left: 20px;
+                                                margin-right: 30px;
+                                            }
+                                            .template .form-check-inline input {
+                                                position: absolute;
+                                                left: 0;
+                                                top: 0;
+                                                margin-top: 2px;
+                                            }
+                                            .template .form-check-inline label{
+                                                margin-bottom: 0
+                                            } */
+                                        </style>
+                                        <div class="cv-input-field">
+                                           <label style="margin-bottom: 20px">Select Template</label>
+                                        <div class="template" style="display: flex">
+                                           <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="resumePreview" id="inlineRadio1" value="default" checked>
+                                            <label class="form-check-label" for="inlineRadio1">DEFAULT</label>
+                                          </div>
+                                          <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="resumePreview" id="inlineRadio2" value="account">
+                                            <label class="form-check-label" for="inlineRadio2">ACCOUNT</label>
+                                          </div>
+                                          <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="resumePreview" id="inlineRadio3" value="it">
+                                            <label class="form-check-label" for="inlineRadio3">IT</label>
+                                          </div>
+                                        </div>
+                                        </div>
                                       </div>
 
                               </div>
@@ -902,8 +948,9 @@
                               <div class="cv-input-field">
                                   <label>Result Type</label>
                                   <select onchange="eduButtonEnable()" name="resultType[]" class="custom-select" id="inputGroupSelect01">
-                                      <option value="GRADE">GRADE</option>
-                                      <option value="CGPA">CGPA</option>
+                                    <option value="">Select</option>  
+                                    <option value="GRADE">GRADE</option>
+                                      <option value="CLASS">CLASS</option>
                                   </select>
                               </div>
                           </div>
@@ -990,6 +1037,88 @@
         id -= 1;
         $('#workDivBtn').data('myval', id);
     }
+
+
+    $(document).on('click', '#trainingDivBtn', function() {
+        var btnValue = $('#trainingDivBtn').data('myval'); //getter
+        btnValue += 1;
+        $('#trainingDivBtn').data('myval', btnValue);
+        $("#mainTrainingDiv").append(`
+        <div id="trainingDiv${btnValue}">
+            <div class="col-md-12">
+                               <div class="tabpanel-head">
+                                 <h5>Training ${btnValue}</h5>
+                                 <a href="#" onclick="removeTrainingDiv(${btnValue})"><i class="fa fa-trash" aria-hidden="true"></i> Remove</a>
+                                </div>
+                             </div>
+                             <div class="col-sm-12">
+                               <div class="cv-input-field">
+                                  <label>Training Title</label>
+                                   <input onchange="skillButtonEnable()" type="text" name="trainingTitle[]" id="training_title" placeholder="Training Title">
+                                </div>
+                             </div>
+                             <div class="col-sm-6">
+                               <div class="cv-input-field">
+                                  <label>Institute Name </label>
+                                   <input onchange="skillButtonEnable()" type="text" name="trainingInstituteName[]" id="institute_name" placeholder="Institute Name">
+                                </div>
+                             </div>
+                             <div class="col-sm-6">
+                               <div class="cv-input-field">
+                                  <label>Country </label>
+                                  <select onchange="skillButtonEnable()" class="custom-select" name="trainingCountry[]" id="skill_country">
+                                    <option value="">Select</option>   
+                                    <option value="Bangladesh">Bangladesh</option>                                        
+                                  </select>
+                               </div>
+                             </div>
+                             <div class='col-sm-6'>
+                                <div class="cv-input-field">
+                                   <label>Training Covered</label>
+                                   <input onchange="skillButtonEnable()" type="text" name="trainingCovered[]" placeholder="Training Covered">
+                                </div>
+                             </div>
+                             <div class="col-sm-6">
+                               <div class="cv-input-field">
+                                  <label>Training Year</label>
+                                  <select onchange="skillButtonEnable()" class="custom-select" name="trainingYear[]" id="inputGroupSelect01">
+                                    <option value="">Select</option>
+                                    <option value="2014">2014</option>
+                                    <option value="2015">2015</option>
+                                    <option value="2016">2016</option>
+                                    <option value="2017">2017</option>
+                                    <option value="2018">2018</option>
+                                    <option value="2019">2019</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2024">2024</option>
+                                  </select>
+                               </div>
+                             </div>
+                             <div class='col-sm-6'>
+                                <div class="cv-input-field">
+                                   <label>Duration</label>
+                                   <input onchange="skillButtonEnable()" type="text"  name="trainingDuration[]" placeholder="Duration">
+                                </div>
+                             </div>
+                             <div class="col-sm-6">
+                               <div class="cv-input-field">
+                                  <label>Location</label>
+                                   <input onchange="skillButtonEnable()" type="text" name="trainingLocation[]" placeholder="Location">
+                               </div>
+                             </div>
+                            </div>
+           `);
+    });
+
+    function removeTrainingDiv(id){
+        $('#trainingDiv' + id).remove();
+        id -= 1;
+        $('#trainingDivBtn').data('myval', id);
+    }
+
 
     $(document).on('click', '#refDivBtn', function() {
         var btnValue = $('#refDivBtn').data('myval'); //getter

@@ -19,6 +19,7 @@ class CreateOtherInfosTable extends Migration
             $table->string('skills')->nullable();
             $table->string('career_objective')->nullable();
             $table->string('other_career_objective')->nullable();
+            $table->string('template')->nullable();
             $table->timestamps();
         });
     }

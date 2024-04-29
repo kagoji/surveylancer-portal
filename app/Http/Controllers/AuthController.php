@@ -284,6 +284,27 @@ class AuthController extends Controller
         }
     }
 
+
+    public function cvBuilderLogout()
+    {
+        if (\Auth::check()) {
+            \Auth::logout();
+            Artisan::call('cache:clear');
+            Artisan::call('view:clear');
+
+            if(\Session::has('pre_login_url_after_auth') && \Session::get('pre_login_url_after_auth') != 'survey-login'){
+
+                $url = \Session::get('pre_login_url_after_auth');
+                \Session::forget('pre_login_url_after_auth');
+                return  Redirect::to('/');
+            }
+
+            return \Redirect::to('/survey-login');
+        } else {
+            return \Redirect::to('/')->with('errormessage', "Error logout");
+        }
+    }
+
     /**
      * Profile Image Update Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
