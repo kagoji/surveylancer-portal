@@ -128,6 +128,8 @@ resume-preview-wrap
 }
 .preview-skills table tbody tr td {
     padding-bottom: 10px;
+    width: 25%;
+    float: left;
 }
 .preview-skills table tbody tr td span{
 	font-size: 14px;
@@ -462,6 +464,224 @@ resume-preview-wrap
 	margin-bottom: 8px;
 	font-family: "Poppins", sans-serif;
 }
+
+/*
+------------------
+ Marketing Cv
+------------------
+*/
+.resume-marketing-wrap{
+	background: #fff;
+}
+.marketing-lft{
+	width: 40%;
+	float: left;
+}
+.marketing-rgt {
+    width: 60%;
+    float: right;
+    padding: 20px !important;
+}
+.marketing-profile-info{
+	display: block;
+}
+.marketing-profile-info td img {
+    width:100px;
+    height:100px;
+    border-radius: 50%;
+}
+.marketing-profile-info td h4{
+	font-size:18px;
+	font-weight: 600;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	font-family: "Poppins", sans-serif;
+}
+.marketing-profile-info td h5 {
+    font-size: 12px;
+    color: #fff;
+    font-weight: 400;
+    margin-bottom: 15px;
+    font-family: "Poppins", sans-serif;
+}
+.marketing-info td p {
+    color: #CE367F;
+    font-size: 12px;
+    line-height: 1;
+    background: #E5E5E5;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-family: "Poppins", sans-serif;
+}
+.mk-personal-info h4{
+	margin-bottom: 20px !important;
+}
+.mk-skill-text td {
+    font-size: 12px;
+    line-height: 1.4 !important;
+    color: #fff;
+    position: relative;
+    padding-left: 30px !important;
+    font-family: "Poppins", sans-serif;
+    padding-bottom: 0 !important;
+}
+.mk-skill-text td i {
+    font-size: 8px;
+    position: absolute;
+    color: #fff;
+    left: 15px;
+    top: 12px;
+}
+.mk-about-content td{
+	border-top: 0 !important;
+}
+.mk-head-title{
+	font-size: 16px;
+	line-height: 1;
+	color: #233A5F;
+	font-weight: 600;
+	font-family: "Poppins", sans-serif;
+	padding-bottom: 10px;
+	margin-bottom: 12px;
+	position: relative;
+}
+.mk-head-title span {
+    width: 32px;
+    height: 2px;
+    background: #233A5F;
+    display: inline-block;
+    vertical-align: baseline;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+.mk-about-content p {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #878787;
+    font-family: "Poppins", sans-serif;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+.mk-education td:first-child{
+	width: 30%;
+	float: left;
+}
+.mk-education td:last-child{
+	width: 70%;
+	float: left;
+	position: relative;
+	padding-left: 15px;
+}
+.mk-education td span {
+    font-size: 12px;
+    line-height: 1;
+    color: #2A2A2A;
+    font-family: "Poppins", sans-serif;
+    display: inline-block;
+    vertical-align: top;
+}
+.mk-education i {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    color: #E5E5E5;
+    font-size: 10px;
+    line-height: 1;
+}
+.mk-education h5{
+	font-size: 12px;
+	line-height: 1;
+	color: #2A2A2A;
+	font-weight: 600;
+	font-family: "Poppins", sans-serif;
+	margin-bottom: 10px;
+}
+.mk-education p{
+	font-size: 10px;
+	line-height: 1;
+	color: #2A2A2A;
+	font-family: "Poppins", sans-serif;
+	margin-bottom: 5px;
+}
+
+/*
+------------------------
+  Motor Technician
+------------------------
+*/
+.motor-technician-banner{
+	height: 150px;
+}
+.mt-personal-img{
+	text-align: center;
+}
+.mt-personal-img {
+    text-align: center;
+    display: table;
+    margin: 0 auto;
+    max-width: 140px;
+    width: 100%;
+    margin-top: -70px;
+}
+.mt-personal-img img{
+	width: 140px;
+	height: 140px;
+	border: 3px solid#fff;
+	border-radius: 50%;
+}
+.technician-info {
+    display: block !important;
+    text-align: center;
+}
+.mt-contact-info ul{
+	display: table;
+	margin: 0 auto;
+}
+.mt-contact-info{
+	padding-left: 0;
+}
+.mt-contact-info ul li {
+    padding: 10px 30px 10px 30px;
+    color: #212121;
+    font-family: "Poppins", sans-serif;
+}
+.mt-contact-info h4{
+	margin-bottom: 0;
+}
+.mt-contact-info span{
+	padding-bottom: 10px;
+}
+.technician-text p{
+	font-family: "Poppins", sans-serif;
+}
+
+/*
+-------------------
+  Data Ebtry
+-------------------
+*/
+.profile-data-info{
+	text-align: center;
+}
+.profile-data-info td{
+	display: block;
+	border-top: 0 !important;
+}
+.profile-data-info td img{
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+}
+.profile-data-info td h5 {
+    font-size: 14px;
+    line-height: 1;
+    color: #CE367F;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+
 /*
 ------------------
  Responsive Css
