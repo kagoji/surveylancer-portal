@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Auth;
 use DB;
 use App\Model\System;
+use Barryvdh\DomPDF\Facade as PDF;
 
 class CvManagementController extends Controller
 {
@@ -472,9 +473,48 @@ class CvManagementController extends Controller
     public function cvDownload($id)
     {
         // try{
+
+            // $data = [
+            //     'title' => 'Sample PDF',
+            //     'content' => 'This is a sample PDF generated with Laravel and Dompdf.'
+            // ];
+
+            // $cv_id = base64_decode($id);
+            // $totalInfo = CvInfo::find($cv_id);
+            // $data = [
+            //     'title' => 'Sample PDF',
+            //     'totalInfo' => $totalInfo,
+            //     'content' => 'This is a sample PDF generated with Laravel and Dompdf.'
+            // ];
+        
+            // $pdf = PDF::loadView('pdf.sample', $data);
+        
+            // return $pdf->download('sample.pdf');
+
+            
+            // $cv_id = base64_decode($id);
+            // $totalInfo = CvInfo::find($cv_id);
+
+            // $data = [
+            //     'totalInfo' => $totalInfo
+            // ];
+        
+            // $pdf = PDF::loadView('cv.resume-preview-pdf', $data);
+        
+            // return $pdf->download('sample.pdf');
+            // return view('cv.resume-preview-pdf',compact('totalInfo'));
+
+
+
             $cv_id = base64_decode($id);
         $totalInfo = CvInfo::find($cv_id);
         if($totalInfo->getOtherInfo->template=='it'){
+
+            // $pdf = PDF::loadView('cv.resume-preview-it-pdf', $totalInfo);
+        
+            // return $pdf->download('sample.pdf');
+
+
             return view('cv.resume-preview-it-pdf',compact('totalInfo'));
         }elseif($totalInfo->getOtherInfo->template=='account'){
             // return view('cv.resume-preview',compact('totalInfo'));

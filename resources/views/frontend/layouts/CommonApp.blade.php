@@ -7,7 +7,7 @@
     <meta name="author" content="">
     <title>@yield('title') | SurveyLancer</title>
 
-    <link rel="icon" href="{{asset('frontend/image/favicon.png')}}"/>
+    <link rel="icon" href="{{asset('frontend/image/icon.png')}}"/>
 
         <meta name='fb:page_id' content='SurveyLancer'>
         <meta name='og:title' content="Surveylancer wants to know your opinion">
