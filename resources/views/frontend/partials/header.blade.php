@@ -3,8 +3,8 @@
         <div class="row">
             <div class="col-12">
                 <nav id="mainNavbar" class="navbar navbar-dark navbar-expand-md">
-                    <a href="{{route('homePage')}}" class="navbar-brand"><img class="nav navbar-nav" src="{{asset('http://103.4.144.195/mazhar/test/img/surveylancerlogo.png')}}"></a>
-                    {{-- <a href="{{route('homePage')}}" class="navbar-brand"><img class="nav navbar-nav" src="{{asset('frontend/image/SurveyLancerNewLogo2.png')}}"></a> --}}
+                    {{-- <a href="{{route('homePage')}}" class="navbar-brand"><img class="nav navbar-nav" src="{{asset('http://103.4.144.195/mazhar/test/img/surveylancerlogo.png')}}"></a> --}}
+                    <a href="{{route('homePage')}}" class="navbar-brand"><img class="nav navbar-nav" src="{{asset('frontend/image/SurveyLancerNewLogo2.png')}}"></a>
                     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navLinks"
                             aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="bar"></span>
