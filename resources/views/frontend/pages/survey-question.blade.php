@@ -1128,14 +1128,24 @@
                                                                     <div class="recordedAudioWrap">
                                                                         <div class="recordedInner">
                                                                             <div class="recordAudio">
-                                                                                <audio controls>
+                                                                                {{-- <audio controls>
                                                                                     <source src="https://www.w3schools.com/html/horse.ogg"
                                                                                             type="audio/ogg">
                                                                                     <source src="https://www.w3schools.com/html/horse.mp3"
                                                                                             type="audio/mpeg">
                                                                                     Your browser does not support the
                                                                                     audio element.
-                                                                                </audio>
+                                                                                </audio> --}}
+                                                                                <input name="question_{{ $Questionary->id }}[]"
+                                                                                       value=""
+                                                                                       id="question_{{ $Questionary->id }}"
+                                                                                       value=""
+                                                                                       type="hidden"
+                                                                                       class="">
+                                                                                <button type="button" id="startRecording">Start Recording</button>
+                                                                                <button type="button" id="stopRecording" disabled>Stop Recording</button>
+                                                                                <button type="button" id="listenRecording" disabled>Listen to Recording</button>
+                                                                                <audio controls id="audioPlayer" style="display:none;"></audio>
                                                                             </div>
                                                                             <div class="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}">
                                                                                 <button class="btn btn-primary"
@@ -1150,6 +1160,85 @@
                                                         </fieldset>
                                                     </div>
                                                 </div>
+
+                                                
+                                                <script>
+                                                    let mediaRecorder;
+                                                    let audioChunks = [];
+                                                
+                                                    const startRecordingButton = document.getElementById('startRecording');
+                                                    const stopRecordingButton = document.getElementById('stopRecording');
+                                                    const listenRecordingButton = document.getElementById('listenRecording');
+
+                                                    // console.log(listenRecordingButton);
+                                                
+                                                    startRecordingButton.addEventListener('click', async () => {
+                                                        try {
+                                                            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                                                            mediaRecorder = new MediaRecorder(stream);
+                                                            mediaRecorder.ondataavailable = event => {
+                                                                audioChunks.push(event.data);
+                                                            };
+                                                
+                                                            mediaRecorder.onstop = async () => {
+                                                                const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                                                                const formData = new FormData(); // form data as string
+                                                                formData.append('audio', audioBlob, 'recorded_audio.wav');
+                                                                formData.append('question', {{ $Questionary->id }});
+                                                                // formData.push('token', 'csrfToken');                                                                  
+                                                                try {  
+                                                                    $.ajax({
+                                                                        url: '/save-audio',
+                                                                        type: 'POST',
+                                                                        headers: {
+                                                                            'X-CSRF-TOKEN': '{{csrf_token()}}' // Include CSRF token in request headers
+                                                                        },                                                                        
+                                                                        data: formData,
+                                                                        
+                                                                        processData: false,
+                                                                        contentType: false,
+                                                                        success: function(response) {
+                                                                            console.log(response.file_path);
+                                                                            $('#question_'+{{ $Questionary->id }}).val(response.file_path); 
+                                                                        },
+                                                                        error: function(xhr, status, error) {
+                                                                            console.error(xhr.responseText);
+                                                                        }
+                                                                    });
+
+                                                                } catch (error) {
+                                                                    console.error('Error saving audio:', error);
+                                                                }
+                                                                
+                                                                const audioUrl = URL.createObjectURL(audioBlob);
+                                                                const audioPlayer = document.getElementById('audioPlayer');
+                                                                audioPlayer.src = audioUrl;
+                                                                listenRecordingButton.disabled = false;
+                                                            };
+                                                
+                                                            mediaRecorder.start();
+                                                            startRecordingButton.disabled = true;
+                                                            stopRecordingButton.disabled = false;
+                                                        } catch (err) {
+                                                            console.error('Error accessing microphone:', err);
+                                                        }
+                                                    });
+                                                
+                                                    stopRecordingButton.addEventListener('click', () => {
+                                                        mediaRecorder.stop();
+                                                        startRecordingButton.disabled = false;
+                                                        stopRecordingButton.disabled = true;
+                                                        listenRecordingButton.disabled = false;
+                                                    });
+                                                
+                                                    listenRecordingButton.addEventListener('click', () => {
+                                                        const audioPlayer = document.getElementById('audioPlayer');
+                                                        audioPlayer.play();
+                                                    });
+                                                </script>
+
+
+
 
                                                 <script>
                                                     $(document).ready(function () {
@@ -1309,8 +1398,8 @@
                                         <input type="hidden" id="survey_data" name="survey_data"
                                                value="4FoTYerhlqpl9PSGmuD5IbEFSzB2G86C7XCJUaIshr_2F_2FswLj_2BjpXHY0c7AkDYj1gX_2Fj2KgCMtGJACE7_2BXx2tj8_2F1793GVu0DN47RDLgDu11D5fZjZ5_2FznP4MmWIBKWKU63SdbNYO4N_2BGTlgA72L_2B2KXe8ZONHFmYrd1unqIna5pSFvK6D_2FoBlN4C7VKo8Mjt_2BNgBx6WeMX0tDUyEas_2FPIhool1B_2BokEsSDnF2WjV5HPQf4VY8c0DJoXl_2FA4FoWp4ohKAhfruYkitZsPna_2FzBipnXWla4ZCONKLHQzl6EWxX3wtizSf5RXNEvXkXS8n3dn9YdyBhi_2BS_2FHI_2BNcBPb0OOiiSTAwLUJNwOwTyRIE2UmZfiDhTtJZ_2BoIUrLRzSjAy2xGHBX74OF_2FW57KHxIX9q0S1TocISQZg0HqR0jK1sdiSh1GNANN_2FQawLrYx9ds4D4p_2FboxiHuI9nptrftJAGoa_2FVD7_2Bwl3l8_2BOs7JHoSSazTWbYOcbRC_2F9sgOh15UhEIwLBwTBb8o_2FcuD2F1N47agvqDnGnuh_2Bm_2FLkxJTqmq94mWT_2BYqum_2FjS3PCzA9LTZ2d"/>
                                         <input type="hidden" data-response-quality id="response_quality_data"
-                                               name="response_quality_data" value="{}"/><input
-                                                type="hidden" id="is_previous" name="is_previous" value="false"/>
+                                               name="response_quality_data" value="{}"/>
+                                        <input type="hidden" id="is_previous" name="is_previous" value="false"/>
                                         <input type="hidden" id="disable_survey_buttons_on_submit"
                                                name="disable_survey_buttons_on_submit" value=""/>
 
@@ -1356,9 +1445,11 @@
 
         </div>
     </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
             @endsection
 
             @section('js')
+            
                 <script type="text/javascript">
                     $(document).ready(function () {
 
@@ -1412,7 +1503,14 @@
 
                             console.log("submit");
                             console.log('action_url',action_url);
+
+                            // formData.append('audio', audioBlob, 'recorded_audio.wav');
+
                             var formData = $('form.survey-form-data').serialize(); // form data as string
+
+                            // console.log(formData.audio);
+
+
                             var formAction = action_url; // form handler url
                             var formMethod = $('form.survey-form-data').attr('method'); // GET, POST
 
@@ -1434,7 +1532,7 @@
 
                                 success: function (data) {
                                     console.log(data);
-                                    window.location.href = redirect_url;
+                                    // window.location.href = redirect_url;
 
                                 },
 

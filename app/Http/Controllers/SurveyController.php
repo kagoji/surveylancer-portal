@@ -245,6 +245,8 @@ class SurveyController extends Controller
     {
         try {
 
+            // return $request->all();
+
             $now = date("Y-m-d H:i:s");
 
             $all_question_id = $request->answer_question_id;
@@ -293,6 +295,8 @@ class SurveyController extends Controller
 
                             if(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='text')){
                                 $question_answer_data['question_answer_text_value']= $answer;
+                            }elseif(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='audio')){
+                                $question_answer_data['question_answer_audio_value']= $answer;
                             }else{
                                 $temp = explode('_', $answer);
                                 $option_key = end($temp);
@@ -349,6 +353,26 @@ class SurveyController extends Controller
             System::ErrorLogWrite($message);
             return 0;
         }
+    }
+
+    public function saveAudio(Request $request){
+        
+        if ($request->hasFile('audio')) {
+            $audio = $request->file('audio');
+            $random = rand(1,999999);
+
+            $fileName = $random.time().'_'.'recorded_audio.wav'; // Name for the uploaded file
+
+            // Move the uploaded file to the desired location
+            $audio->move(public_path('uploads'), $fileName);
+
+            return response()->json([
+                'file_path' => 'https://surveylancer.com/uploads/'.$fileName,
+                'message' => 'Audio saved successfully'
+            ], 200);
+        }
+
+        return response()->json(['message' => 'No audio file received'], 400);
     }
 
     /**
@@ -415,6 +439,8 @@ class SurveyController extends Controller
 
                             if(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='text')){
                                 $question_answer_data['question_answer_text_value']= $answer;
+                            }elseif(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='audio')){
+                                $question_answer_data['question_answer_audio_value']= $answer;
                             }else{
                                 $temp = explode('_', $answer);
                                 $option_key = end($temp);
@@ -1033,6 +1059,8 @@ class SurveyController extends Controller
 
                             if(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='text')){
                                 $question_answer_data['question_answer_text_value']= $answer;
+                            }elseif(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='audio')){
+                                $question_answer_data['question_answer_audio_value']= $answer;
                             }else{
                                 $temp = explode('_', $answer);
                                 $option_key = end($temp);
@@ -1163,6 +1191,8 @@ class SurveyController extends Controller
 
                             if(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='text')){
                                 $question_answer_data['question_answer_text_value']= $answer;
+                            }elseif(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='audio')){
+                                $question_answer_data['question_answer_audio_value']= $answer;
                             }else{
                                 $temp = explode('_', $answer);
                                 $option_key = end($temp);
@@ -1502,6 +1532,8 @@ class SurveyController extends Controller
 
                             if(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='text')){
                                 $question_answer_data['question_answer_text_value']= $answer;
+                            }elseif(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='audio')){
+                                $question_answer_data['question_answer_audio_value']= $answer;
                             }else{
                                 $temp = explode('_', $answer);
                                 $option_key = end($temp);
@@ -1887,6 +1919,8 @@ class SurveyController extends Controller
 
                             if(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='text')){
                                 $question_answer_data['question_answer_text_value']= $answer;
+                            }elseif(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='audio')){
+                                $question_answer_data['question_answer_audio_value']= $answer;
                             }else{
                                 $temp = explode('_', $answer);
                                 $option_key = end($temp);

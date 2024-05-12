@@ -74,6 +74,8 @@ Route::get('/question/{campaign_id}','SurveyController@question')->name('surveyQ
 Route::post('/question/answer/anonymous','SurveyController@surveyQuestionSubmitForAnonymous');
 Route::post('/question/answer/participate','SurveyController@surveyQuestionSubmitForParticipate');
 Route::post('/question/answer/process','SurveyController@surveyQuestionAnswerReceived');
+Route::post('/save-audio','SurveyController@saveAudio');
+
 
 #Conditional Question
 Route::get('/question/constraint/{campaign_id}','SurveyController@surveyConstraintQuestionPage')->name('surveyQuestionPage');
