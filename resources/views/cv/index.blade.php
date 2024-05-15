@@ -679,6 +679,14 @@
                                             <input class="form-check-input" type="radio" name="resumePreview" id="inlineRadio5" value="mechanical">
                                             <label class="form-check-label" for="inlineRadio3">MECHANICAL</label>
                                           </div>
+                                          <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="resumePreview" id="inlineRadio5" value="dataEntry">
+                                            <label class="form-check-label" for="inlineRadio3">DATA ENTRY</label>
+                                          </div>
+                                          <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="resumePreview" id="inlineRadio5" value="callCenter">
+                                            <label class="form-check-label" for="inlineRadio3">CALL CENTER</label>
+                                          </div>
                                         </div>
                                         </div>
                                       </div>

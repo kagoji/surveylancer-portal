@@ -86,6 +86,30 @@
                       <li><a href="{{route('profile')}}">PROFILE</a></li>
                       @endif
                       <li><a href="{{route('cv-management')}}" class="active">CV-BUILDER</a></li>
+                         
+                      
+                      @if(\Auth::check())
+                      @php
+                          \Session::put('pre_login_url_after_auth',\Request::fullUrl());
+                      @endphp
+                      <li ><a href="{{route('cv_builder_logout')}}" class="loginBtn nav-lin">
+                              <button type="button" class="login btn-warning"><span
+                                      class="menus_itm_highlight" style="font-size: 13px;"> <i
+                                          class="flaticon-logout"></i> LOG OUT</span></button>
+                          </a>
+                      </li>
+                  @else
+                      @php
+                          \Session::put('pre_login_url_before_auth',\Request::fullUrl());
+                      @endphp
+                      <li><a href="{{route('survey-login')}}" class="loginBtn nav-lin">
+                              <button type="button" class="login btn-warning">
+                                  <span
+                                        class="menus_itm_highlight" style="font-size: 13px;"> <i
+                                              class="flaticon-enter"></i> LOG IN</span></button>
+                          </a>
+                      </li>
+                  @endif
                     </ul>
                   </div>
                   {{-- <div class="login">
@@ -93,28 +117,7 @@
                   </div> --}}
 
 
-                  @if(\Auth::check())
-                  @php
-                      \Session::put('pre_login_url_after_auth',\Request::fullUrl());
-                  @endphp
-                  <li class="nav-item"><a href="{{route('cv_builder_logout')}}" class="loginBtn nav-lin">
-                          <button type="button" class="login btn-warning"><span
-                                  class="menus_itm_highlight"> <i
-                                      class="flaticon-logout"></i> LOG OUT</span></button>
-                      </a>
-                  </li>
-              @else
-                  @php
-                      \Session::put('pre_login_url_before_auth',\Request::fullUrl());
-                  @endphp
-                  <li class="nav-item"><a href="{{route('survey-login')}}" class="loginBtn nav-lin">
-                          <button type="button" class="login btn-warning">
-                              <span style="font-size: 12px;"
-                                    class="menus_itm_highlight"> <i
-                                          class="flaticon-enter"></i> LOG IN</span></button>
-                      </a>
-                  </li>
-              @endif
+                  
 
 
                 </div>

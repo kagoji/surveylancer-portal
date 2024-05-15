@@ -59,7 +59,7 @@
     </svg>
 </head>
 <body onload="window.print()">
-<section class="resume-sec-wrp" >
+<section class="resume-sec-wrp pdf-pd-tp-0">
   <div class="container">
       <div class="row">
         <div class="col-sm-12">
@@ -72,14 +72,14 @@
                   <table class="table">
                     <tbody>
                       <tr class="personal-cv">
-                        <td width="150">
+                        <td width="150" colspan="10">
                           <div class="personal-img">
 {{--                             <img src="assets/images/personal-img.png">--}}
-                             <img src="{{$totalInfo->user_profile_image}}">
+                             <img style="width: 130px;height:160px;border-radius:5px" src="{{$totalInfo->user_profile_image}}">
                           </div>
                         </td>
                         <td colspan="10">
-                          <div class="personal-contact">
+                          <div class="personal-contact" style="margin-left: 1rem">
                             <?php 
                                  $latest_designation = '';
                                  foreach($totalInfo->getProfessionInfo as $profession){
@@ -125,21 +125,23 @@
                           </div>
                         </td>
                       </tr>
+                      @if($totalInfo->getOtherInfo->career_objective!=null)
                       <tr>
-                        @if($totalInfo->getOtherInfo->career_objective!=null)
+                        
                         <td>
                           <div class="preview-profile">
-                            <h5 class="preview-head"><span>Career Objective</span></h5>
+                            <h5 class="preview-head"><p></p><span>Career Objective</span></h5>
                               <p>{{$totalInfo->getOtherInfo->career_objective=='Other'?$totalInfo->getOtherInfo->other_career_objective:$totalInfo->getOtherInfo->career_objective}}</p>
 {{--                            <p>Graphic designer with +8 years of experience in branding and print design. Skilled at Adobe Creative Suite (Photoshop, Illustrator, InDesign) as well as sketching and hand drawing. Supervised 23 print design projects that resulted in an increase of 32% in savings.</p>--}}
                           </div>
                         </td>
-                        @endif
+                        
                       </tr>
+                      @endif
                       <tr>
                         <td style="display:block;">
                           <div class="preview-personal">
-                              <h5 class="preview-head"><span>Personal</span></h5>
+                              <h5 class="preview-head"><p></p><span>Personal</span></h5>
                               <table class="table">
                                 <tbody>
                                    <tr>
@@ -170,7 +172,7 @@
                       <tr>
                         <td style="display:block;">
                           <div class="preview-education">
-                              <h5 class="preview-head"><span>Education</span></h5>
+                              <h5 class="preview-head"><p></p><span>Education</span></h5>
                               <table class="table">
                                 <tbody>
                                 @foreach($totalInfo->getEducationInfo as $education)
@@ -202,7 +204,7 @@
                       <tr>
                         <td style="display:block;">
                           <div class="preview-work">
-                              <h5 class="preview-head"><span>Work</span></h5>
+                              <h5 class="preview-head"><p></p><span>Work</span></h5>
                               <table class="table">
                                 <tbody>
                                   <?php 
@@ -253,7 +255,7 @@
                        <tr>
                         <td style="display:block;">
                           <div class="preview-skills">
-                              <h5 class="preview-head"><span>Skills</span></h5>
+                              <h5 class="preview-head"><p></p><span>Skills</span></h5>
                               <table class="table">
                                 <?php
                                 if($totalInfo->getOtherInfo->skills==null){
@@ -289,7 +291,7 @@
                        <tr>
                         <td style="display:block;">
                           <div class="preview-training">
-                              <h5 class="preview-head"><span>Training</span></h5>
+                              <h5 class="preview-head"><p></p><span>Training</span></h5>
                               <table class="table">
                                 <tbody>
                                 @foreach($totalInfo->getTrainingInfo as $training)
@@ -324,7 +326,7 @@
                        <tr>
                         <td style="display:block;">
                           <div class="preview-training">
-                              <h5 class="preview-head"><span>Reference</span></h5>
+                              <h5 class="preview-head"><p></p><span>Reference</span></h5>
                               <table class="table">
                                 <tbody>
                                 @foreach($totalInfo->getReferanceInfo as $key => $referance)

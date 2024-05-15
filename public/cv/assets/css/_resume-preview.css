@@ -67,10 +67,22 @@ resume-preview-wrap
 	z-index: 2;
 } 
 .preview-head span{
-	background: #fff;
+	background-color: #fff;
 	padding-right: 20px;
 }
-.preview-head:after {
+.preview-head p{
+    content: '';
+    position: absolute;
+    left:0;
+    top: 8px;
+    width: 100%;
+    /* height: 2px; */
+    /* background-color: #f4f4f4; */
+	border-bottom: 1px solid#f4f4f4;
+    z-index: -1;
+	margin-bottom: 0;
+}
+/* .preview-head:after {
     content: '';
     position: absolute;
     left:0;
@@ -79,7 +91,7 @@ resume-preview-wrap
     height: 2px;
     background: #f4f4f4;
     z-index: -1;
-}
+} */
 .preview-profile p{
 	text-align: justify;
 }
@@ -128,8 +140,6 @@ resume-preview-wrap
 }
 .preview-skills table tbody tr td {
     padding-bottom: 10px;
-    width: 25%;
-    float: left;
 }
 .preview-skills table tbody tr td span{
 	font-size: 14px;
@@ -347,12 +357,20 @@ resume-preview-wrap
  Account Resume Css
 ---------------------
 */
-.profile-card{
-	background-color: #CE367F !important;
-	padding: 20px;
-	display: block;
-	box-shadow: rgba(0, 0, 0, 0.04);
-	border-radius: 24px;
+.profile-card {
+	-webkit-print-color-adjust: exact;
+    background-color: #CE367F !important;
+	color: #fff !important;
+    padding: 20px 20px 25px;
+    display: block;
+    /* box-shadow: rgba(0, 0, 0, 0.04); */
+    border-radius: 24px;
+}
+.profile-card tbody tr td,
+.profile-card tbody tr,
+.profile-card tbody{
+	-webkit-print-color-adjust: exact;
+    background-color: #CE367F !important;
 }
 .account-lft{
 	width: 45%;
@@ -384,6 +402,7 @@ resume-preview-wrap
     display: flex;
     justify-content: left;
     align-items: center;
+	background: transparent !important;
 }
 .account-info td p{
 	color: #fff;
@@ -451,7 +470,7 @@ resume-preview-wrap
 }
 .account-content h5{
 	font-size: 14px;
-	line-height: 1;
+	line-height: 1.2;
 	color: #212121;
 	font-weight: 500;
 	margin-bottom: 15px;
@@ -661,10 +680,12 @@ resume-preview-wrap
   Data Ebtry
 -------------------
 */
+.data-edtry-lft{
+	width: 40%;
+	float: left;
+}
 .profile-data-info{
 	text-align: center;
-}
-.profile-data-info td{
 	display: block;
 	border-top: 0 !important;
 }
@@ -673,14 +694,291 @@ resume-preview-wrap
 	height: 100px;
 	border-radius: 50%;
 }
-.profile-data-info td h5 {
+.profile-data-info h5 {
     font-size: 14px;
     line-height: 1;
     color: #CE367F;
     font-weight: 500;
     margin-bottom: 8px;
 }
+.profile-data-info h4{
+	font-size: 24px;
+	line-height: 1;
+	color: #212121;
+	font-weight: 700;
+	font-family: "Poppins", sans-serif;
+}
+.data-ebtry-btn{
+	display: block;
+}
+.data-ebtry-btn a{
+	display: inline-block;
+	vertical-align: baseline;
+	text-decoration: none;
+	font-size: 16px;
+	line-height: 1;
+	color: #CE367F;
+	border: 1px solid#CE367F;
+	padding: 9px 35px;
+	text-align: center;
+}
+.data-contact-info{
+	border-top: 0 !important;
+	padding-top: 20px !important;
+}
+.data-contact-info p img{
+	padding-right: 10px;
+}
+.data-contact-info p{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+	margin-bottom: 15px;
+	font-weight: 400;
+}
+.data-personal-info td{
+	border-top: 0 !important;
+}
+.data-personal-info td p{
+	font-size: 12px;
+	line-height: 1;
+	color: #CE367F;
+}
+.data-personal-info h5{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+}
+.data-skill-text td{
+	border-top: 0 !important;
+	position: relative;
+}
+.data-skill-text td span{
+	display: inline-block;
+	vertical-align: baseline;
+	width: 5px;
+	height: 5px;
+	background: ;
+}
+.data-skill-text td ul {
+    padding: 0;
+    margin: 0;
+}
+.data-skill-text td ul li {
+    width: 50%;
+    float: left;
+    font-size: 12px;
+    line-height: 1;
+    color: #212121;
+    padding: 5px 0 5px 15px;
+    position: relative;
+}
+.data-skill-text td ul li span{
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	-ms-transform: translateY(-50%);
+	-webkit-transform: translateY(-50%);
+	width: 4px;
+	height: 4px;
+	background: #212121;
+	display: inline-block;
+	vertical-align: baseline;
+}
+.data-edtry-rgt{
+	width: 60%;
+	float: right;
+}
+.profile__text td {
+    border-top: 0 !important;
+}
+.profile__text p,
+.profile__text td p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #575757;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+.data__enty__education td{
+	border-top: 0 !important;
+}
+.data__enty__education td:first-child{
+	width: 70%;
+	float: left;
+}
+.data__enty__education td:last-child{
+	width: 30%;
+	float: left;
+	font-size: 12px;
+	line-height: 1;
+	color: #212121;
+	text-align: right;
+}
+.data__enty__education h5{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+	font-weight: 500;
+	margin-bottom: 5px;
+}
+.data__enty__education p{
+	font-size: 12px;
+	line-height: 1;
+	color: #212121;
+}
+.profile-data-info img{
+	height: 100px;
+	width: 100px;
+	border-radius: 50px;
+}
+/*
+--------------------
+ Call Center Css
+--------------------
+*/
+.call-edtry-lft{
+    width: 40%;
+    float: left;
+    padding-right: 30px !important;
+}
+.call-edtry-lft table tbody tr{
+	display: block;
+}
+.call-center-data-info{
+	display: block;
+	text-align: right;
+	border-top: 0 !important;
+}
+.call-center-data-info h4{
+	font-size: 50px;
+	line-height: 1;
+	color: #CE367F;
+	font-weight: 400;
+	position: relative;
+	padding-left: 45px;
+}
+.call-center-data-info h4 span{
+    width: 40px;
+    height: 2px;
+    background: #000;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+}
+.call-center-data-info h5{
+	font-size: 36px;
+	line-height: 1;
+	color:#CE367F;
+	font-weight: 400;
+}
+.profile-call-info {
+    text-align: right;
+    display: block;
+    padding-top: 35px;
+    padding-bottom: 50px;
+    padding-right: 30px;
+}
+.profile-call-info img {
+    max-width: 130px;
+    width: 100%;
+    height: 240px;
+}
+.personal-info-call p{
+	text-align: right;
+}
+.personal-info-call h5{
+	text-align: right;
+}
+.personal-info-call-wrap{
+	text-align: right;
+	padding-bottom: 30px;
+}
+.personal-info-call-wrap h4{
+	font-size: 24px;
+	line-height: 1;
+	color: #CE367F;
+	font-weight: 500;
+	margin-bottom: 15px;
+	padding-right: 30px;
+}
+.personal-info-call-wrap ul{
+	border-right: 1px solid#000;
+	padding-right: 30px;
+}
+.personal-info-call-wrap ul li{
+	padding: 8px 0;
+	position: relative;
+}
+.personal-info-call-wrap ul li:after {
+    content: '';
+    position: absolute;
+    right: -33px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 10px;
+    background: #CE367F;
+}
+.personal-info-call-wrap ul li p{
+	font-size: 12px;
+	line-height: 1;
+	color: #CE367F;
+	margin-bottom: 5px;
+}
+.personal-info-call-wrap ul li h5{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+	font-weight: 500;
+	margin-bottom: 0;
+}
+.contact-call ul li p{
+	margin-bottom: 0;
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+}
+.call-ebtry-text h4{
+	font-size: 24px;
+	line-height: 1;
+	color: #CE367F;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+.call__enty__experience td{
+	border-top: 0 !important;
+}
+.call__enty__experience td:first-child{
+	width: 30%;
+	float: left;
+	font-size: 12px;
+	line-height: 1;
+	color: #CE367F;
+}
+.call__enty__experience td:last-child{
+	width: 70%;
+	float: right;
+}
+.call__enty__experience td h5{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+	font-weight: 500;
+	margin-bottom: 5px;
+}
 
+
+@media print{
+	.profile-card{
+		background:rgba(red, green, blue, alpha) !important;
+	}
+}
 
 /*
 ------------------

@@ -59,7 +59,7 @@
     </svg>
 </head>
 <body onload="window.print()">
-  <section class="resume-sec-wrp">
+  <section class="resume-sec-wrp pdf-pd-tp-0">
     <div class="container">
         <div class="row">
           <div class="col-sm-12">
@@ -70,10 +70,10 @@
                        <tbody>
                           <tr class="clearfix" style="padding-bottom: 0;">
                             <td class="clearfix account-lft">
-                               <table class="table profile-card">
+                               <table class="table profile-card" style="-webkit-print-color-adjust: exact;">
                                   <tbody>
                                     <tr class="profile-info">
-                                      <td>
+                                      <td width='100'>
                                         <img src="{{$totalInfo->user_profile_image??''}}">
                                       </td>
                                       <?php 
@@ -86,59 +86,59 @@
                                   }
                                    ?>
                                       <td>
-                                        <h5>{{$latest_designation}}</h5>
-                                        <h4>{{$totalInfo->fast_name.' '.$totalInfo->last_name}}</h4>
+                                        <h5 style="color: white !important">{{$latest_designation}}</h5>
+                                        <h4 style="color: white !important">{{$totalInfo->fast_name.' '.$totalInfo->last_name}}</h4>
                                       </td>
                                     </tr>
                                     <tr class="account-info">
                                       <td>
-                                        <p><img src="{{ asset('cv/assets/images/phone.svg')}}"> {{$totalInfo->phone_number??''}}</p>
-                                        <p><img src="{{ asset('cv/assets/images/email.svg')}}"> {{$totalInfo->email??''}}</p>
-                                        <p><img src="{{ asset('cv/assets/images/address.svg')}}"> {{$totalInfo->present_address??''}}</p>
+                                        <p style="color: white !important"><img src="{{ asset('cv/assets/images/phone.svg')}}"> {{$totalInfo->phone_number??''}}</p>
+                                        <p style="color: white !important"><img src="{{ asset('cv/assets/images/email.svg')}}"> {{$totalInfo->email??''}}</p>
+                                        <p style="color: white !important"><img src="{{ asset('cv/assets/images/address.svg')}}"> {{$totalInfo->present_address??''}}</p>
                                       </td>
                                     </tr>
                                     @if($totalInfo->getOtherInfo->career_objective!=null)
                                     <tr>
                                       <td class="about-text">
-                                        <h4>About me</h4>
-                                        <p>{{$totalInfo->getOtherInfo->career_objective=='Other'?$totalInfo->getOtherInfo->other_career_objective:$totalInfo->getOtherInfo->career_objective}}</p>
+                                        <h4 style="color: white !important">About me</h4>
+                                        <p style="color: white !important">{{$totalInfo->getOtherInfo->career_objective=='Other'?$totalInfo->getOtherInfo->other_career_objective:$totalInfo->getOtherInfo->career_objective}}</p>
                                       </td>
                                     </tr>
                                     @endif
                                     <tr>
                                       <td class="personal-info">
-                                        <h4>Personal</h4>
-                                        <p>Father’s name</p>
-                                        <h5>{{$totalInfo->father_name??''}}</h5>
+                                        <h4 style="color: white !important">Personal</h4>
+                                        <p style="color: white !important">Father’s name</p>
+                                        <h5 style="color: white !important">{{$totalInfo->father_name??''}}</h5>
                                       </td>
                                     </tr>
                                     <tr>
                                       <td class="personal-info">
-                                        <p>Mother’s name</p>
-                                        <h5>{{$totalInfo->mother_name??''}}</h5>
+                                        <p style="color: white !important">Mother’s name</p>
+                                        <h5 style="color: white !important">{{$totalInfo->mother_name??''}}</h5>
                                       </td>
                                     </tr>
                                     <tr>
                                       <td class="personal-info">
-                                        <p>Nationality</p>
-                                        <h5>{{$totalInfo->nationality??''}}</h5>
+                                        <p style="color: white !important">Nationality</p>
+                                        <h5 style="color: white !important">{{$totalInfo->nationality??''}}</h5>
                                       </td>
                                     </tr>
                                     <tr>
                                       <td class="personal-info">
-                                        <p>National ID</p>
-                                        <h5>{{$totalInfo->nid??''}}</h5>
+                                        <p style="color: white !important">National ID</p>
+                                        <h5 style="color: white !important">{{$totalInfo->nid??''}}</h5>
                                       </td>
                                     </tr>
                                     <tr>
                                       <td class="personal-info">
-                                        <p>Religion</p>
-                                        <h5>{{$totalInfo->religion??''}}</h5>
+                                        <p style="color: white !important">Religion</p>
+                                        <h5 style="color: white !important">{{$totalInfo->religion??''}}</h5>
                                       </td>
                                     </tr>
                                     @if($totalInfo->getOtherInfo->skills!=null)
                                     <tr>
-                                      <td class="personal-info"><h4 style="margin-bottom: 0;">Skills</h4></td>
+                                      <td class="personal-info"><h4 style="margin-bottom: 0; color:white !important">Skills</h4></td>
                                     </tr>
                                     <?php
                                     if($totalInfo->getOtherInfo->skills==null){
@@ -150,7 +150,7 @@
                                     ?>
                                     <tr class="skill-text">
                                       @for($l=0;$l<count($skill_arr);$l++)
-                                        <td>{{$skill_arr[$l]}}</td>
+                                        <td style="color: white !important">{{$skill_arr[$l]}}</td>
                                           @endfor
                                       
                                     </tr>

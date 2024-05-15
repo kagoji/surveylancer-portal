@@ -824,7 +824,7 @@
                                                                                                 @elseif($Questionary->$options.'_'.$i == 2 )
                                                                                                     <img
                                                                                                             src="/assets/images/emoji_4.png"
-                                                                                                            alt="{Emoji image"
+                                                                                                            alt="Emoji image"
                                                                                                             class="img-fluid">
 
                                                                                                 @elseif($Questionary->$options.'_'.$i == 3 )

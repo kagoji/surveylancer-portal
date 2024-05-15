@@ -320,7 +320,7 @@
                 </div> --}}
                 @if(\Auth::check())
                <div class="cv-Continue-btn cv-preview-btn">
-                <a href="/cv-download/{{base64_encode($totalInfo->id)}}"><button>Download</button></a>
+                <a target="_blank" href="/cv-download/{{base64_encode($totalInfo->id)}}"><button>Download</button></a>
                 <a style="float: right" href="/cv-edit/{{base64_encode($totalInfo->id)}}"><button>Edit</button></a>
                 </div>
                 @endif

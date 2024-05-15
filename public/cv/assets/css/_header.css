@@ -28,6 +28,12 @@ Start header
 	justify-content: space-between;
 	align-items: center;
 }
+
+.nav-menu ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 .nav-menu ul li{
 	float: left;
 	padding: 0 17px 3px;
@@ -36,6 +42,7 @@ Start header
 
 .nav-menu ul li:last-child{
 	padding-right: 0;
+	padding-left: 8px;
 }
 
 .nav-menu ul li a{
@@ -58,17 +65,17 @@ Start header
 	vertical-align: baseline;
 	text-decoration: none;
 }
-.login{
-	display: inline-block;
-	vertical-align: baseline;
-	text-decoration: none;
-	font-size: 12px;
-	line-height: 1;
-	color: #CE367F;
-	background: #f89e1c;
-	text-transform: uppercase;
-	padding: 11.2px 30px;
-	border-radius: 5px;
+.login {
+    display: inline-block;
+    vertical-align: baseline;
+    text-decoration: none;
+    font-size: 12px;
+    line-height: 1;
+    color: #CE367F;
+    background: #ffc107;
+    text-transform: uppercase;
+    padding: 12px 25px 12px;
+    border-radius: 5px;
 }
 .login:hover{
 	opacity: 0.8;
@@ -77,15 +84,28 @@ Start header
 .resume-sec-wrp{
 	padding-top: 120px;
 }
+.pdf-pd-tp-0{
+	padding-top: 0 !important;
+}
 #toggleButton{
 	display: none;
 }
 @media(max-width:991px){
 	.nav-menu ul li {
-	    padding: 0 10px;
+	    padding: 0 5px;
+	}
+	.nav-menu ul li a {
+		font-size: 11px !important;
+	}
+	.nav-menu ul li a button span{
+		font-size: 12px !important;
 	}
 	.login a {
 	    padding: 10px 20px;
+	}
+	.login {
+		font-size: 11px !important;
+		padding: 12px 10px 12px !important;
 	}
 }
 
@@ -121,6 +141,9 @@ Start header
 		font-size: 25px;
 		line-height: 1;
 		color: #fff;
+	}
+	.nav-menu ul li:last-child {
+		padding-left: 0;
 	}
 }
 

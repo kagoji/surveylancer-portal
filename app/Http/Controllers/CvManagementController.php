@@ -441,6 +441,10 @@ class CvManagementController extends Controller
             return view('cv.resume-preview-mechanical',compact('totalInfo'));
         }elseif($totalInfo->getOtherInfo->template=='marketing'){
             return view('cv.resume-preview-marketing',compact('totalInfo'));
+        }elseif($totalInfo->getOtherInfo->template=='dataEntry'){
+            return view('cv.resume-preview-data-entry',compact('totalInfo'));
+        }elseif($totalInfo->getOtherInfo->template=='callCenter'){
+            return view('cv.resume-preview-call-center',compact('totalInfo'));
         }else{
             return view('cv.resume-preview',compact('totalInfo'));
         }
@@ -523,6 +527,10 @@ class CvManagementController extends Controller
             return view('cv.resume-preview-mechanical-pdf',compact('totalInfo'));
         }elseif($totalInfo->getOtherInfo->template=='marketing'){
             return view('cv.resume-preview-marketing-pdf',compact('totalInfo'));
+        }elseif($totalInfo->getOtherInfo->template=='dataEntry'){
+            return view('cv.resume-preview-data-entry-pdf',compact('totalInfo'));
+        }elseif($totalInfo->getOtherInfo->template=='callCenter'){
+            return view('cv.resume-preview-call-center-pdf',compact('totalInfo'));
         }else{
             return view('cv.resume-preview-pdf',compact('totalInfo'));
         }
