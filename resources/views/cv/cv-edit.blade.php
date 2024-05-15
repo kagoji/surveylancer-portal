@@ -632,7 +632,7 @@
 
                                       <div class="cv-input-field">
                                         <label style="margin-bottom: 20px">Select Template</label>
-                                     <div class="template" style="display: flex">
+                                     <div class="template clearfix" style="display: flex">
                                         <div class="form-check form-check-inline">
                                          <input <?php echo $totalInfo->getOtherInfo->template=='default'?'checked':''; ?> class="form-check-input" type="radio" name="resumePreview" id="inlineRadio1" value="default">
                                          <label class="form-check-label" for="inlineRadio1">DEFAULT</label>

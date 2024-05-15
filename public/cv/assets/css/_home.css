@@ -534,7 +534,7 @@ ul.nav-tabs:after {
     line-height: 1;
     color: #fff;
     font-weight: 500;
-    margin-left: 15px;
+    margin-left: 15px !important;
 }
 #msform .action-button{
     float: right;
@@ -775,6 +775,10 @@ input:disabled{
     .upload-img img {
         width: 100px;
         height: 100px;
+    }
+    .select-dep label,
+    .cv-input-field label {
+        font-size: 14px;
     }
 }
 
