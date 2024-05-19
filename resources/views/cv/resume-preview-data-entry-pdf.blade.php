@@ -59,7 +59,7 @@
     </svg>
 </head>
 <body onload="window.print()">
-  <section class="resume-sec-wrp">
+  <section class="resume-sec-wrp pdf-pd-tp-0">
     <div class="container">
         <div class="row">
           <div class="col-sm-12">
