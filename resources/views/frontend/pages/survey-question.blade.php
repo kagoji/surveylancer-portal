@@ -1142,10 +1142,10 @@
                                                                                        value=""
                                                                                        type="hidden"
                                                                                        class="">
-                                                                                <button type="button" id="startRecording">Start Recording</button>
-                                                                                <button type="button" id="stopRecording" disabled>Stop Recording</button>
-                                                                                <button type="button" id="listenRecording" disabled>Listen to Recording</button>
-                                                                                <audio controls id="audioPlayer" style="display:none;"></audio>
+                                                                                       <button type="button" onclick="startRecording{{$Questionary->id}}()" id="startRecording_{{$Questionary->id}}">Start Recording</button>
+                                                                                       <button type="button" onclick="stopRecording{{$Questionary->id}}()" id="stopRecording_{{$Questionary->id}}" disabled>Stop Recording</button>
+                                                                                       <button type="button" onclick="listenRecording{{$Questionary->id}}()" id="listenRecording_{{$Questionary->id}}" disabled>Listen to Recording</button>
+                                                                                       <audio controls id="audioPlayer_{{$Questionary->id}}" style="display:none;"></audio>
                                                                             </div>
                                                                             <div class="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}">
                                                                                 <button class="btn btn-primary"
@@ -1163,78 +1163,67 @@
 
                                                 
                                                 <script>
-                                                    let mediaRecorder;
-                                                    let audioChunks = [];
+                                                    let mediaRecorder{{$Questionary->id}};
+                                                    let audioChunks{{$Questionary->id}} = [];
                                                 
-                                                    const startRecordingButton = document.getElementById('startRecording');
-                                                    const stopRecordingButton = document.getElementById('stopRecording');
-                                                    const listenRecordingButton = document.getElementById('listenRecording');
-
-                                                    // console.log(listenRecordingButton);
-                                                
-                                                    startRecordingButton.addEventListener('click', async () => {
+                                                    async function startRecording{{$Questionary->id}}() {
                                                         try {
                                                             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                                                            mediaRecorder = new MediaRecorder(stream);
-                                                            mediaRecorder.ondataavailable = event => {
-                                                                audioChunks.push(event.data);
+                                                            mediaRecorder{{$Questionary->id}} = new MediaRecorder(stream);
+                                                            mediaRecorder{{$Questionary->id}}.ondataavailable = event => {
+                                                                audioChunks{{$Questionary->id}}.push(event.data);
                                                             };
                                                 
-                                                            mediaRecorder.onstop = async () => {
-                                                                const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
-                                                                const formData = new FormData(); // form data as string
+                                                            mediaRecorder{{$Questionary->id}}.onstop = async () => {
+                                                                const audioBlob = new Blob(audioChunks{{$Questionary->id}}, { type: 'audio/wav' });
+                                                                const formData = new FormData();
                                                                 formData.append('audio', audioBlob, 'recorded_audio.wav');
                                                                 formData.append('question', {{ $Questionary->id }});
-                                                                // formData.push('token', 'csrfToken');                                                                  
-                                                                try {  
-                                                                    $.ajax({
+                                                
+                                                                try {
+                                                                    const response = await $.ajax({
                                                                         url: '/save-audio',
                                                                         type: 'POST',
                                                                         headers: {
-                                                                            'X-CSRF-TOKEN': '{{csrf_token()}}' // Include CSRF token in request headers
-                                                                        },                                                                        
-                                                                        data: formData,
-                                                                        
-                                                                        processData: false,
-                                                                        contentType: false,
-                                                                        success: function(response) {
-                                                                            console.log(response.file_path);
-                                                                            $('#question_'+{{ $Questionary->id }}).val(response.file_path); 
+                                                                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
                                                                         },
-                                                                        error: function(xhr, status, error) {
-                                                                            console.error(xhr.responseText);
-                                                                        }
+                                                                        data: formData,
+                                                                        processData: false,
+                                                                        contentType: false
                                                                     });
-
+                                                                    console.log(response.file_path);
+                                                                    $('#question_' + {{ $Questionary->id }}).val(response.file_path);
+                                                
                                                                 } catch (error) {
                                                                     console.error('Error saving audio:', error);
                                                                 }
-                                                                
+                                                
                                                                 const audioUrl = URL.createObjectURL(audioBlob);
-                                                                const audioPlayer = document.getElementById('audioPlayer');
+                                                                const audioPlayer = document.getElementById('audioPlayer_{{$Questionary->id}}');
                                                                 audioPlayer.src = audioUrl;
-                                                                listenRecordingButton.disabled = false;
+                                                                audioPlayer.style.display = 'block';
+                                                                document.getElementById('listenRecording_{{$Questionary->id}}').disabled = false;
                                                             };
                                                 
-                                                            mediaRecorder.start();
-                                                            startRecordingButton.disabled = true;
-                                                            stopRecordingButton.disabled = false;
+                                                            mediaRecorder{{$Questionary->id}}.start();
+                                                            document.getElementById('startRecording_{{$Questionary->id}}').disabled = true;
+                                                            document.getElementById('stopRecording_{{$Questionary->id}}').disabled = false;
+                                                
                                                         } catch (err) {
                                                             console.error('Error accessing microphone:', err);
                                                         }
-                                                    });
+                                                    }
                                                 
-                                                    stopRecordingButton.addEventListener('click', () => {
-                                                        mediaRecorder.stop();
-                                                        startRecordingButton.disabled = false;
-                                                        stopRecordingButton.disabled = true;
-                                                        listenRecordingButton.disabled = false;
-                                                    });
+                                                    function stopRecording{{$Questionary->id}}() {
+                                                        mediaRecorder{{$Questionary->id}}.stop();
+                                                        document.getElementById('startRecording_{{$Questionary->id}}').disabled = false;
+                                                        document.getElementById('stopRecording_{{$Questionary->id}}').disabled = true;
+                                                    }
                                                 
-                                                    listenRecordingButton.addEventListener('click', () => {
-                                                        const audioPlayer = document.getElementById('audioPlayer');
+                                                    function listenRecording{{$Questionary->id}}() {
+                                                        const audioPlayer = document.getElementById('audioPlayer_{{$Questionary->id}}');
                                                         audioPlayer.play();
-                                                    });
+                                                    }
                                                 </script>
 
 
