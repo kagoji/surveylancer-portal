@@ -59,7 +59,7 @@
     </svg>
 </head>
 <body onload="window.print()">
-  <section class="resume-sec-wrp">
+  <section class="resume-sec-wrp pdf-pd-tp-0">
     <div class="container">
         <div class="row">
           <div class="col-sm-12">
@@ -69,7 +69,7 @@
                     <table class="table">
                        <tbody>
                           <tr class="clearfix" style="padding-bottom: 0;">
-                            <td class="clearfix marketing-lft" style="padding:0">
+                            <td class="clearfix marketing-lft" style="padding:0; border-top:0">
                                <table class="table profile-card" style="border-radius: 0;">
                                   <tbody>
                                     <tr class="profile-info marketing-profile-info">
@@ -150,7 +150,7 @@
                                   </tbody>
                                </table>
                             </td>
-                            <td class="marketing-rgt">
+                            <td class="marketing-rgt" style={border-top:0}>
                               <table class="table">
                                 <tbody>
                                   @if($totalInfo->getOtherInfo->career_objective!=null)
@@ -183,7 +183,7 @@
                                       <span>Passing Year: {{$education->passing_year??''}}</span>
                                     </td>
                                     <td style="border-top:0">
-                                      <i class="fa fa-circle" aria-hidden="true"></i> 
+                                      <i class="fa fa-circle" style={color:#E5E5E5} aria-hidden="true"></i> 
                                       <h5>{{$education->institute_name??''}}</h5>
                                       <p>{{$education->level_of_education??''}} | {{$education->result_type??''}}: {{$education->result??''}}</p>
                                     </td>
@@ -194,7 +194,7 @@
                                       <span>2018 – 2019</span>
                                     </td>
                                     <td style="border-top:0">
-                                      <i class="fa fa-circle" aria-hidden="true"></i> 
+                                      <i class="fa fa-circle" style={color:#E5E5E5} aria-hidden="true"></i> 
                                       <h5>Stamford University</h5>
                                       <p>Bachelor of Fine Arts in Graphic Design | GPA: 3.4/4.0</p>
                                     </td>
@@ -204,7 +204,7 @@
                                       <span>2018 – 2019</span>
                                     </td>
                                     <td style="border-top:0">
-                                      <i class="fa fa-circle" aria-hidden="true"></i> 
+                                      <i class="fa fa-circle" style={color:#E5E5E5} aria-hidden="true"></i> 
                                       <h5>Stamford University</h5>
                                       <p>Bachelor of Fine Arts in Graphic Design | GPA: 3.4/4.0</p>
                                     </td>

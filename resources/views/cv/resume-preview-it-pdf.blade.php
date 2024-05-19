@@ -59,7 +59,7 @@
     </svg>
 </head>
 <body onload="window.print()">
-  <section class="resume-sec-wrp">
+  <section class="resume-sec-wrp pdf-pd-tp-0">
     <div class="container">
         <div class="row">
           <div class="col-sm-12">
@@ -68,21 +68,17 @@
                  <div class="resume-preview-wrap">
                     <table class="table">
                       <tbody>
-                        <tr class="personal-cv it-cv">
-                          <td width="170">
-                            <div class="personal-img it-cv-img">
+                        <div class="personal-cv it-cv clearfix">
+                            <div class="it-cv-img">
                                <span><img src="{{asset('cv/assets/images/second-braket-lft.svg')}}"></span>
                                <img src="{{$totalInfo->user_profile_image}}">
                                <span><img src="{{asset('cv/assets/images/second-braket-rgt.svg')}}"></span>
                             </div>
-                          </td>
-                          <td colspan="10">
                             <div class="it-contact">
                               <h4>{{$totalInfo->fast_name.' '.$totalInfo->last_name}}</h4>
                               <p>Resume for programmers</p>
                             </div>
-                          </td>
-                        </tr>
+                        </div>
   
                         <?php 
                                    $latest_designation = '';
