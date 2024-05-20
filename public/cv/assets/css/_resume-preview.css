@@ -67,22 +67,10 @@ resume-preview-wrap
 	z-index: 2;
 } 
 .preview-head span{
-	background-color: #fff;
+	background: #fff;
 	padding-right: 20px;
 }
-.preview-head p{
-    content: '';
-    position: absolute;
-    left:0;
-    top: 8px;
-    width: 100%;
-    /* height: 2px; */
-    /* background-color: #f4f4f4; */
-	border-bottom: 1px solid#f4f4f4;
-    z-index: -1;
-	margin-bottom: 0;
-}
-/* .preview-head:after {
+.preview-head:after {
     content: '';
     position: absolute;
     left:0;
@@ -91,7 +79,7 @@ resume-preview-wrap
     height: 2px;
     background: #f4f4f4;
     z-index: -1;
-} */
+}
 .preview-profile p{
 	text-align: justify;
 }
@@ -223,7 +211,8 @@ resume-preview-wrap
 .it-cv-img {
     position: relative;
     padding: 0 30px;
-    width: 160px;
+    max-width: 160px;
+    width: 100%;
 }
 .it-cv-img span {
     display: inline-block;
@@ -240,19 +229,18 @@ resume-preview-wrap
     left: auto;
 }
 .it-cv-img > img {
-    width: 100px;
+    width: 100%;
+    max-width: 100px;
     height: 100px;
-    border-radius:50%;
+    border-radius: 50%;
 }
 .it-cv{
 	display: flex !important;
 	justify-content: left;
 	align-items: center;
-	margin-bottom: 2rem;
 }
 .it-contact{
-	/* padding-left: 15px; */
-	margin-left: 2rem;
+	padding-left: 15px;
 }
 .it-contact h4{
 	color:#264093;
@@ -358,19 +346,11 @@ resume-preview-wrap
 ---------------------
 */
 .profile-card {
-	-webkit-print-color-adjust: exact;
     background-color: #CE367F !important;
-	color: #fff !important;
     padding: 20px 20px 25px;
     display: block;
-    /* box-shadow: rgba(0, 0, 0, 0.04); */
+    box-shadow: rgba(0, 0, 0, 0.04);
     border-radius: 24px;
-}
-.profile-card tbody tr td,
-.profile-card tbody tr,
-.profile-card tbody{
-	-webkit-print-color-adjust: exact;
-    background-color: #CE367F !important;
 }
 .account-lft{
 	width: 45%;
@@ -396,13 +376,12 @@ resume-preview-wrap
 .profile-info td h4{
 	font-size: 20px;
 	line-height: 1;
-	color: #fff !important;
+	color: #fff;
 }
 .profile-info{
     display: flex;
     justify-content: left;
     align-items: center;
-	background: transparent !important;
 }
 .account-info td p{
 	color: #fff;
@@ -413,7 +392,7 @@ resume-preview-wrap
 .about-text h4{
 	font-size: 16px;
 	line-height: 1;
-	color: #fff !important;
+	color: #fff;
 	margin-bottom: 10px;
 	font-family: "Poppins", sans-serif;
 }
@@ -424,12 +403,12 @@ resume-preview-wrap
 .about-text p{
 	font-size: 14px;
 	line-height: 1.4;
-	color: #fff !important;
+	color: #fff;
 	text-align: justify;
 	font-family: "Poppins", sans-serif;
 }
 .personal-info h5{
-	color: #fff !important;
+	color: #fff;
 	font-size: 15px;
 	line-height: 1;
 	font-weight: 500;
@@ -441,7 +420,7 @@ resume-preview-wrap
 	vertical-align: baseline !important;
 	font-size: 14px;
 	line-height: 1;
-	color: #fff !important;
+	color: #fff;
 }
 .account-rgt{
 	width: 55%;
@@ -470,7 +449,7 @@ resume-preview-wrap
 }
 .account-content h5{
 	font-size: 14px;
-	line-height: 1.2;
+	line-height: 1;
 	color: #212121;
 	font-weight: 500;
 	margin-bottom: 15px;
@@ -500,7 +479,6 @@ resume-preview-wrap
     width: 60%;
     float: right;
     padding: 20px !important;
-	border-top: 0 !important;
 }
 .marketing-profile-info{
 	display: block;
@@ -519,16 +497,16 @@ resume-preview-wrap
 }
 .marketing-profile-info td h5 {
     font-size: 12px;
-    color: #fff !important;
+    color: #fff;
     font-weight: 400;
     margin-bottom: 15px;
     font-family: "Poppins", sans-serif;
 }
 .marketing-info td p {
-    color: #CE367F !important;
+    color: #CE367F;
     font-size: 12px;
     line-height: 1;
-    background: #E5E5E5 !important;
+    background: #E5E5E5;
     padding: 10px 15px;
     border-radius: 4px;
     font-family: "Poppins", sans-serif;
@@ -565,7 +543,7 @@ resume-preview-wrap
 	margin-bottom: 12px;
 	position: relative;
 }
-/* .mk-head-title span {
+.mk-head-title span {
     width: 32px;
     height: 2px;
     background: #233A5F;
@@ -574,18 +552,6 @@ resume-preview-wrap
     position: absolute;
     left: 0;
     bottom: 0;
-} */
-.mk-head-title span{
-	content: '';
-    width: 32px;
-    height: 2px;
-    background: #233A5F;
-    display: inline-block;
-    vertical-align: baseline;
-    position: absolute;
-    left: 0;
-    bottom: 0;
-	border-bottom: 2px solid#233A5F;
 }
 .mk-about-content p {
     font-size: 12px;
@@ -596,11 +562,11 @@ resume-preview-wrap
     margin-bottom: 20px;
 }
 .mk-education td:first-child{
-	width: 35%;
+	width: 30%;
 	float: left;
 }
 .mk-education td:last-child{
-	width: 65%;
+	width: 70%;
 	float: left;
 	position: relative;
 	padding-left: 15px;
@@ -617,9 +583,7 @@ resume-preview-wrap
     position: absolute;
     top: 10px;
     left: 0;
-	-webkit-print-color-adjust: exact;
-    /* color: #E5E5E5 !important; */
-	color: #000 !important;
+    color: #E5E5E5;
     font-size: 10px;
     line-height: 1;
 }
@@ -844,8 +808,8 @@ resume-preview-wrap
 	color: #212121;
 }
 .profile-data-info img{
-	height: 100px;
 	width: 100px;
+	height: 100px;
 	border-radius: 50px;
 }
 /*
@@ -865,6 +829,7 @@ resume-preview-wrap
 	display: block;
 	text-align: right;
 	border-top: 0 !important;
+	padding-top: 100px;
 }
 .call-center-data-info h4{
 	font-size: 50px;
@@ -872,10 +837,10 @@ resume-preview-wrap
 	color: #CE367F;
 	font-weight: 400;
 	position: relative;
-	padding-left: 45px;
+	padding-left: 100px;
 }
-.call-center-data-info h4 span{
-    width: 40px;
+.call-center-data-info h4 span {
+    width: 32%;
     height: 2px;
     background: #000;
     position: absolute;
@@ -894,8 +859,8 @@ resume-preview-wrap
 .profile-call-info {
     text-align: right;
     display: block;
-    padding-top: 35px;
-    padding-bottom: 50px;
+    padding-top: 30px;
+    padding-bottom: 35px;
     padding-right: 30px;
 }
 .profile-call-info img {
@@ -959,40 +924,85 @@ resume-preview-wrap
 	line-height: 1;
 	color: #212121;
 }
+.call-experience h4,
+.call-profile__text h4,
 .call-ebtry-text h4{
 	font-size: 24px;
 	line-height: 1;
 	color: #CE367F;
-	font-weight: 600;
+	font-weight: 600 !important;
 	text-transform: uppercase;
 }
-.call__enty__experience td{
-	border-top: 0 !important;
+.call-experience h4,
+.call-profile__text h4{
+	margin-bottom: 25px;
 }
-.call__enty__experience td:first-child{
-	width: 30%;
-	float: left;
+.call-experience ul li span{
+	display: inline-block;
+	vertical-align: baseline;
 	font-size: 12px;
 	line-height: 1;
 	color: #CE367F;
 }
-.call__enty__experience td:last-child{
-	width: 70%;
-	float: right;
+.call-profile__text p{
+	text-align: justify;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #575757;
+	margin-bottom: 0;
 }
-.call__enty__experience td h5{
+.call-experience h5{
 	font-size: 14px;
 	line-height: 1;
 	color: #212121;
 	font-weight: 500;
-	margin-bottom: 5px;
+	margin-bottom: 8px;
 }
-
-
-@media print{
-	.profile-card{
-		background:rgba(red, green, blue, alpha) !important;
-	}
+.call-center-customer{
+	padding-top: 100px;
+	padding-left: 30px;
+	position: relative;
+}
+.call-center-customer:after{
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 2px;
+	height: 100px;
+	background: #000000;
+}
+.call-center-customer h4 {
+    font-size: 16px;
+    line-height: 1;
+    color: #000;
+    margin: 20px 0;
+    font-weight: 500;
+    margin-left: -40px;
+}
+.call-profile__text{
+	margin-bottom: 40px;
+}
+.call-experience,
+.call-profile__text {
+    padding-left: 30px;
+    border-left: 2px solid#000;
+    padding-bottom: 50px;
+}
+.call-experience{
+	padding-bottom: 0;
+}
+.call-experience ul li{
+	float: left;
+}
+.call-experience ul li:first-child{
+	width: 30%;
+}
+.call-experience ul li:last-child{
+	width: 70%;
+}
+.call-experience ul{
+	padding-bottom: 20px;
 }
 
 /*
