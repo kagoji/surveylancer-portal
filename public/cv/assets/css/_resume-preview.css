@@ -644,11 +644,14 @@ resume-preview-wrap
   Motor Technician
 ------------------------
 */
-.motor-technician-banner{
-	height: 150px;
-}
-.mt-personal-img{
-	text-align: center;
+.motor-technician-banner {
+	-webkit-print-color-adjust: exact;
+    background-image: url('http://127.0.0.1:8000/cv/assets/images/motor-technician-banner.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    height: 150px !important;
+    width: 100%;
 }
 .mt-personal-img {
     text-align: center;
@@ -656,29 +659,52 @@ resume-preview-wrap
     margin: 0 auto;
     max-width: 140px;
     width: 100%;
-    margin-top: -70px;
+    margin-top: 0;
+    padding-top: 80px;
 }
+/* .mt-personal-img {
+    text-align: center;
+    display: table;
+    margin: 0 auto;
+    max-width: 140px;
+    width: 100%;
+    margin-top: 0;
+    color: inherit;
+    position: relative;
+    top: -70px;
+} */
 .mt-personal-img img{
 	width: 140px;
 	height: 140px;
 	border: 3px solid#fff;
 	border-radius: 50%;
 }
+.mt-contact-info-innr {
+    padding-bottom: 3rem !important;
+    padding-top: 8rem;
+}
 .technician-info {
     display: block !important;
     text-align: center;
 }
-.mt-contact-info ul{
-	display: table;
-	margin: 0 auto;
+.mt-contact-info ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
-.mt-contact-info{
-	padding-left: 0;
+.mt-contact-info {
+    padding-left: 0;
+    width:500px !important;
+    display: table !important;
+	margin: 0 auto !important;
 }
-.mt-contact-info ul li {
+.mt-contact-info ul li{
     padding: 10px 30px 10px 30px;
     color: #212121;
     font-family: "Poppins", sans-serif;
+}
+.mt-contact-info ul li:last-of-type{
+	padding-right: 0;
 }
 .mt-contact-info h4{
 	margin-bottom: 0;
