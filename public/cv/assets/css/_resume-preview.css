@@ -11,8 +11,7 @@ resume-preview-wrap
     margin-bottom: 0;
 }
 .personal-img{
-	max-width: 130px;
-	width: 100%;
+	width: 130px;
 }
 .resume-preview-wrap > table > tbody > tr{
 	padding-bottom: 30px;

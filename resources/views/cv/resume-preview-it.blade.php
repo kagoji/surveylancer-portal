@@ -14,7 +14,7 @@
                   <table class="table">
                     <tbody>
                       <tr class="personal-cv it-cv">
-                        <td width="150">
+                        <td width="160">
                           <div class="personal-img it-cv-img">
                              <span><img src="{{asset('cv/assets/images/second-braket-lft.svg')}}"></span>
                              <img src="{{$totalInfo->user_profile_image}}">

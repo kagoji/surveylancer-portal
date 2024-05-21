@@ -17,7 +17,7 @@
                          <td class="call-edtry-lft">
                             <div class="call__center__profile">
                               <div class="call-center-data-info">
-                                  <h4><span></span>{{$totalInfo->fast_name}}</h4>
+                                  <h4>{{$totalInfo->fast_name}}</h4>
                                   <h5>{{$totalInfo->last_name}}</h5>
                               </div>
                               <div class="profile-call-info">
@@ -95,7 +95,7 @@
                          </td>
                          <td class="data-edtry-rgt clearfix">
                             <div class="call-center-customer">
-
+                            <span></span>
                               <?php 
                                  $latest_designation = '';
                                  foreach($totalInfo->getProfessionInfo as $profession){
