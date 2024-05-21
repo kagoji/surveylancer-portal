@@ -255,7 +255,7 @@ resume-preview-wrap
 	margin-left: 2rem;
 }
 .it-contact h4{
-	color:#264093;
+	color:#264093 !important;
 	margin: 0;
 	font-size: 41px;
 	line-height: 1;
@@ -265,7 +265,7 @@ resume-preview-wrap
 .it-contact p{
 	font-size: 23px;
 	line-height: 1;
-	color:#3C3C3B;
+	color:#3C3C3B !important;
 	margin-bottom: 0;
 	font-family: "Space Mono", monospace;
 }
@@ -278,7 +278,7 @@ resume-preview-wrap
     display: block;
     font-size: 16px;
     line-height: 24px;
-    color: #933C8F;
+    color: #933C8F !important;
     font-weight: 400;
     font-family: "Space Mono", monospace;
 }
@@ -295,7 +295,7 @@ resume-preview-wrap
 	display: inline-block;
 	font-size: 16px;
 	line-height: 1;
-	color: #264093;
+	color: #264093 !important;
 	font-family: "Space Mono", monospace;
 	font-weight: 700 !important;
 	margin-bottom: 10px;
@@ -343,7 +343,7 @@ resume-preview-wrap
 	font-family: "Space Mono", monospace;
 	font-size: 14px;
 	line-height: 1.4;
-	color:#933C8F;
+	color:#933C8F !important;
 }
 .skills-it table tbody tr td{
 	padding-left: 45px;
@@ -644,11 +644,14 @@ resume-preview-wrap
   Motor Technician
 ------------------------
 */
-.motor-technician-banner{
-	height: 150px;
-}
-.mt-personal-img{
-	text-align: center;
+.motor-technician-banner {
+	-webkit-print-color-adjust: exact;
+    background-image: url('http://127.0.0.1:8000/cv/assets/images/motor-technician-banner.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    height: 150px !important;
+    width: 100%;
 }
 .mt-personal-img {
     text-align: center;
@@ -656,29 +659,52 @@ resume-preview-wrap
     margin: 0 auto;
     max-width: 140px;
     width: 100%;
-    margin-top: -70px;
+    margin-top: 0;
+    padding-top: 80px;
 }
+/* .mt-personal-img {
+    text-align: center;
+    display: table;
+    margin: 0 auto;
+    max-width: 140px;
+    width: 100%;
+    margin-top: 0;
+    color: inherit;
+    position: relative;
+    top: -70px;
+} */
 .mt-personal-img img{
 	width: 140px;
 	height: 140px;
 	border: 3px solid#fff;
 	border-radius: 50%;
 }
+.mt-contact-info-innr {
+    padding-bottom: 3rem !important;
+    padding-top: 8rem;
+}
 .technician-info {
     display: block !important;
     text-align: center;
 }
-.mt-contact-info ul{
-	display: table;
-	margin: 0 auto;
+.mt-contact-info ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
-.mt-contact-info{
-	padding-left: 0;
+.mt-contact-info {
+    padding-left: 0;
+    width:500px !important;
+    display: table !important;
+	margin: 0 auto !important;
 }
-.mt-contact-info ul li {
+.mt-contact-info ul li{
     padding: 10px 30px 10px 30px;
     color: #212121;
     font-family: "Poppins", sans-serif;
+}
+.mt-contact-info ul li:last-of-type{
+	padding-right: 0;
 }
 .mt-contact-info h4{
 	margin-bottom: 0;
@@ -689,7 +715,6 @@ resume-preview-wrap
 .technician-text p{
 	font-family: "Poppins", sans-serif;
 }
-
 /*
 -------------------
   Data Ebtry
@@ -966,7 +991,7 @@ resume-preview-wrap
     line-height: 1;
     color: #212121 !important;
     position: relative;
-    padding-right: 25px;
+    padding-right: 25px !important;
 }
 .contact-call ul li p img{
 	position: absolute;

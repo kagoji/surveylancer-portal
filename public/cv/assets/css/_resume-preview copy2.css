@@ -1,0 +1,1161 @@
+/*
+-------------------
+resume-preview-wrap
+-------------------
+*/
+.resume-preview-wrap{
+	padding: 40px 40px;
+	background: #fff;
+}
+.table {
+    margin-bottom: 0;
+}
+.personal-img{
+	max-width: 130px;
+	width: 100%;
+}
+.resume-preview-wrap > table > tbody > tr{
+	padding-bottom: 30px;
+	display: block;
+}
+
+.preview-training table tbody tr td,
+.preview-skills table tbody tr td,
+.preview-work table tbody tr td,
+.preview-education table tbody tr td,
+.preview-personal table tbody tr td,
+.resume-preview-wrap > table > tbody > tr > td{
+	padding: 0;
+	border: 0;
+}
+.personal-contact{
+	padding-left: 10px;
+}
+.personal-contact span{
+	display: inline-block;
+	vertical-align: baseline;
+	font-size: 14px;
+	line-height: 1;
+	color: #CE367F;
+	font-weight: 500;
+}
+.personal-contact h4{
+	margin-bottom: 15px;
+}
+.personal-contact ul{
+	padding-bottom: 10px;
+}
+.personal-contact ul li {
+    font-size: 14px;
+    line-height: 1;
+    color: #212121;
+    float: left;
+    position: relative;
+    padding: 5px 30px 5px 30px;
+}
+.personal-contact ul li img{
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	-ms-transform: translateY(-50%);
+	-webkit-transform: translateY(-50%);
+}
+.preview-head{
+	margin-bottom: 15px;
+	position: relative;
+	z-index: 2;
+} 
+.preview-head span{
+	background-color: #fff;
+	padding-right: 20px;
+}
+.preview-head p{
+    content: '';
+    position: absolute;
+    left:0;
+    top: 8px;
+    width: 100%;
+    /* height: 2px; */
+    /* background-color: #f4f4f4; */
+	border-bottom: 1px solid#f4f4f4;
+    z-index: -1;
+	margin-bottom: 0;
+}
+/* .preview-head:after {
+    content: '';
+    position: absolute;
+    left:0;
+    top: 6px;
+    width: 100%;
+    height: 2px;
+    background: #f4f4f4;
+    z-index: -1;
+} */
+.preview-profile p{
+	text-align: justify;
+}
+.preview-training table tbody tr,
+.preview-work table tbody tr,
+.preview-education table tbody tr,
+.preview-personal table tbody tr{
+	padding-bottom: 10px;
+	display: block;
+}
+.preview-training table tbody tr td,
+.preview-education table tbody tr td,
+.preview-personal table tbody tr td{
+	display: inline-block;
+	vertical-align: baseline;
+}
+.preview-training table tbody tr td:first-child,
+.preview-work table tbody tr td:first-child,
+.preview-education table tbody tr td:first-child,
+.preview-personal table tbody tr td:first-child{
+	width: 25%;
+	float: left;
+	font-size: 14px;
+	line-height: 22px;
+	color: #CE367F;
+}
+.preview-training table tbody tr td strong,
+.preview-work table tbody tr td strong,
+.preview-personal table tbody tr td strong,
+.preview-education table tbody tr td strong{
+	display: inline-block;
+	vertical-align: baseline;
+	font-size: 16px;
+	line-height: 1;
+	color: #212121;
+	font-weight: 500;
+}
+.preview-education table tbody tr td p{
+	margin-bottom: 0;
+	font-size: 12px;
+	color: #212121;
+	padding-top: 5px;
+}
+.preview-education table tbody tr td:first-child{
+	vertical-align: top;
+}
+.preview-skills table tbody tr td {
+    padding-bottom: 10px;
+}
+.preview-skills table tbody tr td span{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+	position: relative;
+	padding-left: 20px;
+}
+.preview-skills table tbody tr td span:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    border: 2px solid#CE367F;
+    border-radius: 5px;
+}
+.preview-training table tbody tr{
+	padding-bottom: 15px;
+}
+.preview-training table tbody tr td strong{
+	display:block;
+	padding-bottom: 10px;
+}
+.preview-training table tbody tr td span {
+    display: block;
+    width: 50%;
+    float: left;
+    font-size: 12px;
+    line-height: 1;
+    color: #212121;
+}
+.preview-training table tbody tr td:last-child{
+	width: 75%;
+}
+.cv-Continue-btn {
+    text-align: right;
+    padding-top: 50px;
+    padding-bottom: 60px;
+}
+.cv-preview-btn button{
+	max-width: 145px;
+	width: 100%;
+}
+.cv-Continue-btn button {
+    background: #D34E8E;
+    border: 2px solid#D34E8E;
+    padding: 15px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    line-height: 1;
+    color: #fff;
+    font-weight: 500;
+    margin-left: 15px;
+}
+.cv-preview-btn button:first-of-type {
+    background: #D34E8E;
+    color: #fff;
+    float: left;
+    margin: 0;
+}
+.cv-preview-btn button:last-of-type{
+	background: transparent;
+	color:#D34E8E;
+}
+.cv-preview-btn button:hover:last-of-type{
+	background: #D34E8E;
+	color:#fff;
+}
+.cv-preview-btn button:hover:first-of-type{
+	background: transparent;
+	color:#D34E8E;
+}
+
+/*
+--------------------
+ It Resume Css
+--------------------
+*/
+.it-cv-img {
+    position: relative;
+    padding: 0 30px;
+    width: 160px;
+}
+.it-cv-img span {
+    display: inline-block;
+    vertical-align: baseline;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+}
+.it-cv-img span:last-of-type {
+    right: 0;
+    left: auto;
+}
+.it-cv-img > img {
+    width: 100px;
+    height: 100px;
+    border-radius:50%;
+}
+.it-cv{
+	display: flex !important;
+	justify-content: left;
+	align-items: center;
+	margin-bottom: 2rem;
+}
+.it-contact{
+	/* padding-left: 15px; */
+	margin-left: 2rem;
+}
+.it-contact h4{
+	color:#264093 !important;
+	margin: 0;
+	font-size: 41px;
+	line-height: 1;
+	margin-bottom: 5px;
+	font-family: "Space Mono", monospace;
+}
+.it-contact p{
+	font-size: 23px;
+	line-height: 1;
+	color:#3C3C3B !important;
+	margin-bottom: 0;
+	font-family: "Space Mono", monospace;
+}
+/*
+-----------------
+ It Contact Info
+-----------------
+*/
+.it-contact-info span {
+    display: block;
+    font-size: 16px;
+    line-height: 24px;
+    color: #933C8F !important;
+    font-weight: 400;
+    font-family: "Space Mono", monospace;
+}
+.it-profile p{
+	font-family: "Space Mono", monospace;
+	padding-left: 100px;
+	padding-left: 45px;
+}
+.skills-it h5,
+.work-experience-it h5,
+.it__education h5,
+.it-personal h5,
+.it-profile h5{
+	display: inline-block;
+	font-size: 16px;
+	line-height: 1;
+	color: #264093 !important;
+	font-family: "Space Mono", monospace;
+	font-weight: 700 !important;
+	margin-bottom: 10px;
+}
+.it-personal table{
+	padding-left: 45px;
+}
+.it-personal table tbody tr td:first-child {
+    width: 30%;
+    padding-left: 45px;
+    position: relative;
+}
+.it-personal table tbody tr td strong,
+.it-personal table tbody tr td{
+	color: #933C8F !important;
+	font-family: "Space Mono", monospace;
+}
+.it__education table tbody tr td {
+    font-family: "Space Mono", monospace;
+    color: #933C8F !important;
+    padding: 0;
+    border: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    display: inline-block;
+    vertical-align: baseline;
+}
+.it__education table tbody tr td:first-child{
+	padding-left: 45px;
+	padding-right: 10px;
+}
+.it__education table tbody tr:last-child td{
+	color:#3C3C3B !important;
+}
+.work-experience-it table tbody tr td:first-child{
+	padding-left: 45px;
+	color: #34A936;
+}
+.skills-it table tbody tr td,
+.work-experience-it table tbody tr td{
+	display: inline-block;
+	vertical-align: baseline;
+	padding: 0;
+	border: 0;
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	line-height: 1.4;
+	color:#933C8F !important;
+}
+.skills-it table tbody tr td{
+	padding-left: 45px;
+}
+.work-experience-it table tbody tr td:last-child{
+	padding-left: 10px;
+}
+
+/*
+---------------------
+ Account Resume Css
+---------------------
+*/
+.profile-card {
+	-webkit-print-color-adjust: exact;
+    background-color: #CE367F !important;
+	color: #fff !important;
+    padding: 20px 20px 25px;
+    display: block;
+    /* box-shadow: rgba(0, 0, 0, 0.04); */
+    border-radius: 24px;
+}
+.profile-card tbody tr td,
+.profile-card tbody tr,
+.profile-card tbody{
+	-webkit-print-color-adjust: exact;
+    background-color: #CE367F !important;
+}
+.account-lft{
+	width: 45%;
+	float: left;
+}
+.profile-card tbody tr td{
+	border: 0;
+	display: block;
+}
+.profile-info td img{
+	width: 65px;
+	height: 65px;
+	border-radius: 50%;
+}
+.profile-info td h5{
+	font-family: "Poppins", sans-serif;
+	font-size: 14px;
+	line-height: 1;
+	color: #fff;
+	font-weight: 500;
+	margin-bottom: 5px;
+}
+.profile-info td h4{
+	font-size: 20px;
+	line-height: 1;
+	color: #fff !important;
+}
+.profile-info{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+	background: transparent !important;
+}
+.account-info td p{
+	color: #fff;
+	font-size: 14px;
+	line-height: 1;
+}
+.personal-info h4,
+.about-text h4{
+	font-size: 16px;
+	line-height: 1;
+	color: #fff !important;
+	margin-bottom: 10px;
+	font-family: "Poppins", sans-serif;
+}
+.about-text{
+	display: block;
+}
+.personal-info p,
+.about-text p{
+	font-size: 14px;
+	line-height: 1.4;
+	color: #fff !important;
+	text-align: justify;
+	font-family: "Poppins", sans-serif;
+}
+.personal-info h5{
+	color: #fff !important;
+	font-size: 15px;
+	line-height: 1;
+	font-weight: 500;
+	margin-bottom: 10px;
+	font-family: "Poppins", sans-serif;
+}
+.skill-text td{
+	display: inline-block !important;
+	vertical-align: baseline !important;
+	font-size: 14px;
+	line-height: 1;
+	color: #fff !important;
+}
+.account-rgt{
+	width: 55%;
+	float: right;
+}
+.account-content td {
+    border-top: 0 !important;
+    padding-left: 40px !important;
+}
+.account-content h4{
+	font-size: 16px;
+	line-height: 1;
+	color: #323232;
+	font-weight: 600;
+	margin-bottom: 10px;
+	font-family: "Poppins", sans-serif;
+}
+.account-content span{
+	display: inline-block;
+	vertical-align: baseline;
+	font-size: 12px;
+	line-height: 1;
+	color: #CE367F;
+	font-family: "Poppins", sans-serif;
+	padding-bottom: 14px;
+}
+.account-content h5{
+	font-size: 14px;
+	line-height: 1.2;
+	color: #212121;
+	font-weight: 500;
+	margin-bottom: 15px;
+	font-family: "Poppins", sans-serif;
+}
+.account-content p{
+	font-size: 12px;
+	line-height: 1;
+	color: #212121;
+	margin-bottom: 8px;
+	font-family: "Poppins", sans-serif;
+}
+
+/*
+------------------
+ Marketing Cv
+------------------
+*/
+.resume-marketing-wrap{
+	background: #fff;
+}
+.marketing-lft{
+	width: 40%;
+	float: left;
+}
+.marketing-rgt {
+    width: 60%;
+    float: right;
+    padding: 20px !important;
+	border-top: 0 !important;
+}
+.marketing-profile-info{
+	display: block;
+}
+.marketing-profile-info td img {
+    width:100px;
+    height:100px;
+    border-radius: 50%;
+}
+.marketing-profile-info td h4{
+	font-size:18px;
+	font-weight: 600;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	font-family: "Poppins", sans-serif;
+}
+.marketing-profile-info td h5 {
+    font-size: 12px;
+    color: #fff !important;
+    font-weight: 400;
+    margin-bottom: 15px;
+    font-family: "Poppins", sans-serif;
+}
+.marketing-info td p {
+    color: #CE367F !important;
+    font-size: 12px;
+    line-height: 1;
+    background: #E5E5E5 !important;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-family: "Poppins", sans-serif;
+}
+.mk-personal-info h4{
+	margin-bottom: 20px !important;
+}
+.mk-skill-text td {
+    font-size: 12px;
+    line-height: 1.4 !important;
+    color: #fff;
+    position: relative;
+    padding-left: 30px !important;
+    font-family: "Poppins", sans-serif;
+    padding-bottom: 0 !important;
+}
+.mk-skill-text td i {
+    font-size: 8px;
+    position: absolute;
+    color: #fff;
+    left: 15px;
+    top: 12px;
+}
+.mk-about-content td{
+	border-top: 0 !important;
+}
+.mk-head-title{
+	font-size: 16px;
+	line-height: 1;
+	color: #233A5F;
+	font-weight: 600;
+	font-family: "Poppins", sans-serif;
+	padding-bottom: 10px;
+	margin-bottom: 12px;
+	position: relative;
+}
+/* .mk-head-title span {
+    width: 32px;
+    height: 2px;
+    background: #233A5F;
+    display: inline-block;
+    vertical-align: baseline;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+} */
+.mk-head-title span{
+	content: '';
+    width: 32px;
+    height: 2px;
+    background: #233A5F;
+    display: inline-block;
+    vertical-align: baseline;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+	border-bottom: 2px solid#233A5F;
+}
+.mk-about-content p {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #878787;
+    font-family: "Poppins", sans-serif;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+.mk-education td:first-child{
+	width: 35%;
+	float: left;
+}
+.mk-education td:last-child{
+	width: 65%;
+	float: left;
+	position: relative;
+	padding-left: 15px;
+}
+.mk-education td span {
+    font-size: 12px;
+    line-height: 1;
+    color: #2A2A2A;
+    font-family: "Poppins", sans-serif;
+    display: inline-block;
+    vertical-align: top;
+}
+.mk-education i {
+    position: absolute;
+    top: 10px;
+    left: 0;
+	-webkit-print-color-adjust: exact;
+    /* color: #E5E5E5 !important; */
+	color: #000 !important;
+    font-size: 10px;
+    line-height: 1;
+}
+.mk-education h5{
+	font-size: 12px;
+	line-height: 1;
+	color: #2A2A2A;
+	font-weight: 600;
+	font-family: "Poppins", sans-serif;
+	margin-bottom: 10px;
+}
+.mk-education p{
+	font-size: 10px;
+	line-height: 1;
+	color: #2A2A2A;
+	font-family: "Poppins", sans-serif;
+	margin-bottom: 5px;
+}
+
+/*
+------------------------
+  Motor Technician
+------------------------
+*/
+.motor-technician-banner {
+	-webkit-print-color-adjust: exact;
+    background-image: url('http://127.0.0.1:8000/cv/assets/images/motor-technician-banner.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    height: 150px !important;
+    width: 100%;
+}
+.mt-personal-img {
+    text-align: center;
+    display: table;
+    margin: 0 auto;
+    max-width: 140px;
+    width: 100%;
+    margin-top: 0;
+    padding-top: 80px;
+}
+/* .mt-personal-img {
+    text-align: center;
+    display: table;
+    margin: 0 auto;
+    max-width: 140px;
+    width: 100%;
+    margin-top: 0;
+    color: inherit;
+    position: relative;
+    top: -70px;
+} */
+.mt-personal-img img{
+	width: 140px;
+	height: 140px;
+	border: 3px solid#fff;
+	border-radius: 50%;
+}
+.mt-contact-info-innr {
+    padding-bottom: 3rem !important;
+    padding-top: 8rem;
+}
+.technician-info {
+    display: block !important;
+    text-align: center;
+}
+.mt-contact-info ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.mt-contact-info {
+    padding-left: 0;
+    width:500px !important;
+    display: table !important;
+	margin: 0 auto !important;
+}
+.mt-contact-info ul li{
+    padding: 10px 30px 10px 30px;
+    color: #212121;
+    font-family: "Poppins", sans-serif;
+}
+.mt-contact-info ul li:last-of-type{
+	padding-right: 0;
+}
+.mt-contact-info h4{
+	margin-bottom: 0;
+}
+.mt-contact-info span{
+	padding-bottom: 10px;
+}
+.technician-text p{
+	font-family: "Poppins", sans-serif;
+}
+/*
+-------------------
+  Data Ebtry
+-------------------
+*/
+.data-edtry-lft{
+	width: 40%;
+	float: left;
+}
+.profile-data-info{
+	text-align: center;
+	display: block;
+	border-top: 0 !important;
+}
+.profile-data-info td img{
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+}
+.profile-data-info h5 {
+    font-size: 14px;
+    line-height: 1;
+    color: #CE367F;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.profile-data-info h4{
+	font-size: 24px;
+	line-height: 1;
+	color: #212121;
+	font-weight: 700;
+	font-family: "Poppins", sans-serif;
+}
+.data-ebtry-btn{
+	display: block;
+}
+.data-ebtry-btn a{
+	display: inline-block;
+	vertical-align: baseline;
+	text-decoration: none;
+	font-size: 16px;
+	line-height: 1;
+	color: #CE367F;
+	border: 1px solid#CE367F;
+	padding: 9px 35px;
+	text-align: center;
+}
+.data-contact-info{
+	border-top: 0 !important;
+	padding-top: 20px !important;
+}
+.data-contact-info p img{
+	padding-right: 10px;
+}
+.data-contact-info p{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+	margin-bottom: 15px;
+	font-weight: 400;
+}
+.data-personal-info td{
+	border-top: 0 !important;
+}
+.data-personal-info td p{
+	font-size: 12px;
+	line-height: 1;
+	color: #CE367F;
+}
+.data-personal-info h5{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+}
+.data-skill-text td{
+	border-top: 0 !important;
+	position: relative;
+}
+.data-skill-text td span{
+	display: inline-block;
+	vertical-align: baseline;
+	width: 5px;
+	height: 5px;
+	background: ;
+}
+.data-skill-text td ul {
+    padding: 0;
+    margin: 0;
+}
+.data-skill-text td ul li {
+    width: 50%;
+    float: left;
+    font-size: 12px;
+    line-height: 1;
+    color: #212121;
+    padding: 5px 0 5px 15px;
+    position: relative;
+}
+.data-skill-text td ul li span{
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	-ms-transform: translateY(-50%);
+	-webkit-transform: translateY(-50%);
+	width: 4px;
+	height: 4px;
+	background: #212121;
+	display: inline-block;
+	vertical-align: baseline;
+}
+.data-edtry-rgt{
+	width: 60%;
+	float: right;
+}
+.profile__text td {
+    border-top: 0 !important;
+}
+.profile__text p,
+.profile__text td p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #575757;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+.data__enty__education td{
+	border-top: 0 !important;
+}
+.data__enty__education td:first-child{
+	width: 70%;
+	float: left;
+}
+.data__enty__education td:last-child{
+	width: 30%;
+	float: left;
+	font-size: 12px;
+	line-height: 1;
+	color: #212121;
+	text-align: right;
+}
+.data__enty__education h5{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+	font-weight: 500;
+	margin-bottom: 5px;
+}
+.data__enty__education p{
+	font-size: 12px;
+	line-height: 1.2;
+	color: #212121;
+}
+.profile-data-info img{
+	height: 100px;
+	width: 100px;
+	border-radius: 50px;
+}
+
+/*
+--------------------
+ Call Center Css
+--------------------
+*/
+.call-edtry-lft{
+    width: 40%;
+    float: left;
+    padding-right: 30px !important;
+}
+.call-edtry-lft table tbody tr{
+	display: block;
+}
+.call-center-data-info{
+	display: block;
+	text-align: right;
+	border-top: 0 !important;
+	padding-top: 100px;
+}
+.call-center-data-info h4{
+	font-size: 50px;
+	line-height: 1;
+	color: #CE367F !important;
+	font-weight: 400;
+	position: relative;
+	text-transform: uppercase;
+	/* padding-left: 100px; */
+}
+.call-center-data-info h4 span {
+    width: 32%;
+    height: 2px;
+	-webkit-print-color-adjust: exact;
+    background: #000 !important;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+}
+.call-center-data-info h5{
+	font-size: 36px !important;
+	line-height: 1;
+	color:#CE367F !important;
+	text-transform: uppercase;
+	font-weight: 400;
+
+}
+.profile-call-info {
+    text-align: right;
+    display: block;
+    padding-top: 30px;
+    padding-bottom: 35px;
+    padding-right: 30px;
+}
+.profile-call-info img {
+    width: 130px;
+    height: 240px;
+}
+.personal-info-call p{
+	text-align: right;
+}
+.personal-info-call h5{
+	text-align: right;
+}
+.personal-info-call-wrap{
+	text-align: right;
+	padding-bottom: 30px;
+}
+.personal-info-call-wrap h4{
+	font-size: 24px;
+	line-height: 1;
+	color: #CE367F !important;
+	font-weight: 500 !important;
+	margin-bottom: 15px;
+	padding-right: 30px;
+}
+.personal-info-call-wrap ul{
+	border-right: 1px solid#000;
+	padding-right: 30px;
+}
+.personal-info-call-wrap ul li{
+	padding: 8px 0;
+	position: relative;
+}
+.personal-info-call-wrap ul li span{
+    position: absolute;
+    right: -33px;
+    top: 50%;
+    transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 10px;
+	-webkit-print-color-adjust: exact;
+    background: #CE367F !important;
+}
+.personal-info-call-wrap ul li p{
+	font-size: 12px;
+	line-height: 1;
+	color: #CE367F !important;
+	margin-bottom: 5px;
+}
+.personal-info-call-wrap ul li h5{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121 !important;
+	font-weight: 500;
+	margin-bottom: 0;
+}
+.contact-call ul li p {
+    margin-bottom: 0;
+    font-size: 14px;
+    line-height: 1;
+    color: #212121 !important;
+    position: relative;
+    padding-right: 25px !important;
+}
+.contact-call ul li p img{
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	-ms-transform: translateY(-50%);
+	-webkit-transform: translateY(-50%);
+}
+.call-experience h4,
+.call-profile__text h4,
+.call-ebtry-text h4{
+	font-size: 24px;
+	line-height: 1;
+	color: #CE367F !important;
+	font-weight: 600 !important;
+	text-transform: uppercase;
+}
+.call-experience h4,
+.call-profile__text h4{
+	margin-bottom: 25px;
+}
+.call-experience ul li span{
+	display: inline-block;
+	vertical-align: baseline;
+	font-size: 12px;
+	line-height: 1;
+	color: #CE367F !important;
+}
+.call-profile__text p{
+	text-align: justify;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #575757;
+	margin-bottom: 0;
+}
+.call-experience h5{
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
+	font-weight: 500;
+	margin-bottom: 8px;
+}
+.call-center-customer{
+	padding-top: 100px;
+	padding-left: 30px;
+	position: relative;
+}
+.call-center-customer span{
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 2px;
+	height: 100px;
+	-webkit-print-color-adjust: exact;
+	background: #000000 !important;
+}
+.call-center-customer h4 {
+    font-size: 16px;
+    line-height: 1;
+    color: #000;
+    margin: 20px 0;
+    font-weight: 500;
+    margin-left: -40px;
+}
+.call-profile__text{
+	margin-bottom: 40px;
+}
+.call-experience,
+.call-profile__text {
+    padding-left: 30px;
+    border-left: 2px solid#000;
+    padding-bottom: 50px;
+}
+.call-experience{
+	padding-bottom: 0;
+}
+.call-experience ul li{
+	float: left;
+}
+.call-experience ul li:first-child{
+	width: 30%;
+}
+.call-experience ul li:last-child{
+	width: 70%;
+}
+.call-experience ul{
+	padding-bottom: 20px;
+}
+
+
+@media print{
+	.profile-card{
+		background:rgba(red, green, blue, alpha) !important;
+	}
+}
+
+/*
+------------------
+ Responsive Css
+------------------ 
+*/
+@media(max-width:767px){
+	.resume-banner-wrp h1 {
+	    font-size: 35px;
+	}
+	.resume-preview-wrap {
+	    padding: 40px 20px 20px;
+	}
+	.resume-preview-wrap > table > tbody > tr {
+	    padding-bottom: 20px;
+	}
+	.personal-contact ul li {
+	    padding: 5px 20px 5px 25px;
+	}
+	.personal-contact {
+	    padding-left: 0;
+	}
+	.personal-cv td:first-child{
+		width: 130px !important;
+		padding-right: 10px;
+	}
+	.cv-Continue-btn {
+	    padding: 50px 10px 60px;
+	}
+}
+@media(max-width:575px){
+	.preview-profile p {
+	    font-size: 14px;
+	}
+	.preview-training table tbody tr td:first-child,
+	.preview-work table tbody tr td:first-child,
+	.preview-education table tbody tr td:first-child,
+	.preview-personal table tbody tr td:first-child {
+	    width: 30%;
+	    font-size: 13px;
+	}
+	.preview-education table tbody tr td:last-child{
+		width: 70%;
+	}
+	.resume-preview-wrap {
+	    padding: 30px 10px 20px;
+	}
+	.preview-training table tbody tr td:first-child {
+	    width:15%;
+	    font-size: 13px;
+	}
+	.preview-training table tbody tr td:last-child {
+	    width:85%;
+	    font-size: 13px;
+	}
+	.preview-training table tbody tr td strong,
+	.preview-work table tbody tr td strong,
+	.preview-personal table tbody tr td strong,
+	.preview-education table tbody tr td strong {
+	    font-size: 15px;
+	}
+	.personal-contact ul li img {
+	    max-width: 15px;
+	    width: 100%;
+	}
+	.personal-contact ul li {
+	    padding: 5px 10px 5px 18px;
+	    font-size: 13px;
+	}
+}
+
