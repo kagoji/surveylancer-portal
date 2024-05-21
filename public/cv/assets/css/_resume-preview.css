@@ -840,7 +840,7 @@ resume-preview-wrap
 }
 .data__enty__education p{
 	font-size: 12px;
-	line-height: 1;
+	line-height: 1.2;
 	color: #212121;
 }
 .profile-data-info img{
@@ -848,6 +848,7 @@ resume-preview-wrap
 	width: 100px;
 	border-radius: 50px;
 }
+
 /*
 --------------------
  Call Center Css
@@ -865,19 +866,22 @@ resume-preview-wrap
 	display: block;
 	text-align: right;
 	border-top: 0 !important;
+	padding-top: 100px;
 }
 .call-center-data-info h4{
 	font-size: 50px;
 	line-height: 1;
-	color: #CE367F;
+	color: #CE367F !important;
 	font-weight: 400;
 	position: relative;
-	padding-left: 45px;
+	text-transform: uppercase;
+	/* padding-left: 100px; */
 }
-.call-center-data-info h4 span{
-    width: 40px;
+.call-center-data-info h4 span {
+    width: 32%;
     height: 2px;
-    background: #000;
+	-webkit-print-color-adjust: exact;
+    background: #000 !important;
     position: absolute;
     left: 0;
     top: 50%;
@@ -886,21 +890,22 @@ resume-preview-wrap
     -webkit-transform: translateY(-50%);
 }
 .call-center-data-info h5{
-	font-size: 36px;
+	font-size: 36px !important;
 	line-height: 1;
-	color:#CE367F;
+	color:#CE367F !important;
+	text-transform: uppercase;
 	font-weight: 400;
+
 }
 .profile-call-info {
     text-align: right;
     display: block;
-    padding-top: 35px;
-    padding-bottom: 50px;
+    padding-top: 30px;
+    padding-bottom: 35px;
     padding-right: 30px;
 }
 .profile-call-info img {
-    max-width: 130px;
-    width: 100%;
+    width: 130px;
     height: 240px;
 }
 .personal-info-call p{
@@ -916,8 +921,8 @@ resume-preview-wrap
 .personal-info-call-wrap h4{
 	font-size: 24px;
 	line-height: 1;
-	color: #CE367F;
-	font-weight: 500;
+	color: #CE367F !important;
+	font-weight: 500 !important;
 	margin-bottom: 15px;
 	padding-right: 30px;
 }
@@ -929,63 +934,127 @@ resume-preview-wrap
 	padding: 8px 0;
 	position: relative;
 }
-.personal-info-call-wrap ul li:after {
-    content: '';
+.personal-info-call-wrap ul li span{
     position: absolute;
     right: -33px;
     top: 50%;
     transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
     width: 6px;
     height: 6px;
     border-radius: 10px;
-    background: #CE367F;
+	-webkit-print-color-adjust: exact;
+    background: #CE367F !important;
 }
 .personal-info-call-wrap ul li p{
 	font-size: 12px;
 	line-height: 1;
-	color: #CE367F;
+	color: #CE367F !important;
 	margin-bottom: 5px;
 }
 .personal-info-call-wrap ul li h5{
 	font-size: 14px;
 	line-height: 1;
-	color: #212121;
+	color: #212121 !important;
 	font-weight: 500;
 	margin-bottom: 0;
 }
-.contact-call ul li p{
-	margin-bottom: 0;
-	font-size: 14px;
-	line-height: 1;
-	color: #212121;
+.contact-call ul li p {
+    margin-bottom: 0;
+    font-size: 14px;
+    line-height: 1;
+    color: #212121 !important;
+    position: relative;
+    padding-right: 25px;
 }
+.contact-call ul li p img{
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	-ms-transform: translateY(-50%);
+	-webkit-transform: translateY(-50%);
+}
+.call-experience h4,
+.call-profile__text h4,
 .call-ebtry-text h4{
 	font-size: 24px;
 	line-height: 1;
-	color: #CE367F;
-	font-weight: 600;
+	color: #CE367F !important;
+	font-weight: 600 !important;
 	text-transform: uppercase;
 }
-.call__enty__experience td{
-	border-top: 0 !important;
+.call-experience h4,
+.call-profile__text h4{
+	margin-bottom: 25px;
 }
-.call__enty__experience td:first-child{
-	width: 30%;
-	float: left;
+.call-experience ul li span{
+	display: inline-block;
+	vertical-align: baseline;
 	font-size: 12px;
 	line-height: 1;
-	color: #CE367F;
+	color: #CE367F !important;
 }
-.call__enty__experience td:last-child{
-	width: 70%;
-	float: right;
+.call-profile__text p{
+	text-align: justify;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #575757;
+	margin-bottom: 0;
 }
-.call__enty__experience td h5{
+.call-experience h5{
 	font-size: 14px;
 	line-height: 1;
 	color: #212121;
 	font-weight: 500;
-	margin-bottom: 5px;
+	margin-bottom: 8px;
+}
+.call-center-customer{
+	padding-top: 100px;
+	padding-left: 30px;
+	position: relative;
+}
+.call-center-customer span{
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 2px;
+	height: 100px;
+	-webkit-print-color-adjust: exact;
+	background: #000000 !important;
+}
+.call-center-customer h4 {
+    font-size: 16px;
+    line-height: 1;
+    color: #000;
+    margin: 20px 0;
+    font-weight: 500;
+    margin-left: -40px;
+}
+.call-profile__text{
+	margin-bottom: 40px;
+}
+.call-experience,
+.call-profile__text {
+    padding-left: 30px;
+    border-left: 2px solid#000;
+    padding-bottom: 50px;
+}
+.call-experience{
+	padding-bottom: 0;
+}
+.call-experience ul li{
+	float: left;
+}
+.call-experience ul li:first-child{
+	width: 30%;
+}
+.call-experience ul li:last-child{
+	width: 70%;
+}
+.call-experience ul{
+	padding-bottom: 20px;
 }
 
 
