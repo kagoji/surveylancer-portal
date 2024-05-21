@@ -67,10 +67,22 @@ resume-preview-wrap
 	z-index: 2;
 } 
 .preview-head span{
-	background: #fff;
+	background-color: #fff;
 	padding-right: 20px;
 }
-.preview-head:after {
+.preview-head p{
+    content: '';
+    position: absolute;
+    left:0;
+    top: 8px;
+    width: 100%;
+    /* height: 2px; */
+    /* background-color: #f4f4f4; */
+	border-bottom: 1px solid#f4f4f4;
+    z-index: -1;
+	margin-bottom: 0;
+}
+/* .preview-head:after {
     content: '';
     position: absolute;
     left:0;
@@ -79,7 +91,7 @@ resume-preview-wrap
     height: 2px;
     background: #f4f4f4;
     z-index: -1;
-}
+} */
 .preview-profile p{
 	text-align: justify;
 }
@@ -211,8 +223,7 @@ resume-preview-wrap
 .it-cv-img {
     position: relative;
     padding: 0 30px;
-    max-width: 160px;
-    width: 100%;
+    width: 160px;
 }
 .it-cv-img span {
     display: inline-block;
@@ -229,18 +240,19 @@ resume-preview-wrap
     left: auto;
 }
 .it-cv-img > img {
-    width: 100%;
-    max-width: 100px;
+    width: 100px;
     height: 100px;
-    border-radius: 50%;
+    border-radius:50%;
 }
 .it-cv{
 	display: flex !important;
 	justify-content: left;
 	align-items: center;
+	margin-bottom: 2rem;
 }
 .it-contact{
-	padding-left: 15px;
+	/* padding-left: 15px; */
+	margin-left: 2rem;
 }
 .it-contact h4{
 	color:#264093;
@@ -346,11 +358,19 @@ resume-preview-wrap
 ---------------------
 */
 .profile-card {
+	-webkit-print-color-adjust: exact;
     background-color: #CE367F !important;
+	color: #fff !important;
     padding: 20px 20px 25px;
     display: block;
-    box-shadow: rgba(0, 0, 0, 0.04);
+    /* box-shadow: rgba(0, 0, 0, 0.04); */
     border-radius: 24px;
+}
+.profile-card tbody tr td,
+.profile-card tbody tr,
+.profile-card tbody{
+	-webkit-print-color-adjust: exact;
+    background-color: #CE367F !important;
 }
 .account-lft{
 	width: 45%;
@@ -376,12 +396,13 @@ resume-preview-wrap
 .profile-info td h4{
 	font-size: 20px;
 	line-height: 1;
-	color: #fff;
+	color: #fff !important;
 }
 .profile-info{
     display: flex;
     justify-content: left;
     align-items: center;
+	background: transparent !important;
 }
 .account-info td p{
 	color: #fff;
@@ -392,7 +413,7 @@ resume-preview-wrap
 .about-text h4{
 	font-size: 16px;
 	line-height: 1;
-	color: #fff;
+	color: #fff !important;
 	margin-bottom: 10px;
 	font-family: "Poppins", sans-serif;
 }
@@ -403,12 +424,12 @@ resume-preview-wrap
 .about-text p{
 	font-size: 14px;
 	line-height: 1.4;
-	color: #fff;
+	color: #fff !important;
 	text-align: justify;
 	font-family: "Poppins", sans-serif;
 }
 .personal-info h5{
-	color: #fff;
+	color: #fff !important;
 	font-size: 15px;
 	line-height: 1;
 	font-weight: 500;
@@ -420,7 +441,7 @@ resume-preview-wrap
 	vertical-align: baseline !important;
 	font-size: 14px;
 	line-height: 1;
-	color: #fff;
+	color: #fff !important;
 }
 .account-rgt{
 	width: 55%;
@@ -449,7 +470,7 @@ resume-preview-wrap
 }
 .account-content h5{
 	font-size: 14px;
-	line-height: 1;
+	line-height: 1.2;
 	color: #212121;
 	font-weight: 500;
 	margin-bottom: 15px;
@@ -479,6 +500,7 @@ resume-preview-wrap
     width: 60%;
     float: right;
     padding: 20px !important;
+	border-top: 0 !important;
 }
 .marketing-profile-info{
 	display: block;
@@ -497,16 +519,16 @@ resume-preview-wrap
 }
 .marketing-profile-info td h5 {
     font-size: 12px;
-    color: #fff;
+    color: #fff !important;
     font-weight: 400;
     margin-bottom: 15px;
     font-family: "Poppins", sans-serif;
 }
 .marketing-info td p {
-    color: #CE367F;
+    color: #CE367F !important;
     font-size: 12px;
     line-height: 1;
-    background: #E5E5E5;
+    background: #E5E5E5 !important;
     padding: 10px 15px;
     border-radius: 4px;
     font-family: "Poppins", sans-serif;
@@ -543,7 +565,7 @@ resume-preview-wrap
 	margin-bottom: 12px;
 	position: relative;
 }
-.mk-head-title span {
+/* .mk-head-title span {
     width: 32px;
     height: 2px;
     background: #233A5F;
@@ -552,6 +574,18 @@ resume-preview-wrap
     position: absolute;
     left: 0;
     bottom: 0;
+} */
+.mk-head-title span{
+	content: '';
+    width: 32px;
+    height: 2px;
+    background: #233A5F;
+    display: inline-block;
+    vertical-align: baseline;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+	border-bottom: 2px solid#233A5F;
 }
 .mk-about-content p {
     font-size: 12px;
@@ -562,11 +596,11 @@ resume-preview-wrap
     margin-bottom: 20px;
 }
 .mk-education td:first-child{
-	width: 30%;
+	width: 35%;
 	float: left;
 }
 .mk-education td:last-child{
-	width: 70%;
+	width: 65%;
 	float: left;
 	position: relative;
 	padding-left: 15px;
@@ -583,7 +617,9 @@ resume-preview-wrap
     position: absolute;
     top: 10px;
     left: 0;
-    color: #E5E5E5;
+	-webkit-print-color-adjust: exact;
+    /* color: #E5E5E5 !important; */
+	color: #000 !important;
     font-size: 10px;
     line-height: 1;
 }
@@ -608,14 +644,11 @@ resume-preview-wrap
   Motor Technician
 ------------------------
 */
-.motor-technician-banner {
-	-webkit-print-color-adjust: exact;
-    background-image: url('http://127.0.0.1:8000/cv/assets/images/motor-technician-banner.png') !important;
-    background-repeat: no-repeat !important;
-    background-position: center center !important;
-    background-size: cover !important;
-    height: 150px !important;
-    width: 100%;
+.motor-technician-banner{
+	height: 150px;
+}
+.mt-personal-img{
+	text-align: center;
 }
 .mt-personal-img {
     text-align: center;
@@ -623,52 +656,29 @@ resume-preview-wrap
     margin: 0 auto;
     max-width: 140px;
     width: 100%;
-    margin-top: 0;
-    padding-top: 80px;
+    margin-top: -70px;
 }
-/* .mt-personal-img {
-    text-align: center;
-    display: table;
-    margin: 0 auto;
-    max-width: 140px;
-    width: 100%;
-    margin-top: 0;
-    color: inherit;
-    position: relative;
-    top: -70px;
-} */
 .mt-personal-img img{
 	width: 140px;
 	height: 140px;
 	border: 3px solid#fff;
 	border-radius: 50%;
 }
-.mt-contact-info-innr {
-    padding-bottom: 3rem !important;
-    padding-top: 8rem;
-}
 .technician-info {
     display: block !important;
     text-align: center;
 }
-.mt-contact-info ul {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.mt-contact-info ul{
+	display: table;
+	margin: 0 auto;
 }
-.mt-contact-info {
-    padding-left: 0;
-    width:500px !important;
-    display: table !important;
-	margin: 0 auto !important;
+.mt-contact-info{
+	padding-left: 0;
 }
-.mt-contact-info ul li{
+.mt-contact-info ul li {
     padding: 10px 30px 10px 30px;
     color: #212121;
     font-family: "Poppins", sans-serif;
-}
-.mt-contact-info ul li:last-of-type{
-	padding-right: 0;
 }
 .mt-contact-info h4{
 	margin-bottom: 0;
@@ -834,8 +844,8 @@ resume-preview-wrap
 	color: #212121;
 }
 .profile-data-info img{
-	width: 100px;
 	height: 100px;
+	width: 100px;
 	border-radius: 50px;
 }
 /*
@@ -855,22 +865,19 @@ resume-preview-wrap
 	display: block;
 	text-align: right;
 	border-top: 0 !important;
-	padding-top: 100px;
 }
 .call-center-data-info h4{
 	font-size: 50px;
 	line-height: 1;
-	color: #CE367F !important;
+	color: #CE367F;
 	font-weight: 400;
 	position: relative;
-	text-transform: uppercase;
-	/* padding-left: 100px; */
+	padding-left: 45px;
 }
-.call-center-data-info h4 span {
-    width: 32%;
+.call-center-data-info h4 span{
+    width: 40px;
     height: 2px;
-	-webkit-print-color-adjust: exact;
-    background: #000 !important;
+    background: #000;
     position: absolute;
     left: 0;
     top: 50%;
@@ -879,22 +886,21 @@ resume-preview-wrap
     -webkit-transform: translateY(-50%);
 }
 .call-center-data-info h5{
-	font-size: 36px !important;
+	font-size: 36px;
 	line-height: 1;
-	color:#CE367F !important;
-	text-transform: uppercase;
+	color:#CE367F;
 	font-weight: 400;
-
 }
 .profile-call-info {
     text-align: right;
     display: block;
-    padding-top: 30px;
-    padding-bottom: 35px;
+    padding-top: 35px;
+    padding-bottom: 50px;
     padding-right: 30px;
 }
 .profile-call-info img {
-    width: 130px;
+    max-width: 130px;
+    width: 100%;
     height: 240px;
 }
 .personal-info-call p{
@@ -910,8 +916,8 @@ resume-preview-wrap
 .personal-info-call-wrap h4{
 	font-size: 24px;
 	line-height: 1;
-	color: #CE367F !important;
-	font-weight: 500 !important;
+	color: #CE367F;
+	font-weight: 500;
 	margin-bottom: 15px;
 	padding-right: 30px;
 }
@@ -923,127 +929,70 @@ resume-preview-wrap
 	padding: 8px 0;
 	position: relative;
 }
-.personal-info-call-wrap ul li span{
+.personal-info-call-wrap ul li:after {
+    content: '';
     position: absolute;
     right: -33px;
     top: 50%;
     transform: translateY(-50%);
-    -ms-transform: translateY(-50%);
-    -webkit-transform: translateY(-50%);
     width: 6px;
     height: 6px;
     border-radius: 10px;
-	-webkit-print-color-adjust: exact;
-    background: #CE367F !important;
+    background: #CE367F;
 }
 .personal-info-call-wrap ul li p{
 	font-size: 12px;
 	line-height: 1;
-	color: #CE367F !important;
+	color: #CE367F;
 	margin-bottom: 5px;
 }
 .personal-info-call-wrap ul li h5{
 	font-size: 14px;
 	line-height: 1;
-	color: #212121 !important;
+	color: #212121;
 	font-weight: 500;
 	margin-bottom: 0;
 }
-.contact-call ul li p {
-    margin-bottom: 0;
-    font-size: 14px;
-    line-height: 1;
-    color: #212121 !important;
-    position: relative;
-    padding-right: 25px;
+.contact-call ul li p{
+	margin-bottom: 0;
+	font-size: 14px;
+	line-height: 1;
+	color: #212121;
 }
-.contact-call ul li p img{
-	position: absolute;
-	right: 0;
-	top: 50%;
-	transform: translateY(-50%);
-	-ms-transform: translateY(-50%);
-	-webkit-transform: translateY(-50%);
-}
-.call-experience h4,
-.call-profile__text h4,
 .call-ebtry-text h4{
 	font-size: 24px;
 	line-height: 1;
-	color: #CE367F !important;
-	font-weight: 600 !important;
+	color: #CE367F;
+	font-weight: 600;
 	text-transform: uppercase;
 }
-.call-experience h4,
-.call-profile__text h4{
-	margin-bottom: 25px;
+.call__enty__experience td{
+	border-top: 0 !important;
 }
-.call-experience ul li span{
-	display: inline-block;
-	vertical-align: baseline;
+.call__enty__experience td:first-child{
+	width: 30%;
+	float: left;
 	font-size: 12px;
 	line-height: 1;
-	color: #CE367F !important;
+	color: #CE367F;
 }
-.call-profile__text p{
-	text-align: justify;
-	font-size: 14px;
-	line-height: 1.5;
-	color: #575757;
-	margin-bottom: 0;
+.call__enty__experience td:last-child{
+	width: 70%;
+	float: right;
 }
-.call-experience h5{
+.call__enty__experience td h5{
 	font-size: 14px;
 	line-height: 1;
 	color: #212121;
 	font-weight: 500;
-	margin-bottom: 8px;
+	margin-bottom: 5px;
 }
-.call-center-customer{
-	padding-top: 100px;
-	padding-left: 30px;
-	position: relative;
-}
-.call-center-customer span{
-	position: absolute;
-	left: 0;
-	top: 0;
-	width: 2px;
-	height: 100px;
-	-webkit-print-color-adjust: exact;
-	background: #000000 !important;
-}
-.call-center-customer h4 {
-    font-size: 16px;
-    line-height: 1;
-    color: #000;
-    margin: 20px 0;
-    font-weight: 500;
-    margin-left: -40px;
-}
-.call-profile__text{
-	margin-bottom: 40px;
-}
-.call-experience,
-.call-profile__text {
-    padding-left: 30px;
-    border-left: 2px solid#000;
-    padding-bottom: 50px;
-}
-.call-experience{
-	padding-bottom: 0;
-}
-.call-experience ul li{
-	float: left;
-}
-.call-experience ul li:first-child{
-	width: 30%;
-}
-.call-experience ul li:last-child{
-	width: 70%;
-}
-.call-experience ul{
-	padding-bottom: 20px;
+
+
+@media print{
+	.profile-card{
+		background:rgba(red, green, blue, alpha) !important;
+	}
 }
 
 /*
