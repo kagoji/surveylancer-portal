@@ -860,15 +860,17 @@ resume-preview-wrap
 .call-center-data-info h4{
 	font-size: 50px;
 	line-height: 1;
-	color: #CE367F;
+	color: #CE367F !important;
 	font-weight: 400;
 	position: relative;
-	padding-left: 100px;
+	text-transform: uppercase;
+	/* padding-left: 100px; */
 }
 .call-center-data-info h4 span {
     width: 32%;
     height: 2px;
-    background: #000;
+	-webkit-print-color-adjust: exact;
+    background: #000 !important;
     position: absolute;
     left: 0;
     top: 50%;
@@ -877,10 +879,12 @@ resume-preview-wrap
     -webkit-transform: translateY(-50%);
 }
 .call-center-data-info h5{
-	font-size: 36px;
+	font-size: 36px !important;
 	line-height: 1;
-	color:#CE367F;
+	color:#CE367F !important;
+	text-transform: uppercase;
 	font-weight: 400;
+
 }
 .profile-call-info {
     text-align: right;
@@ -890,8 +894,7 @@ resume-preview-wrap
     padding-right: 30px;
 }
 .profile-call-info img {
-    max-width: 130px;
-    width: 100%;
+    width: 130px;
     height: 240px;
 }
 .personal-info-call p{
@@ -907,8 +910,8 @@ resume-preview-wrap
 .personal-info-call-wrap h4{
 	font-size: 24px;
 	line-height: 1;
-	color: #CE367F;
-	font-weight: 500;
+	color: #CE367F !important;
+	font-weight: 500 !important;
 	margin-bottom: 15px;
 	padding-right: 30px;
 }
@@ -920,42 +923,54 @@ resume-preview-wrap
 	padding: 8px 0;
 	position: relative;
 }
-.personal-info-call-wrap ul li:after {
-    content: '';
+.personal-info-call-wrap ul li span{
     position: absolute;
     right: -33px;
     top: 50%;
     transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
     width: 6px;
     height: 6px;
     border-radius: 10px;
-    background: #CE367F;
+	-webkit-print-color-adjust: exact;
+    background: #CE367F !important;
 }
 .personal-info-call-wrap ul li p{
 	font-size: 12px;
 	line-height: 1;
-	color: #CE367F;
+	color: #CE367F !important;
 	margin-bottom: 5px;
 }
 .personal-info-call-wrap ul li h5{
 	font-size: 14px;
 	line-height: 1;
-	color: #212121;
+	color: #212121 !important;
 	font-weight: 500;
 	margin-bottom: 0;
 }
-.contact-call ul li p{
-	margin-bottom: 0;
-	font-size: 14px;
-	line-height: 1;
-	color: #212121;
+.contact-call ul li p {
+    margin-bottom: 0;
+    font-size: 14px;
+    line-height: 1;
+    color: #212121 !important;
+    position: relative;
+    padding-right: 25px;
+}
+.contact-call ul li p img{
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	-ms-transform: translateY(-50%);
+	-webkit-transform: translateY(-50%);
 }
 .call-experience h4,
 .call-profile__text h4,
 .call-ebtry-text h4{
 	font-size: 24px;
 	line-height: 1;
-	color: #CE367F;
+	color: #CE367F !important;
 	font-weight: 600 !important;
 	text-transform: uppercase;
 }
@@ -968,7 +983,7 @@ resume-preview-wrap
 	vertical-align: baseline;
 	font-size: 12px;
 	line-height: 1;
-	color: #CE367F;
+	color: #CE367F !important;
 }
 .call-profile__text p{
 	text-align: justify;
@@ -989,14 +1004,14 @@ resume-preview-wrap
 	padding-left: 30px;
 	position: relative;
 }
-.call-center-customer:after{
-	content: '';
+.call-center-customer span{
 	position: absolute;
 	left: 0;
 	top: 0;
 	width: 2px;
 	height: 100px;
-	background: #000000;
+	-webkit-print-color-adjust: exact;
+	background: #000000 !important;
 }
 .call-center-customer h4 {
     font-size: 16px;

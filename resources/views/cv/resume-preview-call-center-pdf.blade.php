@@ -73,7 +73,7 @@
                            <td class="call-edtry-lft">
                               <div class="call__center__profile">
                                 <div class="call-center-data-info">
-                                    <h4><span></span>{{$totalInfo->fast_name}}</h4>
+                                    <h4>{{$totalInfo->fast_name}}</h4>
                                     <h5>{{$totalInfo->last_name}}</h5>
                                 </div>
                                 <div class="profile-call-info">
@@ -84,22 +84,27 @@
                                   <h4>Personal</h4>
                                   <ul class="clearfix reset-list">
                                       <li>
+                                         <span></span>
                                          <p>Father’s name</p>
                                          <h5>{{$totalInfo->father_name??''}}</h5>
                                       </li>
                                       <li>
+                                         <span></span>
                                          <p>Mother’s name</p>
                                          <h5>{{$totalInfo->mother_name??''}}</h5>
                                       </li>
                                       <li>
+                                        <span></span>
                                         <p>Nationality</p>
                                         <h5>{{$totalInfo->nationality??''}}</h5>
                                       </li>
                                       <li>
+                                         <span></span>
                                          <p>National ID</p>
                                          <h5>{{$totalInfo->nid??''}}</h5>
                                       </li>
                                       <li>
+                                        <span></span>
                                         <p>Religion</p>
                                         <h5>{{$totalInfo->religion??''}}</h5>
                                       </li>
@@ -109,15 +114,19 @@
                                   <h4>SKILLS</h4>
                                   <ul class="clearfix reset-list">
                                       <li>
+                                        <span></span>
                                          <h5>User Interface</h5>
                                       </li>
                                       <li>
+                                         <span></span>
                                          <h5>Visual Design</h5>
                                       </li>
                                       <li>
+                                        <span></span>
                                         <h5>UI/UX Design</h5>
                                       </li>
                                       <li>
+                                         <span></span>
                                          <h5>Web Design</h5>
                                       </li>
                                   </ul>
@@ -126,12 +135,15 @@
                                   <h4>CONTACT</h4>
                                   <ul class="clearfix reset-list">
                                       <li>
+                                        <span></span>
                                         <p>{{$totalInfo->present_address??''}} <img src="{{asset('cv/assets/images/data-map-icon.svg')}}"></p>
                                       </li>
-                                      <li>
+                                      <li> 
+                                         <span></span>
                                          <p>{{$totalInfo->email??''}}  <img src="{{asset('cv/assets/images/data-msg-icon.svg')}}"></p>
                                       </li>
                                       <li>
+                                          <span></span>
                                           <p>{{$totalInfo->phone_number??''}} <img src="{{asset('cv/assets/images/data-phone-Icon.svg')}}"></p>
                                       </li>
                                   </ul>
@@ -151,6 +163,7 @@
                                    ?>
   
                                 <h4>{{$latest_designation}}</h4>
+                                <span></span>
                               </div>
                               @if($totalInfo->getOtherInfo->career_objective!=null)
                               <div class="call-profile__text">

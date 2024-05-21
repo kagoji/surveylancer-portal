@@ -68,19 +68,17 @@
                   <h1>Resume</h1>
                </div><!-- End Off resume-banner-wrp --> --}}
                 <div class="block-750">
-                  <div class="motor-technician-banner inline-bg" style="background-image: url('{{ asset('cv/assets/images/motor-technician-banner.png') }}');"></div>
+                  <!-- <div class="motor-technician-banner inline-bg" style="background-image: url('{{ asset('cv/assets/images/motor-technician-banner.png') }}');"></div> -->
+                  <div class="motor-technician-banner">
+                    <div class="mt-personal-img">
+                        <img src="{{$totalInfo->user_profile_image??''}}">
+                    </div>
+                  </div>
                  <div class="resume-preview-wrap" style="padding-top: 0;">
-                    <table class="table">
-                      <tbody>
-                        <tr style="padding-bottom:15px">
-                          <td style="display: block;">
-                            <div class="mt-personal-img">
-                               <img src="{{$totalInfo->user_profile_image??''}}">
-                            </div>
-                          </td>
-                        </tr>
-                        <tr class="personal-cv">
-                          <td colspan="10" class="technician-info">
+                    <table class="table" style="background:transparent;color:inherit">
+                      <tbody style="background:transparent;color:inherit">
+                        <tr class="personal-cv mt-contact-info-innr">
+                          <td colspan="10" class="technician-info" style='width:500px; display: table !important;margin: 0 auto !important'>
                             <div class="personal-contact mt-contact-info">
                               <h4>{{$totalInfo->fast_name.' '.$totalInfo->last_name}}</h4>
                               <?php 

@@ -6,13 +6,30 @@
     <!-- Page Content -->
     <style type="text/css">
         input[type=radio]:checked + label {
-
             color: #CE367F;
-
             font-style: normal;
-
         }
 
+        /*--------Audio Btn-----*/
+        .servey__audio__btn button {
+            background: #CE367F;
+            padding: 10px 20px;
+            font-size: 16px;
+            line-height: 1;
+            color: #ffff;
+            border: 0;
+            border-radius: 5px;
+        }
+        .record__submit {
+            background: #ffc107;
+            padding: 12px 30px;
+            font-size: 16px;
+            line-height: 1;
+            color: #ffff;
+            border: 0;
+            border-radius: 5px;
+        }
+        
         /* circle timer animation */
 
         #countdown {
@@ -1142,13 +1159,15 @@
                                                                                        value=""
                                                                                        type="hidden"
                                                                                        class="">
-                                                                                       <button type="button" onclick="startRecording{{$Questionary->id}}()" id="startRecording_{{$Questionary->id}}">Start Recording</button>
-                                                                                       <button type="button" onclick="stopRecording{{$Questionary->id}}()" id="stopRecording_{{$Questionary->id}}" disabled>Stop Recording</button>
-                                                                                       <button type="button" onclick="listenRecording{{$Questionary->id}}()" id="listenRecording_{{$Questionary->id}}" disabled>Listen to Recording</button>
-                                                                                       <audio controls id="audioPlayer_{{$Questionary->id}}" style="display:none;"></audio>
+                                                                                       <div class='servey__audio__btn'>
+                                                                                            <button type="button" onclick="startRecording{{$Questionary->id}}()" id="startRecording_{{$Questionary->id}}">Start Recording</button>
+                                                                                            <button type="button" onclick="stopRecording{{$Questionary->id}}()" id="stopRecording_{{$Questionary->id}}" disabled>Stop Recording</button>
+                                                                                            <button type="button" onclick="listenRecording{{$Questionary->id}}()" id="listenRecording_{{$Questionary->id}}" disabled>Listen to Recording</button>
+                                                                                            <audio style='margin-top:20px' controls id="audioPlayer_{{$Questionary->id}}" style="display:none;"></audio>
+                                                                                       </div>
                                                                             </div>
                                                                             <div class="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}">
-                                                                                <button class="btn btn-primary"
+                                                                                <button class="btn btn-primary record__submit"
                                                                                         type="button">
                                                                                     Record
                                                                                 </button>
