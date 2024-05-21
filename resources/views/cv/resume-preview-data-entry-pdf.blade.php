@@ -64,9 +64,7 @@
         <div class="row">
           <div class="col-sm-12">
             <div class="resume-main-block">
-               <div class="resume-banner-wrp inline-bg" style="background-image: url('{{ asset('cv/assets/images/banner.png') }}');">
-                  <h1>Resume</h1>
-               </div><!-- End Off resume-banner-wrp -->
+               
                 <div class="block-750">
                  <div class="resume-preview-wrap" style="padding-top:30px">
                     <table class="table">

@@ -1540,7 +1540,7 @@
 
                                 success: function (data) {
                                     console.log(data);
-                                    // window.location.href = redirect_url;
+                                    window.location.href = redirect_url;
 
                                 },
 
