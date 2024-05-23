@@ -26,12 +26,12 @@
 
               @if( isset($data->$option) && !empty($data->$option))
                 @if($question_ans_counter==0)
-                {{ $data->$option }}
+                &nbsp&nbsp&nbsp{{ $data->$option }}
                 @php
                 $question_ans_counter++;
                 @endphp
                 @else
-                {{ $data->$option }}
+                &nbsp&nbsp&nbsp{{ $data->$option }}
                 @endif
               @endif
 
@@ -55,31 +55,31 @@
               @if( isset($data->$option) && !empty($data->$option))
                 @if($question_ans_counter==0)                
                 @if($data->$option == 1 )
-                  <img style="width: 10%"
+                &nbsp&nbsp&nbsp<img style="width: 10%"
                           src="/assets/images/emoji_5.png"
                           alt="Emoji image"
                           class="img-fluid">
 
                       @elseif($data->$option == 2 )
-                          <img style="width: 10%"
+                      &nbsp&nbsp&nbsp<img style="width: 10%"
                                   src="/assets/images/emoji_4.png"
                                   alt="Emoji image"
                                   class="img-fluid">
 
                       @elseif($data->$option == 3 )
-                          <img style="width: 10%"
+                      &nbsp&nbsp&nbsp<img style="width: 10%"
                                   src="/assets/images/emoji_3.png"
                                   alt="Emoji image"
                                   class="img-fluid">
 
                           @elseif($data->$option == 4 )
-                              <img style="width: 10%"
+                          &nbsp&nbsp&nbsp<img style="width: 10%"
                                       src="/assets/images/emoji_2.png"
                                       alt="Emoji image"
                                       class="img-fluid">
 
                               @elseif($data->$option == 5 )
-                                  <img style="width: 10%"
+                              &nbsp&nbsp&nbsp<img style="width: 10%"
                                           src="/assets/images/emoji_1.png"
                                           alt="Emoji image"
                                           class="img-fluid">
@@ -90,7 +90,7 @@
                 $question_ans_counter++;
                 @endphp
                 @else
-                {{ $data->$option }}
+                &nbsp&nbsp&nbsp{{ $data->$option }}
                 @endif
               @endif
 
@@ -111,7 +111,7 @@
 
               @if( isset($data->$option) && !empty($data->$option))
                 @if($question_ans_counter==0)                
-                <img style="width: 10%"
+                &nbsp&nbsp&nbsp<img style="width: 10%"
                   src="{{ $data->$imgField }}"
                   alt=""
                   class="img-fluid">
@@ -129,7 +129,7 @@
 
           @if($data->answer_type == 'text')
 
-          <h6>{{ $data->question_answer_text_value}}</h6>
+          <h6>&nbsp&nbsp&nbsp{{ $data->question_answer_text_value}}</h6>
 
           @endif
 
