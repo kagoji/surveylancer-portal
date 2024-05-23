@@ -375,6 +375,109 @@
                                                     <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
                                                 </div>
 
+                                                @elseif ($Questionary->answer_type=="emoji") {{-- emoji Type QUestion --}}
+
+                                                <div class="question-row clearfix overlay" tabindex="-1">
+                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
+                                                            data-rq-question-type="single_choice_vertical_two_col"
+                                                            class="question-container">
+                                                        <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
+                                                                data-question-id="{{ $Questionary->question_position }}"
+                                                                class=" question-single-choice-radio qn question vertical_two_col">
+                                                            <h3 class="screenreader-only">Question Title</h3>
+                                                            <fieldset class=" question-fieldset" data-radio-button-group="">
+                                                                <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p>
+                                                                <legend class="question-legend">
+                                                                    <h4 class="question-title-container">
+                                                                        <span class="required-asterisk notranslate">*</span><span
+                                                                            class="question-number notranslate">{{$Questionary->question_position}}<span
+                                                                            class="question-dot">.</span></span><span
+                                                                            class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
+                                                                    </h4>
+                                                                </legend>
+                                                                <div class="question-body clearfix notranslate ">
+                                                                    <div class="answer-option-colanswer-option-col-2">
+                                                                        <div class="imgSelectQuestion">
+                                                                            @for($i=1;$i<=11;$i++)
+                                                                                @php
+                                                                                    $options ='question_option_'.$i;
+                                                                                    $options_image ='question_option_'.$i.'_image';
+
+                                                                                @endphp
+                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                <div class="imgSelectItem">
+                                                                                    <div data-sm-radio-button
+                                                                                         class="radio-button-container "
+                                                                                         aria-labelledby="question-title-617913915">
+                                                                                        <input
+                                                                                                name="question_{{ $Questionary->id }}[]"
+                                                                                                value="{{ $Questionary->$options }}_{{ $i }}"
+                                                                                                id="question_{{ $Questionary->id }}_{{ $i }}"
+                                                                                                aria-labelledby="question_{{ $Questionary->id }}_label"
+                                                                                                type="radio"
+                                                                                                role="radio"
+                                                                                                class="radio-button-input "
+                                                                                                aria-checked="{}"/>
+                                                                                        <label
+                                                                                                data-sm-radio-button-label
+                                                                                                class="answer-label radio-button-label no-touch touch-sensitive clearfix"
+                                                                                                for="question_{{ $Questionary->id }}_{{ $i }}">
+
+                                                                                            @if($Questionary->$options.'_'.$i == 1 )
+                                                                                            <img
+                                                                                                    src="/assets/images/emoji_5.png"
+                                                                                                    alt="Emoji image"
+                                                                                                    class="img-fluid">
+
+                                                                                                @elseif($Questionary->$options.'_'.$i == 2 )
+                                                                                                    <img
+                                                                                                            src="/assets/images/emoji_4.png"
+                                                                                                            alt="Emoji image"
+                                                                                                            class="img-fluid">
+
+                                                                                                @elseif($Questionary->$options.'_'.$i == 3 )
+                                                                                                    <img
+                                                                                                            src="/assets/images/emoji_3.png"
+                                                                                                            alt="Emoji image"
+                                                                                                            class="img-fluid">
+
+                                                                                                    @elseif($Questionary->$options.'_'.$i == 4 )
+                                                                                                        <img
+                                                                                                                src="/assets/images/emoji_2.png"
+                                                                                                                alt="Emoji image"
+                                                                                                                class="img-fluid">
+
+                                                                                                        @elseif($Questionary->$options.'_'.$i == 5 )
+                                                                                                            <img
+                                                                                                                    src="/assets/images/emoji_1.png"
+                                                                                                                    alt="Emoji image"
+                                                                                                                    class="img-fluid">
+                                                                                                @endif
+                                                                                        </label>
+                                                                                    </div>
+                                                                                </div>
+                                                                                @endif
+                                                                            @endfor
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </fieldset>
+                                                        </div>
+                                                    </div>
+                                                    <script>
+                                                        $(document).ready(function () {
+                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
+                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
+                                                            });
+                                                        });
+                                                    </script>
+
+                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
+                                                </div>
+
+
+
                                                 @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"
                                                             style="height: 201px; width: 840px; display: block;"></div> --}}

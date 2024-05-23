@@ -63,8 +63,7 @@
     <div class="container">
         <div class="row">
           <div class="col-sm-12">
-            <div class="resume-main-block">
-               
+            <div class="resume-main-block">               
                 <div class="block-750">
                  <div class="resume-preview-wrap" style="padding-top:30px">
                     <table class="table">
