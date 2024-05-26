@@ -8,38 +8,145 @@
       <h6>&nbsp;Start Date: {{ $LancerHistory_det->campaign_start_date }}</h6>
       <h6>&nbsp;End Date: {{ $LancerHistory_det->campaign_end_date }}</h6>
 
-        @foreach($LancerHistory_details as $data[0])
+        @foreach($LancerHistory_details as $data)
         <div style="background-color: #F8F2F3;border-radius: 10px;">
           <br>
-          <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $data[0]->question_answer_title }}</h6>
-          <h6 style="color: #00b386;">&nbsp;Answer:&nbsp;
+          <h6 style="color: #CE367F;">&nbsp;Question:&nbsp;&nbsp;{{ $data->question_answer_title }}</h6>
+          
+          @if($data->answer_type == 'mcq' || $data->answer_type == 'dropdown' || $data->answer_type == 'rating' || $data->answer_type == 'slider')
+
             @php
-            $camp_id=$data[0]->answer_campaign_id;
-            $question_position=$data[0]->answer_question_id;
-            $mbl=$data[0]->answer_participate_mobile;
-            $question_ans_counter=0;
+              $question_ans_counter=0;
             @endphp
-
-
-            @for ($i=1;$i<=11;$i++) @php $option='question_answer_option_' .$i; if(isset($data[0]->$option) &&
-              !empty($data[0]->$option))
-              $question_ans_counter
+             @for ($i=1;$i<=11;$i++) 
+              @php $option='question_answer_option_' .$i; if(isset($data->$option) &&
+                !empty($data->$option))
+                $question_ans_counter
               @endphp
 
-              @if( isset($data[0]->$option) && !empty($data[0]->$option))
-              @if($question_ans_counter==0)
-              {{ $data[0]->$option }}
-              @php
-              $question_ans_counter++;
+              @if( isset($data->$option) && !empty($data->$option))
+                @if($question_ans_counter==0)
+                &nbsp&nbsp&nbsp{{ $data->$option }}
+                @php
+                $question_ans_counter++;
+                @endphp
+                @else
+                &nbsp&nbsp&nbsp{{ $data->$option }}
+                @endif
+              @endif
+
+            @endfor
+
+          @endif
+          
+
+          @if($data->answer_type == 'emoji')
+
+          @php
+            $question_ans_counter=0;
+          @endphp
+             @for ($i=1;$i<=11;$i++) 
+              @php $option='question_answer_option_' .$i; if(isset($data->$option) &&
+                !empty($data->$option))
+
+                $question_ans_counter
               @endphp
-              @else
-              , {{ $data[0]->$option }}
-              @endif
+
+              @if( isset($data->$option) && !empty($data->$option))
+                @if($question_ans_counter==0)                
+                @if($data->$option == 1 )
+                &nbsp&nbsp&nbsp<img style="width: 10%"
+                          src="/assets/images/emoji_5.png"
+                          alt="Emoji image"
+                          class="img-fluid">
+
+                      @elseif($data->$option == 2 )
+                      &nbsp&nbsp&nbsp<img style="width: 10%"
+                                  src="/assets/images/emoji_4.png"
+                                  alt="Emoji image"
+                                  class="img-fluid">
+
+                      @elseif($data->$option == 3 )
+                      &nbsp&nbsp&nbsp<img style="width: 10%"
+                                  src="/assets/images/emoji_3.png"
+                                  alt="Emoji image"
+                                  class="img-fluid">
+
+                          @elseif($data->$option == 4 )
+                          &nbsp&nbsp&nbsp<img style="width: 10%"
+                                      src="/assets/images/emoji_2.png"
+                                      alt="Emoji image"
+                                      class="img-fluid">
+
+                              @elseif($data->$option == 5 )
+                              &nbsp&nbsp&nbsp<img style="width: 10%"
+                                          src="/assets/images/emoji_1.png"
+                                          alt="Emoji image"
+                                          class="img-fluid">
+                      @endif
+
+
+                @php
+                $question_ans_counter++;
+                @endphp
+                @else
+                &nbsp&nbsp&nbsp{{ $data->$option }}
+                @endif
               @endif
 
-              @endfor
+            @endfor
 
+          @endif
+
+          @if($data->answer_type == 'image')
+          @php
+              $question_ans_counter=0;
+            @endphp
+             @for ($i=1;$i<=11;$i++) 
+              @php $option='question_answer_option_' .$i; if(isset($data->$option) &&
+                !empty($data->$option))
+                $imgField = 'question_option_'.$i.'_image';
+                $question_ans_counter
+              @endphp
+
+              @if( isset($data->$option) && !empty($data->$option))
+                @if($question_ans_counter==0)                
+                &nbsp&nbsp&nbsp<img style="width: 10%"
+                  src="{{ $data->$imgField }}"
+                  alt=""
+                  class="img-fluid">
+                @php
+                $question_ans_counter++;
+                @endphp
+                @else
+                {{ $data->$option }}
+                @endif
+              @endif
+
+            @endfor
+
+          @endif          
+
+          @if($data->answer_type == 'text')
+
+          <h6>&nbsp&nbsp&nbsp{{ $data->question_answer_text_value}}</h6>
+
+          @endif
+
+          @if($data->answer_type == 'audio')
+
+          <h6>
+            <audio controls id="audioPlayer">
+                <source src="{{ $data->question_answer_audio_value??''}}" type="audio/wav" >                                                                                                                                    
+            </audio>
           </h6>
+
+          @endif
+        
+
+
+
+
           <br>
         </div>
         <br>

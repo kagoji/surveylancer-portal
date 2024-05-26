@@ -1213,13 +1213,18 @@
                                                 <script>
                                                     let mediaRecorder{{$Questionary->id}};
                                                     let audioChunks{{$Questionary->id}} = [];
+                                                    audioChunks{{$Questionary->id}}.length = 0;
                                                 
                                                     async function startRecording{{$Questionary->id}}() {
                                                         try {
                                                             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                                                             mediaRecorder{{$Questionary->id}} = new MediaRecorder(stream);
                                                             mediaRecorder{{$Questionary->id}}.ondataavailable = event => {
-                                                                audioChunks{{$Questionary->id}}.push(event.data);
+                                                                // audioChunks{{$Questionary->id}}.push(event.data);
+
+                                                                // audioChunks.splice(0, audioChunks.length);
+                                                                // audioChunks.push(event.data);
+                                                                audioChunks{{$Questionary->id}}[0] = event.data;
                                                             };
                                                 
                                                             mediaRecorder{{$Questionary->id}}.onstop = async () => {

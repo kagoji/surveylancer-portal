@@ -788,6 +788,9 @@
                 },
                 success: function(response) {
                     //alert('hi');
+
+                console.log(response);
+
                     $('.show_table').html(response);
                     $('.myModal').modal();
                 },

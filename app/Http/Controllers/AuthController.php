@@ -567,7 +567,14 @@ class AuthController extends Controller
 
             if ($view_type == 'history') {
                 $campaign_info = Campaign::where('id', $campaign_id)->first();
-                $question_answer_info = QuestionAnswer::where('answer_campaign_id', $campaign_id)->where('answer_participate_mobile', $participate_mobile)->orderBy('id', 'ASC')->get();
+                // $question_answer_info = QuestionAnswer::where('answer_campaign_id', $campaign_id)->where('answer_participate_mobile', $participate_mobile)->orderBy('id', 'ASC')->get();
+
+                $question_answer_info = QuestionAnswer::join('question_tbl', 'question_answer_tbl.answer_question_id', '=', 'question_tbl.id')
+                    ->select('question_answer_tbl.*', 'question_tbl.answer_type as answer_type', 'question_tbl.question_option_1_image', 'question_tbl.question_option_2_image', 'question_tbl.question_option_3_image', 'question_tbl.question_option_4_image', 'question_tbl.question_option_5_image', 'question_tbl.question_option_6_image', 'question_tbl.question_option_7_image', 'question_tbl.question_option_8_image', 'question_tbl.question_option_9_image', 'question_tbl.question_option_10_image', 'question_tbl.question_option_11_image')
+                    ->where('answer_campaign_id', $campaign_id)
+                    ->where('question_answer_tbl.answer_participate_mobile', $participate_mobile)
+                    ->orderBy('question_answer_tbl.id', 'ASC')
+                    ->get();
 
                 if (!empty($campaign_info) && !empty($question_answer_info)) {
 

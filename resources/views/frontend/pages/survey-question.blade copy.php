@@ -1165,9 +1165,10 @@
                                                 <script>
 
                                                     function audioControl{{$Questionary->id}}(){
-                                                        alert('ok');
                                                     let mediaRecorder;
                                                     let audioChunks = [];
+                                                    audioChunks.length = 0;
+
 
                                                     // console.log(audioChunks);
                                                 
@@ -1182,7 +1183,9 @@
                                                             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                                                             mediaRecorder = new MediaRecorder(stream);
                                                             mediaRecorder.ondataavailable = event => {
-                                                                audioChunks.push(event.data);
+                                                                // audioChunks.splice(0, audioChunks.length);
+                                                                // audioChunks.push(event.data);
+                                                                audioChunks[0] = event.data;
                                                             };
                                                 
                                                             mediaRecorder.onstop = async (e) => {
@@ -1238,6 +1241,7 @@
                                                 
                                                     listenRecordingButton.addEventListener('click', () => {
                                                         const audioPlayer = document.getElementById('audioPlayer_{{$Questionary->id}}');
+                                                        console.log(audioChunks);
                                                         audioPlayer.play();
                                                     });
                                                 }
