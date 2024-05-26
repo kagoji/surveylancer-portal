@@ -73,7 +73,7 @@
                                <table class="table profile-card" style="-webkit-print-color-adjust: exact;">
                                   <tbody>
                                     <tr class="profile-info">
-                                      <td width='100'>
+                                      <td width='80'>
                                         <img src="{{$totalInfo->user_profile_image??''}}">
                                       </td>
                                       <?php 
