@@ -9,6 +9,34 @@
             color: #CE367F;
             font-style: normal;
         }
+        /*
+        ------------------------
+        questionAnswerStoreWrap
+        ------------------------ 
+        */
+        .questionAnswerStoreWrap{
+            padding-left:15px !important;
+            padding-right:15px !important;
+        }
+
+        @media(max-width:767px){
+            .bannerWrap .bannerInner .bannerContent {
+                padding: 40px 0;
+            }
+            .imgSelectQuestion .imgSelectItem img {
+                height: 60px;
+            }
+        }
+        @media(max-width:575px){
+            .servey__audio__btn button {
+                padding: 10px 10px !important;
+                font-size: 14px !important;
+                margin-bottom:5px !important;
+            }
+            html.auto-scroll .question-row {
+                padding: 60px 15px 30px !important;
+            }
+        }
 
         /*--------Audio Btn-----*/
         .servey__audio__btn button {
@@ -29,6 +57,7 @@
             border: 0;
             border-radius: 5px;
         }
+
         
         /* circle timer animation */
 
