@@ -1521,7 +1521,7 @@
 
                             var formData = $('form.survey-form-data').serialize(); // form data as string
 
-                            // console.log(formData.audio);
+                            console.log(formData);
 
 
                             var formAction = action_url; // form handler url

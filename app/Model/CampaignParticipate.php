@@ -179,6 +179,8 @@ class CampaignParticipate extends Model
 
                             if(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='text')){
                                 $question_answer_data['question_answer_text_value']= $answer;
+                            }elseif(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='audio')){
+                                $question_answer_data['question_answer_audio_value']= $answer;
                             }else{
                                 $temp = explode('_', $answer);
                                 $option_key = end($temp);

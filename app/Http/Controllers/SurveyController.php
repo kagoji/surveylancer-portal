@@ -384,6 +384,9 @@ class SurveyController extends Controller
         try {
 
             $now = date("Y-m-d H:i:s");
+            // echo '<pre>';
+            // print_r($request->all());
+            // exit ;
 
             $all_question_id = $request->answer_question_id;
             $all_question_answer_title = $request->question_answer_title;
