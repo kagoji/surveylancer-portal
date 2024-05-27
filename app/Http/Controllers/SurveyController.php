@@ -444,11 +444,12 @@ class SurveyController extends Controller
                                 $question_answer_data['question_answer_text_value']= $answer;
                             }elseif(isset($all_question_option_answer_type[$key]) && ($all_question_option_answer_type[$key]=='audio')){
                                 $question_answer_data['question_answer_audio_value']= $answer;
-                            }else{
+                            }else{                                
                                 $temp = explode('_', $answer);
                                 $option_key = end($temp);
                                 $option_name = 'question_answer_option_' . $option_key;
-                                $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
+                                if($option_key)
+                                    $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
                             }
 
 
