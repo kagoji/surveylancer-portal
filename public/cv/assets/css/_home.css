@@ -706,7 +706,7 @@ input:disabled{
         }
         .nav-tabs li {
             width: 20%;
-            padding: 0 5px;
+            padding: 0 2px;
         }
         .tab-menu svg{
             max-width: 20px;

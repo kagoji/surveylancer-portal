@@ -767,7 +767,7 @@
                                 <div class="">
                                     <h4 class="thanks"><strong>Thanks for your contribution!</strong></h4>
                                 </div>
-                                <div class="checkBoxWrap">
+                                <div class="checkBoxWrap" style='margin:0 !important'>
                                     <div class="checkboxHeader">
                                         <div class="checkboxItem">
                                             <input type="checkbox" id="agreeAll" checked>

@@ -1366,76 +1366,78 @@
                                         @endforeach
                                         @endif
 
-                                    <!-- Default checked -->
-                                        @if (isset($survey_campaign_info['campaign_info']->id))
-                                            <div class="question-row clearfix overlay questionDoneSection p-0"
-                                                 tabindex="-1">
-                                                <div data-question-type="multiple_choice_vertical_two_col"
-                                                     data-rq-question-type="multiple_choice_vertical_two_col"
-                                                     class="question-container">
-                                                    <!-- Default checked -->
-                                                    <div class="survey-submit-actions clearfix"
-                                                         style="margin-bottom: 164.5px;">
-                                                        <div class="checkBoxWrap">
-                                                            <div class="checkboxHeader">
-                                                                <div class="checkboxItem">
-                                                                    <input type="checkbox" id="agreeAll" checked="" required>
-                                                                    <label for="agreeAll">
-                                                                        Agree All
-                                                                    </label>
+                                        <!-- Default checked -->
+                                       <div class='col-md-12'>
+                                            @if (isset($survey_campaign_info['campaign_info']->id))
+                                                <div class="question-row clearfix overlay questionDoneSection p-0"
+                                                    tabindex="-1">
+                                                    <div data-question-type="multiple_choice_vertical_two_col"
+                                                        data-rq-question-type="multiple_choice_vertical_two_col"
+                                                        class="question-container">
+                                                        <!-- Default checked -->
+                                                        <div class="survey-submit-actions clearfix"
+                                                            style="margin-bottom: 164.5px;">
+                                                            <div class="checkBoxWrap" style='margin:0 !important'>
+                                                                <div class="checkboxHeader">
+                                                                    <div class="checkboxItem">
+                                                                        <input type="checkbox" id="agreeAll" checked="" required>
+                                                                        <label for="agreeAll">
+                                                                            Agree All
+                                                                        </label>
+                                                                    </div>
                                                                 </div>
-                                                            </div>
-                                                            <div class="checkboxBody">
-                                                                <div class="checkboxItem">
-                                                                    <input type="checkbox" id="item11" checked=""
-                                                                           name="permission_for_analysis">
-                                                                    <label for="item11">
-                                                                        I agree to the Privacy Policy and the
-                                                                        Terms and
-                                                                        Conditions
-                                                                    </label>
-                                                                </div>
-                                                                <div class="checkboxItem">
-                                                                    <input type="checkbox" id="item12" checked="">
-                                                                    <label for="item12">
-                                                                        I agree to the collection and sharing of
-                                                                        data for
-                                                                        research purpose
-                                                                    </label>
-                                                                </div>
-                                                                <div class="checkboxItem">
-                                                                    <input type="checkbox" id="item13" checked="">
-                                                                    <label for="item13">
-                                                                        I agree to the use of third party
-                                                                        cookies for research
-                                                                        purposes
-                                                                    </label>
+                                                                <div class="checkboxBody">
+                                                                    <div class="checkboxItem">
+                                                                        <input type="checkbox" id="item11" checked=""
+                                                                            name="permission_for_analysis">
+                                                                        <label for="item11">
+                                                                            I agree to the Privacy Policy and the
+                                                                            Terms and
+                                                                            Conditions
+                                                                        </label>
+                                                                    </div>
+                                                                    <div class="checkboxItem">
+                                                                        <input type="checkbox" id="item12" checked="">
+                                                                        <label for="item12">
+                                                                            I agree to the collection and sharing of
+                                                                            data for
+                                                                            research purpose
+                                                                        </label>
+                                                                    </div>
+                                                                    <div class="checkboxItem">
+                                                                        <input type="checkbox" id="item13" checked="">
+                                                                        <label for="item13">
+                                                                            I agree to the use of third party
+                                                                            cookies for research
+                                                                            purposes
+                                                                        </label>
+                                                                    </div>
+                                                                    <br>
+                                                                    <br>
+                                                                    <div class="checkboxItem">
+                                                                        @if (\Auth::check())
+                                                                            <button type="submit"
+                                                                                    class="btn small survey-page-button user-generated notranslate">
+                                                                                DONE
+                                                                            </button>
+                                                                        @else
+                                                                            <button type="button"
+                                                                                    class="btn small done-button survey-page-button user-generated notranslate">
+                                                                                DONE
+                                                                            </button>
+                                                                        @endif
+                                                                    </div>
                                                                 </div>
                                                                 <br>
-                                                                <br>
-                                                                <div class="checkboxItem">
-                                                                    @if (\Auth::check())
-                                                                        <button type="submit"
-                                                                                class="btn small survey-page-button user-generated notranslate">
-                                                                            DONE
-                                                                        </button>
-                                                                    @else
-                                                                        <button type="button"
-                                                                                class="btn small done-button survey-page-button user-generated notranslate">
-                                                                            DONE
-                                                                        </button>
-                                                                    @endif
-                                                                </div>
                                                             </div>
-                                                            <br>
                                                         </div>
+
+
                                                     </div>
-
-
                                                 </div>
-                                            </div>
 
-                                        @endif
+                                            @endif
+                                        </div>
 
                                         <input type="hidden" id="survey_data" name="survey_data"
                                                value="4FoTYerhlqpl9PSGmuD5IbEFSzB2G86C7XCJUaIshr_2F_2FswLj_2BjpXHY0c7AkDYj1gX_2Fj2KgCMtGJACE7_2BXx2tj8_2F1793GVu0DN47RDLgDu11D5fZjZ5_2FznP4MmWIBKWKU63SdbNYO4N_2BGTlgA72L_2B2KXe8ZONHFmYrd1unqIna5pSFvK6D_2FoBlN4C7VKo8Mjt_2BNgBx6WeMX0tDUyEas_2FPIhool1B_2BokEsSDnF2WjV5HPQf4VY8c0DJoXl_2FA4FoWp4ohKAhfruYkitZsPna_2FzBipnXWla4ZCONKLHQzl6EWxX3wtizSf5RXNEvXkXS8n3dn9YdyBhi_2BS_2FHI_2BNcBPb0OOiiSTAwLUJNwOwTyRIE2UmZfiDhTtJZ_2BoIUrLRzSjAy2xGHBX74OF_2FW57KHxIX9q0S1TocISQZg0HqR0jK1sdiSh1GNANN_2FQawLrYx9ds4D4p_2FboxiHuI9nptrftJAGoa_2FVD7_2Bwl3l8_2BOs7JHoSSazTWbYOcbRC_2F9sgOh15UhEIwLBwTBb8o_2FcuD2F1N47agvqDnGnuh_2Bm_2FLkxJTqmq94mWT_2BYqum_2FjS3PCzA9LTZ2d"/>
