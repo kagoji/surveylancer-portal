@@ -188,8 +188,8 @@ form  .dropdown-menu li a{
 }
 @media(max-width:479px){
 	.template .form-check-inline {
-		margin-right: 20px;
-		width: 33.3333%;
+		margin-right: 0;
+		width: 100%;
 	}
 }
 

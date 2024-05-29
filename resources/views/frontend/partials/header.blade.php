@@ -1,3 +1,43 @@
+<style>
+    @media(max-width:991px){
+        .mmainNavBar .navbar-nav .nav-item .nav-lin {
+            font-size: 9px;
+            line-height:0 !important;
+        }
+        .mmainNavBar .navbar-nav .loginBtn button {
+            width: 70px;
+            padding: 3px 10px 7px;
+        }
+        .mmainNavBar .navbar-nav .loginBtn button span {
+            font-size: 9px;
+        }
+        .mmainNavBar.nav-lin {
+            padding: 8px 4px;
+        } 
+        #navLinks ul.navbar-nav.ml-auto {
+            max-height: 60px !important;
+            padding-bottom: 0 !important;
+        }
+        .mmainNavBar .nav-lin {
+            padding: 0;
+        }
+    }
+    @media(max-width:767px){
+        #navLinks ul.navbar-nav.ml-auto {
+            max-height: 230px !important;
+            padding-bottom: 30px !important;
+        }
+        .mmainNavBar .navbar-nav .nav-item .nav-lin {
+            font-size: 10px;
+            line-height: 28px !important;
+        }
+        .mmainNavBar .navbar-nav .loginBtn button {
+            width: auto;
+            padding: 0;
+        }
+    }
+</style>
+
 <header class="mainHeader">
     <div class="container">
         <div class="row">

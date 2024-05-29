@@ -50,6 +50,15 @@
     @endphp
 
     <header>
+        <style>
+            @media(max-width:767px){
+                .carousel-item .carousel-cap .btn {
+                    width: 120px;
+                    padding: 10px 15px;
+                    font-size: 15px;
+                }
+            }
+        </style>
         <div id="indicators" class="carousel slide" data-ride="carousel">
 
             <div class="carousel-inner" role="listbox">
