@@ -1195,12 +1195,12 @@
                                                                                             <audio style='margin-top:20px' controls id="audioPlayer_{{$Questionary->id}}" style="display:none;"></audio>
                                                                                        </div>
                                                                             </div>
-                                                                            <div class="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}">
+                                                                            {{-- <div class="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}">
                                                                                 <button class="btn btn-primary record__submit"
                                                                                         type="button">
                                                                                     Record
                                                                                 </button>
-                                                                            </div>
+                                                                            </div> --}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1256,6 +1256,10 @@
                                                                 audioPlayer.src = audioUrl;
                                                                 audioPlayer.style.display = 'block';
                                                                 document.getElementById('listenRecording_{{$Questionary->id}}').disabled = false;
+
+                                                                $("#recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}_ok")
+                                                                    .removeClass('hide');
+
                                                             };
                                                 
                                                             mediaRecorder{{$Questionary->id}}.start();

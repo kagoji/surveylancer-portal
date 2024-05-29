@@ -10,7 +10,7 @@
 
     <!-- Bootstrap CSS -->
     <link href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' rel='stylesheet'>
-    <link href="{{asset('assets/img/favicon.png')}}" type="image/x-icon" rel="shortcut icon">
+    <link href="{{asset('assets/img/icon.png')}}" type="image/x-icon" rel="shortcut icon">
 </head>
 
 <body>

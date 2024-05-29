@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <link rel="icon" href="{{asset('frontend/image/favicon.png')}}"/>
+            <link rel="icon" href="{{asset('frontend/image/icon.png')}}"/>
         <meta name="author" content="">
 
             <title>Surveylancer wants to know your opinion</title>
