@@ -97,7 +97,7 @@ class ForgetAuthController extends Controller
 
                 \Session::put('user_forget_otp_mobile', $user_mobile);
 
-                return redirect('/survey-forget-otp')->with('success', "Now submit confirmation code to varify your mobile number:" . $user_mobile);
+                return redirect('/survey-forget-otp')->with('success', "Now submit confirmation code to verify your mobile number:" . $user_mobile);
 
             } else {
                 return redirect('/survey-forget-otp')->with('errormessage', "Today limit is over, try tomorrow.");

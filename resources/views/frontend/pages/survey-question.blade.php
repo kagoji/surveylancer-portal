@@ -130,7 +130,7 @@
             $publisher_msisdn = '';
             $click_status = 1;
 
-            $trafic_data['publisher_id'] = $publisher_id;
+             $trafic_data['publisher_id'] = $publisher_id;
             $trafic_data['click_id'] = $click_id;
             $trafic_data['publisher_campaign_id'] = $camp_id;
             $trafic_data['click_date'] = $date;
@@ -155,12 +155,11 @@
     @endphp
 
     <?php
-/*    public function getNumber($number){
+    /* public function getNumber($number){
             return $number;
         }
-
-
-    */?>
+    */
+    ?>
 
     <div class="questionAnswerStoreWrap translate survey-body modern-browser">
         <div class="container">

@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Redirect;
 use Mockery\Exception;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Artisan;
+use Validator;
 
 class AuthController extends Controller
 {
@@ -740,7 +741,20 @@ class AuthController extends Controller
      */
     public function OtpSendRequest(Request $request)
     {
-//        try {
+       try {
+
+            $validator = Validator::make($request->all(), [
+                'user_mobile' => $request->user_mobile != ''?'required|regex:/(01)[0-9]/|max:11|min:11':'nullable'
+            ],
+                [
+                    'user_mobile.required' => "Mobile Number is Required",
+                    'user_mobile.regex' => "Mobile Number not valid",
+                ]
+            );
+
+            if($validator->fails()){
+                return back()->withErrors($validator)->withInput();
+            }
 
 
 
@@ -805,18 +819,18 @@ class AuthController extends Controller
 
                 \Session::put('user_otp_mobile', $user_mobile);
 
-                return redirect('/survey-otp')->with('success', "Now submit confirmation code for varify your mobile number: " . $user_mobile);
+                return redirect('/survey-otp')->with('success', "Now submit confirmation code for verify your mobile number: " . $user_mobile);
 
             } else {
                 return redirect('/survey-otp')->with('errormessage', "Today limit is over, try tomorrow.");
             }
 
 
-        /*} catch (\Exception $e) {
+        } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
             return redirect('/404')->with('error_message', $e->getMessage());
-        }*/
+        }
     }
 
     /**

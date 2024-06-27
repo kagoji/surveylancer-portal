@@ -90,7 +90,7 @@
                   @php }else{ @endphp
                     <p style="color: #ffffff;" >Enter Your 11 Digit Mobile Number</p>
                   @php } @endphp
-                  <input name="user_mobile" type="number" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" maxlength="11">
+                  <input name="user_mobile" type="number" value="{{ old('user_mobile') }}" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" maxlength="11">
                 </div>
               </div>
             </div>
