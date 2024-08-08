@@ -11,7 +11,6 @@ class ForgetAuthController extends Controller
 {
     public function __construct(Request $request)
     {
-
         $this->page_title = $request->route()->getName();
         $description = \Request::route()->getAction();
         $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
@@ -27,7 +26,7 @@ class ForgetAuthController extends Controller
         if (\Auth::check())
             return redirect('/profile')->with('errormessage', 'Something wrong happened!');
 
-        $data['page_title'] = $this->page_title;
+        $data['page_title'] = $this->page_title; 
 
         return view('frontend.pages.forget-otp', $data);
     }
@@ -65,7 +64,7 @@ class ForgetAuthController extends Controller
             #OTP Send Request
             $now = date('Y-m-d H:i:s');
             $today = date('Y-m-d');
-            $expired_time = date("Y-m-d H:i:s", strtotime(date("Y-m-d H:i:s") . " +5 minutes"));
+            $expired_time = date("Y-m-d H:i:s", strtotime(date("Y-m-d H:i:s") . " +3 minutes"));
             $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('send_date', $today)->count();
             //dd($client_otp_info);
             if ($client_otp_info < 5) {

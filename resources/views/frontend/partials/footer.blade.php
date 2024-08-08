@@ -38,7 +38,7 @@
       <div class="col-lg-3 col-xs-12 links">
         <h4 class="mt-lg-0 mt-sm-3">Service</h4><br>
         <ul class="m-0 p-0">
-          <li> <a href="{{url('/survey/Telecom#SurveyCategoryWrap')}}">Freelancer</a></li>
+          <li> <a href="{{url('/survey')}}">Freelancer</a></li>
           <li> <a href="https://client.surveylancer.com/login">Clients</a></li>
           <li> <a href="{{route('survey-login')}}">Employee</a></li>
           <li> <a href="{{route('about_us')}}">Business Boost</a></li>
@@ -47,7 +47,7 @@
       <div class="col-lg-3 col-xs-12 links">
         <h4 class="mt-lg-0 mt-sm-3">Community</h4><br>
         <ul class="m-0 p-0">
-          <li> <a href="{{url('/survey/Telecom#SurveyCategoryWrap')}}">Our Product</a></li>
+          <li> <a href="{{url('/survey')}}">Our Product</a></li>
           <li> <a href="{{route('todo')}}">Documentation</a></li>
           <li> <a href="{{route('about_us')}}">Company</a></li>
           <li> <a href="{{route('about_us')}}">What we do?</a></li>

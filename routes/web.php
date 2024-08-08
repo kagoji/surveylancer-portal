@@ -46,6 +46,7 @@ Route::get('/survey-login','AuthController@loginPage')->name('survey-login');
 Route::post('/survey-login','AuthController@authLoginSubmit')->name('survey-login');
 Route::get('survey-logout','AuthController@authLogout')->name('survey_logout');
 Route::get('/survey-otp', 'AuthController@OtpPage')->name('survey-otp');
+Route::get('/otp-time-review', 'AuthController@OtpTimeReview')->name('otp-time-review');
 Route::get('/survey-otp-another', 'AuthController@OtpAnotherNumber')->name('survey-otp-another');
 Route::post('/survey-otp-send', 'AuthController@OtpSendRequest')->name('survey-otp-send');
 Route::post('/survey-otp-verify', 'AuthController@OtpVerifyRequest')->name('survey-otp-verify');

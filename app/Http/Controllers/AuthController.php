@@ -785,7 +785,7 @@ class AuthController extends Controller
             #OTP Send Request
             $now = date('Y-m-d H:i:s');
             $today = date('Y-m-d');
-            $expired_time = date("Y-m-d H:i:s", strtotime(date("Y-m-d H:i:s") . " +5 minutes"));
+            $expired_time = date("Y-m-d H:i:s", strtotime(date("Y-m-d H:i:s") . " +3 minutes"));
             $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)->where('send_date', $today)->count();
 
             if ($client_otp_info <= 10) {
@@ -857,6 +857,8 @@ class AuthController extends Controller
                     ->where('expired_time', '>=', $now)
                     ->orderBy('id', 'desc')
                     ->first();
+
+                    
 
                 if (isset($client_otp_info) && !empty($client_otp_info) && ($client_otp_info->secret_key == $otp)) {
 
@@ -941,6 +943,26 @@ class AuthController extends Controller
             System::ErrorLogWrite($message);
             return redirect('/404')->with('error_message', $e->getMessage());
         }*/
+    }
+
+    public function OtpTimeReview(Request $request){
+        // return $request->mobile;
+        $now = date('Y-m-d H:i:s');
+        $today = date('Y-m-d');
+        $user_mobile = $request->mobile;
+
+
+        $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)
+            ->where('expired_time', '>=', $now)
+            ->orderBy('id', 'desc')
+            ->first();
+
+            if (isset($client_otp_info) && !empty($client_otp_info)) {
+                $otp = 'continue';
+            }else{
+                $otp = 'expired';
+            }
+            return $otp;
     }
 
 

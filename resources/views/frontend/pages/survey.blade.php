@@ -183,7 +183,7 @@
             @endforeach
           @else
               <div class="col-md-4 col-sm-6 col-12 catItem alert alert-danger">
-                  No campain available.
+                  No campaign available under this Categories.
               </div>
           @endif
 

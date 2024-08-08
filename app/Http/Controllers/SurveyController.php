@@ -384,9 +384,11 @@ class SurveyController extends Controller
         try {
 
             $now = date("Y-m-d H:i:s");
+
             // echo '<pre>';
             // print_r($request->all());
             // exit ;
+            
 
             $all_question_id = $request->answer_question_id;
             $all_question_answer_title = $request->question_answer_title;
@@ -396,6 +398,8 @@ class SurveyController extends Controller
             $answer_campaign_title = $request->campaign_title;
             $all_question_earn_points = $request->question_points;
             $campaign_participate_anonymous = \Session::getId();
+
+            
 
             $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id', $answer_campaign_id)->where('campaign_participate_mobile', \Auth::user()->user_mobile)->first();
 
@@ -419,7 +423,19 @@ class SurveyController extends Controller
 
                     if (isset($request->$question_answer_array) && count($request->$question_answer_array) > 0) {
 
-                        $total_earn_points = $total_earn_points + $all_question_earn_points[$key];
+                        $asd = 'question_'.$all_question_id[$key];           
+
+                        if(isset($request->$asd[0])){
+                            $question_earn_point = $all_question_earn_points[$key];                            
+                        }else{
+                            $question_earn_point = 0;
+                        }
+
+                        
+
+                        $total_earn_points = $total_earn_points + $question_earn_point;
+
+                       
 
                         $question_answer_data['answer_campaign_id'] = $answer_campaign_id;
                         $question_answer_data['answer_question_id'] = $question;
@@ -464,6 +480,8 @@ class SurveyController extends Controller
 
                 }
             }
+
+            // echo $total_earn_points;exit;
 
 
             #AnswerSubmit
@@ -1133,6 +1151,8 @@ class SurveyController extends Controller
     {
         try {
 
+            // dd($request->all());exit;
+
             $now = date("Y-m-d H:i:s");
 
             $all_question_id = $request->answer_question_id;
@@ -1142,7 +1162,6 @@ class SurveyController extends Controller
             $answer_campaign_id = $request->campaign_id;
             $answer_campaign_title = $request->campaign_title;
             $all_question_earn_points = $request->question_points;
-
 
             $participate_type= $request->survey_user_type;
             $participate_id= $request->participate_id;
@@ -1262,7 +1281,7 @@ class SurveyController extends Controller
                 ->where('gift_campaign_id', $answer_campaign_id)
                 ->first();
 
-            if(!empty($gift_info) && (count($all_question_answer_data) == count($all_question_id))){
+            if(!empty($gift_info) && (count($all_question_answer_data) == count($all_question_id)) && (count($all_question_answer_data) > 0)){
 
                 $data['earn_paid_user_type']='participate';
                 $data['earn_paid_participate_id']=$participate_info->id;
@@ -1286,7 +1305,6 @@ class SurveyController extends Controller
 
                 $insert=\DB::table('earn_paid_tbl')->insert($data);
                 System::EventLogWrite('update,earn_paid_tbl',json_encode($data));
-
 
             }
 
