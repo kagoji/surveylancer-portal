@@ -47,7 +47,7 @@ class CvManagementController extends Controller
     }     
     }
 
-    public function cvSunmmit(Request $request)
+    public function cvSubmmit(Request $request)
     {
         // try{
 //        echo 'ssdsds';exit;
@@ -57,8 +57,14 @@ class CvManagementController extends Controller
     //    exit;
 //        dd($request);
 
-        if($request->hasFile('profileImage')) {
-            $profile_image = $this->imageUpload($request,'profileImage');
+        // if($request->hasFile('profileImage')) {
+        //     $profile_image = $this->imageUpload($request,'profileImage');
+        // }else{
+        //     $profile_image = '';
+        // }
+
+        if($request->profileImage) {
+            $profile_image = $request->profileImage;
         }else{
             $profile_image = '';
         }
@@ -236,8 +242,14 @@ class CvManagementController extends Controller
     //    exit;
 //        dd($request);
 
-        if($request->hasFile('profileImage')) {
-            $profile_image = $this->imageUpload($request,'profileImage');
+        // if($request->hasFile('profileImage')) {
+        //     $profile_image = $this->imageUpload($request,'profileImage');
+        // }else{
+        //     $profile_image = '';
+        // }
+
+        if($request->profileImage) {
+            $profile_image = $request->profileImage;
         }else{
             $profile_image = '';
         }
@@ -259,7 +271,8 @@ class CvManagementController extends Controller
         $cvInfo->present_address = $request->presentAddress??'';
         $cvInfo->permanent_address = $request->permanentAddress??'';
         $cvInfo->user_status = 0;
-        if($request->hasFile('profileImage')){
+        // if($request->hasFile('profileImage')){
+         if($request->profileImage!=''){
         $cvInfo->user_profile_image = $profile_image;
         }
         $cvInfo->save();
@@ -433,6 +446,10 @@ class CvManagementController extends Controller
         // try{
             $id = base64_decode($cvId);
         $totalInfo = CvInfo::find($id);
+
+
+        // print_r($totalInfo);exit;
+
         if($totalInfo->getOtherInfo->template=='it'){
             return view('cv.resume-preview-it',compact('totalInfo'));
         }elseif($totalInfo->getOtherInfo->template=='account'){
@@ -472,6 +489,24 @@ class CvManagementController extends Controller
         return isset($new_file)?$new_file:'';
 //        $currentURL = Request::root();
 //        return $file_name = isset($new_file)?$currentURL.'/'.$new_file:'';
+    }
+
+    public function cropImage(Request $request)
+    {
+        // Check if the request has a file
+        if ($request->hasFile('croppedImage')) {
+            // Get the uploaded file
+            // $image = $request->file('croppedImage');
+            $path = $this->imageUpload($request,'croppedImage');
+            
+            // Save the image to a directory
+            // $path = $image->store('images', 'public'); // Adjust storage path as needed
+            
+            // Respond with the path or any other data
+            return response()->json(['success' => true, 'path' => $path]);
+        }
+
+        return response()->json(['success' => false, 'message' => 'No image uploaded'], 400);
     }
 
     public function cvDownload($id)
@@ -541,6 +576,9 @@ class CvManagementController extends Controller
     //     return redirect('/404')->with('error_message', $e->getMessage());
     // }
     }
+
+
+    
 
    
 }

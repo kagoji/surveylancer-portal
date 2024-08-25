@@ -4,6 +4,11 @@
 
 <link rel="stylesheet" href="{{asset('cv/assets/css/bootstrap-select.min.css')}}">
 
+<link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+
+    
+
 
 
 {{-- @extends('frontend.layouts.CommonApp')
@@ -93,10 +98,132 @@
                                  <div class="upload-btn clearfix">
                                     <span class="control-fileupload">
                                       <label class="btn" for="profileImage">Upload</label>
-                                      <input type="file" accept="image/*" name="profileImage" onchange="show_image(1)" id="profileImage">
+                                      <input type="file" accept="image/*" name="profileImage_bk" onchange="show_image(1)" id="profileImage">
+                                      <input type="hidden" name="profileImage" id="profileImageHide" value="">
                                     </span>
 {{--                                    <button class="btn btn-danger">Remove</button>--}}
+                                 </div>                             
+                                 
+                                 
+                                 
+                                 {{-- image crop start --}}
+                                 <div>
+                                    {{-- <input type="file" id="imageInput" accept="image/*"> --}}
+                                    <div id="cropperContainer" style="display:none;">
+                                        <img id="image" src="" alt="Picture">
+                                        <button type="button" id="cropButton">Crop Image</button>
+                                    </div>
                                  </div>
+
+
+
+                                 <script>
+                                    document.addEventListener('DOMContentLoaded', function () {                                        
+                                        let image = document.getElementById('image');
+                                        let cropper;
+
+
+                                        // if (image.complete && image.naturalHeight !== 0) {
+                                        //     cropper = new Cropper(image, {
+                                        //         aspectRatio: 1,
+                                        //         viewMode: 3,
+                                        //     });
+                                        // } else {
+                                        //     image.addEventListener('load', function () {
+                                        //         cropper = new Cropper(image, {
+                                        //             aspectRatio: 1,
+                                        //             viewMode: 3,
+                                        //         });
+                                        //     });
+                                        // }
+
+
+                                        // if (!image) {
+                                        //     console.error('Image element not found');
+                                        //     return;
+                                        // }
+
+                                        // function initializeCropper() {
+                                        //     cropper = new Cropper(image, {
+                                        //     aspectRatio: 1,
+                                        //     viewMode: 3,
+                                        // });
+                                        // }
+
+                                        // if (image.complete && image.naturalHeight !== 0) {
+                                        //     initializeCropper();
+                                        // } else {
+                                        //     image.addEventListener('load', function () {
+                                        //         initializeCropper();
+                                        //     });
+                                        // }
+
+
+
+
+                            
+                                        document.getElementById('profileImage').addEventListener('change', function (e) {
+                                            const files = e.target.files;
+                                            const reader = new FileReader();
+                                            reader.onload = function () {
+                                                image.src = reader.result;
+                                                document.getElementById('cropperContainer').style.display = 'block';
+                                                cropper = new Cropper(image, {
+                                                    aspectRatio: 1,
+                                                    viewMode: 3,
+                                                });
+                                            };
+                                            reader.readAsDataURL(files[0]);
+                                            // Initialize the cropper with the new image
+                                                initializeCropper();
+                                        });
+                            
+                                        document.getElementById('cropButton').addEventListener('click', function () {
+                                            const croppedCanvas = cropper.getCroppedCanvas();
+                                            croppedCanvas.toBlob(function (blob) {
+                                                const formData = new FormData();
+                                                formData.append('croppedImage', blob);
+                            
+                                                // Post cropped image to Laravel server
+                                                fetch('/crop-image', {
+                                                    method: 'POST',
+                                                    body: formData,
+                                                    headers: {
+                                                        //  'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                                                        // 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                                        'X-CSRF-TOKEN': "{{csrf_token()}}",
+                                                    },
+                                                }).then(response => response.json())
+                                                  .then(data => {
+                                                    console.log(data); // Log the full response
+
+                                                    // Ensure 'path' exists in the response
+                                                    if (data.path) {
+                                                        console.log('Image saved at: ' + data.path);
+                                                        var image_id = 'upImage';
+                                                        // var file = $(file_id + "[type=file]").get(0).files[0];
+                                                        // if (file) {
+                                                            document.getElementById(image_id).src = data.path;
+                                                            document.getElementById('cropperContainer').style.display = 'none';
+                                                            // document.getElementById("#profileImageHide").value = data.path; 
+                                                            document.getElementById("profileImageHide").setAttribute('value',data.path);
+
+                                                            cropper.reset();
+                                                        // }
+                                                    } else {
+                                                        console.error('Path is undefined in the response');
+                                                    }
+                                                })                                                  
+                                                  .catch(error => console.error(error));
+                                            });
+                                        });
+                                    });
+                                </script>
+
+
+                                {{-- image crop end --}}
+
+
                               </div>
                             </div>
                           </div>
@@ -150,6 +277,7 @@
                                     <option value="Christianity">Christianity</option> 
                                     <option value="Hinduism">Hinduism</option> 
                                     <option value="Islam">Islam</option>
+                                    <option value="Other">Others</option>
                                   </select>
                               </div>
                             </div>
@@ -172,7 +300,7 @@
                             <div class="col-md-12">
                               <div class="cv-input-field">
                                   <label>National ID</label>
-                                   <input onchange="preButtonEnable()" type="text" name="nationalId" placeholder="Ex: 12345">
+                                   <input onchange="preButtonEnable()" type="number" name="nationalId" placeholder="Ex: 12345">
                               </div>
                             </div>
                             <div class="col-md-12">
@@ -184,7 +312,7 @@
                               <div class="col-md-12">
                               <div class="cv-input-field">
                                   <label>Phone Number <span style="color: red">*</span></label>
-                                   <input onchange="preButtonEnable()" type="text" name="phoneNumber" id="phoneNumber" placeholder="Ex: 8801XXXXX">
+                                   <input onchange="preButtonEnable()" type="number" name="phoneNumber" id="phoneNumber" placeholder="Ex: 8801XXXXX">
                               </div>
                             </div>
 
@@ -268,13 +396,13 @@
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Year of Passing <span style="color: red">*</span></label>
-                                                  <input onchange="eduButtonEnable()" type="text" name="passingYear[]" id="passing_year" placeholder="Year of Passing">
+                                                  <input onchange="eduButtonEnable()" type="number" name="passingYear[]" id="passing_year" placeholder="Year of Passing">
                                               </div>
                                           </div>
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Duration <span style="color: red">*</span></label>
-                                                  <input onchange="eduButtonEnable()" type="text" name="duration[]" id="duration" placeholder="Duration">
+                                                  <input onchange="eduButtonEnable()" type="number" name="duration[]" id="duration" placeholder="Duration">
                                               </div>
                                           </div>
                                       </div>
@@ -336,13 +464,13 @@
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Year of Passing</label>
-                                                  <input onchange="eduButtonEnable()" type="text" name="passingYear[]" placeholder="Year of Passing">
+                                                  <input onchange="eduButtonEnable()" type="number" name="passingYear[]" placeholder="Year of Passing">
                                               </div>
                                           </div>
                                           <div class="col-sm-6">
                                               <div class="cv-input-field">
                                                   <label>Duration</label>
-                                                  <input onchange="eduButtonEnable()" type="text" name="duration[]" placeholder="Duration">
+                                                  <input onchange="eduButtonEnable()" type="number" name="duration[]" placeholder="Duration">
                                               </div>
                                           </div>
                                       </div>
@@ -979,13 +1107,13 @@
                           <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Year of Passing</label>
-                                  <input onchange="eduButtonEnable()" type="text" name="passingYear[]" placeholder="Year of Passing">
+                                  <input onchange="eduButtonEnable()" type="number" name="passingYear[]" placeholder="Year of Passing">
                               </div>
                           </div>
                           <div class="col-sm-6">
                               <div class="cv-input-field">
                                   <label>Duration</label>
-                                  <input onchange="eduButtonEnable()" type="text" name="duration[]" placeholder="Duration">
+                                  <input onchange="eduButtonEnable()" type="number" name="duration[]" placeholder="Duration">
                               </div>
                           </div>
                       </div>

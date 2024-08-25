@@ -214,11 +214,12 @@ return 'DONE'; //Return anything
 //     return view('cv.index');
 // });
 Route::get('cv-management', 'CvManagementController@cvManage')->name('cv-management');
-Route::post('/cv-submit', 'CvManagementController@cvSunmmit')->name('cv-submit');
+Route::post('/cv-submit', 'CvManagementController@cvSubmmit')->name('cv-submit');
 Route::post('/cv-update', 'CvManagementController@cvUpdate')->name('cv-update');
 Route::get('/cv-detail/{cv_id}', 'CvManagementController@cvDetail')->name('cv-detail');
 Route::get('/cv-download/{cv_id}', 'CvManagementController@cvDownload')->name('cv-download');
 Route::get('/cv-edit/{cv_id}', 'CvManagementController@cvEdit')->name('cv-edit');
+Route::post('/crop-image', 'CvManagementController@cropImage')->name('crop-image');
 
 Route::get('/resume-preview', function () {
     return view('resume-preview1');

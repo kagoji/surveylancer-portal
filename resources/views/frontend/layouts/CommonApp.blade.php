@@ -16,6 +16,7 @@
         <meta property="og:image" content="https://surveylancer.com/frontend/image/meta_tag_image.jpg"/>
         <meta name='og:site_name' content='surveylancer'>
         <meta name='og:description' content='Your opinion matters'>
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
     @include('frontend.partials.css')
 

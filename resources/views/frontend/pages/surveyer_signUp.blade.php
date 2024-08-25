@@ -116,7 +116,7 @@
 
                         <div class="signUpTabContent">
 
-                            <div class="tab-content" id="nav-tabContent">
+                            <div class="tab-content" id="nav-tabContent"> 
                                 <div class="tab-pane fade show active" id="Freelancer" role="tabpanel"
                                      aria-labelledby="Freelancer-tab">
 
@@ -173,6 +173,21 @@
                                                     <input required id="myInput" type="password" class="form-control" name="password" autocomplete="off" value="{{old('password')}}">
                                                     <span style="color: #ffffff;margin-right: 15px;" type="checkbox"
                                                           onclick="myFunction()"
+                                                          class="fa fa-fw fa-eye  field-icon toggle-password"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row justify-content-center px-3 loginForm">
+                                            <div class="col-11 px-0">
+                                                <!-- value="123456" -->
+                                                <div class="inputField mb-0">
+                                                    <label class="inputTitle">Confirm Password</label>
+                                                    <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" > -->
+
+                                                    <input required id="myInputConfirm" type="password" class="form-control" name="confirm_password" autocomplete="off" value="{{old('confirm_password')}}">
+                                                    <span style="color: #ffffff;margin-right: 15px;" type="checkbox"
+                                                          onclick="myFunctionConfirm()"
                                                           class="fa fa-fw fa-eye  field-icon toggle-password"></span>
                                                 </div>
                                             </div>
@@ -360,7 +375,7 @@
                                                 <div class="inputField">
                                                     <label class="inputTitle">NID</label>
 
-                                                    <input name="surveyer_nid" type="text"
+                                                    <input name="surveyer_nid" type="number"
                                                            class="form-control border-info fas" value="{{old('surveyer_nid')}}" required>
                                                 </div>
                                             </div>
@@ -494,6 +509,22 @@
                                                            class="form-control" name="password" autocomplete="off" value="{{old('password')}}">
                                                     <span style="color: #ffffff;margin-right: 15px;" type="checkbox"
                                                           onclick="myFunctionSurveyer()"
+                                                          class="fa fa-fw fa-eye  field-icon toggle-password"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row justify-content-center px-3 loginForm">
+                                            <div class="col-11 px-0">
+                                                <!-- value="123456" -->
+                                                <div class="inputField mb-0">
+                                                    <label class="inputTitle">Confirm Password</label>
+                                                    <!-- <input name="password" type="password" placeholder="Password&nbsp;&#xf06e;" class="form-control border-info fas" > -->
+
+                                                    <input required id="myInputSurveyerConfirm" type="password"
+                                                           class="form-control" name="confirm_password" autocomplete="off" value="{{old('confirm_password')}}">
+                                                    <span style="color: #ffffff;margin-right: 15px;" type="checkbox"
+                                                          onclick="myFunctionSurveyerConfirm()"
                                                           class="fa fa-fw fa-eye  field-icon toggle-password"></span>
                                                 </div>
                                             </div>
@@ -683,9 +714,27 @@
                 x.type = "password";
             }
         }
+        
+        function myFunctionConfirm() {
+            var x = document.getElementById("myInputConfirm");
+            if (x.type === "password") {
+                x.type = "text";
+            } else {
+                x.type = "password";
+            }
+        }
 
         function myFunctionSurveyer() {
             var x = document.getElementById("myInputSurveyer");
+            if (x.type === "password") {
+                x.type = "text";
+            } else {
+                x.type = "password";
+            }
+        }
+
+        function myFunctionSurveyerConfirm() {
+            var x = document.getElementById("myInputSurveyerConfirm");
             if (x.type === "password") {
                 x.type = "text";
             } else {

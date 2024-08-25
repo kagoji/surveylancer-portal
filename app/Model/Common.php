@@ -127,6 +127,7 @@ class Common extends Model
             "participate_religion" => 10,
             "participate_school" => 10,
             "participate_age" => 10,
+            "participate_company" => 10,
         );
         return $point_list;
     }

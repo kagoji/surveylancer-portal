@@ -22,6 +22,7 @@ use Mockery\Exception;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Artisan;
 use Validator;
+// use Illuminate\Support\Facades\Session;
 
 class AuthController extends Controller
 {
@@ -270,7 +271,12 @@ class AuthController extends Controller
         if (\Auth::check()) {
             \Auth::logout();
             Artisan::call('cache:clear');
-            Artisan::call('view:clear');
+            Artisan::call('view:clear');            
+
+            if (\Session::has('cv_id')) {
+                // The session variable 'key' exists
+                \Session::forget('cv_id');
+            } 
 
             if(\Session::has('pre_login_url_after_auth') && \Session::get('pre_login_url_after_auth') != 'survey-login'){
 
@@ -393,7 +399,7 @@ class AuthController extends Controller
                         "surveyer_post_code" => $request->surveyer_zone,
                         "surveyer_address" => $request->surveyer_address,
                         "surveyer_nid" => $request->surveyer_nid,
-                        "surveyer_zone" => $request->surveyer_zone,
+                        "surveyer_zone" => $request->surveyer_zone,    
                         'updated_at' => $now,
                     ];
 
@@ -987,7 +993,7 @@ class AuthController extends Controller
             $data['mobile'] = substr($data['mobile'], -11);
             $data['page_title'] = $this->page_title;
 
-            $data['all_district'] = District::select('district_name')->get();
+            $data['all_district'] = District::select('district_name')->get(); 
 
             return view('frontend.pages.surveyer_signUp', $data);
 
@@ -1009,7 +1015,8 @@ class AuthController extends Controller
             $rules = array(
                 'surveyer_name' => 'required|max:30',
                 'surveyer_email' => 'required|email',
-                'password' => 'required|min:4',
+                'password' => 'min:4|required_with:confirm_password|same:confirm_password',
+                'confirm_password' => 'required',
                 'participate_district' => 'required',
             );
 
@@ -1135,7 +1142,8 @@ class AuthController extends Controller
                 'surveyer_gender' => 'required',
                 'surveyer_religion' => 'required',
                 'surveyer_occupation' => 'required',
-                'password' => 'required|min:4',
+                'password' => 'min:4|required_with:confirm_password|same:confirm_password',
+                'confirm_password' => 'required',
             );
 
             $v = \Validator::make(\Request::all(), $rules);
