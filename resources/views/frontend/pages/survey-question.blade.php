@@ -1369,6 +1369,8 @@
                                         @endforeach
                                         @endif
 
+                                    
+
                                         <!-- Default checked -->
                                        <div class='col-md-12'>
                                             @if (isset($survey_campaign_info['campaign_info']->id))

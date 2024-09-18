@@ -259,6 +259,7 @@
                                     <option value="">Select</option>  
                                     <option value="Male">Male</option>
                                     <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
                                   </select>
                               </div>
                             </div>
@@ -312,7 +313,7 @@
                               <div class="col-md-12">
                               <div class="cv-input-field">
                                   <label>Phone Number <span style="color: red">*</span></label>
-                                   <input onchange="preButtonEnable()" type="number" name="phoneNumber" id="phoneNumber" placeholder="Ex: 8801XXXXX">
+                                   <input onchange="preButtonEnable()" type="number" name="phoneNumber" id="phoneNumber" autofocus="off" placeholder="Ex: 8801XXXXX">
                               </div>
                             </div>
 
@@ -836,6 +837,16 @@
 
 @section('js')
 <script src="{{asset('cv/assets/js/bootstrap-select.js')}}"></script>
+
+<script>
+    document.getElementById('phoneNumber').addEventListener('input', function () {
+      let value = this.value;
+      if (value.length > 11) {
+        this.value = value.slice(0, 11); // Limiting to 3 digits
+      }
+    });
+  </script>
+
 <script type="text/javascript">
 
     function preButtonEnable(){
@@ -863,10 +874,12 @@
         var nationality = nationalityElement.value;
         var phoneNumber = phoneNumberElement.value;
         var email = emailElement.value;
-        var presentAddress = presentAddressElement.value;
+        var presentAddress = presentAddressElement.value; 
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         // alert(firstName);
-        if(firstName!='' && lastName!='' && gender!='' && fatherName!='' && motherName!='' && dateOfBirth!='' && religion!='' && nationality!='' && phoneNumber!='' && email!='' && presentAddress!=''){
+        if(firstName!='' && lastName!='' && gender!='' && fatherName!='' && motherName!='' && dateOfBirth!='' && religion!='' && nationality!='' && phoneNumber!='' && (emailPattern.test(email)) && presentAddress!=''){
             var button = document.getElementById("btPersonal");
             button.disabled = false;
             // alert('ok');
