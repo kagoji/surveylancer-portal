@@ -139,7 +139,7 @@
                 <input name="user_mobile" type="text" id="otpMobileNum" placeholder="&#xf3cd;" class=" form-control border-info placeicon fas" required="" value="{{\Session::has('user_forget_otp_mobile')?\Session::get('user_forget_otp_mobile'):''}}" hidden>
 
                 <div class="form-group row justify-content-center px-3"> <span style="color: white; font-weight: 600" id="countdown" class="countdown"></span>
-                  <div class="col-12 px-0 text-center"> <button type="submit" name="" class="resendOtp">Resend CODE</button>
+                  <div class="col-12 px-0 text-center"> <button type="submit" name="" id="resendOtp">Resend CODE</button>
                   </div>
                 </div>
 
@@ -160,6 +160,75 @@
 </div>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+
+
+<script>
+  $(document).ready(function(){
+      var realOtpTime = '';
+  var mob = $("#otpMobileNum").val();
+      $.ajax({ 
+      url: '/otp-time-count',
+      method: 'GET',
+      data: {
+          mobile: mob
+      },
+      success: function(response) {
+          // alert(response.message); // Display success message
+          console.log(response); // Log the returned data
+          var realOtpTime = response;
+
+          var timer1 = "0:00";
+      // var timer2 = "3:01";
+      var timer2 = realOtpTime;
+      var interval = setInterval(function() {
+
+
+          var timer = timer2.split(':');
+          //by parsing integer, I avoid all extra string processing
+          var minutes = parseInt(timer[0], 10);
+          var seconds = parseInt(timer[1], 10);
+          --seconds;
+          minutes = (seconds < 0) ? --minutes : minutes;
+          if (minutes == 0 && seconds == 0) clearInterval(interval);
+          seconds = (seconds < 0) ? 59 : seconds;
+          seconds = (seconds < 10) ? '0' + seconds : seconds;
+          // minutes = (minutes < 10) ?  minutes : minutes;
+          $('.countdown').html(minutes + ':' + seconds);
+          timer2 = minutes + ':' + seconds;
+      }, 1000);
+
+      setInterval(function() {
+          if(timer2 == timer1) {
+              // alert('ok');
+              $('#countdown').hide();
+              $('#resendOtp').show();
+          }
+          $('.countdown').html(timer2);
+      }, 1000);
+
+
+          // if(response=='expired'){
+          //     $('#countdown').hide();
+          //     $('#re-send').show();             
+          // }else{
+          //     $('#re-send').hide();
+          //     $('#countdown').show();        
+
+          // }
+      },
+      error: function(xhr, status, error) {
+          console.error(xhr.responseText); // Handle errors
+      }
+      });
+
+      console.log(realOtpTime);
+
+      
+
+  });
+</script>
+
+
 <script>
 
 $(document).ready(function(){
@@ -203,38 +272,38 @@ function limitDigitsOtp(element) {
   }
 
   
-  var timer1 = "0:00";
-  var timer2 = "3:01";
-  // var timer2 = "0:10";
-  var interval = setInterval(function() {
+  // var timer1 = "0:00";
+  // var timer2 = "3:01";
+  // // var timer2 = "0:10";
+  // var interval = setInterval(function() {
 
 
-    var timer = timer2.split(':');
-    //by parsing integer, I avoid all extra string processing
-    var minutes = parseInt(timer[0], 10);
-    var seconds = parseInt(timer[1], 10);
-    --seconds;
-    minutes = (seconds < 0) ? --minutes : minutes;
-    if (minutes == 0 && seconds == 0) clearInterval(interval);
-    seconds = (seconds < 0) ? 59 : seconds;
-    seconds = (seconds < 10) ? '0' + seconds : seconds;
-    // minutes = (minutes < 10) ?  minutes : minutes;
-    $('.countdown').html(minutes + ':' + seconds);
-    timer2 = minutes + ':' + seconds;
-  }, 1000);
+  //   var timer = timer2.split(':');
+  //   //by parsing integer, I avoid all extra string processing
+  //   var minutes = parseInt(timer[0], 10);
+  //   var seconds = parseInt(timer[1], 10);
+  //   --seconds;
+  //   minutes = (seconds < 0) ? --minutes : minutes;
+  //   if (minutes == 0 && seconds == 0) clearInterval(interval);
+  //   seconds = (seconds < 0) ? 59 : seconds;
+  //   seconds = (seconds < 10) ? '0' + seconds : seconds;
+  //   // minutes = (minutes < 10) ?  minutes : minutes;
+  //   $('.countdown').html(minutes + ':' + seconds);
+  //   timer2 = minutes + ':' + seconds;
+  // }, 1000);
 
-  setInterval(function() {
-    if(timer2 == timer1) {
-      // alert('ok');
-      // $('#countdown').hide();
-      // $('#re-send').show();
-      // $('.resendOtp').show();
+  // setInterval(function() {
+  //   if(timer2 == timer1) {
+  //     // alert('ok');
+  //     // $('#countdown').hide();
+  //     // $('#re-send').show();
+  //     // $('.resendOtp').show();
 
-      $("#countdown").css("display", "none");
-      $("#resendOtp").css("display", "inline-block");
-    }
-    $('.countdown').html(timer2);
-  }, 1000);
+  //     $("#countdown").css("display", "none");
+  //     $("#resendOtp").css("display", "inline-block");
+  //   }
+  //   $('.countdown').html(timer2);
+  // }, 1000);
 </script>
 
 @endsection

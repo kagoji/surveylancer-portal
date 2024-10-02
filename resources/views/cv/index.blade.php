@@ -7,6 +7,22 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
 
+<style>
+     /* Input arrow off */
+
+  /* Hide the spinners for WebKit browsers (Chrome, Safari, Edge) */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+  }
+
+  /* Hide the spinners for Firefox */
+  input[type="number"] {
+      -moz-appearance: textfield;
+  }
+</style>
+
     
 
 
@@ -325,7 +341,7 @@
                             </div>
                             <div class="col-md-12">
                               <div class="cv-input-field">
-                                  <label>Permanent Address <span style="color: red">*</span></label>
+                                  <label>Permanent Address</label>
                                    <input onchange="preButtonEnable()" type="text" name="permanentAddress" placeholder="Permanent Address">
                               </div>
                             </div>

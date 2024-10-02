@@ -6,6 +6,7 @@ use App\Model\OTP;
 use App\Model\System;
 use App\User;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class ForgetAuthController extends Controller
 {
@@ -26,7 +27,7 @@ class ForgetAuthController extends Controller
         if (\Auth::check())
             return redirect('/profile')->with('errormessage', 'Something wrong happened!');
 
-        $data['page_title'] = $this->page_title; 
+        $data['page_title'] = $this->page_title;  
 
         return view('frontend.pages.forget-otp', $data);
     }
@@ -155,6 +156,47 @@ class ForgetAuthController extends Controller
             System::ErrorLogWrite($message);
             return redirect('/404')->with('error_message', $e->getMessage());
         }
+    }
+
+
+    /**
+     * otp time calculate
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function OtpTimeCount(Request $request){
+        // return $request->mobile;
+        $now = date('Y-m-d H:i:s');
+        $today = date('Y-m-d');
+        $user_mobile = $request->mobile;
+
+
+        $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)
+            ->where('expired_time', '>=', $now)
+            ->orderBy('id', 'desc')
+            ->first();
+
+
+            if (isset($client_otp_info) && !empty($client_otp_info)) {
+            $sendTime = Carbon::createFromFormat('Y-m-d H:i:s', $now);
+            $expiredTime = Carbon::createFromFormat('Y-m-d H:i:s', $client_otp_info->expired_time);
+
+            // Get the total difference in seconds
+            $totalSeconds = $sendTime->diffInSeconds($expiredTime);
+
+            // Calculate the minutes and seconds
+            $minutes = floor($totalSeconds / 60);
+            $seconds = $totalSeconds % 60;
+
+            // Format the result as "minute:second"
+            $timeDifference = sprintf('%02d:%02d', $minutes, $seconds);
+
+            // return "Exact time difference: $timeDifference";
+            
+                $otp = $timeDifference;
+            }else{
+                $otp = '00:01';
+            }
+            return $otp;
     }
 
     /**

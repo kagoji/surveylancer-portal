@@ -59,6 +59,7 @@ Route::get('cv-builder-logout','AuthController@cvBuilderLogout')->name('cv_build
 Route::get('/survey-forget-otp', 'ForgetAuthController@forgetOtpPage');
 Route::post('/survey-forget-otp-send', 'ForgetAuthController@forgetOtpSendRequest');
 Route::post('/survey-forget-otp-verify', 'ForgetAuthController@forgetOtpVerifyRequest');
+Route::get('/otp-time-count', 'ForgetAuthController@OtpTimeCount')->name('otp-time-count');
 Route::get('/survey-forget-change-password', 'ForgetAuthController@forgetChangePasswordPage');
 Route::post('/survey-forget-change-password', 'ForgetAuthController@forgetChangePasswordSubmit');
 
