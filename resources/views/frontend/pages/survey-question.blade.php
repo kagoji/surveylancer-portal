@@ -581,7 +581,7 @@
                                                                     <div class="dropdownSelector">
                                                                         <select class="form-control"
                                                                                 name="question_{{ $Questionary->id }}[]">
-                                                                            <option value="0">Select An Answer</option>
+                                                                            <option value="">Select An Answer</option>
                                                                             @for ($i = 1; $i <= 11; $i++)
                                                                                 @php
                                                                                     $options = 'question_option_' . $i;

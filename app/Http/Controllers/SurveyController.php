@@ -189,7 +189,7 @@ class SurveyController extends Controller
         } catch (\Exception $e) {
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
             System::ErrorLogWrite($message);
-            return redirect('/survey')->with('errormessage', $e->getMessage());
+            return redirect('/survey')->with('errormessage', $e->getMessage()); 
         }
 
     }
