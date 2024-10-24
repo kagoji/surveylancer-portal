@@ -774,7 +774,7 @@
                                           <div class='col-sm-12'>
                                               <div class="cv-input-field">
                                                   <label>Contact Number <span style="color: red">*</span></label>
-                                                  <input onchange="othButtonEnable()" type="text" id="refContactNumber" name="refContactNumber[]" placeholder="Contact Number">
+                                                  <input onchange="othButtonEnable()" type="number" id="refContactNumber" name="refContactNumber[]" autofocus="off" placeholder="Contact Number">
                                               </div>
                                           </div>
                                       </div>
@@ -862,6 +862,14 @@
       }
     });
   </script>
+  <script>
+    document.getElementById('refContactNumber').addEventListener('input', function () {
+      let value = this.value;
+      if (value.length > 11) {
+        this.value = value.slice(0, 11); // Limiting to 3 digits
+      }
+    });
+  </script>
 
 <script type="text/javascript">
 
@@ -933,11 +941,11 @@
         if(levelOfEducation!='' && board!='' && instituteName!='' && resultType!='' && result!='' && passingYear!='' && duration!='' ){
             var eduButton = document.getElementById("btEducation");
             eduButton.disabled = false;
-            // alert('ok');
+            //  alert('ok');
         }else{
-            var eduButton = document.getElementById("btPersonal");
+            var eduButton = document.getElementById("btEducation");
             eduButton.disabled = true;
-            // alert('not ok');
+            //  alert('not ok');
         }
     }
 

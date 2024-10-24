@@ -25,7 +25,7 @@ class CvManagementController extends Controller
 
     public function cvManage(){
         try{
-        // $data['headerActive']='about_usActive';
+        // $data['headerActive']='about_usActive'; x
         // $data['page_title'] = $this->page_title;
         // return view('cv.index' , $data);
         if(\Auth::check()){

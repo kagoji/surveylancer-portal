@@ -36,7 +36,7 @@ class SurveyController extends Controller
     {
 
     //    return 'eeer';
-//        echo en2bnNumber(11231154);exit;
+    //    echo en2bnNumber(11231154);exit;
         try {
 
             $campaign_id = base64_decode($campaign_id);
@@ -170,8 +170,6 @@ class SurveyController extends Controller
                 $response['campaign_info'] = $campaign_info;
 
                 return $response;
-
-
             });
 
 
@@ -305,8 +303,17 @@ class SurveyController extends Controller
                             }
                         }
 
-                        $all_question_answer_data[] = $question_answer_data;
+                        // $all_question_answer_data[] = $question_answer_data;
+                        // $question_answer_submit = QuestionAnswer::insert($question_answer_data);
+
+                        // echo count($question_answer_data);
+
+                        if(count($question_answer_data)>8){
+                            $all_question_answer_data[] = $question_answer_data;
+                        }    
+                        if (count($all_question_answer_data) > 0) {                    
                         $question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                        }
                         System::EventLogWrite('Insert.QuestionAnswer Table', json_encode($question_answer_data));
                     }
 
@@ -314,6 +321,11 @@ class SurveyController extends Controller
 
                 System::CustomLogWritter('temp', 'question_log_check', json_encode($all_question_answer_data));
             }
+
+            // echo count($all_question_answer_data);
+            // echo '<pre>';
+            // print_r($all_question_answer_data);
+            // exit ;
 
             #AnswerSubmit
             if (count($all_question_answer_data) > 0) {
@@ -399,6 +411,10 @@ class SurveyController extends Controller
             $all_question_earn_points = $request->question_points;
             $campaign_participate_anonymous = \Session::getId();
 
+
+            // echo count($all_question_id);
+            
+
             
 
             $campaign_check = \DB::table('campaign_participate_tbl')->where('participate_campaign_id', $answer_campaign_id)->where('campaign_participate_mobile', \Auth::user()->user_mobile)->first();
@@ -472,9 +488,13 @@ class SurveyController extends Controller
                         }
 
 
-
-                        $all_question_answer_data[] = $question_answer_data;
+                        // echo count($question_answer_data);
+                        if(count($question_answer_data)>8){
+                            $all_question_answer_data[] = $question_answer_data;
+                        }    
+                        if (count($all_question_answer_data) > 0) {                    
                         $question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                        }
                         System::EventLogWrite('Insert.QuestionAnswer Table', json_encode($question_answer_data));
                     }
 
@@ -483,6 +503,10 @@ class SurveyController extends Controller
 
             // echo $total_earn_points;exit;
 
+            // echo count($all_question_answer_data);
+            // echo '<pre>';
+            // print_r($all_question_answer_data);
+            // exit ;
 
             #AnswerSubmit
             if (count($all_question_answer_data) > 0) {
