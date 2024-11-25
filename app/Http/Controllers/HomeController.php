@@ -181,6 +181,7 @@ class HomeController extends Controller
 
             });
 
+
             #CampaignVisited
             $is_visited = [];
             if (\Auth::check()) {
