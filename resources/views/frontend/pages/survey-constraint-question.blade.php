@@ -21,6 +21,13 @@
             margin-left: auto;
             margin-right: auto;
         }
+        .question-row {
+            display: none;
+        }
+
+        .question-row:first-of-type {
+            display: block;
+        }
 
     </style>
 
@@ -176,107 +183,113 @@
                                                 value="{{ $Questionary->question_points }}">
 
 
-                                            @if($Questionary->question_type=="single") {{-- Signle QUestion Block--}}
-                                                @if($Questionary->answer_type=="rating") {{-- Rating Type QUestion --}}
-                                                    <div class="question-row clearfix" tabindex="-1">
-                                                        <div id="campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field" data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
-                                                            <div class=" question-fieldset question-legend">
-                                                                {{-- <p class="quenstionCountdown">{{ $Questionary->question_position}} / {{ $numOfQuestion }}</p> --}}
-                                                                <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
-                                                                <h4 class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">&nbsp;{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
-                                                                </h4>
-                                                            </div>
-                                                            <div class="likelyQuestion">
-                                                                <div class="likelyQuestionInner">
-                                                                    <h6 class="likelyPara">
-                                                                        <span>NOT AT ALL LIKELY</span>
-                                                                        <span>EXTREMELY LIKELY</span>
-                                                                    </h6>
-                                                                    <div class="likelyWrap">
-                                                                        <div class="likeItem">
 
-                                                                            @for($i=11;$i>=1;$i--)
-                                                                                @php
-                                                                                    $options ='question_option_'.$i;
-                                                                                @endphp
-                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options))
-                                                                                    <input type="radio" name="question_{{$Questionary->id}}[]"
-                                                                                    value="{{$Questionary->$options}}_{{$i}}"
-                                                                                    id="question_{{$Questionary->id}}_{{$i}}">
-                                                                                    <label for="question_{{$Questionary->id}}_{{$i}}">{{$i-1}}</label>
-                                                                                @endif
-                                                                            @endfor
 
-                                                                        </div>
+
+                                        @if($Questionary->question_type == "single") {{-- Single Question Block --}}
+                                            @if($Questionary->answer_type == "rating") {{-- Rating Type Question --}}
+                                                <div class="question-row clearfix" tabindex="-1" id="question_{{$Questionary->question_position}}">
+                                                    <div class="question-container">
+                                                        <div class="question-fieldset question-legend">
+                                                            <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
+                                                            <h4 class="question-title-container">
+                                                                <span class="required-asterisk notranslate">*</span>
+                                                                <span class="question-number notranslate">&nbsp;{{ $Questionary->question_position}}
+                                                                    <span class="question-dot">.</span>
+                                                                </span>
+                                                                <span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
+                                                            </h4>
+                                                        </div>
+                                                        <div class="likelyQuestion">
+                                                            <div class="likelyQuestionInner">
+                                                                <h6 class="likelyPara">
+                                                                    <span>NOT AT ALL LIKELY</span>
+                                                                    <span>EXTREMELY LIKELY</span>
+                                                                </h6>
+                                                                <div class="likelyWrap">
+                                                                    <div class="likeItem">
+                                                                        @for($i=11;$i>=1;$i--)
+                                                                            @php
+                                                                                $options ='question_option_'.$i;
+                                                                            @endphp
+                                                                            @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                <input class='auto-submit-input' type="radio" name="question_{{$Questionary->id}}[]"
+                                                                                    value="{{$Questionary->$options}}_{{$i}}" id="question_{{$Questionary->id}}_{{$i}}">
+                                                                                <label for="question_{{$Questionary->id}}_{{$i}}">{{$i-1}}</label>
+                                                                            @endif
+                                                                        @endfor
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <script>
-                                                            $(document).ready(function () {
-                                                                $("#campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field input[type=radio]").on("click", function () {
-                                                                    $("#campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field_ok").removeClass('hide');
-                                                                });
-                                                            });
-                                                        </script>
-
-                                                        <input type="submit" id="campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
                                                     </div>
+                                                </div>
 
+                                                <script>
+                                                    $(document).ready(function () {
+                                                        $(".auto-submit-input").on("change input", function () {
+                                                            var currentQuestion = $(this).closest('.question-row');
+                                                            var nextQuestion = currentQuestion.next('.question-row');
+                                                            
+                                                            if (nextQuestion.length) {
+                                                                currentQuestion.hide();
+                                                                nextQuestion.show();
+                                                            } else {
+                                                                $(this).closest('form').submit();
+                                                            }
+                                                        });
+                                                    });
+                                                </script>
 
-                                                @elseif ($Questionary->answer_type=="dropdown") {{-- Dropdown Type QUestion --}}
-                                                    {{-- <div class="question-click-shield" tabindex="-1" style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                    <div class="question-row clearfix overlay" tabindex="-1">
-                                                        <div data-question-type="multiple_choice_vertical_two_col"
-                                                                data-rq-question-type="multiple_choice_vertical_two_col"
-                                                                class="question-container">
-                                                            <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="5"
-                                                                    data-question-id="{{ $Questionary->question_position }}"
-                                                                    class=" question-multiple-choice qn question vertical_two_col">
-                                                                <h3 class="screenreader-only">Question Title</h3>
-                                                                <fieldset class=" question-fieldset">
-                                                                    {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                    <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
-                                                                    <legend class="question-legend">
-                                                                        <h4 class="question-title-container">
-                                                                            <span class="required-asterisk notranslate">*</span><span
-                                                                                class="question-number notranslate">{{ $Questionary->question_position }}<span
-                                                                                class="question-dot">. </span></span><span
-                                                                                class="user-generated notranslate">{{ $Questionary->question_title }}</span>
-                                                                        </h4>
-                                                                    </legend>
-                                                                    <div class="question-body clearfix notranslate ">
-                                                                        <div class="answer-option-colanswer-option-col-2">
-                                                                            <div class="dropdownSelector">
-                                                                                <select class="form-control" name="question_{{$Questionary->id}}[]">
-                                                                                    <option value="0">Select An Answer</option>
-                                                                                    @for($i=1;$i<=11;$i++)
-                                                                                        @php
-                                                                                            $options ='question_option_'.$i;
-
-                                                                                        @endphp
-                                                                                        @if(isset($Questionary->$options) && !empty($Questionary->$options))
-                                                                                            <option value="{{$Questionary->$options}}_{{$i}}">{{$Questionary->$options}}</option>
-                                                                                        @endif
-                                                                                    @endfor
-                                                                                </select>
-                                                                            </div>
-                                                                        </div>
+                                            @elseif($Questionary->answer_type == "dropdown") {{-- Dropdown Type Question --}}
+                                                <div class="question-row clearfix overlay" tabindex="-1" id="question_{{$Questionary->question_position}}">
+                                                    <div class="question-container">
+                                                        <div class="question-multiple-choice">
+                                                            <h3 class="screenreader-only">Question Title</h3>
+                                                            <fieldset class="question-fieldset">
+                                                                <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
+                                                                <legend class="question-legend">
+                                                                    <h4 class="question-title-container">
+                                                                        <span class="required-asterisk notranslate">*</span>
+                                                                        <span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">. </span></span>
+                                                                        <span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
+                                                                    </h4>
+                                                                </legend>
+                                                                <div class="question-body clearfix">
+                                                                    <div class="dropdownSelector">
+                                                                        <select class="form-control auto-submit-input" name="question_{{$Questionary->id}}[]">
+                                                                            <option value="0">Select An Answer</option>
+                                                                            @for($i=1;$i<=11;$i++)
+                                                                                @php
+                                                                                    $options ='question_option_'.$i;
+                                                                                @endphp
+                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                    <option class='auto-submit-input' value="{{$Questionary->$options}}_{{$i}}">{{$Questionary->$options}}</option>
+                                                                                @endif
+                                                                            @endfor
+                                                                        </select>
                                                                     </div>
-                                                                </fieldset>
-                                                            </div>
+                                                                </div>
+                                                            </fieldset>
                                                         </div>
-
-                                                        <script>
-                                                            $(document).ready(function () {
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} select").on("change", function () {
-                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_OK").removeClass('hide');
-                                                                });
-                                                            });
-                                                        </script>
-
-                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_OK" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
                                                     </div>
+                                                </div>
+
+                                                <script>
+                                                    $(document).ready(function () {
+                                                        $(".auto-submit-input").on("change input", function () {
+                                                            var currentQuestion = $(this).closest('.question-row');
+                                                            var nextQuestion = currentQuestion.next('.question-row');
+                                                            
+                                                            if (nextQuestion.length) {
+                                                                currentQuestion.hide();
+                                                                nextQuestion.show();
+                                                            } else {
+                                                                $(this).closest('form').submit();
+                                                            }
+                                                        });
+                                                    });
+                                                </script>
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
@@ -295,7 +308,7 @@
                                                                             class="user-generated notranslate">{{ $Questionary->question_title }}</span>
                                                                     </h4>
                                                                     <div class="question-body clearfix notranslate ">
-                                                                        <div class="textarea-container"><textarea
+                                                                        <div class="textarea-container"><textarea class="auto-submit-input"
                                                                                 aria-labelledby="question-title-617913912"
                                                                                 class="form-control"
                                                                                 id="question_{{ $campaign_id }}_{{ $Questionary->question_position }}"
@@ -306,7 +319,23 @@
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                        
                                                         <script>
+                                                            $(document).ready(function () {
+                                                                $(".auto-submit-input").on("change input", function () {
+                                                                    var currentQuestion = $(this).closest('.question-row');
+                                                                    var nextQuestion = currentQuestion.next('.question-row');
+                                                                    
+                                                                    if (nextQuestion.length) {
+                                                                        currentQuestion.hide();
+                                                                        nextQuestion.show();
+                                                                    } else {
+                                                                        $(this).closest('form').submit();
+                                                                    }
+                                                                });
+                                                            });
+                                                        </script>
+                                                        <!-- <script>
                                                             $(document).ready(function () {
 
                                                                 $("#question_{{ $campaign_id }}_{{ $Questionary->question_position }}").on('input propertychange paste', function() {
@@ -316,7 +345,7 @@
                                                             });
                                                         </script>
 
-                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
+                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
 
@@ -350,7 +379,7 @@
                                                                                 @endphp
                                                                                 @if(isset($Questionary->$options) && !empty($Questionary->$options)&&isset($Questionary->$options_image) && !empty($Questionary->$options_image))
                                                                                     <div class="imgSelectItem">
-                                                                                        <input type="radio" name="question_{{$Questionary->id}}[]"
+                                                                                        <input type="radio" class="auto-submit-input" name="question_{{$Questionary->id}}[]"
                                                                                         value="{{$Questionary->$options}}_{{$i}}"
                                                                                         id="question_{{$Questionary->id}}_{{$i}}">
                                                                                         <label for="question_{{$Questionary->id}}_{{$i}}">
@@ -369,14 +398,29 @@
                                                         </div>
                                                     </div>
                                                     <script>
-                                                        /*$(document).ready(function () {
+                                                        $(document).ready(function () {
+                                                            $(".auto-submit-input").on("change input", function () {
+                                                                var currentQuestion = $(this).closest('.question-row');
+                                                                var nextQuestion = currentQuestion.next('.question-row');
+                                                                
+                                                                if (nextQuestion.length) {
+                                                                    currentQuestion.hide();
+                                                                    nextQuestion.show();
+                                                                } else {
+                                                                    $(this).closest('form').submit();
+                                                                }
+                                                            });
+                                                        });
+                                                    </script>
+                                                    <!-- <script>
+                                                        $(document).ready(function () {
                                                             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
                                                                 $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
                                                             });
-                                                        });*/
+                                                        });
                                                     </script>
 
-                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
+                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                 </div>
 
                                                 @elseif ($Questionary->answer_type=="emoji") {{-- emoji Type QUestion --}}
@@ -414,7 +458,7 @@
                                                                                     <div data-sm-radio-button
                                                                                          class="radio-button-container "
                                                                                          aria-labelledby="question-title-617913915">
-                                                                                        <input
+                                                                                        <input class="auto-submit-input"
                                                                                                 name="question_{{ $Questionary->id }}[]"
                                                                                                 value="{{ $Questionary->$options }}_{{ $i }}"
                                                                                                 id="question_{{ $Questionary->id }}_{{ $i }}"
@@ -472,13 +516,28 @@
                                                     </div>
                                                     <script>
                                                         $(document).ready(function () {
+                                                            $(".auto-submit-input").on("change input", function () {
+                                                                var currentQuestion = $(this).closest('.question-row');
+                                                                var nextQuestion = currentQuestion.next('.question-row');
+                                                                
+                                                                if (nextQuestion.length) {
+                                                                    currentQuestion.hide();
+                                                                    nextQuestion.show();
+                                                                } else {
+                                                                    $(this).closest('form').submit();
+                                                                }
+                                                            });
+                                                        });
+                                                    </script>
+                                                    <!-- <script>
+                                                        $(document).ready(function () {
                                                             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
                                                                 $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
                                                             });
                                                         });
                                                     </script>
 
-                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
+                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                 </div>
 
 
@@ -511,7 +570,7 @@
                                                                                 <div class="flashImgInner">
                                                                                     <div class="flashImg" id="flash_{{ $campaign_id }}_{{ $Questionary->question_position }}">
                                                                                         @if(!empty($Questionary->question_image))
-                                                                                        <img  src="{{$Questionary->question_image}}"
+                                                                                        <img class="auto-submit-input"  src="{{$Questionary->question_image}}"
                                                                                                     alt="{{$Questionary->question_title}}"
                                                                                                     class="img-fluid">
                                                                                         @else
@@ -526,6 +585,21 @@
                                                             </div>
                                                         </div>
                                                         <script>
+                                                        $(document).ready(function () {
+                                                            $(".auto-submit-input").on("change input", function () {
+                                                                var currentQuestion = $(this).closest('.question-row');
+                                                                var nextQuestion = currentQuestion.next('.question-row');
+                                                                
+                                                                if (nextQuestion.length) {
+                                                                    currentQuestion.hide();
+                                                                    nextQuestion.show();
+                                                                } else {
+                                                                    $(this).closest('form').submit();
+                                                                }
+                                                            });
+                                                        });
+                                                    </script>
+                                                        <!-- <script>
                                                                 $(document).ready(function () {
                                                                     $("#flash_{{ $campaign_id }}_{{ $Questionary->question_position}}").focus(function () {
                                                                         alert("focus");
@@ -536,7 +610,7 @@
                                                         </script>
 
 
-                                                        <input type="submit" id="#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
+                                                        <input type="submit" id="#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
 
@@ -602,7 +676,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
+                                                    <!-- <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                 </div>
 
                                                 <script>
@@ -668,15 +742,17 @@
                                                             </fieldset>
                                                         </div>
                                                     </div>
-
                                                     <script>
+                                                    
+
+                                                    <!-- <script>
                                                         $(document).ready(function () {
                                                             $(".recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }} .btn").on("click", function () {
                                                                 $("#recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}_ok").removeClass('hide');
                                                             });
                                                         });
                                                     </script>
-                                                    <input type="submit" id="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
+                                                    <input type="submit" id="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                 </div>
 
                                                 @else {{-- single mcq Type QUestion --}}
@@ -721,10 +797,10 @@
                                                                                                     aria-labelledby="question_{{$Questionary->id}}_label"
                                                                                                     type="radio"
                                                                                                     role="radio"
-                                                                                                    class="radio-button-input "
+                                                                                                    class="radio-button-input auto-submit-input"
                                                                                                     aria-checked="{}"/><label
                                                                                                     data-sm-radio-button-label
-                                                                                                    class="answer-label radio-button-label no-touch touch-sensitive clearfix"
+                                                                                                    class="answer-label auto-submit-input radio-button-label no-touch touch-sensitive clearfix"
                                                                                                     for="question_{{$Questionary->id}}_{{$i}}"><span
                                                                                                         class="radio-button-label-text question-body-font-theme user-generated ">{{$Questionary->$options}}</span></label>
                                                                                         </div>
@@ -738,6 +814,21 @@
                                                         </div>
                                                         <script>
                                                             $(document).ready(function () {
+                                                                $(".auto-submit-input").on("change input", function () {
+                                                                    var currentQuestion = $(this).closest('.question-row');
+                                                                    var nextQuestion = currentQuestion.next('.question-row');
+                                                                    
+                                                                    if (nextQuestion.length) {
+                                                                        currentQuestion.hide();
+                                                                        nextQuestion.show();
+                                                                    } else {
+                                                                        $(this).closest('form').submit();
+                                                                    }
+                                                                });
+                                                            });
+                                                        </script>
+                                                        <!-- <script>
+                                                            $(document).ready(function () {
 
                                                                 $("#campaign_{{$campaign_id}}_{{$Questionary->id}}_question-field input[type=radio]").on("click", function () {
 
@@ -746,7 +837,7 @@
                                                             });
                                                         </script>
 
-                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->id }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
+                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->id }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                     </div>
                                                 @endif
                                             @else
