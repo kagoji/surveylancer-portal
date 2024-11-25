@@ -44,9 +44,10 @@ class HomeController extends Controller
             $data['datas_getCategoryInfo'] = $get_category_info;
 
             #START SLIDER
-            $get_top_slider_info = Cache::remember('home_top_slider_info', 30, function () {
+            $current_date = date("Y-m-d"); //25-11-2024/KF
+            $get_top_slider_info = Cache::remember('home_top_slider_info', 30, function () use($current_date){
 
-                $current_date = date("Y-m-d");
+                //$current_date = date("Y-m-d");
                 $all_content = Campaign::where('campaign_tbl.campaign_status', 1)
                     ->where('campaign_tbl.campaign_for', '!=', 'surveyer')
                     ->where('campaign_tbl.is_kiosk', 0)
@@ -64,8 +65,8 @@ class HomeController extends Controller
             $data['top_slider'] = $get_top_slider_info;
 
             #DataSlider
-            $home_campaign_slider_detail = Cache::remember('home_campaign_slider_detail', 30, function () {
-                $current_date = date("Y-m-d");
+            $home_campaign_slider_detail = Cache::remember('home_campaign_slider_detail', 30, function () use($current_date){
+                //$current_date = date("Y-m-d");
                 $all_content = Campaign::where('campaign_status', 1)
                     ->where('campaign_tbl.is_kiosk', 0)
                     ->where('campaign_tbl.is_hidden_campaign','!=', 1)
@@ -145,8 +146,9 @@ class HomeController extends Controller
 //        try {
 
             #CategoryListWithCount
-            $survey_category_list_with_count = Cache::remember('survey_category_list_with_count', 30, function () {
-                $current_date = date("Y-m-d");
+            $current_date = date("Y-m-d"); //25-11-2024/KF
+            $survey_category_list_with_count = Cache::remember('survey_category_list_with_count', 30, function () use ($current_date){
+                //$current_date = date("Y-m-d");
                 $category_list = Category::where('category_tbl.category_status', 1)
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->Where(function ($query) use ($current_date) {
@@ -199,8 +201,8 @@ class HomeController extends Controller
 
 
 
-            $survey_category_campaign = Cache::remember('survey_category_campaign_' . $categoryName, 30, function () use ($categoryName) {
-                $current_date = date("Y-m-d");
+            $survey_category_campaign = Cache::remember('survey_category_campaign_' . $categoryName, 30, function () use ($categoryName,$current_date) {
+                //$current_date = date("Y-m-d");
                 /*$campaign_list = Category::where('category_tbl.category_name', 'LIKE', '%' . $categoryName . '%')
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->Where(function ($query) {
