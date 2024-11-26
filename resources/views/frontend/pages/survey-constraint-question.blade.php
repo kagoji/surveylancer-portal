@@ -11,6 +11,11 @@
 
         }
 
+        .focusDiv:focus {
+            outline: none;
+            box-shadow: 0 0 5px blue;
+        }
+
         .thanks {
             font-size: 32px !important;
             line-height: 40px;
@@ -188,7 +193,7 @@
 
                                         @if($Questionary->question_type == "single") {{-- Single Question Block --}}
                                             @if($Questionary->answer_type == "rating") {{-- Rating Type Question --}}
-                                                <div class="question-row clearfix" tabindex="-1" id="question_{{$Questionary->question_position}}">
+                                                <div class="question-row clearfix focusDiv" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container" id="focusDiv">
                                                         <div class="question-fieldset question-legend">
                                                             <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
@@ -242,7 +247,7 @@
                                                 </script>
 
                                             @elseif($Questionary->answer_type == "dropdown") {{-- Dropdown Type Question --}}
-                                                <div class="question-row clearfix overlay" tabindex="-1" id="question_{{$Questionary->question_position}}">
+                                                <div class="question-row clearfix overlay focusDiv" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container" id="focusDiv">
                                                         <div class="question-multiple-choice">
                                                             <h3 class="screenreader-only">Question Title</h3>
@@ -293,7 +298,7 @@
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row clearfix overlay" id="focusDiv" tabindex="-1">
+                                                    <div class="question-row clearfix overlay focusDiv"  tabindex="0">
                                                         <div data-question-type="open_ended_essay" data-rq-question-type="open_ended"
                                                             class="question-container">
                                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
@@ -349,7 +354,7 @@
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
 
-                                                <div class="question-row clearfix overlay" id="focusDiv" tabindex="-1">
+                                                <div class="question-row clearfix overlay focusDiv" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -425,7 +430,7 @@
 
                                                 @elseif ($Questionary->answer_type=="emoji") {{-- emoji Type QUestion --}}
 
-                                                <div class="question-row clearfix overlay" id="focusDiv" tabindex="-1">
+                                                <div class="question-row clearfix overlay focusDiv" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -545,7 +550,7 @@
                                                 @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"
                                                             style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                    <div class="question-row clearfix overlay" id="focusDiv" tabindex="-1">
+                                                    <div class="question-row clearfix overlay focusDiv" tabindex="-1">
                                                         <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                                 data-rq-question-type="single_choice_vertical_two_col"
                                                                 class="question-container">
@@ -614,7 +619,7 @@
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
 
-                                                <div class="question-row clearfix overlay" id="focusDiv" tabindex="-1">
+                                                <div class="question-row clearfix overlay focusDiv" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -698,10 +703,10 @@
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
                                                         style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row clearfix overlay" tabindex="-1">
+                                                <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row clearfix overlay focusDiv" tabindex="0">
                                                     <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
-                                                            class="question-container" id="focusDiv">
+                                                            class="question-container">
                                                         <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
                                                                 data-question-id="617913915"
                                                                 class=" question-single-choice-radio qn question vertical_two_col">
@@ -757,7 +762,7 @@
 
                                                 @else {{-- single mcq Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row clearfix overlay" id="focusDiv" tabindex="-1">
+                                                    <div class="question-row clearfix overlay focusDiv"  tabindex="0">
                                                         <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -854,7 +859,7 @@
                         <br>
                             <input hidden id="survey_user_type" name="survey_user_type"
                                 value="{{ \Auth::check() ? 'participate' : 'anonymous' }}" type="text">
-                            <div class="survey-submit-actions clearfix" id="focusDiv">
+                            <div class="survey-submit-actions clearfix">
                                 <div class="">
                                     <h4 class="thanks"><strong>Thanks for your contribution!</strong></h4>
                                 </div>
@@ -1014,11 +1019,16 @@
 
 <script>
     // পৃষ্ঠাটি লোড হওয়ার পর ফোকাস সেট করুন
-    window.onload = function() {
-      const div = document.getElementById('focusDiv');
-      if (div) {
-        div.focus(); // ফোকাস সেট করা হচ্ছে
-      }
-    };
+    // window.onload = function() {
+    // //   const div = document.getElementByName('focusDiv');
+    //   const div = $(".focusDiv");
+    //   if (div) {
+    //     div.focus(); // ফোকাস সেট করা হচ্ছে
+    //   }
+    // };
+
+    $(document).ready(function () {
+    $(".focusDiv").focus();
+});
   </script>
 @endsection
