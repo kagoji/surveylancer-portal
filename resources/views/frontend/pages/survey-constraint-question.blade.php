@@ -6,7 +6,7 @@
         input[type=radio]:checked+label {
 
             color: #CE367F;
-
+ 
             font-style: normal;
 
         }
