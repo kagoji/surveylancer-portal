@@ -11,6 +11,7 @@
 
 
 <style>
+
   .secMarginBottom.ourFeatures {
     margin-bottom: 0;
   }
@@ -18,16 +19,52 @@
   .SurveyApp .secMarginBottom.ourFeatures+.SurveyCategoryWrap {
     padding-top: 100px;
   }
-
-  
+  .SurveyCategoryItemInnr{
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+  }
+  .SurveyCategoryItemInnr a{
+    transition: all 0.5s;
+    -ms-transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+  }
+  .SurveyCategoryItemContentSliderItem {
+      padding-top: 0 !important;
+  }
+  .SurveyCategoryItems {
+      margin-bottom: 20px !important;
+  }
+  .surCatSingleItem {
+      margin-bottom: 0 !important;
+  }
+  .surCatSingleItem .sliderItem .sliderText h4 {
+      font-size: 18px;
+  }
+  .surCatSingleItem,
+  .urveyCategoryItemsContent{
+    height: 400px !important;
+    transition: all 0.5s;
+  }
+  .sliderItem{
+    transition: all 0.5s;
+  }
+  /* .SurveyCategoryItemSliderItem p,
+  .SurveyCategoryItemSliderItem,
+  .SurveyCategoryItemSliderItem,
+  .SurveyCategoryItemInnr{
+    display: block;
+  } */
 </style>
 
 
 
 
 
+
 <!-- Survey Category  -->
-<div class="" id="SurveyCategoryWrap"> &nbsp; </div>
+<!-- <div class="" id="SurveyCategoryWrap"> &nbsp; </div> -->
 <div class="SurveyCategoryWrap">
 
   <!-- Page Content -->
@@ -42,62 +79,23 @@
   <div class="SurveyCategoryItems">
     <div class="container">
 
-      <div id="mydivs" class="row">
-        <div class="col-12">
-          @if($errors->count() > 0 )
-          <div class="alert alert-danger">
-            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-            <h6>The following errors have occurred:</h6>
-            <ul>
-              @foreach( $errors->all() as $message )
-              <li>{{ $message }}</li>
-              @endforeach
-            </ul>
-          </div>
-          @endif
-
-          @if(Session::has('message'))
-          <div class="alert alert-success" role="alert">
-            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-            {{ Session::get('message') }}
-          </div>
-          @endif
-
-          @if(Session::has('success'))
-          <div class="alert alert-success" role="alert">
-            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-            {{ Session::get('success') }}
-          </div>
-          @endif
-
-          @if(Session::has('errormessage'))
-          <div class="alert alert-info" role="alert">
-            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-            {{ Session::get('errormessage') }}
-          </div>
-          @endif
-
-        </div>
-      </div>
-
       @if(isset($all_category) && count($all_category)>0)
         <div class="row">
           <div class="col-12">
             <div class="SurveyCategoryItemSlider">
               @foreach($all_category as $key => $data)
-                <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
-                  <div class="{{(isset($categoryName) && $categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
-                    <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
-                  </div>
-                </a>
+               <div class="SurveyCategoryItemInnr">
+                  <a href='{{url("/survey/".$data->category_name."#SurveyCategoryWrap")}}'>
+                    <div class="{{(isset($categoryName) && $categoryName == $data->category_name) ?'SurveyCategoryItemSliderItem categaryTabActive':'SurveyCategoryItemSliderItem'}}">
+                      <p>{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</p>
+                    </div>
+                  </a>
+                </div>
               @endforeach
             </div>
           </div>
         </div>
       @endif
-
-
-
 
 
   </div>
