@@ -293,6 +293,10 @@
         width: 80px;
         height: 80px;
     }
+    .imgSelectQuestion .imgSelectItem img {
+        height: 60px;
+        width: 60px;
+    }
     .emojiSelectQuestion .emojiSelectItem label {
         width: 120px;
     }
