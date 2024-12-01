@@ -1520,6 +1520,8 @@ class SurveyController extends Controller
         try {
       
             $now = date("Y-m-d H:i:s");
+            // $data = 1;
+            // return view('frontend.pages.survey-ajax-constraint-question');exit;
 
             $all_question_id = $request->answer_question_id;
             $all_question_answer_title = $request->question_answer_title;
@@ -1593,6 +1595,182 @@ class SurveyController extends Controller
                         #SessionStoredQuestionAnswer
                         Session::put('constraint_all_question_answer_data', $all_question_answer_data);
                         System::CustomLogWritter('constraint_survey', 'constraint_question_answwer_log', json_encode($question_answer_data));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        $campaign_id = base64_decode($campaign_id);
+
+            if (!strpos($campaign_id, "_")) {
+                throw new \Exception( 'Invalid Campaign');
+            } else {
+                $campaign_id = explode("_", $campaign_id)[1];
+            }
+            #CampaignLiveCheck
+            $current_date = date("Y-m-d");
+            $campaign_validation = \DB::table('campaign_tbl')
+                ->where('campaign_tbl.id', $campaign_id)
+                ->where('campaign_tbl.campaign_status', 1)
+                ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
+                ->first();
+
+            if (!isset($campaign_validation->id)) {
+                throw new \Exception( 'The campaign has been concluded.');
+            }
+
+
+            #CampaingZoneChecking
+//            if(isset($campaign_validation->campaign_zone) && !empty($campaign_validation->campaign_zone)){
+                if($campaign_validation->is_login_required==1){
+                if(\Auth::check()){
+                    if(isset($campaign_validation->campaign_postcode) && !empty($campaign_validation->campaign_postcode)){
+
+                        $zone_validation = \DB::table('campaign_tbl')
+                        ->where('campaign_tbl.id', $campaign_id)
+                        ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
+                        ->where('campaign_tbl.campaign_postcode','like', "%".\Auth::user()->post_code."%")
+                        ->first();
+
+                    }else{
+                        $zone_validation = \DB::table('campaign_tbl')
+                        ->where('campaign_tbl.id', $campaign_id)
+                        ->where('campaign_tbl.campaign_zone','like', "%".\Auth::user()->district."%")
+                        ->first();
+                    }
+                    if(!isset($zone_validation->id)){
+                        throw new \Exception('Your zone is not eligible for this Campaign ');
+                    }
+                }else{
+                    return redirect('/survey-login')->with('message','Please login or Registration required to participate this campaign');
+                }
+            }
+
+
+            #CampaignTargetCheck
+            if (\Auth::check() && isset($campaign_validation->id)) {
+                if(\Auth::user()->user_role == 'surveyer'){
+                    $total_surveyer_participant = DB::table('campaign_participate_tbl')->where('participate_campaign_id', $campaign_id)
+                        ->where('campaign_participate_tbl.campaign_participate_surveyer_mobile', '!=', Null)
+                        ->count();
+
+                    if ($total_surveyer_participant >= $campaign_validation->campaign_target_user){
+                        return redirect()->back()->with('message','The campaign participant numbers have been met.');
+                    }
+
+                }
+                if(\Auth::user()->user_role == 'participate'){
+                    $total_valid_participate = DB::table('campaign_participate_tbl')->where('participate_campaign_id', $campaign_id)
+                        ->where('campaign_participate_tbl.campaign_participate_mobile', '!=', Null)
+                        ->count();
+
+                    if ($total_valid_participate >= $campaign_validation->campaign_target_user){
+                        return redirect()->back()->with('message','The campaign participant numbers have been met.');
+                    }
+                }
+            }
+
+
+
+
+
+            #Checking
+            if (\Auth::check()) {
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_mobile', \Auth::user()->user_mobile)->first();
+                if (isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
+
+            }else{
+                $campaign_participate_anonymous = \Session::getId();
+                $campaign_check = CampaignParticipate::where('participate_campaign_id', $campaign_id)->where('campaign_participate_anonymous', $campaign_participate_anonymous)->first();
+                if (isset($campaign_check->id))
+                    throw new \Exception('You have already completed the survey');
+            }
+
+
+            if(Session::has('constraint_all_question_answer_data')){
+                $all_question_answer_data = Session::get('constraint_all_question_answer_data');
+                System::CustomLogWritter('temp', 'constraint_question_answwer_sessoion', json_encode($all_question_answer_data));
+            }else $all_question_answer_data=[];
+
+            $is_complete=0;
+            #CampaingInfo
+            $portal_campaign_info = Cache::remember('portal_constraint_campaign_info_' . $campaign_id, 30, function () use ($campaign_id) {
+                $campaign_info = \DB::table('campaign_tbl')
+                    ->where('campaign_tbl.id', $campaign_id)
+                    ->where('campaign_tbl.campaign_status', 1)
+                    ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                    ->where('campaign_tbl.is_conditional_question', 1)
+                    ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                    ->select('campaign_tbl.*', 'category_tbl.category_name', 'category_tbl.id AS category_id')
+                    ->first();
+                $response['campaign_info'] = $campaign_info;
+
+                return $response;
+
+            });
+
+            if (!isset($portal_campaign_info['campaign_info']->id))
+                throw new \Exception('Invalid Campaign');
+
+            #LastQuestionCheck
+            if(count($all_question_answer_data)>0){
+
+                $last_question_array= end($all_question_answer_data);
+                $last_answer_campaign_id = isset($last_question_array['answer_campaign_id']) ?$last_question_array['answer_campaign_id'] : '';
+                $last_answer_question_id = isset($last_question_array['answer_question_id']) ?$last_question_array['answer_question_id'] : '';
+                $last_answer_question_option = isset($last_question_array['question_answer_option_key']) ?$last_question_array['question_answer_option_key'] : '';
+
+                $colum_option = 'question_for_option_'.$last_answer_question_option;
+
+                $next_quition_id = \DB::table('conditional_question_details_tbl')->where('conditional_question_id',$last_answer_question_id)->where('conditional_question_campaign_id',$last_answer_campaign_id)->select($colum_option)->first();
+
+                if(isset($next_quition_id->$colum_option))
+                    $survey_question = \DB::table('question_tbl')->where('id', $next_quition_id->$colum_option)->where('question_status', '1')->get();
+                else {
+                    $is_complete =1;
+                    $survey_question=[];
+                }
+
+            }else{
+                $survey_question = \DB::table('question_tbl')->where('question_campaign_id', $campaign_id)->where('question_status', '1')->orderby('question_position', 'asc')->take(1)->get();
+            }
+
+
+
+            $data['survey_campaign_info'] = $portal_campaign_info;
+            $data['campaign_id'] = $campaign_id;
+            $data['is_complete'] = $is_complete;
+            // $data['title_image'] = isset($portal_campaign_info['campaign_info']->campaign_image) ? $portal_campaign_info['campaign_info']->campaign_image : '';
+            // $data['page_title'] = 'Surveylancer wants to know your opinion';
+            $data['survey_campaign_info']['all_question'] = $survey_question;
+
+
+            return view('frontend.pages.survey-ajax-constraint-question', $data);
+
+
+
+
+
+
+
+
+
+
+
 
                         return redirect('/question/constraint/'.$campaign_id)->with('message', 'Answered Succeesfully');
 
