@@ -990,14 +990,6 @@
                     alert("Please check agree all !!")
                 }
 
-                // if(user_type=='anonymous'){
-                //     $("#myModal").modal("show");
-                // }else{
-                //     var redirect_url = '{{ url('/question/constraint/answer/submit') }}';
-                //     window.location.href = redirect_url;
-                // }
-
-
 
             });
 
@@ -1018,18 +1010,5 @@
         });
     </script>
 
-<script>
-    // পৃষ্ঠাটি লোড হওয়ার পর ফোকাস সেট করুন
-    // window.onload = function() {
-    // //   const div = document.getElementByName('focusDiv');
-    //   const div = $(".focusDiv");
-    //   if (div) {
-    //     div.focus(); // ফোকাস সেট করা হচ্ছে
-    //   }
-    // };
 
-    $(document).ready(function () {
-    $(".focusDiv").focus();
-});
-  </script>
 @endsection
