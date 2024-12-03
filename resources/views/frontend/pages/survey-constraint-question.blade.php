@@ -61,6 +61,21 @@
             }
         }
 
+        .zoom-animation {
+            animation: zoomIn 0.3s ease-in-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+            transform: scale(0.9);
+            opacity: 0.5;
+            }
+            to {
+            transform: scale(1);
+            opacity: 1;
+            }
+        }
+
     </style>
 
     <script type="text/javascript" src="{{ asset('frontend/scroll/jquery.min.js') }}"></script>
@@ -982,6 +997,7 @@
                                                                 class="question-single-choice-radio qn question vertical_two_col">
                                                                 <h3 class="screenreader-only">Question Title</h3>
                                                                 <fieldset class="question-fieldset" data-radio-button-group>
+                                                                    <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                                     <legend class="question-legend">
                                                                         <h4 id="question-title-617913915"
                                                                             class="question-title-container"><span
@@ -1262,6 +1278,19 @@
         });
         </script>
 
+
+
+<script>
+    $(document).ready(function () {
+        $(".question-row").on("click", function () {
+        // Remove existing animation from all questions
+        $(".question-row").removeClass("zoom-animation");
+        
+        // Add animation to the clicked question
+        $(this).addClass("zoom-animation");
+        });
+    });
+    </script>
 
 
 @endsection
