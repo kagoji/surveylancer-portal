@@ -46,6 +46,20 @@
             left: 50%;
             z-index: 9999999999 !important;
         } */
+        .zoom-animation {
+            animation: zoomIn 0.3s ease-in-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+            transform: scale(0.9);
+            opacity: 0.5;
+            }
+            to {
+            transform: scale(1);
+            opacity: 1;
+            }
+        }
 
     </style>
 
@@ -1235,6 +1249,19 @@
 
         });
     </script>
+
+     <script>
+        $(document).ready(function () {
+            $(".question-row").on("click", function () {
+            // Remove existing animation from all questions
+            $(".question-row").removeClass("zoom-animation");
+            
+            // Add animation to the clicked question
+            $(this).addClass("zoom-animation");
+            });
+        });
+        </script>
+
 
 
 @endsection
