@@ -1045,3 +1045,15 @@
                     
                             });
                         </script>
+
+<script>
+    $(document).ready(function () {
+        $(".question-row").on("click", function () {
+        // Remove existing animation from all questions
+        $(".question-row").removeClass("zoom-animation");
+        
+        // Add animation to the clicked question
+        $(this).addClass("zoom-animation");
+        });
+    });
+    </script>

@@ -1354,6 +1354,8 @@ class SurveyController extends Controller
     {
         try {
 
+            // echo $campaign_id; exit;
+
             // Session::put('constraint_all_question_answer_data', $all_question_answer_data);
 
             
@@ -1497,18 +1499,38 @@ class SurveyController extends Controller
             }
 
 
-            $answer_campaign = session('constraint_all_question_answer_data');
+            // $answer_campaign = session('constraint_all_question_answer_data');
+
+            // if(isset($answer_campaign)){
+            //     $answer_campaign_count = 1;
+
+            // }else{
+            //     $answer_campaign_count = count($answer_campaign)/2+1;
+            // }
+
+
+            if (session()->has('constraint_all_question_answer_data')) {
+                // Session variable exists and is not null
+                $answer_campaign = session('constraint_all_question_answer_data');
+                $answer_campaign_count = count($answer_campaign)/2+1;                
+            } else {
+                $answer_campaign_count = 1;
+            }
 
             $total_campaign = \DB::table('conditional_question_details_tbl')
                 ->where('conditional_question_campaign_id', $campaign_id)                
                 ->get();
+
+                // $answer_campaign_count = 2;
+
+
 
                 
             $data['survey_campaign_info'] = $portal_campaign_info;
             $data['campaign_id'] = $campaign_id;
             $data['is_complete'] = $is_complete;
             $data['total_campaign'] = count($total_campaign);
-            $data['answer_campaign'] = count($answer_campaign)/2;
+            $data['answer_campaign'] = $answer_campaign_count;
             $data['title_image'] = isset($portal_campaign_info['campaign_info']->campaign_image) ? $portal_campaign_info['campaign_info']->campaign_image : '';
             $data['page_title'] = 'Surveylancer wants to know your opinion';
             $data['survey_campaign_info']['all_question'] = $survey_question;
@@ -1772,7 +1794,13 @@ class SurveyController extends Controller
         }
 
 
-        $answer_campaign = session('constraint_all_question_answer_data');
+        if (session()->has('constraint_all_question_answer_data')) {
+            // Session variable exists and is not null
+            $answer_campaign = session('constraint_all_question_answer_data');
+            $answer_campaign_count = count($answer_campaign)/2+1;                
+        } else {
+            $answer_campaign_count = 1;
+        }
 
         $total_campaign = \DB::table('conditional_question_details_tbl')
             ->where('conditional_question_campaign_id', $campaign_id)                
@@ -1782,7 +1810,7 @@ class SurveyController extends Controller
         $data['campaign_id'] = $campaign_id;
         $data['is_complete'] = $is_complete;
         $data['total_campaign'] = count($total_campaign);
-        $data['answer_campaign'] = count($answer_campaign)/2;
+        $data['answer_campaign'] = $answer_campaign_count;
         // $data['title_image'] = isset($portal_campaign_info['campaign_info']->campaign_image) ? $portal_campaign_info['campaign_info']->campaign_image : '';
         // $data['page_title'] = 'Surveylancer wants to know your opinion';
         $data['survey_campaign_info']['all_question'] = $survey_question;
