@@ -261,6 +261,52 @@
                                                     </div>
                                                 </div>
 
+
+                                                {{-- <div class="question-row clearfix" tabindex="-1">
+                                                    <div id="campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field" data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                                                        <div class=" question-fieldset question-legend">
+                                                            {{-- <p class="quenstionCountdown">{{ $Questionary->question_position}} / {{ $numOfQuestion }}</p> --}}
+                                                            {{-- <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
+                                                            <h4 class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">&nbsp;{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
+                                                            </h4>
+                                                        </div>
+                                                        <div class="likelyQuestion">
+                                                            <div class="likelyQuestionInner">
+                                                                <h6 class="likelyPara">
+                                                                    <span>NOT AT ALL LIKELY</span>
+                                                                    <span>EXTREMELY LIKELY</span>
+                                                                </h6>
+                                                                <div class="likelyWrap">
+                                                                    <div class="likeItem">
+
+                                                                        @for($i=11;$i>=1;$i--)
+                                                                            @php
+                                                                                $options ='question_option_'.$i;
+                                                                            @endphp
+                                                                            @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                <input type="radio" name="question_{{$Questionary->id}}[]"
+                                                                                value="{{$Questionary->$options}}_{{$i}}"
+                                                                                id="question_{{$Questionary->id}}_{{$i}}">
+                                                                                <label for="question_{{$Questionary->id}}_{{$i}}">{{$i-1}}</label>
+                                                                            @endif
+                                                                        @endfor
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div> 
+                                                    <script>
+                                                        $(document).ready(function () {
+                                                            $("#campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field input[type=radio]").on("click", function () {
+                                                                $("#campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field_ok").removeClass('hide');
+                                                            });
+                                                        });
+                                                    </script>
+
+                                                    <input type="submit" id="campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
+                                                </div> --}}
+
                                                 <script>
                                                     $(document).ready(function () {
                                                         $(".auto-submit-input").on("change input", function () {
@@ -863,7 +909,7 @@
                                                                                 @if(isset($Questionary->$options) && !empty($Questionary->$options))
                                                                                     @php
                                                                                         $max_range++;
-                                                                                    @endphp
+                                                                                    @endphp                                                                                    
                                                                                 @endif
                                                                             @endfor
 
@@ -892,10 +938,30 @@
                                                         </div>
                                                     </div>
 
-                                                    <!-- <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
+                                                     <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="OK" /> 
                                                 </div>
 
                                                 <script>
+                                                    $(document).ready(function () {
+                                                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on(
+                                                            "change",
+                                                            function () {
+                                                                var option = $("#myRange_{{ $Questionary->question_position }}").val();
+                                                                $("#question_range_{{ $Questionary->question_position }}").val(option + '_' + option);
+                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok")
+                                                                    .removeClass('hide');
+                                                            });
+                                                    });
+                                                    var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
+                                                    var output = document.getElementById("demo_{{ $Questionary->question_position }}");
+                                                    output.innerHTML = slider.value;
+    
+                                                    slider.oninput = function () {
+                                                        output.innerHTML = this.value;
+                                                    }
+                                                </script>
+
+                                                {{-- <script>
                                                     $(document).ready(function () {
                                                         $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on("change", function () {
                                                             var option = $("#myRange_{{$Questionary->question_position}}").val();
@@ -910,6 +976,53 @@
                                                     slider.oninput = function () {
                                                         output.innerHTML = this.value;
                                                     }
+                                                </script> --}}
+
+
+                                                <script>
+                                                    $(document).ready(function () {
+                                                        $(".auto-submit-input").on("click", function () {
+                                                            
+                                                                event.preventDefault();
+
+                                                                // Get the form action URL
+                                                                const actionUrl =  $('#questionForm').attr('action');
+
+                                                                // Serialize the form data
+                                                                // const formData = $(this).serialize();
+                                                                const formData = $('#questionForm').serialize();
+
+
+                                                                // Fetch CSRF token from meta tag
+                                                                const csrfToken = $('meta[name="csrf-token"]').attr('content');
+
+                                                                // Perform the AJAX request
+                                                                $.ajax({
+                                                                    url: actionUrl, // Use the form's action URL
+                                                                    type: 'POST',   // Use the form's method (default is POST)
+                                                                    data: formData, // Send the serialized form data
+                                                                    headers: {
+                                                                        'X-CSRF-TOKEN': csrfToken // Include CSRF token
+                                                                    },
+                                                                    success: function(response) {
+                                                                        // Handle success
+                                                                        // alert('Form submitted successfully!');question-alert
+                                                                        // const hiddenDiv = document.getElementById('question-alert');
+                                                                        //         setTimeout(function () {
+                                                                        //             hiddenDiv.style.display = 'none';
+                                                                        //         }, 2000);
+                                                                        $('#condition-question').html(response);
+                                                                        console.log(response);
+                                                                    },
+                                                                    error: function(xhr) {
+                                                                        // Handle error
+                                                                        alert('An error occurred. Please try again.');
+                                                                        console.error(xhr.responseText);
+                                                                    }
+                                                                });
+
+                                                        });
+                                                    });
                                                 </script>
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
@@ -1057,11 +1170,11 @@
                                                                             success: function(response) {
                                                                                 // Handle success
                                                                                 // alert('Form submitted successfully!');question-alert
-                                                                                const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                                $('#condition-question').html(response);
+                                                                                // const hiddenDiv = document.getElementById('question-alert');
+                                                                                // setTimeout(function () {
+                                                                                //     hiddenDiv.style.display = 'none';
+                                                                                // }, 2000);
+                                                                                // $('#condition-question').html(response);
                                                                                 console.log(response);
                                                                             },
                                                                             error: function(xhr) {

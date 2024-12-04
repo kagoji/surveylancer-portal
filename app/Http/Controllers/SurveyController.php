@@ -1358,6 +1358,8 @@ class SurveyController extends Controller
 
             // Session::put('constraint_all_question_answer_data', $all_question_answer_data);
 
+            // session()->forget('constraint_all_question_answer_data');
+
             
 
             $campaign_id = base64_decode($campaign_id);
@@ -1557,6 +1559,10 @@ class SurveyController extends Controller
             $now = date("Y-m-d H:i:s");
             // $data = 1;
             // return view('frontend.pages.survey-ajax-constraint-question');exit;
+
+            // echo '</pre>';
+            // print_r($request->all());
+            // exit;
 
             $all_question_id = $request->answer_question_id;
             $all_question_answer_title = $request->question_answer_title;
@@ -1810,7 +1816,7 @@ class SurveyController extends Controller
         $data['campaign_id'] = $campaign_id;
         $data['is_complete'] = $is_complete;
         $data['total_campaign'] = count($total_campaign);
-        $data['answer_campaign'] = $answer_campaign_count;
+        $data['answer_campaign'] =  $answer_campaign_count;
         // $data['title_image'] = isset($portal_campaign_info['campaign_info']->campaign_image) ? $portal_campaign_info['campaign_info']->campaign_image : '';
         // $data['page_title'] = 'Surveylancer wants to know your opinion';
         $data['survey_campaign_info']['all_question'] = $survey_question;
