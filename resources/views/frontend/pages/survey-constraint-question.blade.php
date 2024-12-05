@@ -1174,7 +1174,7 @@
                                                                                 // setTimeout(function () {
                                                                                 //     hiddenDiv.style.display = 'none';
                                                                                 // }, 2000);
-                                                                                // $('#condition-question').html(response);
+                                                                                $('#condition-question').html(response);
                                                                                 console.log(response);
                                                                             },
                                                                             error: function(xhr) {
