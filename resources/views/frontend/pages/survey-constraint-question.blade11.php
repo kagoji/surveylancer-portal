@@ -21,12 +21,24 @@
             margin-left: auto;
             margin-right: auto;
         }
-        .question-row {
+        /* .question-row {
             display: none;
         }
 
         .question-row:first-of-type {
             display: block;
+        } */
+
+
+        #question-alert{
+            background: #00ff94;
+            padding: 15px;
+            border-radius: 5px;
+            color: #000;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1;
+            display: none;
         }
         /* .question-row-innr{
             position: fixed;
@@ -34,6 +46,41 @@
             left: 50%;
             z-index: 9999999999 !important;
         } */
+
+
+        /* Initial state: Hide all questions except the first one */
+        .question-row {
+            display: none; /* Initially hide all questions */
+            transform: scale(1);
+            transition: transform 0.5s ease;
+        }
+
+        /* Display the first question */
+        .question-row:first-child {
+            display: block; /* Show the first question */
+        }
+
+        /* Zoom-out animation */
+        .question-row.zoom-out {
+            transform: scale(0); /* Shrinks to 0 */
+        }
+
+        /* Zoom-in animation */
+        .question-row.zoom-in {
+            transform: scale(1.2); /* Slightly enlarged */
+        }
+
+
+
+
+
+
+
+
+
+
+
+
 
     </style>
 
@@ -118,9 +165,29 @@
             </div>
 
             <div class="row">
-                <div class="col-sm-12 col-12">
+                <div class="col-sm-12 col-12" >
                     <article class="survey-page survey-page-white auto-scroll">
-                        <form class="form-horizontal " role="form"
+                        <div class="topSecSurv">
+                            @if (isset($survey_campaign_info['campaign_info']->id))
+                                <div class="sliderText">
+                                    <h5>{{ $survey_campaign_info['campaign_info']->category_name }}
+                                    </h5>
+                                    <h3>{{ $survey_campaign_info['campaign_info']->campaign_title }}</h3>
+                                    <p>
+                                        Duration:
+                                        {{ $survey_campaign_info['campaign_info']->campaign_start_date }}
+                                        <span>to</span>
+                                        {{ $survey_campaign_info['campaign_info']->campaign_end_date }}
+                                    </p>
+                                    <p>{{ $survey_campaign_info['campaign_info']->campaign_description }}</p>
+                                </div>
+                            @else
+                                <div class="alert alert-danger"> Campaign Not Found !</div>
+                            @endif
+                        </div>
+                        <div id="question-alert">Question Submitted Successfully</div>
+                        <div id="condition-question">
+                        <form id="questionForm" class="form-horizontal " role="form"
                             action="{{url('/question/constraint/answer/process') }}"
                             method="POST" novalidate data-survey-page-form>
 
@@ -136,24 +203,7 @@
 
                             `
                             <div class="qutionBodyContent">
-                                <div class="topSecSurv">
-                                    @if (isset($survey_campaign_info['campaign_info']->id))
-                                        <div class="sliderText">
-                                            <h5>{{ $survey_campaign_info['campaign_info']->category_name }}
-                                            </h5>
-                                            <h3>{{ $survey_campaign_info['campaign_info']->campaign_title }}</h3>
-                                            <p>
-                                                Duration:
-                                                {{ $survey_campaign_info['campaign_info']->campaign_start_date }}
-                                                <span>to</span>
-                                                {{ $survey_campaign_info['campaign_info']->campaign_end_date }}
-                                            </p>
-                                            <p>{{ $survey_campaign_info['campaign_info']->campaign_description }}</p>
-                                        </div>
-                                    @else
-                                        <div class="alert alert-danger"> Campaign Not Found !</div>
-                                    @endif
-                                </div>
+                                
 
                                 @if (isset($survey_campaign_info['all_question']) && count($survey_campaign_info['all_question']) > 0)
                                     <div class="questions clearfix">
@@ -197,10 +247,10 @@
                                                 <div class="question-row question-row-innr  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
                                                         <div class="question-fieldset question-legend">
-                                                            <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
+                                                            <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                             <h4 class="question-title-container">
                                                                 <span class="required-asterisk notranslate">*</span>
-                                                                <span class="question-number notranslate">&nbsp;{{ $Questionary->question_position}}
+                                                                <span class="question-number notranslate">&nbsp;Q
                                                                     <span class="question-dot">.</span>
                                                                 </span>
                                                                 <span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
@@ -230,120 +280,66 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
                                                 <script>
                                                     $(document).ready(function () {
-                                                       
-                                                        $(".auto-submit-input").on("change input", function (e) {
-                                                            e.preventDefault(); 
+                                                        // Function to handle zoom animation
+                                                        function zoomToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
+                                                            const nextQuestion = currentQuestion.next('.question-row');
+                                                            // Add zoom-out animation to the current question
+                                                            currentQuestion.addClass('zoom-out');
+                                                            // Wait for the zoom-out animation to complete before showing the next question
+                                                            setTimeout(function () {
+                                                                currentQuestion.hide(); // Hide current question after animation
+                                                                currentQuestion.removeClass('zoom-out'); // Remove class for reuse
 
-                                                            var currentQuestion = $(this).closest('.question-row'); 
-                                                            var nextQuestion = currentQuestion.next('.question-row'); 
-                                                            var formData = $('form').serialize(); 
+                                                                if (nextQuestion.length > 0) {
+                                                                    // Show and zoom-in next question
+                                                                    nextQuestion.show();
+                                                                    nextQuestion.addClass('zoom-in');
 
+                                                                    // Remove zoom-in class after animation is complete
+                                                                    setTimeout(function () {
+                                                                        nextQuestion.removeClass('zoom-in');
+                                                                    }, 500); // Match CSS transition duration
+                                                                } else {
+                                                                    console.log('No more questions available.');
+                                                                }
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger zoom animation for current question
+                                                            zoomToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
                                                             $.ajax({
-                                                                url: '{{ url("/question/constraint/answer/process") }}', 
-                                                                method: 'POST',
+                                                                url: actionUrl,
+                                                                type: 'POST',
                                                                 data: formData,
                                                                 headers: {
-                                                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
+                                                                    'X-CSRF-TOKEN': csrfToken
                                                                 },
                                                                 success: function (response) {
-                                                                    if (response.success) {
-                                                                        if (nextQuestion.length) {
-                                                                            currentQuestion.hide(); 
-                                                                            nextQuestion.show(); 
-                                                                        } else {
-                                                                            alert('সকল প্রশ্ন শেষ হয়েছে।');
-                                                                            window.location.href = '{{ url("/thank-you") }}'; 
-                                                                        }
-                                                                    } else {
-                                                                        alert('ডেটা প্রক্রিয়ায় সমস্যা হয়েছে।');
-                                                                    }
+                                                                    // Append new question to the DOM if loaded dynamically
+                                                                    $('#condition-question').append(response);
                                                                 },
-                                                                error: function (xhr, status, error) {
-                                                                    console.error('Error:', error);
-                                                                    alert('ডেটা পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
                                                                 }
                                                             });
                                                         });
                                                     });
-
-                                                </script>
-
-                                            @elseif($Questionary->answer_type == "dropdown") {{-- Dropdown Type Question --}}
-                                                <div class="question-row question-row-innr clearfix overlay" tabindex="0" id="question_{{$Questionary->question_position}}">
-                                                    <div class="question-container">
-                                                        <div class="question-multiple-choice">
-                                                            <h3 class="screenreader-only">Question Title</h3>
-                                                            <fieldset class="question-fieldset">
-                                                                <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
-                                                                <legend class="question-legend">
-                                                                    <h4 class="question-title-container">
-                                                                        <span class="required-asterisk notranslate">*</span>
-                                                                        <span class="question-number notranslate">{{ $Questionary->question_position}}<span class="question-dot">. </span></span>
-                                                                        <span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
-                                                                    </h4>
-                                                                </legend>
-                                                                <div class="question-body clearfix">
-                                                                    <div class="dropdownSelector">
-                                                                        <select class="form-control auto-submit-input" name="question_{{$Questionary->id}}[]">
-                                                                            <option value="0">Select An Answer</option>
-                                                                            @for($i=1;$i<=11;$i++)
-                                                                                @php
-                                                                                    $options ='question_option_'.$i;
-                                                                                @endphp
-                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options))
-                                                                                    <option class='auto-submit-input' value="{{$Questionary->$options}}_{{$i}}">{{$Questionary->$options}}</option>
-                                                                                @endif
-                                                                            @endfor
-                                                                        </select>
-                                                                    </div>
-                                                                </div>
-                                                            </fieldset>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <script>
-                                                    $(document).ready(function () {
-                                                       
-                                                        $(".auto-submit-input").on("change input", function (e) {
-                                                            e.preventDefault(); 
-
-                                                            var currentQuestion = $(this).closest('.question-row'); 
-                                                            var nextQuestion = currentQuestion.next('.question-row'); 
-                                                            var formData = $('form').serialize(); 
-
-                                                            $.ajax({
-                                                                url: '{{ url("/question/constraint/answer/process") }}', 
-                                                                method: 'POST',
-                                                                data: formData,
-                                                                headers: {
-                                                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
-                                                                },
-                                                                success: function (response) {
-                                                                    if (response.success) {
-                                                                        if (nextQuestion.length) {
-                                                                            currentQuestion.hide(); 
-                                                                            nextQuestion.show(); 
-                                                                        } else {
-                                                                            alert('সকল প্রশ্ন শেষ হয়েছে।');
-                                                                            window.location.href = '{{ url("/thank-you") }}'; 
-                                                                        }
-                                                                    } else {
-                                                                        alert('ডেটা প্রক্রিয়ায় সমস্যা হয়েছে।');
-                                                                    }
-                                                                },
-                                                                error: function (xhr, status, error) {
-                                                                    console.error('Error:', error);
-                                                                    alert('ডেটা পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
-                                                                }
-                                                            });
-                                                        });
-                                                    });
-
-                                                </script>
+                                             </script>
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
@@ -355,10 +351,10 @@
                                                                 <h3 class="screenreader-only">Question Title</h3>
                                                                 <div class=" question-fieldset question-legend">
                                                                     {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                    <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
+                                                                    <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                                     <h4 id="question-title-617913912" class="question-title-container"><span
                                                                             class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}<span class="question-dot">.</span></span><span
+                                                                            class="question-number notranslate">Q<span class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">{{ $Questionary->question_title }}</span>
                                                                     </h4>
                                                                     <div class="question-body clearfix notranslate ">
@@ -376,144 +372,64 @@
                                                         
                                                         <script>
                                                     $(document).ready(function () {
-                                                       
-                                                        $(".auto-submit-input").on("change input", function (e) {
-                                                            e.preventDefault(); 
+                                                        // Function to handle zoom animation
+                                                        function zoomToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
+                                                            const nextQuestion = currentQuestion.next('.question-row');
+                                                            // Add zoom-out animation to the current question
+                                                            currentQuestion.addClass('zoom-out');
+                                                            // Wait for the zoom-out animation to complete before showing the next question
+                                                            setTimeout(function () {
+                                                                currentQuestion.hide(); // Hide current question after animation
+                                                                currentQuestion.removeClass('zoom-out'); // Remove class for reuse
 
-                                                            var currentQuestion = $(this).closest('.question-row'); 
-                                                            var nextQuestion = currentQuestion.next('.question-row'); 
-                                                            var formData = $('form').serialize(); 
+                                                                if (nextQuestion.length > 0) {
+                                                                    // Show and zoom-in next question
+                                                                    nextQuestion.show();
+                                                                    nextQuestion.addClass('zoom-in');
 
+                                                                    // Remove zoom-in class after animation is complete
+                                                                    setTimeout(function () {
+                                                                        nextQuestion.removeClass('zoom-in');
+                                                                    }, 500); // Match CSS transition duration
+                                                                } else {
+                                                                    console.log('No more questions available.');
+                                                                }
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger zoom animation for current question
+                                                            zoomToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
                                                             $.ajax({
-                                                                url: '{{ url("/question/constraint/answer/process") }}', 
-                                                                method: 'POST',
+                                                                url: actionUrl,
+                                                                type: 'POST',
                                                                 data: formData,
                                                                 headers: {
-                                                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
+                                                                    'X-CSRF-TOKEN': csrfToken
                                                                 },
                                                                 success: function (response) {
-                                                                    if (response.success) {
-                                                                        if (nextQuestion.length) {
-                                                                            currentQuestion.hide(); 
-                                                                            nextQuestion.show(); 
-                                                                        } else {
-                                                                            alert('সকল প্রশ্ন শেষ হয়েছে।');
-                                                                            window.location.href = '{{ url("/thank-you") }}'; 
-                                                                        }
-                                                                    } else {
-                                                                        alert('ডেটা প্রক্রিয়ায় সমস্যা হয়েছে।');
-                                                                    }
+                                                                    // Append new question to the DOM if loaded dynamically
+                                                                    $('#condition-question').append(response);
                                                                 },
-                                                                error: function (xhr, status, error) {
-                                                                    console.error('Error:', error);
-                                                                    alert('ডেটা পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
                                                                 }
                                                             });
                                                         });
                                                     });
-
-                                                </script>
-                                                        <!-- <script>
-                                                            $(document).ready(function () {
-
-                                                                $("#question_{{ $campaign_id }}_{{ $Questionary->question_position }}").on('input propertychange paste', function() {
-                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok")
-                                                                        .removeClass('hide');
-                                                                });
-                                                            });
-                                                        </script>
-
-                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
-                                                    </div>
-                                                @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
-
-                                                <div class="question-row question-row-innr clearfix overlay" tabindex="0">
-                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
-                                                            data-rq-question-type="single_choice_vertical_two_col"
-                                                            class="question-container">
-                                                        <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
-                                                                data-question-id="{{ $Questionary->question_position }}"
-                                                                class=" question-single-choice-radio qn question vertical_two_col">
-                                                            <h3 class="screenreader-only">Question Title</h3>
-                                                            <fieldset class=" question-fieldset" data-radio-button-group="">
-                                                                {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
-                                                                <legend class="question-legend">
-                                                                    <h4 class="question-title-container">
-                                                                        <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{$Questionary->question_position}}<span
-                                                                            class="question-dot">.</span></span><span
-                                                                            class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
-                                                                    </h4>
-                                                                </legend>
-                                                                <div class="question-body clearfix notranslate ">
-                                                                    <div class="answer-option-colanswer-option-col-2">
-                                                                        <div class="imgSelectQuestion">
-                                                                            @for($i=1;$i<=11;$i++)
-                                                                                @php
-                                                                                    $options ='question_option_'.$i;
-                                                                                    $options_image ='question_option_'.$i.'_image';
-
-                                                                                @endphp
-                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options)&&isset($Questionary->$options_image) && !empty($Questionary->$options_image))
-                                                                                    <div class="imgSelectItem">
-                                                                                        <input type="radio" class="auto-submit-input" name="question_{{$Questionary->id}}[]"
-                                                                                        value="{{$Questionary->$options}}_{{$i}}"
-                                                                                        id="question_{{$Questionary->id}}_{{$i}}">
-                                                                                        <label for="question_{{$Questionary->id}}_{{$i}}">
-                                                                                            <img src="{{$Questionary->$options_image}}"
-                                                                                                    alt="{{$Questionary->$options}}"
-                                                                                                    class="img-fluid">
-                                                                                        </label>
-                                                                                    </div>
-                                                                                @endif
-                                                                            @endfor
-
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </fieldset>
-                                                        </div>
-                                                    </div>
-                                                    <script>
-                                                    $(document).ready(function () {
-                                                       
-                                                        $(".auto-submit-input").on("change input", function (e) {
-                                                            e.preventDefault(); 
-
-                                                            var currentQuestion = $(this).closest('.question-row'); 
-                                                            var nextQuestion = currentQuestion.next('.question-row'); 
-                                                            var formData = $('form').serialize(); 
-
-                                                            $.ajax({
-                                                                url: '{{ url("/question/constraint/answer/process") }}', 
-                                                                method: 'POST',
-                                                                data: formData,
-                                                                headers: {
-                                                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
-                                                                },
-                                                                success: function (response) {
-                                                                    if (response.success) {
-                                                                        if (nextQuestion.length) {
-                                                                            currentQuestion.hide(); 
-                                                                            nextQuestion.show(); 
-                                                                        } else {
-                                                                            alert('সকল প্রশ্ন শেষ হয়েছে।');
-                                                                            window.location.href = '{{ url("/thank-you") }}'; 
-                                                                        }
-                                                                    } else {
-                                                                        alert('ডেটা প্রক্রিয়ায় সমস্যা হয়েছে।');
-                                                                    }
-                                                                },
-                                                                error: function (xhr, status, error) {
-                                                                    console.error('Error:', error);
-                                                                    alert('ডেটা পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
-                                                                }
-                                                            });
-                                                        });
-                                                    });
-
-                                                </script>
+                                             </script>
                                                     <!-- <script>
                                                         $(document).ready(function () {
                                                             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
@@ -537,11 +453,11 @@
                                                             <h3 class="screenreader-only">Question Title</h3>
                                                             <fieldset class=" question-fieldset" data-radio-button-group="">
                                                                 {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
+                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                                 <legend class="question-legend">
                                                                     <h4 class="question-title-container">
                                                                         <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{$Questionary->question_position}}<span
+                                                                            class="question-number notranslate">Q<span
                                                                             class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>
@@ -618,137 +534,64 @@
                                                     </div>
                                                     <script>
                                                     $(document).ready(function () {
-                                                       
-                                                        $(".auto-submit-input").on("change input", function (e) {
-                                                            e.preventDefault(); 
+                                                        // Function to handle zoom animation
+                                                        function zoomToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
+                                                            const nextQuestion = currentQuestion.next('.question-row');
+                                                            // Add zoom-out animation to the current question
+                                                            currentQuestion.addClass('zoom-out');
+                                                            // Wait for the zoom-out animation to complete before showing the next question
+                                                            setTimeout(function () {
+                                                                currentQuestion.hide(); // Hide current question after animation
+                                                                currentQuestion.removeClass('zoom-out'); // Remove class for reuse
 
-                                                            var currentQuestion = $(this).closest('.question-row'); 
-                                                            var nextQuestion = currentQuestion.next('.question-row'); 
-                                                            var formData = $('form').serialize(); 
+                                                                if (nextQuestion.length > 0) {
+                                                                    // Show and zoom-in next question
+                                                                    nextQuestion.show();
+                                                                    nextQuestion.addClass('zoom-in');
 
+                                                                    // Remove zoom-in class after animation is complete
+                                                                    setTimeout(function () {
+                                                                        nextQuestion.removeClass('zoom-in');
+                                                                    }, 500); // Match CSS transition duration
+                                                                } else {
+                                                                    console.log('No more questions available.');
+                                                                }
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger zoom animation for current question
+                                                            zoomToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
                                                             $.ajax({
-                                                                url: '{{ url("/question/constraint/answer/process") }}', 
-                                                                method: 'POST',
+                                                                url: actionUrl,
+                                                                type: 'POST',
                                                                 data: formData,
                                                                 headers: {
-                                                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
+                                                                    'X-CSRF-TOKEN': csrfToken
                                                                 },
                                                                 success: function (response) {
-                                                                    if (response.success) {
-                                                                        if (nextQuestion.length) {
-                                                                            currentQuestion.hide(); 
-                                                                            nextQuestion.show(); 
-                                                                        } else {
-                                                                            alert('সকল প্রশ্ন শেষ হয়েছে।');
-                                                                            window.location.href = '{{ url("/thank-you") }}'; 
-                                                                        }
-                                                                    } else {
-                                                                        alert('ডেটা প্রক্রিয়ায় সমস্যা হয়েছে।');
-                                                                    }
+                                                                    // Append new question to the DOM if loaded dynamically
+                                                                    $('#condition-question').append(response);
                                                                 },
-                                                                error: function (xhr, status, error) {
-                                                                    console.error('Error:', error);
-                                                                    alert('ডেটা পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
                                                                 }
                                                             });
                                                         });
                                                     });
-
-                                                </script>
-                                                    <!-- <script>
-                                                        $(document).ready(function () {
-                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
-                                                            });
-                                                        });
-                                                    </script>
-
-                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
-                                                </div>
-
-
-
-                                                @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
-                                                    {{-- <div class="question-click-shield" tabindex="-1"
-                                                            style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix overlay" tabindex="-1">
-                                                        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
-                                                                data-rq-question-type="single_choice_vertical_two_col"
-                                                                class="question-container">
-                                                            <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
-                                                                    data-question-id="617913915"
-                                                                    class=" question-single-choice-radio qn question vertical_two_col">
-                                                                <h3 class="screenreader-only">Question Title</h3>
-                                                                <fieldset class=" question-fieldset" data-radio-button-group="">
-                                                                    {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                    <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
-                                                                    <legend class="question-legend">
-                                                                        <h4 class="question-title-container">
-                                                                            <span class="required-asterisk notranslate">*</span><span
-                                                                                class="question-number notranslate">{{ $Questionary->question_position }}<span
-                                                                                class="question-dot">.</span></span><span
-                                                                                class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
-                                                                        </h4>
-                                                                    </legend>
-                                                                    <div class="question-body clearfix notranslate ">
-                                                                        <div class="answer-option-colanswer-option-col-2">
-                                                                            <div class="flashImgWrap">
-                                                                                <div class="flashImgInner">
-                                                                                    <div class="flashImg" id="flash_{{ $campaign_id }}_{{ $Questionary->question_position }}">
-                                                                                        @if(!empty($Questionary->question_image))
-                                                                                        <img class="auto-submit-input"  src="{{$Questionary->question_image}}"
-                                                                                                    alt="{{$Questionary->question_title}}"
-                                                                                                    class="img-fluid">
-                                                                                        @else
-                                                                                            {{$Questionary->question_title}}
-                                                                                        @endif
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </fieldset>
-                                                            </div>
-                                                        </div>
-                                                        <script>
-                                                    $(document).ready(function () {
-                                                       
-                                                        $(".auto-submit-input").on("change input", function (e) {
-                                                            e.preventDefault(); 
-
-                                                            var currentQuestion = $(this).closest('.question-row'); 
-                                                            var nextQuestion = currentQuestion.next('.question-row'); 
-                                                            var formData = $('form').serialize(); 
-
-                                                            $.ajax({
-                                                                url: '{{ url("/question/constraint/answer/process") }}', 
-                                                                method: 'POST',
-                                                                data: formData,
-                                                                headers: {
-                                                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
-                                                                },
-                                                                success: function (response) {
-                                                                    if (response.success) {
-                                                                        if (nextQuestion.length) {
-                                                                            currentQuestion.hide(); 
-                                                                            nextQuestion.show(); 
-                                                                        } else {
-                                                                            alert('সকল প্রশ্ন শেষ হয়েছে।');
-                                                                            window.location.href = '{{ url("/thank-you") }}'; 
-                                                                        }
-                                                                    } else {
-                                                                        alert('ডেটা প্রক্রিয়ায় সমস্যা হয়েছে।');
-                                                                    }
-                                                                },
-                                                                error: function (xhr, status, error) {
-                                                                    console.error('Error:', error);
-                                                                    alert('ডেটা পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
-                                                                }
-                                                            });
-                                                        });
-                                                    });
-
-                                                </script>
+                                             </script>
                                                         <!-- <script>
                                                                 $(document).ready(function () {
                                                                     $("#flash_{{ $campaign_id }}_{{ $Questionary->question_position}}").focus(function () {
@@ -774,11 +617,11 @@
                                                             <h3 class="screenreader-only">Question Title</h3>
                                                             <fieldset class=" question-fieldset" data-radio-button-group="">
                                                                 {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
+                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                                 <legend class="question-legend">
                                                                     <h4 class="question-title-container">
                                                                         <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}<span
+                                                                            class="question-number notranslate">Q<span
                                                                             class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">&nbsp;{{$Questionary->question_title}}</span>
                                                                     </h4>
@@ -858,11 +701,11 @@
                                                             <h3 class="screenreader-only">Question Title</h3>
                                                             <fieldset class=" question-fieldset" data-radio-button-group="">
                                                                 {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
+                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                                 <legend class="question-legend">
                                                                     <h4 class="question-title-container">
                                                                         <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}<span
+                                                                            class="question-number notranslate">Q<span
                                                                             class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>
@@ -964,43 +807,64 @@
                                                         </div>
                                                         <script>
                                                     $(document).ready(function () {
-                                                       
-                                                        $(".auto-submit-input").on("change input", function (e) {
-                                                            e.preventDefault(); 
+                                                        // Function to handle zoom animation
+                                                        function zoomToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
+                                                            const nextQuestion = currentQuestion.next('.question-row');
+                                                            // Add zoom-out animation to the current question
+                                                            currentQuestion.addClass('zoom-out');
+                                                            // Wait for the zoom-out animation to complete before showing the next question
+                                                            setTimeout(function () {
+                                                                currentQuestion.hide(); // Hide current question after animation
+                                                                currentQuestion.removeClass('zoom-out'); // Remove class for reuse
 
-                                                            var currentQuestion = $(this).closest('.question-row'); 
-                                                            var nextQuestion = currentQuestion.next('.question-row'); 
-                                                            var formData = $('form').serialize(); 
+                                                                if (nextQuestion.length > 0) {
+                                                                    // Show and zoom-in next question
+                                                                    nextQuestion.show();
+                                                                    nextQuestion.addClass('zoom-in');
 
+                                                                    // Remove zoom-in class after animation is complete
+                                                                    setTimeout(function () {
+                                                                        nextQuestion.removeClass('zoom-in');
+                                                                    }, 500); // Match CSS transition duration
+                                                                } else {
+                                                                    console.log('No more questions available.');
+                                                                }
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger zoom animation for current question
+                                                            zoomToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
                                                             $.ajax({
-                                                                url: '{{ url("/question/constraint/answer/process") }}', 
-                                                                method: 'POST',
+                                                                url: actionUrl,
+                                                                type: 'POST',
                                                                 data: formData,
                                                                 headers: {
-                                                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
+                                                                    'X-CSRF-TOKEN': csrfToken
                                                                 },
                                                                 success: function (response) {
-                                                                    if (response.success) {
-                                                                        if (nextQuestion.length) {
-                                                                            currentQuestion.hide(); 
-                                                                            nextQuestion.show(); 
-                                                                        } else {
-                                                                            alert('সকল প্রশ্ন শেষ হয়েছে।');
-                                                                            window.location.href = '{{ url("/thank-you") }}'; 
-                                                                        }
-                                                                    } else {
-                                                                        alert('ডেটা প্রক্রিয়ায় সমস্যা হয়েছে।');
-                                                                    }
+                                                                    // Append new question to the DOM if loaded dynamically
+                                                                    $('#condition-question').append(response);
                                                                 },
-                                                                error: function (xhr, status, error) {
-                                                                    console.error('Error:', error);
-                                                                    alert('ডেটা পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
                                                                 }
                                                             });
                                                         });
                                                     });
-
-                                                </script>
+                                             </script>
                                                         <!-- <script>
                                                             $(document).ready(function () {
 
@@ -1082,6 +946,7 @@
 
                             </div>
                         @endif
+                    </div>
                     </article>
                 </div>
             </div>
@@ -1158,14 +1023,6 @@
                     alert("Please check agree all !!")
                 }
 
-                // if(user_type=='anonymous'){
-                //     $("#myModal").modal("show");
-                // }else{
-                //     var redirect_url = '{{ url('/question/constraint/answer/submit') }}';
-                //     window.location.href = redirect_url;
-                // }
-
-
 
             });
 
@@ -1186,18 +1043,18 @@
         });
     </script>
 
-<script>
-    // পৃষ্ঠাটি লোড হওয়ার পর ফোকাস সেট করুন
-    // window.onload = function() {
-    // //   const div = document.getElementByName('focusDiv');
-    //   const div = $(".focusDiv");
-    //   if (div) {
-    //     div.focus(); // ফোকাস সেট করা হচ্ছে
-    //   }
-    // };
+     <!-- <script>
+        $(document).ready(function () {
+            $(".question-row").on("click", function () {
+            // Remove existing animation from all questions
+            $(".question-row").removeClass("zoom-animation");
+            
+            // Add animation to the clicked question
+            $(this).addClass("zoom-animation");
+            });
+        });
+        </script> -->
 
-    $(document).ready(function () {
-    $(".focusDiv").focus();
-});
-  </script>
+
+
 @endsection
