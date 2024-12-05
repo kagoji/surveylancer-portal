@@ -108,133 +108,111 @@
                           <div class="row">
                             <div class="col-sm-12">
                               <div class="resume-upload-wrp">
-                                 <div class="upload-img" >
-                                   <img id="upImage" src="{{asset('cv/assets/images/upload-img.png')}}">
+                                <div class="upload-img">
+                                    <img id="upImage" src="{{asset('cv/assets/images/upload-img.png')}}" alt="Profile Image" style="max-width: 100%; height: auto;">
                                  </div>
+                                <!-- Upload Button -->
                                  <div class="upload-btn clearfix">
-                                    <span class="control-fileupload">
-                                      <label class="btn" for="profileImage">Upload</label>
-                                      <input type="file" accept="image/*" name="profileImage_bk" onchange="show_image(1)" id="profileImage">
-                                      <input type="hidden" name="profileImage" id="profileImageHide" value="">
-                                    </span>
-{{--                                    <button class="btn btn-danger">Remove</button>--}}
-                                 </div>                             
+                                        <span class="control-fileupload">
+                                        <label class="btn" for="profileImage">Upload</label>
+                                        <input type="file" accept="image/*" name="profileImage_bk" id="profileImage">
+                                        <input type="hidden" name="profileImage" id="profileImageHide" value="">
+                                        </span>
+                                    </div>                           
                                  
                                  
                                  
-                                 {{-- image crop start --}}
-                                 <div>
-                                    {{-- <input type="file" id="imageInput" accept="image/*"> --}}
-                                    <div id="cropperContainer" style="display:none;">
-                                        <img id="image" src="" alt="Picture">
-                                        <button type="button" id="cropButton">Crop Image</button>
+                                    <!-- Image Crop Section -->
+                                    <div id="cropperContainer" style="display:none; margin-top: 10px; margin-left:10px">
+                                        <img id="image" src="" alt="Image for cropping" style="max-width: 100%; height: auto;">
+                                        <button type="button" id="cropButton" class="btn btn-primary" style="background:#d34e8e;margin-top:10px;border-color:#d34e8e">Crop Image</button>
                                     </div>
-                                 </div>
 
+                        <!-- Include Cropper.js -->
+                        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.16/cropper.min.css">
+                        <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.16/cropper.min.js"></script>
 
+                        <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            const profileImageInput = document.getElementById('profileImage');
+                            const imageElement = document.getElementById('image');
+                            const cropperContainer = document.getElementById('cropperContainer');
+                            const cropButton = document.getElementById('cropButton');
+                            const previewImage = document.getElementById('upImage');
+                            const hiddenInput = document.getElementById('profileImageHide');
+                            let cropper;
 
-                                 <script>
-                                    document.addEventListener('DOMContentLoaded', function () {                                        
-                                        let image = document.getElementById('image');
-                                        let cropper;
+                            // Handle file input change
+                            profileImageInput.addEventListener('change', function (event) {
+                            const files = event.target.files;
 
+                            if (files && files.length > 0) {
+                                const reader = new FileReader();
 
-                                        // if (image.complete && image.naturalHeight !== 0) {
-                                        //     cropper = new Cropper(image, {
-                                        //         aspectRatio: 1,
-                                        //         viewMode: 3,
-                                        //     });
-                                        // } else {
-                                        //     image.addEventListener('load', function () {
-                                        //         cropper = new Cropper(image, {
-                                        //             aspectRatio: 1,
-                                        //             viewMode: 3,
-                                        //         });
-                                        //     });
-                                        // }
+                                // Read the new image file
+                                reader.onload = function (e) {
+                                imageElement.src = e.target.result;
+                                cropperContainer.style.display = 'block';
 
+                                // Destroy existing cropper instance
+                                if (cropper) {
+                                    cropper.destroy();
+                                }
 
-                                        // if (!image) {
-                                        //     console.error('Image element not found');
-                                        //     return;
-                                        // }
+                                // Initialize new cropper instance
+                                cropper = new Cropper(imageElement, {
+                                    aspectRatio: 1,
+                                    viewMode: 3,
+                                });
+                                };
+                                reader.readAsDataURL(files[0]);
+                            }
+                            });
 
-                                        // function initializeCropper() {
-                                        //     cropper = new Cropper(image, {
-                                        //     aspectRatio: 1,
-                                        //     viewMode: 3,
-                                        // });
-                                        // }
+                            // Handle crop button click
+                            cropButton.addEventListener('click', function () {
+                            if (cropper) {
+                                const croppedCanvas = cropper.getCroppedCanvas({
+                                width: 300, // Desired cropped image width
+                                height: 300, // Desired cropped image height
+                                });
 
-                                        // if (image.complete && image.naturalHeight !== 0) {
-                                        //     initializeCropper();
-                                        // } else {
-                                        //     image.addEventListener('load', function () {
-                                        //         initializeCropper();
-                                        //     });
-                                        // }
+                                // Update the preview image
+                                const croppedDataURL = croppedCanvas.toDataURL('image/jpeg');
+                                previewImage.src = croppedDataURL;
 
+                                // Convert cropped canvas to blob and upload to server
+                                croppedCanvas.toBlob(function (blob) {
+                                const formData = new FormData();
+                                formData.append('croppedImage', blob);
 
+                                fetch('/crop-image', {
+                                    method: 'POST',
+                                    body: formData,
+                                    headers: {
+                                    'X-CSRF-TOKEN': "{{ csrf_token() }}",
+                                    },
+                                })
+                                    .then(response => response.json())
+                                    .then(data => {
+                                    if (data.path) {
+                                        // Update the hidden input with the server image path
+                                        hiddenInput.value = data.path;
 
-
-                            
-                                        document.getElementById('profileImage').addEventListener('change', function (e) {
-                                            const files = e.target.files;
-                                            const reader = new FileReader();
-                                            reader.onload = function () {
-                                                image.src = reader.result;
-                                                document.getElementById('cropperContainer').style.display = 'block';
-                                                cropper = new Cropper(image, {
-                                                    aspectRatio: 1,
-                                                    viewMode: 3,
-                                                });
-                                            };
-                                            reader.readAsDataURL(files[0]);
-                                            // Initialize the cropper with the new image
-                                                initializeCropper();
-                                        });
-                            
-                                        document.getElementById('cropButton').addEventListener('click', function () {
-                                            const croppedCanvas = cropper.getCroppedCanvas();
-                                            croppedCanvas.toBlob(function (blob) {
-                                                const formData = new FormData();
-                                                formData.append('croppedImage', blob);
-                            
-                                                // Post cropped image to Laravel server
-                                                fetch('/crop-image', {
-                                                    method: 'POST',
-                                                    body: formData,
-                                                    headers: {
-                                                        //  'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                                                        // 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                                                        'X-CSRF-TOKEN': "{{csrf_token()}}",
-                                                    },
-                                                }).then(response => response.json())
-                                                  .then(data => {
-                                                    console.log(data); // Log the full response
-
-                                                    // Ensure 'path' exists in the response
-                                                    if (data.path) {
-                                                        console.log('Image saved at: ' + data.path);
-                                                        var image_id = 'upImage';
-                                                        // var file = $(file_id + "[type=file]").get(0).files[0];
-                                                        // if (file) {
-                                                            document.getElementById(image_id).src = data.path;
-                                                            document.getElementById('cropperContainer').style.display = 'none';
-                                                            // document.getElementById("#profileImageHide").value = data.path; 
-                                                            document.getElementById("profileImageHide").setAttribute('value',data.path);
-
-                                                            cropper.reset();
-                                                        // }
-                                                    } else {
-                                                        console.error('Path is undefined in the response');
-                                                    }
-                                                })                                                  
-                                                  .catch(error => console.error(error));
-                                            });
-                                        });
-                                    });
-                                </script>
+                                        // Reset cropper and hide the container
+                                        cropper.destroy();
+                                        cropper = null;
+                                        cropperContainer.style.display = 'none';
+                                    } else {
+                                        console.error('Image upload failed.');
+                                    }
+                                    })
+                                    .catch(error => console.error('Error:', error));
+                                });
+                            }
+                            });
+                        });
+                        </script>
 
 
                                 {{-- image crop end --}}
