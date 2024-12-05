@@ -599,7 +599,7 @@
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
 
-                                                <div class="question-row question-row-innr clearfix" tabindex="0">
+                                                <div class="question-row question-row-innr clearfix overlay" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -613,7 +613,7 @@
                                                                 <legend class="question-legend">
                                                                     <h4 class="question-title-container">
                                                                         <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">Q.<span
+                                                                            class="question-number notranslate">Q<span
                                                                             class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">&nbsp;{{$Questionary->question_title}}</span>
                                                                     </h4>
@@ -632,7 +632,7 @@
                                                                                 @if(isset($Questionary->$options) && !empty($Questionary->$options))
                                                                                     @php
                                                                                         $max_range++;
-                                                                                    @endphp
+                                                                                    @endphp                                                                                    
                                                                                 @endif
                                                                             @endfor
 
@@ -661,10 +661,30 @@
                                                         </div>
                                                     </div>
 
-                                                    <!-- <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
+                                                     <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="OK" /> 
                                                 </div>
 
                                                 <script>
+                                                    $(document).ready(function () {
+                                                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on(
+                                                            "change",
+                                                            function () {
+                                                                var option = $("#myRange_{{ $Questionary->question_position }}").val();
+                                                                $("#question_range_{{ $Questionary->question_position }}").val(option + '_' + option);
+                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok")
+                                                                    .removeClass('hide');
+                                                            });
+                                                    });
+                                                    var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
+                                                    var output = document.getElementById("demo_{{ $Questionary->question_position }}");
+                                                    output.innerHTML = slider.value;
+    
+                                                    slider.oninput = function () {
+                                                        output.innerHTML = this.value;
+                                                    }
+                                                </script>
+
+                                                {{-- <script>
                                                     $(document).ready(function () {
                                                         $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on("change", function () {
                                                             var option = $("#myRange_{{$Questionary->question_position}}").val();
@@ -679,6 +699,53 @@
                                                     slider.oninput = function () {
                                                         output.innerHTML = this.value;
                                                     }
+                                                </script> --}}
+
+
+                                                <script>
+                                                    $(document).ready(function () {
+                                                        $(".auto-submit-input").on("click", function () {
+                                                            
+                                                                event.preventDefault();
+
+                                                                // Get the form action URL
+                                                                const actionUrl =  $('#questionForm').attr('action');
+
+                                                                // Serialize the form data
+                                                                // const formData = $(this).serialize();
+                                                                const formData = $('#questionForm').serialize();
+
+
+                                                                // Fetch CSRF token from meta tag
+                                                                const csrfToken = $('meta[name="csrf-token"]').attr('content');
+
+                                                                // Perform the AJAX request
+                                                                $.ajax({
+                                                                    url: actionUrl, // Use the form's action URL
+                                                                    type: 'POST',   // Use the form's method (default is POST)
+                                                                    data: formData, // Send the serialized form data
+                                                                    headers: {
+                                                                        'X-CSRF-TOKEN': csrfToken // Include CSRF token
+                                                                    },
+                                                                    success: function(response) {
+                                                                        // Handle success
+                                                                        // alert('Form submitted successfully!');question-alert
+                                                                        // const hiddenDiv = document.getElementById('question-alert');
+                                                                        //         setTimeout(function () {
+                                                                        //             hiddenDiv.style.display = 'none';
+                                                                        //         }, 2000);
+                                                                        $('#condition-question').html(response);
+                                                                        console.log(response);
+                                                                    },
+                                                                    error: function(xhr) {
+                                                                        // Handle error
+                                                                        alert('An error occurred. Please try again.');
+                                                                        console.error(xhr.responseText);
+                                                                    }
+                                                                });
+
+                                                        });
+                                                    });
                                                 </script>
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
