@@ -357,7 +357,6 @@
                                                             });
                                                         });
                                                     });
-
                                              </script>
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}

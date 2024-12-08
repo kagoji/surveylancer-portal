@@ -1,3 +1,38 @@
+<style>
+        /* Slide-in animation */
+        .question-row.slide-in {
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        /* Slide-out animation */
+        .question-row.slide-active {
+            animation: slideOut 0.5s ease forwards;
+        }
+
+        /* Keyframes for slide animations */
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+</style>
 <form id="questionForm" class="form-horizontal " role="form"
                             action="{{url('/question/constraint/answer/process') }}"
                             method="POST" novalidate data-survey-page-form>
@@ -92,51 +127,76 @@
                                                     </div>
                                                 </div>
 
-                                                <script>
+                                                <!-- <script>
                                                     $(document).ready(function () {
-                                                        $(".auto-submit-input").on("change input", function () {
-                                                            
-                                                                event.preventDefault();
+                                                        // Function to handle slide animation
+                                                        function slideToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
 
-                                                                // Get the form action URL
-                                                                const actionUrl =  $('#questionForm').attr('action');
+                                                            // Remove active class from all questions
+                                                            $('.question-row').removeClass('active');
 
-                                                                // Serialize the form data
-                                                                // const formData = $(this).serialize();
-                                                                const formData = $('#questionForm').serialize();
+                                                            // Add slide-out animation class to the current question
+                                                            currentQuestion.addClass('slide-active');
 
+                                                            // Wait for the slide-out animation to complete
+                                                            setTimeout(function () {
+                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
 
-                                                                // Fetch CSRF token from meta tag
-                                                                const csrfToken = $('meta[name="csrf-token"]').attr('content');
+                                                        // Function to handle new question loading and active class
+                                                        function handleNewQuestion(response) {
+                                                            $('#condition-question').html(response);
 
-                                                                // Perform the AJAX request
-                                                                $.ajax({
-                                                                    url: actionUrl, // Use the form's action URL
-                                                                    type: 'POST',   // Use the form's method (default is POST)
-                                                                    data: formData, // Send the serialized form data
-                                                                    headers: {
-                                                                        'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                    },
-                                                                    success: function(response) {
-                                                                        // Handle success
-                                                                        // alert('Form submitted successfully!');question-alert
-                                                                        const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                        $('#condition-question').html(response);
-                                                                        console.log(response);
-                                                                    },
-                                                                    error: function(xhr) {
-                                                                        // Handle error
-                                                                        alert('An error occurred. Please try again.');
-                                                                        console.error(xhr.responseText);
-                                                                    }
-                                                                });
+                                                            // Add slide-in animation to the new question
+                                                            const newQuestionRow = $('#condition-question .question-row').first();
 
+                                                            if (newQuestionRow.length > 0) {
+                                                                newQuestionRow.addClass('slide-in');
+
+                                                                // Ensure only the current question gets the active class
+                                                                setTimeout(function () {
+                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                                                                }, 500); // Matches CSS transition duration
+                                                            } else {
+                                                                console.error("New question element not found!");
+                                                            }
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger slide-out animation for current question
+                                                            slideToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
+                                                            $.ajax({
+                                                                url: actionUrl,
+                                                                type: 'POST',
+                                                                data: formData,
+                                                                headers: {
+                                                                    'X-CSRF-TOKEN': csrfToken
+                                                                },
+                                                                success: function (response) {
+                                                                    // Handle new question with active class
+                                                                    handleNewQuestion(response);
+                                                                },
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
+                                                                }
+                                                            });
                                                         });
                                                     });
-                                                </script>
+
+                                             </script> -->
 
                                             @elseif($Questionary->answer_type == "dropdown") {{-- Dropdown Type Question --}}
                                                 <div class="question-row question-row-innr clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
@@ -172,51 +232,77 @@
                                                     </div>
                                                 </div>
 
-                                                <script>
+
+                                                <!-- <script>
                                                     $(document).ready(function () {
-                                                        $(".auto-submit-input").on("change input", function () {
-                                                            
-                                                                event.preventDefault();
+                                                        // Function to handle slide animation
+                                                        function slideToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
 
-                                                                // Get the form action URL
-                                                                const actionUrl =  $('#questionForm').attr('action');
+                                                            // Remove active class from all questions
+                                                            $('.question-row').removeClass('active');
 
-                                                                // Serialize the form data
-                                                                // const formData = $(this).serialize();
-                                                                const formData = $('#questionForm').serialize();
+                                                            // Add slide-out animation class to the current question
+                                                            currentQuestion.addClass('slide-active');
 
+                                                            // Wait for the slide-out animation to complete
+                                                            setTimeout(function () {
+                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
 
-                                                                // Fetch CSRF token from meta tag
-                                                                const csrfToken = $('meta[name="csrf-token"]').attr('content');
+                                                        // Function to handle new question loading and active class
+                                                        function handleNewQuestion(response) {
+                                                            $('#condition-question').html(response);
 
-                                                                // Perform the AJAX request
-                                                                $.ajax({
-                                                                    url: actionUrl, // Use the form's action URL
-                                                                    type: 'POST',   // Use the form's method (default is POST)
-                                                                    data: formData, // Send the serialized form data
-                                                                    headers: {
-                                                                        'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                    },
-                                                                    success: function(response) {
-                                                                        // Handle success
-                                                                        // alert('Form submitted successfully!');question-alert
-                                                                        const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                        $('#condition-question').html(response);
-                                                                        console.log(response);
-                                                                    },
-                                                                    error: function(xhr) {
-                                                                        // Handle error
-                                                                        alert('An error occurred. Please try again.');
-                                                                        console.error(xhr.responseText);
-                                                                    }
-                                                                });
+                                                            // Add slide-in animation to the new question
+                                                            const newQuestionRow = $('#condition-question .question-row').first();
 
+                                                            if (newQuestionRow.length > 0) {
+                                                                newQuestionRow.addClass('slide-in');
+
+                                                                // Ensure only the current question gets the active class
+                                                                setTimeout(function () {
+                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                                                                }, 500); // Matches CSS transition duration
+                                                            } else {
+                                                                console.error("New question element not found!");
+                                                            }
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger slide-out animation for current question
+                                                            slideToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
+                                                            $.ajax({
+                                                                url: actionUrl,
+                                                                type: 'POST',
+                                                                data: formData,
+                                                                headers: {
+                                                                    'X-CSRF-TOKEN': csrfToken
+                                                                },
+                                                                success: function (response) {
+                                                                    // Handle new question with active class
+                                                                    handleNewQuestion(response);
+                                                                },
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
+                                                                }
+                                                            });
                                                         });
                                                     });
-                                                </script>
+
+                                             </script> -->
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
@@ -247,51 +333,77 @@
                                                             </div>
                                                         </div>
                                                         
-                                                        <script>
-                                                            $(document).ready(function () {
-                                                                $(".auto-submit-input").on("change input", function () {
-                                                                    
-                                                                        event.preventDefault();
 
-                                                                        // Get the form action URL
-                                                                        const actionUrl =  $('#questionForm').attr('action');
+                                                        <!-- <script>
+                                                    $(document).ready(function () {
+                                                        // Function to handle slide animation
+                                                        function slideToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
 
-                                                                        // Serialize the form data
-                                                                        // const formData = $(this).serialize();
-                                                                        const formData = $('#questionForm').serialize();
+                                                            // Remove active class from all questions
+                                                            $('.question-row').removeClass('active');
 
+                                                            // Add slide-out animation class to the current question
+                                                            currentQuestion.addClass('slide-active');
 
-                                                                        // Fetch CSRF token from meta tag
-                                                                        const csrfToken = $('meta[name="csrf-token"]').attr('content');
+                                                            // Wait for the slide-out animation to complete
+                                                            setTimeout(function () {
+                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
 
-                                                                        // Perform the AJAX request
-                                                                        $.ajax({
-                                                                            url: actionUrl, // Use the form's action URL
-                                                                            type: 'POST',   // Use the form's method (default is POST)
-                                                                            data: formData, // Send the serialized form data
-                                                                            headers: {
-                                                                                'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                            },
-                                                                            success: function(response) {
-                                                                                // Handle success
-                                                                                // alert('Form submitted successfully!');question-alert
-                                                                                const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                                $('#condition-question').html(response);
-                                                                                console.log(response);
-                                                                            },
-                                                                            error: function(xhr) {
-                                                                                // Handle error
-                                                                                alert('An error occurred. Please try again.');
-                                                                                console.error(xhr.responseText);
-                                                                            }
-                                                                        });
+                                                        // Function to handle new question loading and active class
+                                                        function handleNewQuestion(response) {
+                                                            $('#condition-question').html(response);
 
-                                                                });
+                                                            // Add slide-in animation to the new question
+                                                            const newQuestionRow = $('#condition-question .question-row').first();
+
+                                                            if (newQuestionRow.length > 0) {
+                                                                newQuestionRow.addClass('slide-in');
+
+                                                                // Ensure only the current question gets the active class
+                                                                setTimeout(function () {
+                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                                                                }, 500); // Matches CSS transition duration
+                                                            } else {
+                                                                console.error("New question element not found!");
+                                                            }
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger slide-out animation for current question
+                                                            slideToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
+                                                            $.ajax({
+                                                                url: actionUrl,
+                                                                type: 'POST',
+                                                                data: formData,
+                                                                headers: {
+                                                                    'X-CSRF-TOKEN': csrfToken
+                                                                },
+                                                                success: function (response) {
+                                                                    // Handle new question with active class
+                                                                    handleNewQuestion(response);
+                                                                },
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
+                                                                }
                                                             });
-                                                        </script>
+                                                        });
+                                                    });
+
+                                             </script> -->
                                                         <!-- <script>
                                                             $(document).ready(function () {
 
@@ -354,51 +466,77 @@
                                                             </fieldset>
                                                         </div>
                                                     </div>
-                                                    <script>
-                                                        $(document).ready(function () {
-                                                            $(".auto-submit-input").on("change input", function () {
-                                                                
-                                                                    event.preventDefault();
 
-                                                                    // Get the form action URL
-                                                                    const actionUrl =  $('#questionForm').attr('action');
+                                                    <!-- <script>
+                                                    $(document).ready(function () {
+                                                        // Function to handle slide animation
+                                                        function slideToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
 
-                                                                    // Serialize the form data
-                                                                    // const formData = $(this).serialize();
-                                                                    const formData = $('#questionForm').serialize();
+                                                            // Remove active class from all questions
+                                                            $('.question-row').removeClass('active');
 
+                                                            // Add slide-out animation class to the current question
+                                                            currentQuestion.addClass('slide-active');
 
-                                                                    // Fetch CSRF token from meta tag
-                                                                    const csrfToken = $('meta[name="csrf-token"]').attr('content');
+                                                            // Wait for the slide-out animation to complete
+                                                            setTimeout(function () {
+                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
 
-                                                                    // Perform the AJAX request
-                                                                    $.ajax({
-                                                                        url: actionUrl, // Use the form's action URL
-                                                                        type: 'POST',   // Use the form's method (default is POST)
-                                                                        data: formData, // Send the serialized form data
-                                                                        headers: {
-                                                                            'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                        },
-                                                                        success: function(response) {
-                                                                            // Handle success
-                                                                            // alert('Form submitted successfully!');question-alert
-                                                                            const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                            $('#condition-question').html(response);
-                                                                            console.log(response);
-                                                                        },
-                                                                        error: function(xhr) {
-                                                                            // Handle error
-                                                                            alert('An error occurred. Please try again.');
-                                                                            console.error(xhr.responseText);
-                                                                        }
-                                                                    });
+                                                        // Function to handle new question loading and active class
+                                                        function handleNewQuestion(response) {
+                                                            $('#condition-question').html(response);
 
+                                                            // Add slide-in animation to the new question
+                                                            const newQuestionRow = $('#condition-question .question-row').first();
+
+                                                            if (newQuestionRow.length > 0) {
+                                                                newQuestionRow.addClass('slide-in');
+
+                                                                // Ensure only the current question gets the active class
+                                                                setTimeout(function () {
+                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                                                                }, 500); // Matches CSS transition duration
+                                                            } else {
+                                                                console.error("New question element not found!");
+                                                            }
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger slide-out animation for current question
+                                                            slideToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
+                                                            $.ajax({
+                                                                url: actionUrl,
+                                                                type: 'POST',
+                                                                data: formData,
+                                                                headers: {
+                                                                    'X-CSRF-TOKEN': csrfToken
+                                                                },
+                                                                success: function (response) {
+                                                                    // Handle new question with active class
+                                                                    handleNewQuestion(response);
+                                                                },
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
+                                                                }
                                                             });
                                                         });
-                                                    </script>
+                                                    });
+
+                                             </script> -->
                                                     <!-- <script>
                                                         $(document).ready(function () {
                                                             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
@@ -501,51 +639,77 @@
                                                             </fieldset>
                                                         </div>
                                                     </div>
-                                                    <script>
-                                                        $(document).ready(function () {
-                                                            $(".auto-submit-input").on("change input", function () {
-                                                                
-                                                                    event.preventDefault();
 
-                                                                    // Get the form action URL
-                                                                    const actionUrl =  $('#questionForm').attr('action');
+                                                    <!-- <script>
+                                                    $(document).ready(function () {
+                                                        // Function to handle slide animation
+                                                        function slideToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
 
-                                                                    // Serialize the form data
-                                                                    // const formData = $(this).serialize();
-                                                                    const formData = $('#questionForm').serialize();
+                                                            // Remove active class from all questions
+                                                            $('.question-row').removeClass('active');
 
+                                                            // Add slide-out animation class to the current question
+                                                            currentQuestion.addClass('slide-active');
 
-                                                                    // Fetch CSRF token from meta tag
-                                                                    const csrfToken = $('meta[name="csrf-token"]').attr('content');
+                                                            // Wait for the slide-out animation to complete
+                                                            setTimeout(function () {
+                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
 
-                                                                    // Perform the AJAX request
-                                                                    $.ajax({
-                                                                        url: actionUrl, // Use the form's action URL
-                                                                        type: 'POST',   // Use the form's method (default is POST)
-                                                                        data: formData, // Send the serialized form data
-                                                                        headers: {
-                                                                            'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                        },
-                                                                        success: function(response) {
-                                                                            // Handle success
-                                                                            // alert('Form submitted successfully!');question-alert
-                                                                            const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                            $('#condition-question').html(response);
-                                                                            console.log(response);
-                                                                        },
-                                                                        error: function(xhr) {
-                                                                            // Handle error
-                                                                            alert('An error occurred. Please try again.');
-                                                                            console.error(xhr.responseText);
-                                                                        }
-                                                                    });
+                                                        // Function to handle new question loading and active class
+                                                        function handleNewQuestion(response) {
+                                                            $('#condition-question').html(response);
 
+                                                            // Add slide-in animation to the new question
+                                                            const newQuestionRow = $('#condition-question .question-row').first();
+
+                                                            if (newQuestionRow.length > 0) {
+                                                                newQuestionRow.addClass('slide-in');
+
+                                                                // Ensure only the current question gets the active class
+                                                                setTimeout(function () {
+                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                                                                }, 500); // Matches CSS transition duration
+                                                            } else {
+                                                                console.error("New question element not found!");
+                                                            }
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger slide-out animation for current question
+                                                            slideToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
+                                                            $.ajax({
+                                                                url: actionUrl,
+                                                                type: 'POST',
+                                                                data: formData,
+                                                                headers: {
+                                                                    'X-CSRF-TOKEN': csrfToken
+                                                                },
+                                                                success: function (response) {
+                                                                    // Handle new question with active class
+                                                                    handleNewQuestion(response);
+                                                                },
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
+                                                                }
                                                             });
                                                         });
-                                                    </script>
+                                                    });
+
+                                             </script> -->
                                                     <!-- <script>
                                                         $(document).ready(function () {
                                                             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
@@ -601,51 +765,77 @@
                                                                 </fieldset>
                                                             </div>
                                                         </div>
-                                                        <script>
-                                                            $(document).ready(function () {
-                                                                $(".auto-submit-input").on("change input", function () {
-                                                                    
-                                                                        event.preventDefault();
 
-                                                                        // Get the form action URL
-                                                                        const actionUrl =  $('#questionForm').attr('action');
+                                                        <!-- <script>
+                                                    $(document).ready(function () {
+                                                        // Function to handle slide animation
+                                                        function slideToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
 
-                                                                        // Serialize the form data
-                                                                        // const formData = $(this).serialize();
-                                                                        const formData = $('#questionForm').serialize();
+                                                            // Remove active class from all questions
+                                                            $('.question-row').removeClass('active');
 
+                                                            // Add slide-out animation class to the current question
+                                                            currentQuestion.addClass('slide-active');
 
-                                                                        // Fetch CSRF token from meta tag
-                                                                        const csrfToken = $('meta[name="csrf-token"]').attr('content');
+                                                            // Wait for the slide-out animation to complete
+                                                            setTimeout(function () {
+                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
 
-                                                                        // Perform the AJAX request
-                                                                        $.ajax({
-                                                                            url: actionUrl, // Use the form's action URL
-                                                                            type: 'POST',   // Use the form's method (default is POST)
-                                                                            data: formData, // Send the serialized form data
-                                                                            headers: {
-                                                                                'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                            },
-                                                                            success: function(response) {
-                                                                                // Handle success
-                                                                                // alert('Form submitted successfully!');question-alert
-                                                                                const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                                $('#condition-question').html(response);
-                                                                                console.log(response);
-                                                                            },
-                                                                            error: function(xhr) {
-                                                                                // Handle error
-                                                                                alert('An error occurred. Please try again.');
-                                                                                console.error(xhr.responseText);
-                                                                            }
-                                                                        });
+                                                        // Function to handle new question loading and active class
+                                                        function handleNewQuestion(response) {
+                                                            $('#condition-question').html(response);
 
-                                                                });
+                                                            // Add slide-in animation to the new question
+                                                            const newQuestionRow = $('#condition-question .question-row').first();
+
+                                                            if (newQuestionRow.length > 0) {
+                                                                newQuestionRow.addClass('slide-in');
+
+                                                                // Ensure only the current question gets the active class
+                                                                setTimeout(function () {
+                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                                                                }, 500); // Matches CSS transition duration
+                                                            } else {
+                                                                console.error("New question element not found!");
+                                                            }
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger slide-out animation for current question
+                                                            slideToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
+                                                            $.ajax({
+                                                                url: actionUrl,
+                                                                type: 'POST',
+                                                                data: formData,
+                                                                headers: {
+                                                                    'X-CSRF-TOKEN': csrfToken
+                                                                },
+                                                                success: function (response) {
+                                                                    // Handle new question with active class
+                                                                    handleNewQuestion(response);
+                                                                },
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
+                                                                }
                                                             });
-                                                        </script>
+                                                        });
+                                                    });
+
+                                             </script> -->
                                                         <!-- <script>
                                                                 $(document).ready(function () {
                                                                     $("#flash_{{ $campaign_id }}_{{ $Questionary->question_position}}").focus(function () {
@@ -764,51 +954,76 @@
                                                 </script> --}}
 
 
-                                                <script>
+<!-- <script>
                                                     $(document).ready(function () {
-                                                        $(".auto-submit-input").on("click", function () {
-                                                            
-                                                                event.preventDefault();
+                                                        // Function to handle slide animation
+                                                        function slideToNextQuestion(currentElement) {
+                                                            const currentQuestion = $(currentElement).closest('.question-row');
 
-                                                                // Get the form action URL
-                                                                const actionUrl =  $('#questionForm').attr('action');
+                                                            // Remove active class from all questions
+                                                            $('.question-row').removeClass('active');
 
-                                                                // Serialize the form data
-                                                                // const formData = $(this).serialize();
-                                                                const formData = $('#questionForm').serialize();
+                                                            // Add slide-out animation class to the current question
+                                                            currentQuestion.addClass('slide-active');
 
+                                                            // Wait for the slide-out animation to complete
+                                                            setTimeout(function () {
+                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+                                                            }, 500); // Matches CSS transition duration
+                                                        }
 
-                                                                // Fetch CSRF token from meta tag
-                                                                const csrfToken = $('meta[name="csrf-token"]').attr('content');
+                                                        // Function to handle new question loading and active class
+                                                        function handleNewQuestion(response) {
+                                                            $('#condition-question').html(response);
 
-                                                                // Perform the AJAX request
-                                                                $.ajax({
-                                                                    url: actionUrl, // Use the form's action URL
-                                                                    type: 'POST',   // Use the form's method (default is POST)
-                                                                    data: formData, // Send the serialized form data
-                                                                    headers: {
-                                                                        'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                    },
-                                                                    success: function(response) {
-                                                                        // Handle success
-                                                                        // alert('Form submitted successfully!');question-alert
-                                                                        // const hiddenDiv = document.getElementById('question-alert');
-                                                                        //         setTimeout(function () {
-                                                                        //             hiddenDiv.style.display = 'none';
-                                                                        //         }, 2000);
-                                                                        $('#condition-question').html(response);
-                                                                        console.log(response);
-                                                                    },
-                                                                    error: function(xhr) {
-                                                                        // Handle error
-                                                                        alert('An error occurred. Please try again.');
-                                                                        console.error(xhr.responseText);
-                                                                    }
-                                                                });
+                                                            // Add slide-in animation to the new question
+                                                            const newQuestionRow = $('#condition-question .question-row').first();
 
+                                                            if (newQuestionRow.length > 0) {
+                                                                newQuestionRow.addClass('slide-in');
+
+                                                                // Ensure only the current question gets the active class
+                                                                setTimeout(function () {
+                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                                                                }, 500); // Matches CSS transition duration
+                                                            } else {
+                                                                console.error("New question element not found!");
+                                                            }
+                                                        }
+
+                                                        // Event listener for inputs
+                                                        $(document).on("change", ".auto-submit-input", function (event) {
+                                                            event.preventDefault();
+
+                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                            const formData = $('#questionForm').serialize(); // Serialize form data
+                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                            const currentElement = this; // Current input element
+
+                                                            // Trigger slide-out animation for current question
+                                                            slideToNextQuestion(currentElement);
+
+                                                            // Perform AJAX request
+                                                            $.ajax({
+                                                                url: actionUrl,
+                                                                type: 'POST',
+                                                                data: formData,
+                                                                headers: {
+                                                                    'X-CSRF-TOKEN': csrfToken
+                                                                },
+                                                                success: function (response) {
+                                                                    // Handle new question with active class
+                                                                    handleNewQuestion(response);
+                                                                },
+                                                                error: function (xhr) {
+                                                                    alert('An error occurred. Please try again.');
+                                                                    console.error(xhr.responseText);
+                                                                }
+                                                            });
                                                         });
                                                     });
-                                                </script>
+
+                                             </script> -->
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
                                                         style="height: 201px; width: 840px; display: block;"></div> --}}
@@ -928,51 +1143,115 @@
                                                                 </fieldset>
                                                             </div>
                                                         </div>
-                                                        <script>
-                                                            $(document).ready(function () {
-                                                                $(".auto-submit-input").on("change input", function () {
-                                                                    
-                                                                        event.preventDefault();
 
-                                                                        // Get the form action URL
-                                                                        const actionUrl =  $('#questionForm').attr('action');
+                                                         <!-- <script>
+                                                        $(document).ready(function () {
+                                                            // Function to handle slide animation
+                                                            function slideToNextQuestion(currentElement) {
+                                                                const currentQuestion = $(currentElement).closest('.question-row');
 
-                                                                        // Serialize the form data
-                                                                        // const formData = $(this).serialize();
-                                                                        const formData = $('#questionForm').serialize();
+                                                                // Remove active class from all questions
+                                                                $('.question-row').removeClass('active');
+
+                                                                // Add slide-out animation class to the current question
+                                                                currentQuestion.addClass('slide-active');
+
+                                                                // Wait for the slide-out animation to complete
+                                                                setTimeout(function () {
+                                                                    currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+                                                                }, 500); // Matches CSS transition duration
+                                                            }
+
+                                                            // Function to handle new question loading and active class
+                                                            function handleNewQuestion(response) {
+                                                                const newQuestionContainer = $('#condition-question');
+
+                                                                if (response) {
+                                                                    newQuestionContainer.html(response);
+
+                                                                    // Add slide-in animation to the new question
+                                                                    const newQuestionRow = newQuestionContainer.find('.question-row').first();
+
+                                                                    if (newQuestionRow.length > 0) {
+                                                                        newQuestionRow.addClass('slide-in');
+
+                                                                        // Ensure only the current question gets the active class
+                                                                        setTimeout(function () {
+                                                                            newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                                                                        }, 500); // Matches CSS transition duration
+                                                                    } else {
+                                                                        console.error("New question element not found in response!");
+                                                                    }
+                                                                } else {
+                                                                    console.error("Empty response received!");
+                                                                }
+                                                            }
+
+                                                            // Add a debounce mechanism to prevent multiple AJAX calls
+                                                            let isAjaxRunning = false;
+
+                                                            // Event listener for inputs
+                                                            $(document).on("change", ".auto-submit-input", function (event) {
+                                                                event.preventDefault();
+
+                                                                // Prevent multiple simultaneous AJAX calls
+                                                                if (isAjaxRunning) {
+                                                                    console.log("AJAX call already in progress.");
+                                                                    return;
+                                                                }
+
+                                                                const actionUrl = $('#questionForm').attr('action'); // Form action URL
+                                                                const formData = $('#questionForm').serialize(); // Serialize form data
+                                                                const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+                                                                const currentElement = this; // Current input element
+                                                                const input_val = $('.auto-submit-input').val();
+                                                                
+                                                                alert(input_val);
 
 
-                                                                        // Fetch CSRF token from meta tag
-                                                                        const csrfToken = $('meta[name="csrf-token"]').attr('content');
+                                                                if (!input_val) {
+                                                                    console.error("Form action URL is missing!");
+                                                                    return;
+                                                                }
 
-                                                                        // Perform the AJAX request
-                                                                        $.ajax({
-                                                                            url: actionUrl, // Use the form's action URL
-                                                                            type: 'POST',   // Use the form's method (default is POST)
-                                                                            data: formData, // Send the serialized form data
-                                                                            headers: {
-                                                                                'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                            },
-                                                                            success: function(response) {
-                                                                                // Handle success
-                                                                                // alert('Form submitted successfully!');question-alert
-                                                                                const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                                $('#condition-question').html(response);
-                                                                                console.log(response);
-                                                                            },
-                                                                            error: function(xhr) {
-                                                                                // Handle error
-                                                                                alert('An error occurred. Please try again.');
-                                                                                console.error(xhr.responseText);
-                                                                            }
-                                                                        });
+                                                                // Trigger slide-out animation for current question
+                                                                slideToNextQuestion(currentElement);
 
+                                                                // Set flag to indicate AJAX call in progress
+                                                                isAjaxRunning = true;
+
+                                                                
+
+                                                                // Perform AJAX request
+                                                                $.ajax({
+                                                                    url: actionUrl,
+                                                                    type: 'POST',
+                                                                    data: formData,
+                                                                    headers: {
+                                                                        'X-CSRF-TOKEN': csrfToken
+                                                                    },
+                                                                    success: function (response) {
+                                                                        alert("Ok");
+                                                                        // Reset the AJAX running flag
+                                                                        isAjaxRunning = false;
+
+                                                                        // Handle new question with active class
+                                                                        handleNewQuestion(response);
+                                                                    },
+                                                                    error: function (xhr) {
+                                                                        // Reset the AJAX running flag
+                                                                        isAjaxRunning = false;
+
+                                                                        alert('An error occurred. Please try again.');
+                                                                        console.error("AJAX Error:", xhr.responseText);
+                                                                    }
                                                                 });
                                                             });
-                                                        </script>
+                                                            });
+
+
+
+                                             </script>  -->
                                                         <!-- <script>
                                                             $(document).ready(function () {
 
@@ -1114,13 +1393,105 @@
                         </script>
 
 <script>
-    $(document).ready(function () {
-        $(".question-row").on("click", function () {
-        // Remove existing animation from all questions
-        $(".question-row").removeClass("zoom-animation");
-        
-        // Add animation to the clicked question
-        $(this).addClass("zoom-animation");
+ $(document).ready(function () {
+    // Function to handle slide animation
+    function slideToNextQuestion(currentElement) {
+        const currentQuestion = $(currentElement).closest('.question-row');
+
+        // Remove active class from all questions
+        $('.question-row').removeClass('active');
+
+        // Add slide-out animation class to the current question
+        currentQuestion.addClass('slide-active');
+
+        // Wait for the slide-out animation to complete
+        setTimeout(function () {
+            currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+        }, 500); // Matches CSS transition duration
+    }
+
+    // Function to handle new question loading and active class
+    function handleNewQuestion(response) {
+        const newQuestionContainer = $('#condition-question');
+
+        if (response) {
+            newQuestionContainer.html(response);
+
+            // Add slide-in animation to the new question
+            const newQuestionRow = newQuestionContainer.find('.question-row').first();
+
+            if (newQuestionRow.length > 0) {
+                newQuestionRow.addClass('slide-in');
+
+                // Ensure only the current question gets the active class
+                setTimeout(function () {
+                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                }, 500); // Matches CSS transition duration
+            } else {
+                console.error("New question element not found in response!");
+            }
+        } else {
+            console.error("Empty response received!");
+        }
+    }
+
+    // Add a debounce mechanism to prevent multiple AJAX calls
+    let isAjaxRunning = false;
+
+    // Avoid multiple event listeners
+    $(document).off("change", ".auto-submit-input").on("change", ".auto-submit-input", function (event) {
+        event.preventDefault();
+
+        // Prevent multiple simultaneous AJAX calls
+        if (isAjaxRunning) {
+            console.log("AJAX call already in progress.");
+            return;
+        }
+
+        const actionUrl = $('#questionForm').attr('action'); // Form action URL
+        const formData = $('#questionForm').serialize(); // Serialize form data
+        const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+        const currentElement = this; // Current input element
+        // const input_val = $('.auto-submit-input').val();
+
+        // alert(input_val);
+
+        // if (!input_val) {
+        //     console.error("Input value is missing!");
+        //     return;
+        // }
+
+        // Trigger slide-out animation for current question
+        slideToNextQuestion(currentElement);
+
+        // Set flag to indicate AJAX call in progress
+        isAjaxRunning = true;
+
+        // Perform AJAX request
+        $.ajax({
+            url: actionUrl,
+            type: 'POST',
+            data: formData,
+            headers: {
+                'X-CSRF-TOKEN': csrfToken
+            },
+            success: function (response) {
+                // alert("Ok");
+                // Reset the AJAX running flag
+                isAjaxRunning = false;
+
+                // Handle new question with active class
+                handleNewQuestion(response);
+            },
+            error: function (xhr) {
+                // Reset the AJAX running flag
+                isAjaxRunning = false;
+
+                alert('An error occurred. Please try again.');
+                console.error("AJAX Error:", xhr.responseText);
+            }
         });
     });
-    </script>
+});
+</script> 
+

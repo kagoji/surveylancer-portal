@@ -1358,7 +1358,9 @@ class SurveyController extends Controller
 
             // Session::put('constraint_all_question_answer_data', $all_question_answer_data);
 
-            // session()->forget('constraint_all_question_answer_data');
+            if (session()->has('constraint_all_question_answer_data')) {
+                session()->forget('constraint_all_question_answer_data');
+            }
 
             
 

@@ -21,13 +21,13 @@
             margin-left: auto;
             margin-right: auto;
         }
-        .question-row {
+        /* .question-row {
             display: none;
         }
 
         .question-row:first-of-type {
             display: block;
-        }
+        } */
 
 
         #question-alert{
@@ -47,20 +47,54 @@
             z-index: 9999999999 !important;
         } */
 
-        .zoom-animation {
-            animation: zoomIn 0.3s ease-in-out;
+        .question-row.active{
+            box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2) !important;
+            /* transform: scale(1.05) !important; */
+            transform: inherit !important;
+            transition: all 0.5s !important;
+        }
+        /* Slide-in animation */
+        .question-row.slide-in {
+            animation: slideIn 0.5s ease forwards;
         }
 
-        @keyframes zoomIn {
+        /* Slide-out animation */
+        .question-row.slide-active {
+            animation: slideOut 0.5s ease forwards;
+        }
+
+        /* Keyframes for slide animations */
+        @keyframes slideIn {
             from {
-            transform: scale(0.9);
-            opacity: 0.5;
+                transform: translateX(-100%);
+                opacity: 0;
             }
             to {
-            transform: scale(1);
-            opacity: 1;
+                transform: translateX(0);
+                opacity: 1;
             }
         }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
 
     </style>
 
@@ -260,178 +294,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
-
-                                                {{-- <div class="question-row clearfix" tabindex="-1">
-                                                    <div id="campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field" data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
-                                                        <div class=" question-fieldset question-legend">
-                                                            {{-- <p class="quenstionCountdown">{{ $Questionary->question_position}} / {{ $numOfQuestion }}</p> --}}
-                                                            {{-- <p class="quenstionCountdown">{{ $key+1}} / {{ $numOfQuestion }}</p>
-                                                            <h4 class="question-title-container"><span class="required-asterisk notranslate">*</span><span class="question-number notranslate">&nbsp;{{ $Questionary->question_position}}<span class="question-dot">.</span></span><span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
-                                                            </h4>
-                                                        </div>
-                                                        <div class="likelyQuestion">
-                                                            <div class="likelyQuestionInner">
-                                                                <h6 class="likelyPara">
-                                                                    <span>NOT AT ALL LIKELY</span>
-                                                                    <span>EXTREMELY LIKELY</span>
-                                                                </h6>
-                                                                <div class="likelyWrap">
-                                                                    <div class="likeItem">
-
-                                                                        @for($i=11;$i>=1;$i--)
-                                                                            @php
-                                                                                $options ='question_option_'.$i;
-                                                                            @endphp
-                                                                            @if(isset($Questionary->$options) && !empty($Questionary->$options))
-                                                                                <input type="radio" name="question_{{$Questionary->id}}[]"
-                                                                                value="{{$Questionary->$options}}_{{$i}}"
-                                                                                id="question_{{$Questionary->id}}_{{$i}}">
-                                                                                <label for="question_{{$Questionary->id}}_{{$i}}">{{$i-1}}</label>
-                                                                            @endif
-                                                                        @endfor
-
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div> 
-                                                    <script>
-                                                        $(document).ready(function () {
-                                                            $("#campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field input[type=radio]").on("click", function () {
-                                                                $("#campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field_ok").removeClass('hide');
-                                                            });
-                                                        });
-                                                    </script>
-
-                                                    <input type="submit" id="campaign_{{$campaign_id}}_{{$Questionary->question_position}}_question-field_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" />
-                                                </div> --}}
-
-                                                <script>
-                                                    $(document).ready(function () {
-                                                        $(".auto-submit-input").on("change input", function () {
-                                                            
-                                                                event.preventDefault();
-
-                                                                // Get the form action URL
-                                                                const actionUrl =  $('#questionForm').attr('action');
-
-                                                                // Serialize the form data
-                                                                // const formData = $(this).serialize();
-                                                                const formData = $('#questionForm').serialize();
-
-
-                                                                // Fetch CSRF token from meta tag
-                                                                const csrfToken = $('meta[name="csrf-token"]').attr('content');
-
-                                                                // Perform the AJAX request
-                                                                $.ajax({
-                                                                    url: actionUrl, // Use the form's action URL
-                                                                    type: 'POST',   // Use the form's method (default is POST)
-                                                                    data: formData, // Send the serialized form data
-                                                                    headers: {
-                                                                        'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                    },
-                                                                    success: function(response) {
-                                                                        // Handle success
-                                                                        // alert('Form submitted successfully!');question-alert
-                                                                        const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                        $('#condition-question').html(response);
-                                                                        console.log(response);
-                                                                    },
-                                                                    error: function(xhr) {
-                                                                        // Handle error
-                                                                        alert('An error occurred. Please try again.');
-                                                                        console.error(xhr.responseText);
-                                                                    }
-                                                                });
-
-                                                        });
-                                                    });
-                                                </script>
-
-                                            @elseif($Questionary->answer_type == "dropdown") {{-- Dropdown Type Question --}}
-                                                <div class="question-row question-row-innr clearfix overlay" tabindex="0" id="question_{{$Questionary->question_position}}">
-                                                    <div class="question-container">
-                                                        <div class="question-multiple-choice">
-                                                            <h3 class="screenreader-only">Question Title</h3>
-                                                            <fieldset class="question-fieldset">
-                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
-                                                                <legend class="question-legend">
-                                                                    <h4 class="question-title-container">
-                                                                        <span class="required-asterisk notranslate">*</span>
-                                                                        <span class="question-number notranslate">Q<span class="question-dot">. </span></span>
-                                                                        <span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
-                                                                    </h4>
-                                                                </legend>
-                                                                <div class="question-body clearfix">
-                                                                    <div class="dropdownSelector">
-                                                                        <select class="form-control auto-submit-input" name="question_{{$Questionary->id}}[]">
-                                                                            <option value="0">Select An Answer</option>
-                                                                            @for($i=1;$i<=11;$i++)
-                                                                                @php
-                                                                                    $options ='question_option_'.$i;
-                                                                                @endphp
-                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options))
-                                                                                    <option class='auto-submit-input' value="{{$Questionary->$options}}_{{$i}}">{{$Questionary->$options}}</option>
-                                                                                @endif
-                                                                            @endfor
-                                                                        </select>
-                                                                    </div>
-                                                                </div>
-                                                            </fieldset>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <script>
-                                                    $(document).ready(function () {
-                                                        $(".auto-submit-input").on("change input", function () {
-                                                            
-                                                                event.preventDefault();
-
-                                                                // Get the form action URL
-                                                                const actionUrl =  $('#questionForm').attr('action');
-
-                                                                // Serialize the form data
-                                                                // const formData = $(this).serialize();
-                                                                const formData = $('#questionForm').serialize();
-
-
-                                                                // Fetch CSRF token from meta tag
-                                                                const csrfToken = $('meta[name="csrf-token"]').attr('content');
-
-                                                                // Perform the AJAX request
-                                                                $.ajax({
-                                                                    url: actionUrl, // Use the form's action URL
-                                                                    type: 'POST',   // Use the form's method (default is POST)
-                                                                    data: formData, // Send the serialized form data
-                                                                    headers: {
-                                                                        'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                    },
-                                                                    success: function(response) {
-                                                                        // Handle success
-                                                                        // alert('Form submitted successfully!');question-alert
-                                                                        const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                        $('#condition-question').html(response);
-                                                                        console.log(response);
-                                                                    },
-                                                                    error: function(xhr) {
-                                                                        // Handle error
-                                                                        alert('An error occurred. Please try again.');
-                                                                        console.error(xhr.responseText);
-                                                                    }
-                                                                });
-
-                                                        });
-                                                    });
-                                                </script>
+  
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
@@ -462,158 +325,7 @@
                                                             </div>
                                                         </div>
                                                         
-                                                        <script>
-                                                            $(document).ready(function () {
-                                                                $(".auto-submit-input").on("change input", function () {
-                                                                    
-                                                                        event.preventDefault();
 
-                                                                        // Get the form action URL
-                                                                        const actionUrl =  $('#questionForm').attr('action');
-
-                                                                        // Serialize the form data
-                                                                        // const formData = $(this).serialize();
-                                                                        const formData = $('#questionForm').serialize();
-
-
-                                                                        // Fetch CSRF token from meta tag
-                                                                        const csrfToken = $('meta[name="csrf-token"]').attr('content');
-
-                                                                        // Perform the AJAX request
-                                                                        $.ajax({
-                                                                            url: actionUrl, // Use the form's action URL
-                                                                            type: 'POST',   // Use the form's method (default is POST)
-                                                                            data: formData, // Send the serialized form data
-                                                                            headers: {
-                                                                                'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                            },
-                                                                            success: function(response) {
-                                                                                // Handle success
-                                                                                // alert('Form submitted successfully!');question-alert
-                                                                                const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                                $('#condition-question').html(response);
-                                                                                console.log(response);
-                                                                            },
-                                                                            error: function(xhr) {
-                                                                                // Handle error
-                                                                                alert('An error occurred. Please try again.');
-                                                                                console.error(xhr.responseText);
-                                                                            }
-                                                                        });
-
-                                                                });
-                                                            });
-                                                        </script>
-                                                        <!-- <script>
-                                                            $(document).ready(function () {
-
-                                                                $("#question_{{ $campaign_id }}_{{ $Questionary->question_position }}").on('input propertychange paste', function() {
-                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok")
-                                                                        .removeClass('hide');
-                                                                });
-                                                            });
-                                                        </script>
-
-                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
-                                                    </div>
-                                                @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
-
-                                                <div class="question-row question-row-innr clearfix overlay" tabindex="0">
-                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
-                                                            data-rq-question-type="single_choice_vertical_two_col"
-                                                            class="question-container">
-                                                        <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
-                                                                data-question-id="{{ $Questionary->question_position }}"
-                                                                class=" question-single-choice-radio qn question vertical_two_col">
-                                                            <h3 class="screenreader-only">Question Title</h3>
-                                                            <fieldset class=" question-fieldset" data-radio-button-group="">
-                                                                {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
-                                                                <legend class="question-legend">
-                                                                    <h4 class="question-title-container">
-                                                                        <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">Q<span
-                                                                            class="question-dot">.</span></span><span
-                                                                            class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
-                                                                    </h4>
-                                                                </legend>
-                                                                <div class="question-body clearfix notranslate ">
-                                                                    <div class="answer-option-colanswer-option-col-2">
-                                                                        <div class="imgSelectQuestion">
-                                                                            @for($i=1;$i<=11;$i++)
-                                                                                @php
-                                                                                    $options ='question_option_'.$i;
-                                                                                    $options_image ='question_option_'.$i.'_image';
-
-                                                                                @endphp
-                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options)&&isset($Questionary->$options_image) && !empty($Questionary->$options_image))
-                                                                                    <div class="imgSelectItem">
-                                                                                        <input type="radio" class="auto-submit-input" name="question_{{$Questionary->id}}[]"
-                                                                                        value="{{$Questionary->$options}}_{{$i}}"
-                                                                                        id="question_{{$Questionary->id}}_{{$i}}">
-                                                                                        <label for="question_{{$Questionary->id}}_{{$i}}">
-                                                                                            <img src="{{$Questionary->$options_image}}"
-                                                                                                    alt="{{$Questionary->$options}}"
-                                                                                                    class="img-fluid">
-                                                                                        </label>
-                                                                                    </div>
-                                                                                @endif
-                                                                            @endfor
-
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </fieldset>
-                                                        </div>
-                                                    </div>
-                                                    <script>
-                                                        $(document).ready(function () {
-                                                            $(".auto-submit-input").on("change input", function () {
-                                                                
-                                                                    event.preventDefault();
-
-                                                                    // Get the form action URL
-                                                                    const actionUrl =  $('#questionForm').attr('action');
-
-                                                                    // Serialize the form data
-                                                                    // const formData = $(this).serialize();
-                                                                    const formData = $('#questionForm').serialize();
-
-
-                                                                    // Fetch CSRF token from meta tag
-                                                                    const csrfToken = $('meta[name="csrf-token"]').attr('content');
-
-                                                                    // Perform the AJAX request
-                                                                    $.ajax({
-                                                                        url: actionUrl, // Use the form's action URL
-                                                                        type: 'POST',   // Use the form's method (default is POST)
-                                                                        data: formData, // Send the serialized form data
-                                                                        headers: {
-                                                                            'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                        },
-                                                                        success: function(response) {
-                                                                            // Handle success
-                                                                            // alert('Form submitted successfully!');question-alert
-                                                                            const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                            $('#condition-question').html(response);
-                                                                            console.log(response);
-                                                                        },
-                                                                        error: function(xhr) {
-                                                                            // Handle error
-                                                                            alert('An error occurred. Please try again.');
-                                                                            console.error(xhr.responseText);
-                                                                        }
-                                                                    });
-
-                                                            });
-                                                        });
-                                                    </script>
                                                     <!-- <script>
                                                         $(document).ready(function () {
                                                             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
@@ -716,151 +428,7 @@
                                                             </fieldset>
                                                         </div>
                                                     </div>
-                                                    <script>
-                                                        $(document).ready(function () {
-                                                            $(".auto-submit-input").on("change input", function () {
-                                                                
-                                                                    event.preventDefault();
 
-                                                                    // Get the form action URL
-                                                                    const actionUrl =  $('#questionForm').attr('action');
-
-                                                                    // Serialize the form data
-                                                                    // const formData = $(this).serialize();
-                                                                    const formData = $('#questionForm').serialize();
-
-
-                                                                    // Fetch CSRF token from meta tag
-                                                                    const csrfToken = $('meta[name="csrf-token"]').attr('content');
-
-                                                                    // Perform the AJAX request
-                                                                    $.ajax({
-                                                                        url: actionUrl, // Use the form's action URL
-                                                                        type: 'POST',   // Use the form's method (default is POST)
-                                                                        data: formData, // Send the serialized form data
-                                                                        headers: {
-                                                                            'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                        },
-                                                                        success: function(response) {
-                                                                            // Handle success
-                                                                            // alert('Form submitted successfully!');question-alert
-                                                                            const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                            $('#condition-question').html(response);
-                                                                            console.log(response);
-                                                                        },
-                                                                        error: function(xhr) {
-                                                                            // Handle error
-                                                                            alert('An error occurred. Please try again.');
-                                                                            console.error(xhr.responseText);
-                                                                        }
-                                                                    });
-
-                                                            });
-                                                        });
-                                                    </script>
-                                                    <!-- <script>
-                                                        $(document).ready(function () {
-                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
-                                                            });
-                                                        });
-                                                    </script>
-
-                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
-                                                </div>
-
-
-
-                                                @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
-                                                    {{-- <div class="question-click-shield" tabindex="-1"
-                                                            style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix overlay" tabindex="-1">
-                                                        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
-                                                                data-rq-question-type="single_choice_vertical_two_col"
-                                                                class="question-container">
-                                                            <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
-                                                                    data-question-id="617913915"
-                                                                    class=" question-single-choice-radio qn question vertical_two_col">
-                                                                <h3 class="screenreader-only">Question Title</h3>
-                                                                <fieldset class=" question-fieldset" data-radio-button-group="">
-                                                                    {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                    <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
-                                                                    <legend class="question-legend">
-                                                                        <h4 class="question-title-container">
-                                                                            <span class="required-asterisk notranslate">*</span><span
-                                                                                class="question-number notranslate">Q<span
-                                                                                class="question-dot">.</span></span><span
-                                                                                class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
-                                                                        </h4>
-                                                                    </legend>
-                                                                    <div class="question-body clearfix notranslate ">
-                                                                        <div class="answer-option-colanswer-option-col-2">
-                                                                            <div class="flashImgWrap">
-                                                                                <div class="flashImgInner">
-                                                                                    <div class="flashImg" id="flash_{{ $campaign_id }}_{{ $Questionary->question_position }}">
-                                                                                        @if(!empty($Questionary->question_image))
-                                                                                        <img class="auto-submit-input"  src="{{$Questionary->question_image}}"
-                                                                                                    alt="{{$Questionary->question_title}}"
-                                                                                                    class="img-fluid">
-                                                                                        @else
-                                                                                            {{$Questionary->question_title}}
-                                                                                        @endif
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </fieldset>
-                                                            </div>
-                                                        </div>
-                                                        <script>
-                                                            $(document).ready(function () {
-                                                                $(".auto-submit-input").on("change input", function () {
-                                                                    
-                                                                        event.preventDefault();
-    
-                                                                        // Get the form action URL
-                                                                        const actionUrl =  $('#questionForm').attr('action');
-    
-                                                                        // Serialize the form data
-                                                                        // const formData = $(this).serialize();
-                                                                        const formData = $('#questionForm').serialize();
-    
-    
-                                                                        // Fetch CSRF token from meta tag
-                                                                        const csrfToken = $('meta[name="csrf-token"]').attr('content');
-    
-                                                                        // Perform the AJAX request
-                                                                        $.ajax({
-                                                                            url: actionUrl, // Use the form's action URL
-                                                                            type: 'POST',   // Use the form's method (default is POST)
-                                                                            data: formData, // Send the serialized form data
-                                                                            headers: {
-                                                                                'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                            },
-                                                                            success: function(response) {
-                                                                                // Handle success
-                                                                                // alert('Form submitted successfully!');question-alert
-                                                                                const hiddenDiv = document.getElementById('question-alert');
-                                                                                setTimeout(function () {
-                                                                                    hiddenDiv.style.display = 'none';
-                                                                                }, 2000);
-                                                                                $('#condition-question').html(response);
-                                                                                console.log(response);
-                                                                            },
-                                                                            error: function(xhr) {
-                                                                                // Handle error
-                                                                                alert('An error occurred. Please try again.');
-                                                                                console.error(xhr.responseText);
-                                                                            }
-                                                                        });
-    
-                                                                });
-                                                            });
-                                                        </script>
                                                         <!-- <script>
                                                                 $(document).ready(function () {
                                                                     $("#flash_{{ $campaign_id }}_{{ $Questionary->question_position}}").focus(function () {
@@ -909,7 +477,7 @@
                                                                                 @if(isset($Questionary->$options) && !empty($Questionary->$options))
                                                                                     @php
                                                                                         $max_range++;
-                                                                                    @endphp                                                                                    
+                                                                                    @endphp
                                                                                 @endif
                                                                             @endfor
 
@@ -938,30 +506,10 @@
                                                         </div>
                                                     </div>
 
-                                                     <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="OK" /> 
+                                                    <!-- <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                 </div>
 
                                                 <script>
-                                                    $(document).ready(function () {
-                                                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on(
-                                                            "change",
-                                                            function () {
-                                                                var option = $("#myRange_{{ $Questionary->question_position }}").val();
-                                                                $("#question_range_{{ $Questionary->question_position }}").val(option + '_' + option);
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok")
-                                                                    .removeClass('hide');
-                                                            });
-                                                    });
-                                                    var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
-                                                    var output = document.getElementById("demo_{{ $Questionary->question_position }}");
-                                                    output.innerHTML = slider.value;
-    
-                                                    slider.oninput = function () {
-                                                        output.innerHTML = this.value;
-                                                    }
-                                                </script>
-
-                                                {{-- <script>
                                                     $(document).ready(function () {
                                                         $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on("change", function () {
                                                             var option = $("#myRange_{{$Questionary->question_position}}").val();
@@ -976,53 +524,6 @@
                                                     slider.oninput = function () {
                                                         output.innerHTML = this.value;
                                                     }
-                                                </script> --}}
-
-
-                                                <script>
-                                                    $(document).ready(function () {
-                                                        $(".auto-submit-input").on("click", function () {
-                                                            
-                                                                event.preventDefault();
-
-                                                                // Get the form action URL
-                                                                const actionUrl =  $('#questionForm').attr('action');
-
-                                                                // Serialize the form data
-                                                                // const formData = $(this).serialize();
-                                                                const formData = $('#questionForm').serialize();
-
-
-                                                                // Fetch CSRF token from meta tag
-                                                                const csrfToken = $('meta[name="csrf-token"]').attr('content');
-
-                                                                // Perform the AJAX request
-                                                                $.ajax({
-                                                                    url: actionUrl, // Use the form's action URL
-                                                                    type: 'POST',   // Use the form's method (default is POST)
-                                                                    data: formData, // Send the serialized form data
-                                                                    headers: {
-                                                                        'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                    },
-                                                                    success: function(response) {
-                                                                        // Handle success
-                                                                        // alert('Form submitted successfully!');question-alert
-                                                                        // const hiddenDiv = document.getElementById('question-alert');
-                                                                        //         setTimeout(function () {
-                                                                        //             hiddenDiv.style.display = 'none';
-                                                                        //         }, 2000);
-                                                                        $('#condition-question').html(response);
-                                                                        console.log(response);
-                                                                    },
-                                                                    error: function(xhr) {
-                                                                        // Handle error
-                                                                        alert('An error occurred. Please try again.');
-                                                                        console.error(xhr.responseText);
-                                                                    }
-                                                                });
-
-                                                        });
-                                                    });
                                                 </script>
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
@@ -1096,7 +597,6 @@
                                                                 class="question-single-choice-radio qn question vertical_two_col">
                                                                 <h3 class="screenreader-only">Question Title</h3>
                                                                 <fieldset class="question-fieldset" data-radio-button-group>
-                                                                    <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                                     <legend class="question-legend">
                                                                         <h4 id="question-title-617913915"
                                                                             class="question-title-container"><span
@@ -1142,51 +642,7 @@
                                                                 </fieldset>
                                                             </div>
                                                         </div>
-                                                        <script>
-                                                            $(document).ready(function () {
-                                                                $(".auto-submit-input").on("change input", function () {
-                                                                    
-                                                                        event.preventDefault();
-
-                                                                        // Get the form action URL
-                                                                        const actionUrl =  $('#questionForm').attr('action');
-
-                                                                        // Serialize the form data
-                                                                        // const formData = $(this).serialize();
-                                                                        const formData = $('#questionForm').serialize();
-
-
-                                                                        // Fetch CSRF token from meta tag
-                                                                        const csrfToken = $('meta[name="csrf-token"]').attr('content');
-
-                                                                        // Perform the AJAX request
-                                                                        $.ajax({
-                                                                            url: actionUrl, // Use the form's action URL
-                                                                            type: 'POST',   // Use the form's method (default is POST)
-                                                                            data: formData, // Send the serialized form data
-                                                                            headers: {
-                                                                                'X-CSRF-TOKEN': csrfToken // Include CSRF token
-                                                                            },
-                                                                            success: function(response) {
-                                                                                // Handle success
-                                                                                // alert('Form submitted successfully!');question-alert
-                                                                                // const hiddenDiv = document.getElementById('question-alert');
-                                                                                // setTimeout(function () {
-                                                                                //     hiddenDiv.style.display = 'none';
-                                                                                // }, 2000);
-                                                                                $('#condition-question').html(response);
-                                                                                console.log(response);
-                                                                            },
-                                                                            error: function(xhr) {
-                                                                                // Handle error
-                                                                                alert('An error occurred. Please try again.');
-                                                                                console.error(xhr.responseText);
-                                                                            }
-                                                                        });
-
-                                                                });
-                                                            });
-                                                        </script>
+                                    
                                                         <!-- <script>
                                                             $(document).ready(function () {
 
@@ -1366,17 +822,112 @@
     </script>
 
 
+<!-- Conditional Question Javascript -->
 <script>
-    $(document).ready(function () {
-        $(".question-row").on("click", function () {
-        // Remove existing animation from all questions
-        $(".question-row").removeClass("zoom-animation");
-        
-        // Add animation to the clicked question
-        $(this).addClass("zoom-animation");
+ $(document).ready(function () {
+    // Function to handle slide animation
+    function slideToNextQuestion(currentElement) {
+        const currentQuestion = $(currentElement).closest('.question-row');
+
+        // Remove active class from all questions
+        $('.question-row').removeClass('active');
+
+        // Add slide-out animation class to the current question
+        currentQuestion.addClass('slide-active');
+
+        // Wait for the slide-out animation to complete
+        setTimeout(function () {
+            currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+        }, 500); // Matches CSS transition duration
+    }
+
+    // Function to handle new question loading and active class
+    function handleNewQuestion(response) {
+        const newQuestionContainer = $('#condition-question');
+
+        if (response) {
+            newQuestionContainer.html(response);
+
+            // Add slide-in animation to the new question
+            const newQuestionRow = newQuestionContainer.find('.question-row').first();
+
+            if (newQuestionRow.length > 0) {
+                newQuestionRow.addClass('slide-in');
+
+                // Ensure only the current question gets the active class
+                setTimeout(function () {
+                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                }, 500); // Matches CSS transition duration
+            } else {
+                console.error("New question element not found in response!");
+            }
+        } else {
+            console.error("Empty response received!");
+        }
+    }
+
+    // Add a debounce mechanism to prevent multiple AJAX calls
+    let isAjaxRunning = false;
+
+    // Avoid multiple event listeners
+    $(document).off("change", ".auto-submit-input").on("change", ".auto-submit-input", function (event) {
+        event.preventDefault();
+
+        // Prevent multiple simultaneous AJAX calls
+        if (isAjaxRunning) {
+            console.log("AJAX call already in progress.");
+            return;
+        }
+
+        const actionUrl = $('#questionForm').attr('action'); // Form action URL
+        const formData = $('#questionForm').serialize(); // Serialize form data
+        const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+        const currentElement = this; // Current input element
+        // const input_val = $('.auto-submit-input').val();
+
+        // alert(input_val);
+
+        // if (!input_val) {
+        //     console.error("Input value is missing!");
+        //     return;
+        // }
+
+        // Trigger slide-out animation for current question
+        slideToNextQuestion(currentElement);
+
+        // Set flag to indicate AJAX call in progress
+        isAjaxRunning = true;
+
+        // Perform AJAX request
+        $.ajax({
+            url: actionUrl,
+            type: 'POST',
+            data: formData,
+            headers: {
+                'X-CSRF-TOKEN': csrfToken
+            },
+            success: function (response) {
+                // alert("Ok");
+                // Reset the AJAX running flag
+                isAjaxRunning = false;
+
+                // Handle new question with active class
+                handleNewQuestion(response);
+            },
+            error: function (xhr) {
+                // Reset the AJAX running flag
+                isAjaxRunning = false;
+
+                alert('An error occurred. Please try again.');
+                console.error("AJAX Error:", xhr.responseText);
+            }
         });
     });
-    </script>
+});
+</script> 
+
 
 
 @endsection
+
+
