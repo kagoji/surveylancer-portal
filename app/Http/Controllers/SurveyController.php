@@ -1516,7 +1516,8 @@ class SurveyController extends Controller
             if (session()->has('constraint_all_question_answer_data')) {
                 // Session variable exists and is not null
                 $answer_campaign = session('constraint_all_question_answer_data');
-                $answer_campaign_count = count($answer_campaign)/2+1;                
+                $answer_campaign_count_new = count($answer_campaign)/2+1;
+                $answer_campaign_count = round($answer_campaign_count_new, 0);              
             } else {
                 $answer_campaign_count = 1;
             }
@@ -1805,7 +1806,8 @@ class SurveyController extends Controller
         if (session()->has('constraint_all_question_answer_data')) {
             // Session variable exists and is not null
             $answer_campaign = session('constraint_all_question_answer_data');
-            $answer_campaign_count = count($answer_campaign)/2+1;                
+            $answer_campaign_count_new = count($answer_campaign)/2+1;      
+            $answer_campaign_count = round($answer_campaign_count_new, 0);          
         } else {
             $answer_campaign_count = 1;
         }
