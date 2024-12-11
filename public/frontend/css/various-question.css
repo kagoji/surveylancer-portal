@@ -106,7 +106,7 @@
     height: 75px;
 }
 
-.imgSelectQuestion .imgSelectItem label {
+/* .imgSelectQuestion .imgSelectItem label {
     padding: 0;
     display: flex;
     align-items: center;
@@ -116,6 +116,20 @@
     width: 100px;
     height: 100px;
     padding: 10px;
+} */
+
+.imgSelectQuestion .imgSelectItem label {
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee;
+    margin: 5px;
+    width: 100px;
+    height: 100px;
+    padding: 10px !important;
+    background: transparent !important;
+    border-radius: 10px;
 }
 
 .imgSelectQuestion .imgSelectItem input[type='radio']:checked + label {
