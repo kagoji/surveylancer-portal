@@ -890,7 +890,7 @@
 <!-- Conditional Question Javascript -->
 <script>
  $(document).ready(function () {
-    alert()
+    //alert()
     // Function to handle slide animation
     function slideToNextQuestion(currentElement) {
         const currentQuestion = $(currentElement).closest('.question-row');
@@ -952,7 +952,7 @@
         const currentElement = this; // Current input element
         // const input_val = $('.auto-submit-input').val();
 
-        alert(actionUrl);
+        //alert(actionUrl);
 
         // alert(input_val);
 

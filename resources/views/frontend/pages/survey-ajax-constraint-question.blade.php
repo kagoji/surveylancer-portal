@@ -800,7 +800,7 @@
         const currentElement = this; // Current input element
         // const input_val = $('.auto-submit-input').val();
 
-        alert(actionUrl);
+       // alert(actionUrl);
 
         // alert(input_val);
 
