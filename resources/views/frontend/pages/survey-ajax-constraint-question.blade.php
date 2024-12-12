@@ -792,11 +792,15 @@
             return;
         }
 
+        
+
         const actionUrl = $('#questionForm').attr('action'); // Form action URL
         const formData = $('#questionForm').serialize(); // Serialize form data
         const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
         const currentElement = this; // Current input element
         // const input_val = $('.auto-submit-input').val();
+
+        alert(actionUrl);
 
         // alert(input_val);
 

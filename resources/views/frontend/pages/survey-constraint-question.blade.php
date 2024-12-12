@@ -127,10 +127,18 @@
         .campain-modal-btn:focus {
             box-shadow: none !important;
         }
-        .question-row-innr{
+        /* .question-row-innr{
             margin:0 !important;
             background:#fff !important;
-        }
+            padding-top:50px !important;
+        } */
+        .question-row-innr {
+        margin: 0 !important;
+        background: #fff !important;
+        padding-top: 50px !important;
+        position: relative;
+        z-index: 999999999;
+    }
         .question-modal-wrap .modal-header {
             padding: 0 !important;
             border: 0;
@@ -154,6 +162,10 @@
             opacity: 1;
         }
         @media(max-width:479px){
+            .question-modal-wrap .modal-header .close {
+                right: 10px;
+                top: -15px;
+            }
             .radio-button-label-text,
             .checkbox-button-label-text {
                 font-size: 14px;
@@ -878,6 +890,7 @@
 <!-- Conditional Question Javascript -->
 <script>
  $(document).ready(function () {
+    alert()
     // Function to handle slide animation
     function slideToNextQuestion(currentElement) {
         const currentQuestion = $(currentElement).closest('.question-row');
@@ -932,11 +945,14 @@
             return;
         }
 
+
         const actionUrl = $('#questionForm').attr('action'); // Form action URL
         const formData = $('#questionForm').serialize(); // Serialize form data
         const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
         const currentElement = this; // Current input element
         // const input_val = $('.auto-submit-input').val();
+
+        alert(actionUrl);
 
         // alert(input_val);
 
