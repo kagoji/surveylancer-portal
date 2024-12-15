@@ -15,6 +15,7 @@
         <meta property="og:image" content="https://cms.surveylancer.com/{{ $title_image }}"/>
         <meta name='og:site_name' content='surveylancer'>
         <meta name='og:description' content='Your opinion matters'>
+        {{-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> --}}
 
 
 

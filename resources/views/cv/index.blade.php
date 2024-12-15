@@ -126,7 +126,7 @@
                                     <div id="cropperContainer" style="display:none; margin-top: 10px; margin-left:10px">
                                         <img id="image" src="" alt="Image for cropping" style="max-width: 100%; height: auto;">
                                         <button type="button" id="cropButton" class="btn btn-primary" style="background:#d34e8e;margin-top:10px;border-color:#d34e8e">Crop Image</button>
-                                    </div>
+                                    </div> 
 
                         <!-- Include Cropper.js -->
                         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.16/cropper.min.css">
