@@ -48,7 +48,6 @@
         }
 
         /* Keyframes for slide animations */
-        @@keyframes active,
         @keyframes slideIn {
             from {
                 transform: translateX(-100%);
