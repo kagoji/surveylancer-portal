@@ -21,15 +21,6 @@
             margin-left: auto;
             margin-right: auto;
         }
-        /* .question-row {
-            display: none;
-        }
-
-        .question-row:first-of-type {
-            display: block;
-        } */
-
-
         #question-alert{
             background: #00ff94;
             padding: 15px;
@@ -40,13 +31,6 @@
             line-height: 1;
             display: none;
         }
-        /* .question-row-innr{
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            z-index: 9999999999 !important;
-        } */
-
         .question-row.active{
             box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2) !important;
             /* transform: scale(1.05) !important; */
@@ -85,17 +69,121 @@
                 opacity: 0;
             }
         }
+        .question-fileds-input label{
+            padding:12px 20px 10px 50px !important;
+            background: #fff;
+            box-shadow: 0px 3px 15px 0px rgb(0 0 0 / 10%);
+            border-radius: 35px;
+            border: 1px solid #ced4da;
+            transition: all 0.5s;
+            -ms-transition: all 0.5s;
+            -webkit-transition: all 0.5s;
+        }
+        .question-fileds-input select{
+            padding:13px 20px 15px 20px !important;
+            background: #fff;
+            box-shadow: 0px 3px 15px 0px rgb(0 0 0 / 10%);
+            border-radius: 35px;
+        }
+        .question-fileds-input select:focus{
+            box-shadow:none !important;
+            border-color:#CE367F !important;
+        }
+        .question-fileds-input label:hover,
+        .question-fileds-input label:focus{
+            border-color:#CE367F !important;
+        }
+        .question-fileds-input label:hover span{
+            color:#CE367F !important;
+        }
+        .question-fileds-input label:hover:before{
+            border-color:#CE367F !important;
+        }
+        .question-fileds-input input[type=checkbox]+label:before,
+        .question-fileds-input input[type=radio]+label:before{
+            left:20px !important;
+        }
+        .question-fileds-input select.form-control:not([size]):not([multiple]) {
+            height: calc(3rem + 1px);
+        }
+        .question-modal-wrap.modal{
+            z-index: 9999 !important;
+            background-color: #000;
+        }
+        .question-modal-wrap .modal-dialog {
+            max-width: 1200px !important;
+            width: 100% !important;
+            margin: 1.75rem auto;
+        }
+        body.modal-open{
+            padding-right:0 !important;
+        }
+        .campain-modal-btn {
+            background: #CE367F !important;
+            border-color: #CE367F !important;
+            padding: 15px 40px;
+            border-radius: 30px;
+        }
+        .campain-modal-btn:focus {
+            box-shadow: none !important;
+        }
+        /* .question-row-innr{
+            margin:0 !important;
+            background:#fff !important;
+            padding-top:50px !important;
+        } */
+        .question-row-innr {
+        margin: 0 !important;
+        background: #fff !important;
+        padding-top: 50px !important;
+        position: relative;
+        z-index: 999999999;
+    }
+        .question-modal-wrap .modal-header {
+            padding: 0 !important;
+            border: 0;
+        }
+        .question-modal-wrap .modal-content{
+            background-color: transparent !important;
+            border:none !important;
+        }
+        .question-modal-wrap .modal-header .close {
+            padding: 0;
+            margin: 0;
+            background: #CE367F;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 20px;
+            z-index: 99999999 !important;
+            position: absolute;
+            right: 0;
+            top: -15px;
+            opacity: 1;
+        }
 
+        /* .auto-submit-input {
+            pointer-events: auto;
+        } */
 
+        @media(max-width:479px){
+            .question-modal-wrap .modal-header .close {
+                right: 15px;
+                top: -15px;
+            }
+            .radio-button-label-text,
+            .checkbox-button-label-text {
+                font-size: 14px;
+            }
+            .question-fileds-input label{
+                padding-left:40px;
+            }
+            .question-fileds-input input[type=checkbox]+label:before,
+            .question-fileds-input input[type=radio]+label:before {
+                left: 15px !important;
+            }
 
-
-
-
-
-
-
-
-
+        }
     </style>
 
     <script type="text/javascript" src="{{ asset('frontend/scroll/jquery.min.js') }}"></script>
@@ -200,8 +288,22 @@
                             @endif
                         </div>
                         <div id="question-alert">Question Submitted Successfully</div>
-                        <div id="condition-question">
-                        <form id="questionForm" class="form-horizontal " role="form"
+                        <!-- Button trigger modal -->
+                        <button type="button" class="btn btn-primary campain-modal-btn" data-toggle="modal" data-target="#exampleModalCenter">
+                            Campaign Start
+                        </button>
+                        <!-- Modal -->
+                        <div class="question-modal-wrap modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                            <div id="condition-question">
+                            <form id="questionForm" class="form-horizontal " role="form"
                             action="{{url('/question/constraint/answer/process') }}"
                             method="POST" novalidate data-survey-page-form>
 
@@ -258,7 +360,7 @@
 
                                         @if($Questionary->question_type == "single") {{-- Single Question Block --}}
                                             @if($Questionary->answer_type == "rating") {{-- Rating Type Question --}}
-                                                <div class="question-row question-row-innr  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
+                                                <div class="question-row question-row-innr active  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
                                                         <div class="question-fieldset question-legend">
                                                             <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
@@ -294,11 +396,45 @@
                                                         </div>
                                                     </div>
                                                 </div>
-  
+
+
+                                            @elseif($Questionary->answer_type == "dropdown") {{-- Dropdown Type Question --}}
+                                                <div class="question-row question-row-innr clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
+                                                    <div class="question-container">
+                                                        <div class="question-multiple-choice">
+                                                            <h3 class="screenreader-only">Question Title</h3>
+                                                            <fieldset class="question-fieldset">
+                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
+                                                                <legend class="question-legend">
+                                                                    <h4 class="question-title-container">
+                                                                        <span class="required-asterisk notranslate">*</span>
+                                                                        <span class="question-number notranslate">Q.<span class="question-dot">. </span></span>
+                                                                        <span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
+                                                                    </h4>
+                                                                </legend>
+                                                                <div class="question-body question-fileds-input clearfix">
+                                                                    <div class="dropdownSelector">
+                                                                        <select class="form-control auto-submit-input" name="question_{{$Questionary->id}}[]">
+                                                                            <option value="0">Select An Answer</option>
+                                                                            @for($i=1;$i<=11;$i++)
+                                                                                @php
+                                                                                    $options ='question_option_'.$i;
+                                                                                @endphp
+                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                    <option class='auto-submit-input' value="{{$Questionary->$options}}_{{$i}}">{{$Questionary->$options}}</option>
+                                                                                @endif
+                                                                            @endfor
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                            </fieldset>
+                                                        </div>
+                                                    </div>
+                                                </div>
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix overlay"  tabindex="0">
+                                                    <div class="question-row question-row-innr clearfix"  tabindex="0">
                                                         <div data-question-type="open_ended_essay" data-rq-question-type="open_ended"
                                                             class="question-container">
                                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
@@ -309,10 +445,10 @@
                                                                     <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                                     <h4 id="question-title-617913912" class="question-title-container"><span
                                                                             class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">Q<span class="question-dot">.</span></span><span
+                                                                            class="question-number notranslate">Q.<span class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">{{ $Questionary->question_title }}</span>
                                                                     </h4>
-                                                                    <div class="question-body clearfix notranslate ">
+                                                                    <div class="question-body question-fileds-input clearfix notranslate ">
                                                                         <div class="textarea-container"><textarea class="auto-submit-input"
                                                                                 aria-labelledby="question-title-617913912"
                                                                                 class="form-control"
@@ -325,21 +461,10 @@
                                                             </div>
                                                         </div>
                                                         
+                                                    </div>
+                                                @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
 
-                                                    <!-- <script>
-                                                        $(document).ready(function () {
-                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
-                                                            });
-                                                        });
-                                                    </script>
-
-                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
-                                                </div>
-
-                                                @elseif ($Questionary->answer_type=="emoji") {{-- emoji Type QUestion --}}
-
-                                                <div class="question-row question-row-innr clearfix overlay" tabindex="0">
+                                                <div class="question-row question-row-innr clearfix" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -353,12 +478,64 @@
                                                                 <legend class="question-legend">
                                                                     <h4 class="question-title-container">
                                                                         <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">Q<span
+                                                                            class="question-number notranslate">Q.<span
                                                                             class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>
                                                                 </legend>
-                                                                <div class="question-body clearfix notranslate ">
+                                                                <div class="question-body question-fileds-input clearfix notranslate ">
+                                                                    <div class="answer-option-colanswer-option-col-2">
+                                                                        <div class="imgSelectQuestion">
+                                                                            @for($i=1;$i<=11;$i++)
+                                                                                @php
+                                                                                    $options ='question_option_'.$i;
+                                                                                    $options_image ='question_option_'.$i.'_image';
+
+                                                                                @endphp
+                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options)&&isset($Questionary->$options_image) && !empty($Questionary->$options_image))
+                                                                                    <div class="imgSelectItem">
+                                                                                        <input type="radio" class="auto-submit-input" name="question_{{$Questionary->id}}[]"
+                                                                                        value="{{$Questionary->$options}}_{{$i}}"
+                                                                                        id="question_{{$Questionary->id}}_{{$i}}">
+                                                                                        <label for="question_{{$Questionary->id}}_{{$i}}">
+                                                                                            <img src="{{$Questionary->$options_image}}"
+                                                                                                    alt="{{$Questionary->$options}}"
+                                                                                                    class="img-fluid">
+                                                                                        </label>
+                                                                                    </div>
+                                                                                @endif
+                                                                            @endfor
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </fieldset>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                @elseif ($Questionary->answer_type=="emoji") {{-- emoji Type QUestion --}}
+
+                                                <div class="question-row question-row-innr clearfix" tabindex="0">
+                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
+                                                            data-rq-question-type="single_choice_vertical_two_col"
+                                                            class="question-container">
+                                                        <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
+                                                                data-question-id="{{ $Questionary->question_position }}"
+                                                                class=" question-single-choice-radio qn question vertical_two_col">
+                                                            <h3 class="screenreader-only">Question Title</h3>
+                                                            <fieldset class=" question-fieldset" data-radio-button-group="">
+                                                                {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
+                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
+                                                                <legend class="question-legend">
+                                                                    <h4 class="question-title-container">
+                                                                        <span class="required-asterisk notranslate">*</span><span
+                                                                            class="question-number notranslate">Q.<span
+                                                                            class="question-dot">.</span></span><span
+                                                                            class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
+                                                                    </h4>
+                                                                </legend>
+                                                                <div class="question-body question-fileds-input clearfix notranslate ">
                                                                     <div class="answer-option-colanswer-option-col-2">
                                                                         <div class="imgSelectQuestion">
                                                                             @for($i=1;$i<=11;$i++)
@@ -429,18 +606,52 @@
                                                         </div>
                                                     </div>
 
-                                                        <!-- <script>
-                                                                $(document).ready(function () {
-                                                                    $("#flash_{{ $campaign_id }}_{{ $Questionary->question_position}}").focus(function () {
-                                                                        alert("focus");
-                                                                        $(this).find('img').invert();
-                                                                        //$("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
-                                                                    });
-                                                                });
-                                                        </script>
+                                                </div>
 
 
-                                                        <input type="submit" id="#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
+
+                                                @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
+                                                    {{-- <div class="question-click-shield" tabindex="-1"
+                                                            style="height: 201px; width: 840px; display: block;"></div> --}}
+                                                    <div class="question-row question-row-innr clearfix" tabindex="-1">
+                                                        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
+                                                                data-rq-question-type="single_choice_vertical_two_col"
+                                                                class="question-container">
+                                                            <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
+                                                                    data-question-id="617913915"
+                                                                    class=" question-single-choice-radio qn question vertical_two_col">
+                                                                <h3 class="screenreader-only">Question Title</h3>
+                                                                <fieldset class=" question-fieldset" data-radio-button-group="">
+                                                                    {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
+                                                                    <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
+                                                                    <legend class="question-legend">
+                                                                        <h4 class="question-title-container">
+                                                                            <span class="required-asterisk notranslate">*</span><span
+                                                                                class="question-number notranslate">Q.<span
+                                                                                class="question-dot">.</span></span><span
+                                                                                class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
+                                                                        </h4>
+                                                                    </legend>
+                                                                    <div class="question-body question-fileds-input clearfix notranslate ">
+                                                                        <div class="answer-option-colanswer-option-col-2">
+                                                                            <div class="flashImgWrap">
+                                                                                <div class="flashImgInner">
+                                                                                    <div class="flashImg" id="flash_{{ $campaign_id }}_{{ $Questionary->question_position }}">
+                                                                                        @if(!empty($Questionary->question_image))
+                                                                                        <img class="auto-submit-input"  src="{{$Questionary->question_image}}"
+                                                                                                    alt="{{$Questionary->question_title}}"
+                                                                                                    class="img-fluid">
+                                                                                        @else
+                                                                                            {{$Questionary->question_title}}
+                                                                                        @endif
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </fieldset>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
 
@@ -463,7 +674,7 @@
                                                                             class="user-generated notranslate">&nbsp;{{$Questionary->question_title}}</span>
                                                                     </h4>
                                                                 </legend>
-                                                                <div class="question-body clearfix notranslate ">
+                                                                <div class="question-body question-fileds-input clearfix notranslate ">
                                                                     <div class="answer-option-colanswer-option-col-2">
                                                                         <div class="rangeSelect">
                                                                             @php
@@ -477,7 +688,7 @@
                                                                                 @if(isset($Questionary->$options) && !empty($Questionary->$options))
                                                                                     @php
                                                                                         $max_range++;
-                                                                                    @endphp
+                                                                                    @endphp                                                                                    
                                                                                 @endif
                                                                             @endfor
 
@@ -506,10 +717,30 @@
                                                         </div>
                                                     </div>
 
-                                                    <!-- <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
+                                                     <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="OK" /> 
                                                 </div>
 
                                                 <script>
+                                                    $(document).ready(function () {
+                                                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on(
+                                                            "change",
+                                                            function () {
+                                                                var option = $("#myRange_{{ $Questionary->question_position }}").val();
+                                                                $("#question_range_{{ $Questionary->question_position }}").val(option + '_' + option);
+                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok")
+                                                                    .removeClass('hide');
+                                                            });
+                                                    });
+                                                    var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
+                                                    var output = document.getElementById("demo_{{ $Questionary->question_position }}");
+                                                    output.innerHTML = slider.value;
+    
+                                                    slider.oninput = function () {
+                                                        output.innerHTML = this.value;
+                                                    }
+                                                </script>
+
+                                                {{-- <script>
                                                     $(document).ready(function () {
                                                         $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on("change", function () {
                                                             var option = $("#myRange_{{$Questionary->question_position}}").val();
@@ -524,11 +755,12 @@
                                                     slider.oninput = function () {
                                                         output.innerHTML = this.value;
                                                     }
-                                                </script>
+                                                </script> --}}
+
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
                                                         style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row clearfix overlay" tabindex="0">
+                                                <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row question-row-innr clearfix" tabindex="0">
                                                     <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -542,12 +774,12 @@
                                                                 <legend class="question-legend">
                                                                     <h4 class="question-title-container">
                                                                         <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">Q<span
+                                                                            class="question-number notranslate">{{ $Questionary->question_position }}<span
                                                                             class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>
                                                                 </legend>
-                                                                <div class="question-body clearfix notranslate ">
+                                                                <div class="question-body question-fileds-input clearfix notranslate ">
                                                                     <div class="answer-option-colanswer-option-col-2">
                                                                         <div class="recordedAudioWrap">
                                                                             <div class="recordedInner">
@@ -587,7 +819,7 @@
 
                                                 @else {{-- single mcq Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row clearfix overlay"  tabindex="0">
+                                                    <div class="question-row question-row-innr clearfix"  tabindex="0">
                                                         <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -596,6 +828,8 @@
                                                                 data-qdispnumber="5" data-question-id="617913915"
                                                                 class="question-single-choice-radio qn question vertical_two_col">
                                                                 <h3 class="screenreader-only">Question Title</h3>
+                                                                <fieldset class="question-fieldset">
+                                                                    <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                                 <fieldset class="question-fieldset" data-radio-button-group>
                                                                     <legend class="question-legend">
                                                                         <h4 id="question-title-617913915"
@@ -607,7 +841,7 @@
                                                                                     class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                         </h4>
                                                                     </legend>
-                                                                    <div class="question-body clearfix notranslate ">
+                                                                    <div class="question-body question-fileds-input clearfix notranslate ">
                                                                         <div class="answer-option-colanswer-option-col-2">
 
 
@@ -642,18 +876,7 @@
                                                                 </fieldset>
                                                             </div>
                                                         </div>
-                                    
-                                                        <!-- <script>
-                                                            $(document).ready(function () {
 
-                                                                $("#campaign_{{$campaign_id}}_{{$Questionary->id}}_question-field input[type=radio]").on("click", function () {
-
-                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->id }}-Ok").removeClass('hide');
-                                                                });
-                                                            });
-                                                        </script>
-
-                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->id }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                     </div>
                                                 @endif
                                             @else
@@ -666,65 +889,69 @@
                             </div>
                             <!-- Default checked -->
                         </form>
-                        @if(isset($is_complete)&&($is_complete==1))
-                        <br>
-                            <input hidden id="survey_user_type" name="survey_user_type"
-                                value="{{ \Auth::check() ? 'participate' : 'anonymous' }}" type="text">
-                            <div class="survey-submit-actions clearfix">
-                                <div class="">
-                                    <h4 class="thanks"><strong>Thanks for your contribution!</strong></h4>
-                                </div>
-                                <div class="checkBoxWrap" style='margin:0 !important'>
-                                    <div class="checkboxHeader">
-                                        <div class="checkboxItem">
-                                            <input type="checkbox" id="agreeAll" checked>
-                                            <label for="agreeAll">
-                                                Agree All
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="checkboxBody">
-                                        <div class="checkboxItem">
-                                            <input type="checkbox" id="item11" checked
-                                                name="permission_for_analysis" value="yes">
-                                            <label for="item11">
-                                                I agree to the Privacy Policy and the Terms and
-                                                Conditions
-                                            </label>
-                                        </div>
-                                        <div class="checkboxItem">
-                                            <input type="checkbox" id="item12" value="yes" checked>
-                                            <label for="item12">
-                                                I agree to the collection and sharing of data for
-                                                research purpose
-                                            </label>
-                                        </div>
-                                        <div class="checkboxItem">
-                                            <input type="checkbox" id="item13" value="yes" checked>
-                                            <label for="item13">
-                                                I agree to the use of third party cookies for
-                                                research
-                                                purposes
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-
+                                @if(isset($is_complete)&&($is_complete==1))
                                 <br>
-                                <br>
+                                    <input hidden id="survey_user_type" name="survey_user_type"
+                                        value="{{ \Auth::check() ? 'participate' : 'anonymous' }}" type="text">
+                                    <div class="survey-submit-actions clearfix">
+                                        <div class="">
+                                            <h4 class="thanks"><strong>Thanks for your contribution!</strong></h4>
+                                        </div>
+                                        <div class="checkBoxWrap" style='margin:0 !important'>
+                                            <div class="checkboxHeader">
+                                                <div class="checkboxItem">
+                                                    <input type="checkbox" id="agreeAll" checked>
+                                                    <label for="agreeAll">
+                                                        Agree All
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="checkboxBody">
+                                                <div class="checkboxItem">
+                                                    <input type="checkbox" id="item11" checked
+                                                        name="permission_for_analysis" value="yes">
+                                                    <label for="item11">
+                                                        I agree to the Privacy Policy and the Terms and
+                                                        Conditions
+                                                    </label>
+                                                </div>
+                                                <div class="checkboxItem">
+                                                    <input type="checkbox" id="item12" value="yes" checked>
+                                                    <label for="item12">
+                                                        I agree to the collection and sharing of data for
+                                                        research purpose
+                                                    </label>
+                                                </div>
+                                                <div class="checkboxItem">
+                                                    <input type="checkbox" id="item13" value="yes" checked>
+                                                    <label for="item13">
+                                                        I agree to the use of third party cookies for
+                                                        research
+                                                        purposes
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
 
-                                <div class="text-center">
+                                        <br>
+                                        <br>
 
-                                    <button type="button" class="btn small done-button survey-page-button user-generated notranslate">
-                                        DONE
-                                    </button>
+                                        <div class="text-center">
+
+                                            <button type="button" class="btn small done-button survey-page-button user-generated notranslate">
+                                                DONE
+                                            </button>
 
 
-                                </div>
+                                        </div>
 
+                                    </div>
+                                @endif
                             </div>
-                        @endif
-                    </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
                     </article>
                 </div>
             </div>
@@ -734,37 +961,37 @@
 </div>
 
 
-    <div id="myModal" class="modal fade" role="dialog">
-        <div class="modal-dialog modal-dialog-centered">
-            <!-- Modal content-->
-            <div class="modal-content">
-                <button type="button" class="close close2" data-dismiss="modal">&times;</button>
-                <div class="modal-body">
+<div id="myModal" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <button type="button" class="close close2" data-dismiss="modal">&times;</button>
+            <div class="modal-body">
 
-                    <h3 style="text-align: center;"><b>Dear User</b></h3>
-                    <p style="text-align: center;">You have to sign in for exciting gifts & offers.</p>
-                    <p style="text-align: center;">
-                        <button type="button" style="color: #ffffff;height: 40px;width: 200px;background-color: green;"
-                            class="btn SurveySignBtn " data-rebtn="sign-in"><b>Sign In</b></button>
-                    </p>
+                <h3 style="text-align: center;"><b>Dear User</b></h3>
+                <p style="text-align: center;">You have to sign in for exciting gifts & offers.</p>
+                <p style="text-align: center;">
+                    <button type="button" style="color: #ffffff;height: 40px;width: 200px;background-color: green;"
+                        class="btn SurveySignBtn " data-rebtn="sign-in"><b>Sign In</b></button>
+                </p>
 
-                    <br>
-                    <h5 style="text-align: center;">
-                        <span style="font-size: 14px; display: block;">Don't have an account?</span><br>
-                        <button type="button" data-rebtn="sign-up"
-                            style="background-color: #CE367F;color: #ffffff;height: 40px;width: 200px;"
-                            class="btn SurveySignBtn">Sign
-                            Up</button>
-                    </h5>
+                <br>
+                <h5 style="text-align: center;">
+                    <span style="font-size: 14px; display: block;">Don't have an account?</span><br>
+                    <button type="button" data-rebtn="sign-up"
+                        style="background-color: #CE367F;color: #ffffff;height: 40px;width: 200px;"
+                        class="btn SurveySignBtn">Sign
+                        Up</button>
+                </h5>
 
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default close2" data-dismiss="modal">Close</button>
-                </div>
             </div>
-
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default close2" data-dismiss="modal">Close</button>
+            </div>
         </div>
+
     </div>
+</div>
 
 
 
@@ -824,107 +1051,70 @@
 
 <!-- Conditional Question Javascript -->
 <script>
- $(document).ready(function () {
-    // Function to handle slide animation
-    function slideToNextQuestion(currentElement) {
-        const currentQuestion = $(currentElement).closest('.question-row');
 
-        // Remove active class from all questions
-        $('.question-row').removeClass('active');
-
-        // Add slide-out animation class to the current question
-        currentQuestion.addClass('slide-active');
-
-        // Wait for the slide-out animation to complete
-        setTimeout(function () {
-            currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
-        }, 500); // Matches CSS transition duration
-    }
-
-    // Function to handle new question loading and active class
-    function handleNewQuestion(response) {
-        const newQuestionContainer = $('#condition-question');
-
-        if (response) {
-            newQuestionContainer.html(response);
-
-            // Add slide-in animation to the new question
-            const newQuestionRow = newQuestionContainer.find('.question-row').first();
-
-            if (newQuestionRow.length > 0) {
-                newQuestionRow.addClass('slide-in');
-
-                // Ensure only the current question gets the active class
-                setTimeout(function () {
-                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
-                }, 500); // Matches CSS transition duration
-            } else {
-                console.error("New question element not found in response!");
-            }
-        } else {
-            console.error("Empty response received!");
+$(document).ready(function () {
+    function isOnScreen(element) {
+        if (!element || !element.getBoundingClientRect) {
+            console.error("Invalid element passed to isOnScreen.");
+            return false;
         }
+
+        const rect = element.getBoundingClientRect();
+        const windowWidth = window.innerWidth || document.documentElement.clientWidth;
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+        return (
+            rect.top >= 0 &&
+            rect.left >= 0 &&
+            rect.bottom <= windowHeight &&
+            rect.right <= windowWidth
+        );
     }
 
-    // Add a debounce mechanism to prevent multiple AJAX calls
-    let isAjaxRunning = false;
-
-    // Avoid multiple event listeners
-    $(document).off("change", ".auto-submit-input").on("change", ".auto-submit-input", function (event) {
-        event.preventDefault();
-
-        // Prevent multiple simultaneous AJAX calls
-        if (isAjaxRunning) {
-            console.log("AJAX call already in progress.");
+    function switchToNextQuestion(currentElement) {
+        const currentQuestion = $(currentElement).closest(".question-row")[0];
+        if (!isOnScreen(currentQuestion)) {
+            console.error("Current question is not on screen.");
             return;
         }
 
-        const actionUrl = $('#questionForm').attr('action'); // Form action URL
-        const formData = $('#questionForm').serialize(); // Serialize form data
-        const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
-        const currentElement = this; // Current input element
-        // const input_val = $('.auto-submit-input').val();
+        $(currentQuestion).addClass("slide-active");
+        setTimeout(function () {
+            $(currentQuestion).removeClass("slide-active").addClass("completed");
+        }, 500);
+    }
 
-        // alert(input_val);
+    $(".auto-submit-input").on("change", function (event) {
+        event.preventDefault(); // For form auto-submit
 
-        // if (!input_val) {
-        //     console.error("Input value is missing!");
-        //     return;
-        // }
+        const actionUrl = $("#questionForm").attr("action");
+        const formData = $("#questionForm").serialize();
 
-        // Trigger slide-out animation for current question
-        slideToNextQuestion(currentElement);
+        // Proceed to next question
+        switchToNextQuestion($(this));
 
-        // Set flag to indicate AJAX call in progress
-        isAjaxRunning = true;
-
-        // Perform AJAX request
+        // AJAX request
         $.ajax({
             url: actionUrl,
-            type: 'POST',
+            type: "POST",
             data: formData,
-            headers: {
-                'X-CSRF-TOKEN': csrfToken
-            },
             success: function (response) {
-                // alert("Ok");
-                // Reset the AJAX running flag
-                isAjaxRunning = false;
+                $("#condition-question").html(response);
 
-                // Handle new question with active class
-                handleNewQuestion(response);
+                // Rebind event listeners
+                $(".auto-submit-input").off("change").on("change", function () {
+                    switchToNextQuestion($(this));
+                });
             },
             error: function (xhr) {
-                // Reset the AJAX running flag
-                isAjaxRunning = false;
-
-                alert('An error occurred. Please try again.');
-                console.error("AJAX Error:", xhr.responseText);
+                console.error("Error loading question:", xhr.responseText);
             }
         });
     });
 });
+
 </script> 
+
 
 
 

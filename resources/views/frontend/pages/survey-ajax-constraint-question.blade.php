@@ -127,76 +127,6 @@
                                                     </div>
                                                 </div>
 
-                                                <!-- <script>
-                                                    $(document).ready(function () {
-                                                        // Function to handle slide animation
-                                                        function slideToNextQuestion(currentElement) {
-                                                            const currentQuestion = $(currentElement).closest('.question-row');
-
-                                                            // Remove active class from all questions
-                                                            $('.question-row').removeClass('active');
-
-                                                            // Add slide-out animation class to the current question
-                                                            currentQuestion.addClass('slide-active');
-
-                                                            // Wait for the slide-out animation to complete
-                                                            setTimeout(function () {
-                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
-                                                            }, 500); // Matches CSS transition duration
-                                                        }
-
-                                                        // Function to handle new question loading and active class
-                                                        function handleNewQuestion(response) {
-                                                            $('#condition-question').html(response);
-
-                                                            // Add slide-in animation to the new question
-                                                            const newQuestionRow = $('#condition-question .question-row').first();
-
-                                                            if (newQuestionRow.length > 0) {
-                                                                newQuestionRow.addClass('slide-in');
-
-                                                                // Ensure only the current question gets the active class
-                                                                setTimeout(function () {
-                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
-                                                                }, 500); // Matches CSS transition duration
-                                                            } else {
-                                                                console.error("New question element not found!");
-                                                            }
-                                                        }
-
-                                                        // Event listener for inputs
-                                                        $(document).on("change", ".auto-submit-input", function (event) {
-                                                            event.preventDefault();
-
-                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
-                                                            const formData = $('#questionForm').serialize(); // Serialize form data
-                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
-                                                            const currentElement = this; // Current input element
-
-                                                            // Trigger slide-out animation for current question
-                                                            slideToNextQuestion(currentElement);
-
-                                                            // Perform AJAX request
-                                                            $.ajax({
-                                                                url: actionUrl,
-                                                                type: 'POST',
-                                                                data: formData,
-                                                                headers: {
-                                                                    'X-CSRF-TOKEN': csrfToken
-                                                                },
-                                                                success: function (response) {
-                                                                    // Handle new question with active class
-                                                                    handleNewQuestion(response);
-                                                                },
-                                                                error: function (xhr) {
-                                                                    alert('An error occurred. Please try again.');
-                                                                    console.error(xhr.responseText);
-                                                                }
-                                                            });
-                                                        });
-                                                    });
-
-                                             </script> -->
 
                                             @elseif($Questionary->answer_type == "dropdown") {{-- Dropdown Type Question --}}
                                                 <div class="question-row question-row-innr clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
@@ -212,7 +142,7 @@
                                                                         <span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
                                                                     </h4>
                                                                 </legend>
-                                                                <div class="question-body clearfix">
+                                                                <div class="question-body question-fileds-input clearfix">
                                                                     <div class="dropdownSelector">
                                                                         <select class="form-control auto-submit-input" name="question_{{$Questionary->id}}[]">
                                                                             <option value="0">Select An Answer</option>
@@ -232,78 +162,6 @@
                                                     </div>
                                                 </div>
 
-
-                                                <!-- <script>
-                                                    $(document).ready(function () {
-                                                        // Function to handle slide animation
-                                                        function slideToNextQuestion(currentElement) {
-                                                            const currentQuestion = $(currentElement).closest('.question-row');
-
-                                                            // Remove active class from all questions
-                                                            $('.question-row').removeClass('active');
-
-                                                            // Add slide-out animation class to the current question
-                                                            currentQuestion.addClass('slide-active');
-
-                                                            // Wait for the slide-out animation to complete
-                                                            setTimeout(function () {
-                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
-                                                            }, 500); // Matches CSS transition duration
-                                                        }
-
-                                                        // Function to handle new question loading and active class
-                                                        function handleNewQuestion(response) {
-                                                            $('#condition-question').html(response);
-
-                                                            // Add slide-in animation to the new question
-                                                            const newQuestionRow = $('#condition-question .question-row').first();
-
-                                                            if (newQuestionRow.length > 0) {
-                                                                newQuestionRow.addClass('slide-in');
-
-                                                                // Ensure only the current question gets the active class
-                                                                setTimeout(function () {
-                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
-                                                                }, 500); // Matches CSS transition duration
-                                                            } else {
-                                                                console.error("New question element not found!");
-                                                            }
-                                                        }
-
-                                                        // Event listener for inputs
-                                                        $(document).on("change", ".auto-submit-input", function (event) {
-                                                            event.preventDefault();
-
-                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
-                                                            const formData = $('#questionForm').serialize(); // Serialize form data
-                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
-                                                            const currentElement = this; // Current input element
-
-                                                            // Trigger slide-out animation for current question
-                                                            slideToNextQuestion(currentElement);
-
-                                                            // Perform AJAX request
-                                                            $.ajax({
-                                                                url: actionUrl,
-                                                                type: 'POST',
-                                                                data: formData,
-                                                                headers: {
-                                                                    'X-CSRF-TOKEN': csrfToken
-                                                                },
-                                                                success: function (response) {
-                                                                    // Handle new question with active class
-                                                                    handleNewQuestion(response);
-                                                                },
-                                                                error: function (xhr) {
-                                                                    alert('An error occurred. Please try again.');
-                                                                    console.error(xhr.responseText);
-                                                                }
-                                                            });
-                                                        });
-                                                    });
-
-                                             </script> -->
-
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
                                                     <div class="question-row question-row-innr clearfix"  tabindex="0">
@@ -320,7 +178,7 @@
                                                                             class="question-number notranslate">Q.<span class="question-dot">.</span></span><span
                                                                             class="user-generated notranslate">{{ $Questionary->question_title }}</span>
                                                                     </h4>
-                                                                    <div class="question-body clearfix notranslate ">
+                                                                    <div class="question-body question-fileds-input clearfix notranslate ">
                                                                         <div class="textarea-container"><textarea class="auto-submit-input"
                                                                                 aria-labelledby="question-title-617913912"
                                                                                 class="form-control"
@@ -333,88 +191,6 @@
                                                             </div>
                                                         </div>
                                                         
-
-                                                        <!-- <script>
-                                                    $(document).ready(function () {
-                                                        // Function to handle slide animation
-                                                        function slideToNextQuestion(currentElement) {
-                                                            const currentQuestion = $(currentElement).closest('.question-row');
-
-                                                            // Remove active class from all questions
-                                                            $('.question-row').removeClass('active');
-
-                                                            // Add slide-out animation class to the current question
-                                                            currentQuestion.addClass('slide-active');
-
-                                                            // Wait for the slide-out animation to complete
-                                                            setTimeout(function () {
-                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
-                                                            }, 500); // Matches CSS transition duration
-                                                        }
-
-                                                        // Function to handle new question loading and active class
-                                                        function handleNewQuestion(response) {
-                                                            $('#condition-question').html(response);
-
-                                                            // Add slide-in animation to the new question
-                                                            const newQuestionRow = $('#condition-question .question-row').first();
-
-                                                            if (newQuestionRow.length > 0) {
-                                                                newQuestionRow.addClass('slide-in');
-
-                                                                // Ensure only the current question gets the active class
-                                                                setTimeout(function () {
-                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
-                                                                }, 500); // Matches CSS transition duration
-                                                            } else {
-                                                                console.error("New question element not found!");
-                                                            }
-                                                        }
-
-                                                        // Event listener for inputs
-                                                        $(document).on("change", ".auto-submit-input", function (event) {
-                                                            event.preventDefault();
-
-                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
-                                                            const formData = $('#questionForm').serialize(); // Serialize form data
-                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
-                                                            const currentElement = this; // Current input element
-
-                                                            // Trigger slide-out animation for current question
-                                                            slideToNextQuestion(currentElement);
-
-                                                            // Perform AJAX request
-                                                            $.ajax({
-                                                                url: actionUrl,
-                                                                type: 'POST',
-                                                                data: formData,
-                                                                headers: {
-                                                                    'X-CSRF-TOKEN': csrfToken
-                                                                },
-                                                                success: function (response) {
-                                                                    // Handle new question with active class
-                                                                    handleNewQuestion(response);
-                                                                },
-                                                                error: function (xhr) {
-                                                                    alert('An error occurred. Please try again.');
-                                                                    console.error(xhr.responseText);
-                                                                }
-                                                            });
-                                                        });
-                                                    });
-
-                                             </script> -->
-                                                        <!-- <script>
-                                                            $(document).ready(function () {
-
-                                                                $("#question_{{ $campaign_id }}_{{ $Questionary->question_position }}").on('input propertychange paste', function() {
-                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok")
-                                                                        .removeClass('hide');
-                                                                });
-                                                            });
-                                                        </script>
-
-                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
 
@@ -437,7 +213,7 @@
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>
                                                                 </legend>
-                                                                <div class="question-body clearfix notranslate ">
+                                                                <div class="question-body question-fileds-input clearfix notranslate ">
                                                                     <div class="answer-option-colanswer-option-col-2">
                                                                         <div class="imgSelectQuestion">
                                                                             @for($i=1;$i<=11;$i++)
@@ -466,86 +242,6 @@
                                                             </fieldset>
                                                         </div>
                                                     </div>
-
-                                                    <!-- <script>
-                                                    $(document).ready(function () {
-                                                        // Function to handle slide animation
-                                                        function slideToNextQuestion(currentElement) {
-                                                            const currentQuestion = $(currentElement).closest('.question-row');
-
-                                                            // Remove active class from all questions
-                                                            $('.question-row').removeClass('active');
-
-                                                            // Add slide-out animation class to the current question
-                                                            currentQuestion.addClass('slide-active');
-
-                                                            // Wait for the slide-out animation to complete
-                                                            setTimeout(function () {
-                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
-                                                            }, 500); // Matches CSS transition duration
-                                                        }
-
-                                                        // Function to handle new question loading and active class
-                                                        function handleNewQuestion(response) {
-                                                            $('#condition-question').html(response);
-
-                                                            // Add slide-in animation to the new question
-                                                            const newQuestionRow = $('#condition-question .question-row').first();
-
-                                                            if (newQuestionRow.length > 0) {
-                                                                newQuestionRow.addClass('slide-in');
-
-                                                                // Ensure only the current question gets the active class
-                                                                setTimeout(function () {
-                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
-                                                                }, 500); // Matches CSS transition duration
-                                                            } else {
-                                                                console.error("New question element not found!");
-                                                            }
-                                                        }
-
-                                                        // Event listener for inputs
-                                                        $(document).on("change", ".auto-submit-input", function (event) {
-                                                            event.preventDefault();
-
-                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
-                                                            const formData = $('#questionForm').serialize(); // Serialize form data
-                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
-                                                            const currentElement = this; // Current input element
-
-                                                            // Trigger slide-out animation for current question
-                                                            slideToNextQuestion(currentElement);
-
-                                                            // Perform AJAX request
-                                                            $.ajax({
-                                                                url: actionUrl,
-                                                                type: 'POST',
-                                                                data: formData,
-                                                                headers: {
-                                                                    'X-CSRF-TOKEN': csrfToken
-                                                                },
-                                                                success: function (response) {
-                                                                    // Handle new question with active class
-                                                                    handleNewQuestion(response);
-                                                                },
-                                                                error: function (xhr) {
-                                                                    alert('An error occurred. Please try again.');
-                                                                    console.error(xhr.responseText);
-                                                                }
-                                                            });
-                                                        });
-                                                    });
-
-                                             </script> -->
-                                                    <!-- <script>
-                                                        $(document).ready(function () {
-                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
-                                                            });
-                                                        });
-                                                    </script>
-
-                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                 </div>
 
                                                 @elseif ($Questionary->answer_type=="emoji") {{-- emoji Type QUestion --}}
@@ -569,7 +265,7 @@
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>
                                                                 </legend>
-                                                                <div class="question-body clearfix notranslate ">
+                                                                <div class="question-body question-fileds-input clearfix notranslate ">
                                                                     <div class="answer-option-colanswer-option-col-2">
                                                                         <div class="imgSelectQuestion">
                                                                             @for($i=1;$i<=11;$i++)
@@ -640,85 +336,6 @@
                                                         </div>
                                                     </div>
 
-                                                    <!-- <script>
-                                                    $(document).ready(function () {
-                                                        // Function to handle slide animation
-                                                        function slideToNextQuestion(currentElement) {
-                                                            const currentQuestion = $(currentElement).closest('.question-row');
-
-                                                            // Remove active class from all questions
-                                                            $('.question-row').removeClass('active');
-
-                                                            // Add slide-out animation class to the current question
-                                                            currentQuestion.addClass('slide-active');
-
-                                                            // Wait for the slide-out animation to complete
-                                                            setTimeout(function () {
-                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
-                                                            }, 500); // Matches CSS transition duration
-                                                        }
-
-                                                        // Function to handle new question loading and active class
-                                                        function handleNewQuestion(response) {
-                                                            $('#condition-question').html(response);
-
-                                                            // Add slide-in animation to the new question
-                                                            const newQuestionRow = $('#condition-question .question-row').first();
-
-                                                            if (newQuestionRow.length > 0) {
-                                                                newQuestionRow.addClass('slide-in');
-
-                                                                // Ensure only the current question gets the active class
-                                                                setTimeout(function () {
-                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
-                                                                }, 500); // Matches CSS transition duration
-                                                            } else {
-                                                                console.error("New question element not found!");
-                                                            }
-                                                        }
-
-                                                        // Event listener for inputs
-                                                        $(document).on("change", ".auto-submit-input", function (event) {
-                                                            event.preventDefault();
-
-                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
-                                                            const formData = $('#questionForm').serialize(); // Serialize form data
-                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
-                                                            const currentElement = this; // Current input element
-
-                                                            // Trigger slide-out animation for current question
-                                                            slideToNextQuestion(currentElement);
-
-                                                            // Perform AJAX request
-                                                            $.ajax({
-                                                                url: actionUrl,
-                                                                type: 'POST',
-                                                                data: formData,
-                                                                headers: {
-                                                                    'X-CSRF-TOKEN': csrfToken
-                                                                },
-                                                                success: function (response) {
-                                                                    // Handle new question with active class
-                                                                    handleNewQuestion(response);
-                                                                },
-                                                                error: function (xhr) {
-                                                                    alert('An error occurred. Please try again.');
-                                                                    console.error(xhr.responseText);
-                                                                }
-                                                            });
-                                                        });
-                                                    });
-
-                                             </script> -->
-                                                    <!-- <script>
-                                                        $(document).ready(function () {
-                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=radio]").on("click", function () {
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
-                                                            });
-                                                        });
-                                                    </script>
-
-                                                    <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                 </div>
 
 
@@ -745,7 +362,7 @@
                                                                                 class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                         </h4>
                                                                     </legend>
-                                                                    <div class="question-body clearfix notranslate ">
+                                                                    <div class="question-body question-fileds-input clearfix notranslate ">
                                                                         <div class="answer-option-colanswer-option-col-2">
                                                                             <div class="flashImgWrap">
                                                                                 <div class="flashImgInner">
@@ -765,89 +382,6 @@
                                                                 </fieldset>
                                                             </div>
                                                         </div>
-
-                                                        <!-- <script>
-                                                    $(document).ready(function () {
-                                                        // Function to handle slide animation
-                                                        function slideToNextQuestion(currentElement) {
-                                                            const currentQuestion = $(currentElement).closest('.question-row');
-
-                                                            // Remove active class from all questions
-                                                            $('.question-row').removeClass('active');
-
-                                                            // Add slide-out animation class to the current question
-                                                            currentQuestion.addClass('slide-active');
-
-                                                            // Wait for the slide-out animation to complete
-                                                            setTimeout(function () {
-                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
-                                                            }, 500); // Matches CSS transition duration
-                                                        }
-
-                                                        // Function to handle new question loading and active class
-                                                        function handleNewQuestion(response) {
-                                                            $('#condition-question').html(response);
-
-                                                            // Add slide-in animation to the new question
-                                                            const newQuestionRow = $('#condition-question .question-row').first();
-
-                                                            if (newQuestionRow.length > 0) {
-                                                                newQuestionRow.addClass('slide-in');
-
-                                                                // Ensure only the current question gets the active class
-                                                                setTimeout(function () {
-                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
-                                                                }, 500); // Matches CSS transition duration
-                                                            } else {
-                                                                console.error("New question element not found!");
-                                                            }
-                                                        }
-
-                                                        // Event listener for inputs
-                                                        $(document).on("change", ".auto-submit-input", function (event) {
-                                                            event.preventDefault();
-
-                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
-                                                            const formData = $('#questionForm').serialize(); // Serialize form data
-                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
-                                                            const currentElement = this; // Current input element
-
-                                                            // Trigger slide-out animation for current question
-                                                            slideToNextQuestion(currentElement);
-
-                                                            // Perform AJAX request
-                                                            $.ajax({
-                                                                url: actionUrl,
-                                                                type: 'POST',
-                                                                data: formData,
-                                                                headers: {
-                                                                    'X-CSRF-TOKEN': csrfToken
-                                                                },
-                                                                success: function (response) {
-                                                                    // Handle new question with active class
-                                                                    handleNewQuestion(response);
-                                                                },
-                                                                error: function (xhr) {
-                                                                    alert('An error occurred. Please try again.');
-                                                                    console.error(xhr.responseText);
-                                                                }
-                                                            });
-                                                        });
-                                                    });
-
-                                             </script> -->
-                                                        <!-- <script>
-                                                                $(document).ready(function () {
-                                                                    $("#flash_{{ $campaign_id }}_{{ $Questionary->question_position}}").focus(function () {
-                                                                        alert("focus");
-                                                                        $(this).find('img').invert();
-                                                                        //$("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok").removeClass('hide');
-                                                                    });
-                                                                });
-                                                        </script>
-
-
-                                                        <input type="submit" id="#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
 
@@ -870,7 +404,7 @@
                                                                             class="user-generated notranslate">&nbsp;{{$Questionary->question_title}}</span>
                                                                     </h4>
                                                                 </legend>
-                                                                <div class="question-body clearfix notranslate ">
+                                                                <div class="question-body question-fileds-input clearfix notranslate ">
                                                                     <div class="answer-option-colanswer-option-col-2">
                                                                         <div class="rangeSelect">
                                                                             @php
@@ -953,81 +487,10 @@
                                                     }
                                                 </script> --}}
 
-
-<!-- <script>
-                                                    $(document).ready(function () {
-                                                        // Function to handle slide animation
-                                                        function slideToNextQuestion(currentElement) {
-                                                            const currentQuestion = $(currentElement).closest('.question-row');
-
-                                                            // Remove active class from all questions
-                                                            $('.question-row').removeClass('active');
-
-                                                            // Add slide-out animation class to the current question
-                                                            currentQuestion.addClass('slide-active');
-
-                                                            // Wait for the slide-out animation to complete
-                                                            setTimeout(function () {
-                                                                currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
-                                                            }, 500); // Matches CSS transition duration
-                                                        }
-
-                                                        // Function to handle new question loading and active class
-                                                        function handleNewQuestion(response) {
-                                                            $('#condition-question').html(response);
-
-                                                            // Add slide-in animation to the new question
-                                                            const newQuestionRow = $('#condition-question .question-row').first();
-
-                                                            if (newQuestionRow.length > 0) {
-                                                                newQuestionRow.addClass('slide-in');
-
-                                                                // Ensure only the current question gets the active class
-                                                                setTimeout(function () {
-                                                                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
-                                                                }, 500); // Matches CSS transition duration
-                                                            } else {
-                                                                console.error("New question element not found!");
-                                                            }
-                                                        }
-
-                                                        // Event listener for inputs
-                                                        $(document).on("change", ".auto-submit-input", function (event) {
-                                                            event.preventDefault();
-
-                                                            const actionUrl = $('#questionForm').attr('action'); // Form action URL
-                                                            const formData = $('#questionForm').serialize(); // Serialize form data
-                                                            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
-                                                            const currentElement = this; // Current input element
-
-                                                            // Trigger slide-out animation for current question
-                                                            slideToNextQuestion(currentElement);
-
-                                                            // Perform AJAX request
-                                                            $.ajax({
-                                                                url: actionUrl,
-                                                                type: 'POST',
-                                                                data: formData,
-                                                                headers: {
-                                                                    'X-CSRF-TOKEN': csrfToken
-                                                                },
-                                                                success: function (response) {
-                                                                    // Handle new question with active class
-                                                                    handleNewQuestion(response);
-                                                                },
-                                                                error: function (xhr) {
-                                                                    alert('An error occurred. Please try again.');
-                                                                    console.error(xhr.responseText);
-                                                                }
-                                                            });
-                                                        });
-                                                    });
-
-                                             </script> -->
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
                                                         style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row clearfix" tabindex="0">
+                                                <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row question-row-innr clearfix" tabindex="0">
                                                     <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -1046,7 +509,7 @@
                                                                             class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>
                                                                 </legend>
-                                                                <div class="question-body clearfix notranslate ">
+                                                                <div class="question-body question-fileds-input clearfix notranslate ">
                                                                     <div class="answer-option-colanswer-option-col-2">
                                                                         <div class="recordedAudioWrap">
                                                                             <div class="recordedInner">
@@ -1086,7 +549,7 @@
 
                                                 @else {{-- single mcq Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row clearfix"  tabindex="0">
+                                                    <div class="question-row question-row-innr clearfix"  tabindex="0">
                                                         <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -1108,7 +571,7 @@
                                                                                     class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                         </h4>
                                                                     </legend>
-                                                                    <div class="question-body clearfix notranslate ">
+                                                                    <div class="question-body question-fileds-input clearfix notranslate ">
                                                                         <div class="answer-option-colanswer-option-col-2">
 
 
@@ -1144,125 +607,6 @@
                                                             </div>
                                                         </div>
 
-                                                         <!-- <script>
-                                                        $(document).ready(function () {
-                                                            // Function to handle slide animation
-                                                            function slideToNextQuestion(currentElement) {
-                                                                const currentQuestion = $(currentElement).closest('.question-row');
-
-                                                                // Remove active class from all questions
-                                                                $('.question-row').removeClass('active');
-
-                                                                // Add slide-out animation class to the current question
-                                                                currentQuestion.addClass('slide-active');
-
-                                                                // Wait for the slide-out animation to complete
-                                                                setTimeout(function () {
-                                                                    currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
-                                                                }, 500); // Matches CSS transition duration
-                                                            }
-
-                                                            // Function to handle new question loading and active class
-                                                            function handleNewQuestion(response) {
-                                                                const newQuestionContainer = $('#condition-question');
-
-                                                                if (response) {
-                                                                    newQuestionContainer.html(response);
-
-                                                                    // Add slide-in animation to the new question
-                                                                    const newQuestionRow = newQuestionContainer.find('.question-row').first();
-
-                                                                    if (newQuestionRow.length > 0) {
-                                                                        newQuestionRow.addClass('slide-in');
-
-                                                                        // Ensure only the current question gets the active class
-                                                                        setTimeout(function () {
-                                                                            newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
-                                                                        }, 500); // Matches CSS transition duration
-                                                                    } else {
-                                                                        console.error("New question element not found in response!");
-                                                                    }
-                                                                } else {
-                                                                    console.error("Empty response received!");
-                                                                }
-                                                            }
-
-                                                            // Add a debounce mechanism to prevent multiple AJAX calls
-                                                            let isAjaxRunning = false;
-
-                                                            // Event listener for inputs
-                                                            $(document).on("change", ".auto-submit-input", function (event) {
-                                                                event.preventDefault();
-
-                                                                // Prevent multiple simultaneous AJAX calls
-                                                                if (isAjaxRunning) {
-                                                                    console.log("AJAX call already in progress.");
-                                                                    return;
-                                                                }
-
-                                                                const actionUrl = $('#questionForm').attr('action'); // Form action URL
-                                                                const formData = $('#questionForm').serialize(); // Serialize form data
-                                                                const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
-                                                                const currentElement = this; // Current input element
-                                                                const input_val = $('.auto-submit-input').val();
-                                                                
-                                                                alert(input_val);
-
-
-                                                                if (!input_val) {
-                                                                    console.error("Form action URL is missing!");
-                                                                    return;
-                                                                }
-
-                                                                // Trigger slide-out animation for current question
-                                                                slideToNextQuestion(currentElement);
-
-                                                                // Set flag to indicate AJAX call in progress
-                                                                isAjaxRunning = true;
-
-                                                                
-
-                                                                // Perform AJAX request
-                                                                $.ajax({
-                                                                    url: actionUrl,
-                                                                    type: 'POST',
-                                                                    data: formData,
-                                                                    headers: {
-                                                                        'X-CSRF-TOKEN': csrfToken
-                                                                    },
-                                                                    success: function (response) {
-                                                                        alert("Ok");
-                                                                        // Reset the AJAX running flag
-                                                                        isAjaxRunning = false;
-
-                                                                        // Handle new question with active class
-                                                                        handleNewQuestion(response);
-                                                                    },
-                                                                    error: function (xhr) {
-                                                                        // Reset the AJAX running flag
-                                                                        isAjaxRunning = false;
-
-                                                                        alert('An error occurred. Please try again.');
-                                                                        console.error("AJAX Error:", xhr.responseText);
-                                                                    }
-                                                                });
-                                                            });
-                                                            });
-
-
-
-                                             </script>  -->
-                                                        <!-- <script>
-                                                            $(document).ready(function () {
-
-                                                                $("#campaign_{{$campaign_id}}_{{$Questionary->id}}_question-field input[type=radio]").on("click", function () {
-
-                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->id }}-Ok").removeClass('hide');
-                                                                });
-                                                            });
-                                                        </script>
-
-                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->id }}-Ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                     </div>
                                                 @endif
                                             @else

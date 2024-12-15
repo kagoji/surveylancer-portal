@@ -28,12 +28,15 @@
             padding-bottom: 30px !important;
         }
         .mmainNavBar .navbar-nav .nav-item .nav-lin {
-            font-size: 10px;
+            font-size: 13px;
             line-height: 28px !important;
         }
         .mmainNavBar .navbar-nav .loginBtn button {
             width: auto;
             padding: 0;
+        }
+        .mmainNavBar .navbar-nav .loginBtn button span {
+            font-size: 13px;
         }
     }
 </style>
