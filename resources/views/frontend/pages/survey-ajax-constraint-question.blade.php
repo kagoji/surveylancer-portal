@@ -470,6 +470,8 @@
                                                     }
                                                 </script>
 
+                                            
+
                                                 {{-- <script>
                                                     $(document).ready(function () {
                                                         $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on("change", function () {

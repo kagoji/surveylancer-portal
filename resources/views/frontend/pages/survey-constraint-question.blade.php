@@ -1115,6 +1115,72 @@ $(document).ready(function () {
 
 </script> 
 
+{{-- <script>
+    $(document).ready(function () {
+    // Function to check if an element is on screen
+    function isOnScreen(element) {
+        if (!element || !element.getBoundingClientRect) {
+            console.error("Invalid element passed to isOnScreen.");
+            return false;
+        }
+
+        const rect = element.getBoundingClientRect();
+        const windowWidth = window.innerWidth || document.documentElement.clientWidth;
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+        return (
+            rect.top >= 0 &&
+            rect.left >= 0 &&
+            rect.bottom <= windowHeight &&
+            rect.right <= windowWidth
+        );
+    }
+
+    // Function to switch to the next question
+    function switchToNextQuestion(currentElement) {
+        const currentQuestion = $(currentElement).closest(".question-row")[0];
+        if (!isOnScreen(currentQuestion)) {
+            console.error("Current question is not on screen.");
+            return;
+        }
+
+        $(currentQuestion).addClass("slide-active");
+        setTimeout(function () {
+            $(currentQuestion).removeClass("slide-active").addClass("completed");
+        }, 500); // Matches the CSS transition duration
+    }
+
+    // Event listener for submit button click
+    $(document).on("click", ".auto-submit-input", function (event) {
+        event.preventDefault(); // Prevent default form submission
+
+        // Proceed to the next question
+        switchToNextQuestion($(this));
+
+        const actionUrl = $("#questionForm").attr("action");
+        const formData = $("#questionForm").serialize();
+
+        // AJAX request to load the next question
+        $.ajax({
+            url: actionUrl,
+            type: "POST",
+            data: formData,
+            success: function (response) {
+                $("#condition-question").html(response);
+
+                // Rebind event listeners to new elements
+                $(document).off("click", ".auto-submit-input").on("click", ".auto-submit-input", function () {
+                    switchToNextQuestion($(this));
+                });
+            },
+            error: function (xhr) {
+                console.error("Error loading question:", xhr.responseText);
+            }
+        });
+    });
+});
+</script> --}}
+
 
 
 
