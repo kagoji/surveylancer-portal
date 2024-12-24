@@ -1055,75 +1055,83 @@
 
 
 <!-- Conditional Question Javascript -->
-<!-- <script>
-
-$(document).ready(function () {
-    function isOnScreen(element) {
-        if (!element || !element.getBoundingClientRect) {
-            console.error("Invalid element passed to isOnScreen.");
-            return false;
-        }
-
-        const rect = element.getBoundingClientRect();
-        const windowWidth = window.innerWidth || document.documentElement.clientWidth;
-        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-
-        return (
-            rect.top >= 0 &&
-            rect.left >= 0 &&
-            rect.bottom <= windowHeight &&
-            rect.right <= windowWidth
-        );
-    }
-
-    function switchToNextQuestion(currentElement) {
-        const currentQuestion = $(currentElement).closest(".question-row")[0];
-        if (!isOnScreen(currentQuestion)) {
-            console.error("Current question is not on screen.");
-            return;
-        }
-
-        $(currentQuestion).addClass("slide-active");
-        setTimeout(function () {
-            $(currentQuestion).removeClass("slide-active").addClass("completed");
-        }, 500);
-    }
-
-    $(".auto-submit-input").on("change", function (event) {
-        event.preventDefault(); // For form auto-submit
-
-        const actionUrl = $("#questionForm").attr("action");
-        const formData = $("#questionForm").serialize();
-
-        // Proceed to next question
-        switchToNextQuestion($(this));
-
-        // AJAX request
-        $.ajax({
-            url: actionUrl,
-            type: "POST",
-            data: formData,
-            success: function (response) {
-                $("#condition-question").html(response);
-
-                // Rebind event listeners
-                $(".auto-submit-input").off("change").on("change", function () {
-                    switchToNextQuestion($(this));
-                });
-            },
-            error: function (xhr) {
-                console.error("Error loading question:", xhr.responseText);
+<script>
+var windowWidth = $(window).width();
+if (windowWidth <= 767) {
+    $(document).ready(function () {
+        function isOnScreen(element) {
+            if (!element || !element.getBoundingClientRect) {
+                console.error("Invalid element passed to isOnScreen.");
+                return false;
             }
-        });
-    });
-    // Trigger slide-in animation for the first question
-    $(".question-row.active").addClass("slide-in");
-});
 
-</script>  -->
+            const rect = element.getBoundingClientRect();
+            const windowWidth = window.innerWidth || document.documentElement.clientWidth;
+            const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= windowHeight &&
+                rect.right <= windowWidth
+            );
+        }
+
+        function switchToNextQuestion(currentElement) {
+            const currentQuestion = $(currentElement).closest(".question-row");
+            if (!isOnScreen(currentQuestion[0])) {
+                console.error("Current question is not on screen.");
+                return;
+            }
+
+            // Add slide-out animation
+            currentQuestion.addClass("slide-active");
+
+            // Wait for animation to complete before marking as completed
+            setTimeout(function () {
+                currentQuestion.removeClass("slide-active").addClass("completed").fadeOut();
+                console.log("Slide-out animation completed.");
+            }, 500); // Adjusted duration for smooth animation
+        }
+
+        // Handle change event on input fields
+        $(".auto-submit-input").on("change", function (event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const actionUrl = $("#questionForm").attr("action");
+            const formData = $("#questionForm").serialize();
+
+            // Slide to the next question
+            switchToNextQuestion($(this));
+
+            // AJAX request to submit data and load the next question
+            $.ajax({
+                url: actionUrl,
+                type: "POST",
+                data: formData,
+                success: function (response) {
+                    $("#condition-question").html(response);
+
+                    // Rebind event listeners for dynamically loaded elements
+                    $(".auto-submit-input").off("change").on("change", function () {
+                        switchToNextQuestion($(this));
+                    });
+                },
+                error: function (xhr) {
+                    console.error("Error loading question:", xhr.responseText);
+                }
+            });
+        });
+
+        // Trigger slide-in animation for the first question on page load
+        $(".question-row.active").addClass("slide-in");
+    });
+}
+</script>
 
 <script>
  $(document).ready(function () {
+    
     // Function to handle slide animation
     function slideToNextQuestion(currentElement) {
         const currentQuestion = $(currentElement).closest('.question-row');
@@ -1225,7 +1233,7 @@ $(document).ready(function () {
     // Trigger slide-in animation for the first question
     $(".question-row.active").addClass("slide-in");
 });
-</script> 
+ </script> 
 
 
 
