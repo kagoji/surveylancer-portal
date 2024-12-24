@@ -31,26 +31,31 @@
             line-height: 1;
             display: none;
         }
+        .question-row{
+            transition: all 0.5s !important;
+            /* transform: inherit !important; */
+        }
         .question-row.active{
             box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2) !important;
-            /* transform: scale(1.05) !important; */
             transform: inherit !important;
             transition: all 0.5s !important;
+            -ms-transition: all 0.5s !important;
+            -webkit-transition: all 0.5s !important;
         }
         /* Slide-in animation */
         .question-row.slide-in {
-            animation: slideIn 0.5s ease forwards;
+            animation: slideIn 0.5s ease backwards;
         }
 
         /* Slide-out animation */
         .question-row.slide-active {
-            animation: slideOut 0.5s ease forwards;
+            animation: slideOut 0.5s ease backwards;
         }
 
         /* Keyframes for slide animations */
         @keyframes slideIn {
             from {
-                transform: translateX(-100%);
+                transform: translateX(100%);
                 opacity: 0;
             }
             to {
@@ -65,7 +70,7 @@
                 opacity: 1;
             }
             to {
-                transform: translateX(100%);
+                transform: translateX(-100%);
                 opacity: 0;
             }
         }
@@ -653,105 +658,72 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    @elseif ($Questionary->answer_type == "slider") {{-- slider Type Question --}}
-                                                    <div class="question-row question-row-innr clearfix overlay" tabindex="0" style='opacity:1'>
-                                                        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="slider"
+                                                @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
+
+                                                <div class="question-row question-row-innr clearfix overlay" tabindex="0">
+                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
+                                                            data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
-                                                            <div class="question-single-choice-radio qn question vertical_two_col">
-                                                                <h3 class="screenreader-only">Question Title</h3>
-                                                                <fieldset class="question-fieldset">
-                                                                    <p class="quenstionCountdown">{{ $answer_campaign }} / {{ $total_campaign }}</p>
-                                                                    <legend class="question-legend">
-                                                                        <h4 class="question-title-container">
-                                                                            <span class="required-asterisk notranslate">*</span><span
-                                                                                class="question-number notranslate">Q<span class="question-dot">.</span></span>
-                                                                            <span class="user-generated notranslate">&nbsp;{{$Questionary->question_title}}</span>
-                                                                        </h4>
-                                                                    </legend>
-                                                                    <div class="question-body question-fields-input clearfix">
-                                                                        <div class="answer-option-col-2" style='width:100%'>
-                                                                            <div class="rangeSelect">
+                                                        <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
+                                                                data-question-id="617913915"
+                                                                class=" question-single-choice-radio qn question vertical_two_col">
+                                                            <h3 class="screenreader-only">Question Title</h3>
+                                                            <fieldset class=" question-fieldset" data-radio-button-group="">
+                                                                {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
+                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
+                                                                <legend class="question-legend">
+                                                                    <h4 class="question-title-container">
+                                                                        <span class="required-asterisk notranslate">*</span><span
+                                                                            class="question-number notranslate">Q<span
+                                                                            class="question-dot">.</span></span><span
+                                                                            class="user-generated notranslate">&nbsp;{{$Questionary->question_title}}</span>
+                                                                    </h4>
+                                                                </legend>
+                                                                <div class="question-body question-fileds-input clearfix notranslate ">
+                                                                    <div class="answer-option-colanswer-option-col-2">
+                                                                        <div class="rangeSelect">
+                                                                            @php
+                                                                                #MaxRangeCalculate
+                                                                                $max_range=0;
+                                                                            @endphp
+                                                                            @for($i=1;$i<=11;$i++)
                                                                                 @php
-                                                                                    # Max range calculation
-                                                                                    $max_range = 0;
+                                                                                    $options ='question_option_'.$i;
                                                                                 @endphp
-                                                                                @for($i = 1; $i <= 11; $i++)
+                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options))
                                                                                     @php
-                                                                                        $options = 'question_option_' . $i;
-                                                                                    @endphp
-                                                                                    @if(isset($Questionary->$options) && !empty($Questionary->$options))
-                                                                                        @php
-                                                                                            $max_range++;
-                                                                                        @endphp
-                                                                                    @endif
-                                                                                @endfor
-                                                                                <div class="slideContainer">
-                                                                                    <div class="rangeInner">
-                                                                                        <h6 class="range d-flex justify-content-between">
-                                                                                            <span>1</span>
-                                                                                            <span>{{ $max_range }}</span>
-                                                                                        </h6>
-                                                                                        <input type="range" min="1" max="{{ $max_range }}" value="{{($max_range > 1) ? ceil($max_range / 2) : $max_range}}"
-                                                                                            class="slider" id="myRange_{{ $Questionary->question_position }}">
-                                                                                        <input name="question_{{ $Questionary->id }}[]" value=""
-                                                                                            id="question_range_{{ $Questionary->question_position }}"
-                                                                                            type="hidden" class="checkbox-button-input">
-                                                                                    </div>
-                                                                                    <p class="rangeValue"><span id="demo_{{ $Questionary->question_position }}"></span></p>
+                                                                                        $max_range++;
+                                                                                    @endphp                                                                                    
+                                                                                @endif
+                                                                            @endfor
+
+                                                                            <div class="slideContainer">
+                                                                                <div class="rangeInner">
+                                                                                    <h6 class="range d-flex justify-content-between">
+                                                                                        <span>1</span>
+                                                                                        <span>{{$max_range}}</span>
+                                                                                    </h6>
+                                                                                    <input type="range" min="1" max="{{$max_range}}" value="{{($max_range>1)?ceil($max_range/2):$max_range}}"
+                                                                                            class="slider" id="myRange_{{$Questionary->question_position}}">
+
+                                                                                    <input name="question_{{$Questionary->id}}[]"                                                                                                               value=""
+                                                                                            id="question_range_{{$Questionary->question_position}}"
+                                                                                            value=""
+                                                                                            type="hidden"
+                                                                                            class="checkbox-button-input ">
+
                                                                                 </div>
+                                                                                <p class="rangeValue"><span id="demo_{{$Questionary->question_position}}"></span></p>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                </fieldset>
-                                                            </div>
+                                                                </div>
+                                                            </fieldset>
                                                         </div>
-
-                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok"
-                                                            class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;"
-                                                            value="OK" />
                                                     </div>
 
-                                                    <script>
-                                                        $(document).ready(function () {
-                                                            // Set the initial slider value and display it
-                                                            var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
-                                                            var output = document.getElementById("demo_{{ $Questionary->question_position }}");
-                                                            output.innerHTML = slider.value; // Display initial value
-
-                                                            // Update the slider value when the slider is moved
-                                                            slider.oninput = function () {
-                                                                output.innerHTML = this.value;
-                                                                var selectedValue = this.value;
-                                                                $("#question_range_{{ $Questionary->question_position }}").val(selectedValue); // Store selected value
-                                                                // Show the "OK" button once the value is changed
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok").removeClass('hide');
-                                                            };
-
-                                                            // Event listener for the "OK" button click
-                                                            $(document).on("click", "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok", function (event) {
-                                                                event.preventDefault(); // Prevent default form submission
-
-                                                                // Optionally, handle the AJAX submission of the form here, e.g.:
-                                                                const actionUrl = $("#questionForm").attr("action");
-                                                                const formData = $("#questionForm").serialize();
-
-                                                                // AJAX request to load the next question or perform any other action
-                                                                $.ajax({
-                                                                    url: actionUrl,
-                                                                    type: "POST",
-                                                                    data: formData,
-                                                                    success: function (response) {
-                                                                        $("#condition-question").html(response);
-                                                                        // Rebind event listeners to new elements if necessary
-                                                                    },
-                                                                    error: function (xhr) {
-                                                                        console.error("Error loading question:", xhr.responseText);
-                                                                    }
-                                                                });
-                                                            });
-                                                        });
-                                                    </script>
-
+                                                     <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="OK" /> 
+                                                </div>
 
                                                 <script>
                                                     $(document).ready(function () {
@@ -773,7 +745,7 @@
                                                     }
                                                 </script>
 
-                                                <!-- <script>
+                                                {{-- <script>
                                                     $(document).ready(function () {
                                                         $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on("change", function () {
                                                             var option = $("#myRange_{{$Questionary->question_position}}").val();
@@ -788,7 +760,7 @@
                                                     slider.oninput = function () {
                                                         output.innerHTML = this.value;
                                                     }
-                                                </script>  -->
+                                                </script> --}}
 
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
@@ -813,7 +785,7 @@
                                                                     </h4>
                                                                 </legend>
                                                                 <div class="question-body question-fileds-input clearfix notranslate ">
-                                                                    <div class="answer-option-colanswer-option-col-2" style='width:100%'>
+                                                                    <div class="answer-option-colanswer-option-col-2">
                                                                         <div class="recordedAudioWrap">
                                                                             <div class="recordedInner">
                                                                                 <div class="recordAudio">
@@ -1083,7 +1055,7 @@
 
 
 <!-- Conditional Question Javascript -->
-<script>
+<!-- <script>
 
 $(document).ready(function () {
     function isOnScreen(element) {
@@ -1144,75 +1116,116 @@ $(document).ready(function () {
             }
         });
     });
+    // Trigger slide-in animation for the first question
+    $(".question-row.active").addClass("slide-in");
 });
 
-</script> 
+</script>  -->
 
-{{-- <script>
-    $(document).ready(function () {
-    // Function to check if an element is on screen
-    function isOnScreen(element) {
-        if (!element || !element.getBoundingClientRect) {
-            console.error("Invalid element passed to isOnScreen.");
-            return false;
-        }
+<script>
+ $(document).ready(function () {
+    // Function to handle slide animation
+    function slideToNextQuestion(currentElement) {
+        const currentQuestion = $(currentElement).closest('.question-row');
 
-        const rect = element.getBoundingClientRect();
-        const windowWidth = window.innerWidth || document.documentElement.clientWidth;
-        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        // Remove active class from all questions
+        $('.question-row').removeClass('active');
 
-        return (
-            rect.top >= 0 &&
-            rect.left >= 0 &&
-            rect.bottom <= windowHeight &&
-            rect.right <= windowWidth
-        );
+        // Add slide-out animation class to the current question
+        currentQuestion.addClass('slide-active');
+
+        // Wait for the slide-out animation to complete
+        setTimeout(function () {
+            currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+        }, 500); // Matches CSS transition duration
     }
 
-    // Function to switch to the next question
-    function switchToNextQuestion(currentElement) {
-        const currentQuestion = $(currentElement).closest(".question-row")[0];
-        if (!isOnScreen(currentQuestion)) {
-            console.error("Current question is not on screen.");
+    // Function to handle new question loading and active class
+    function handleNewQuestion(response) {
+        const newQuestionContainer = $('#condition-question');
+
+        if (response) {
+            newQuestionContainer.html(response);
+
+            // Add slide-in animation to the new question
+            const newQuestionRow = newQuestionContainer.find('.question-row').first();
+
+            if (newQuestionRow.length > 0) {
+                newQuestionRow.addClass('slide-in');
+
+                // Ensure only the current question gets the active class
+                setTimeout(function () {
+                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                }, 500); // Matches CSS transition duration
+            } else {
+                console.error("New question element not found in response!");
+            }
+        } else {
+            console.error("Empty response received!");
+        }
+    }
+
+    // Add a debounce mechanism to prevent multiple AJAX calls
+    let isAjaxRunning = false;
+
+    // Avoid multiple event listeners
+    $(document).off("change", ".auto-submit-input").on("change", ".auto-submit-input", function (event) {
+        event.preventDefault();
+
+        // Prevent multiple simultaneous AJAX calls
+        if (isAjaxRunning) {
+            console.log("AJAX call already in progress.");
             return;
         }
 
-        $(currentQuestion).addClass("slide-active");
-        setTimeout(function () {
-            $(currentQuestion).removeClass("slide-active").addClass("completed");
-        }, 500); // Matches the CSS transition duration
-    }
+        const actionUrl = $('#questionForm').attr('action'); // Form action URL
+        const formData = $('#questionForm').serialize(); // Serialize form data
+        const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+        const currentElement = this; // Current input element
+        // const input_val = $('.auto-submit-input').val();
 
-    // Event listener for submit button click
-    $(document).on("click", ".auto-submit-input", function (event) {
-        event.preventDefault(); // Prevent default form submission
+        // alert(input_val);
 
-        // Proceed to the next question
-        switchToNextQuestion($(this));
+        // if (!input_val) {
+        //     console.error("Input value is missing!");
+        //     return;
+        // }
 
-        const actionUrl = $("#questionForm").attr("action");
-        const formData = $("#questionForm").serialize();
+        // Trigger slide-out animation for current question
+        slideToNextQuestion(currentElement);
 
-        // AJAX request to load the next question
+        // Set flag to indicate AJAX call in progress
+        isAjaxRunning = true;
+
+        // Perform AJAX request
         $.ajax({
             url: actionUrl,
-            type: "POST",
+            type: 'POST',
             data: formData,
+            headers: {
+                'X-CSRF-TOKEN': csrfToken
+            },
             success: function (response) {
-                $("#condition-question").html(response);
+                // alert("Ok");
+                // Reset the AJAX running flag
+                isAjaxRunning = false;
 
-                // Rebind event listeners to new elements
-                $(document).off("click", ".auto-submit-input").on("click", ".auto-submit-input", function () {
-                    switchToNextQuestion($(this));
-                });
+                // Handle new question with active class
+                handleNewQuestion(response);
             },
             error: function (xhr) {
-                console.error("Error loading question:", xhr.responseText);
+                // Reset the AJAX running flag
+                isAjaxRunning = false;
+
+                alert('An error occurred. Please try again.');
+                console.error("AJAX Error:", xhr.responseText);
             }
         });
     });
+    // Trigger slide-in animation for the first question
+    $(".question-row.active").addClass("slide-in");
 });
-</script> --}}
+</script> 
 
 
 

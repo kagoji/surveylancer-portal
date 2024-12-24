@@ -1,18 +1,25 @@
 <style>
+        .question-row.active{
+            box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2) !important;
+            transform: inherit !important;
+            transition: all 0.5s !important;
+            -ms-transition: all 0.5s !important;
+            -webkit-transition: all 0.5s !important;
+        }
         /* Slide-in animation */
         .question-row.slide-in {
-            animation: slideIn 0.5s ease forwards;
+            animation: slideIn 0.5s ease backwards;
         }
 
         /* Slide-out animation */
         .question-row.slide-active {
-            animation: slideOut 0.5s ease forwards;
+            animation: slideOut 0.5s ease backwards;
         }
 
         /* Keyframes for slide animations */
         @keyframes slideIn {
             from {
-                transform: translateX(-100%);
+                transform: translateX(100%);
                 opacity: 0;
             }
             to {
@@ -27,7 +34,7 @@
                 opacity: 1;
             }
             to {
-                transform: translateX(100%);
+                transform: translateX(-100%);
                 opacity: 0;
             }
         }
@@ -869,6 +876,8 @@
             }
         });
     });
+    // Trigger slide-in animation for the first question
+    $(".question-row.active").addClass("slide-in");
 });
 </script> 
 
