@@ -1,18 +1,17 @@
 <style>
-        .question-row.active{
+        .question-row-innr.active{
             box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2) !important;
-            transform: inherit !important;
             transition: all 0.5s !important;
             -ms-transition: all 0.5s !important;
             -webkit-transition: all 0.5s !important;
         }
         /* Slide-in animation */
-        .question-row.slide-in {
+        .question-row-innr.slide-in {
             animation: slideIn 0.5s ease backwards;
         }
 
         /* Slide-out animation */
-        .question-row.slide-active {
+        .question-row-innr.slide-active {
             animation: slideOut 0.5s ease backwards;
         }
 
@@ -97,7 +96,7 @@
 
                                         @if($Questionary->question_type == "single") {{-- Single Question Block --}}
                                             @if($Questionary->answer_type == "rating") {{-- Rating Type Question --}}
-                                                <div class="question-row question-row-innr  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
+                                                <div class="question-row-innr  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
                                                         <div class="question-fieldset question-legend">
                                                             <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
@@ -136,7 +135,7 @@
 
 
                                             @elseif($Questionary->answer_type == "dropdown") {{-- Dropdown Type Question --}}
-                                                <div class="question-row question-row-innr clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
+                                                <div class="question-row-innr clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
                                                         <div class="question-multiple-choice">
                                                             <h3 class="screenreader-only">Question Title</h3>
@@ -171,7 +170,7 @@
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix"  tabindex="0">
+                                                    <div class="question-row-innr clearfix"  tabindex="0">
                                                         <div data-question-type="open_ended_essay" data-rq-question-type="open_ended"
                                                             class="question-container">
                                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
@@ -201,7 +200,7 @@
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
 
-                                                <div class="question-row question-row-innr clearfix" tabindex="0">
+                                                <div class="question-row-innr clearfix" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -253,7 +252,7 @@
 
                                                 @elseif ($Questionary->answer_type=="emoji") {{-- emoji Type QUestion --}}
 
-                                                <div class="question-row question-row-innr clearfix" tabindex="0">
+                                                <div class="question-row-innr clearfix" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -350,7 +349,7 @@
                                                 @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"
                                                             style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix" tabindex="-1">
+                                                    <div class="question-row-innr clearfix" tabindex="-1">
                                                         <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                                 data-rq-question-type="single_choice_vertical_two_col"
                                                                 class="question-container">
@@ -391,7 +390,7 @@
                                                         </div>
                                                     </div>
                                                     @elseif ($Questionary->answer_type == "slider") {{-- slider Type Question --}}
-                                                    <div class="question-row question-row-innr clearfix overlay" tabindex="0" style='opacity:1'>
+                                                    <div class="question-row-innr clearfix overlay" tabindex="0" style='opacity:1'>
                                                         <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="slider"
                                                             class="question-container">
                                                             <div class="question-single-choice-radio qn question vertical_two_col">
@@ -589,7 +588,7 @@
 
                                                 @else {{-- single mcq Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix"  tabindex="0">
+                                                    <div class="question-row-innr clearfix"  tabindex="0">
                                                         <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -782,10 +781,10 @@
  $(document).ready(function () {
     // Function to handle slide animation
     function slideToNextQuestion(currentElement) {
-        const currentQuestion = $(currentElement).closest('.question-row');
+        const currentQuestion = $(currentElement).closest('.question-row-innr');
 
         // Remove active class from all questions
-        $('.question-row').removeClass('active');
+        $('.question-row-innr').removeClass('active');
 
         // Add slide-out animation class to the current question
         currentQuestion.addClass('slide-active');
@@ -804,7 +803,7 @@
             newQuestionContainer.html(response);
 
             // Add slide-in animation to the new question
-            const newQuestionRow = newQuestionContainer.find('.question-row').first();
+            const newQuestionRow = newQuestionContainer.find('.question-row-innr').first();
 
             if (newQuestionRow.length > 0) {
                 newQuestionRow.addClass('slide-in');
@@ -879,7 +878,7 @@
         });
     });
     // Trigger slide-in animation for the first question
-    $(".question-row.active").addClass("slide-in");
+    $(".question-row-innr.active").addClass("slide-in");
 });
 </script> 
 
