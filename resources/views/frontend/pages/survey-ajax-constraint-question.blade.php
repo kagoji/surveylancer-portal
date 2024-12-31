@@ -1,18 +1,24 @@
 <style>
+        .question-row-innr.active{
+            box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2) !important;
+            transition: all 0.5s !important;
+            -ms-transition: all 0.5s !important;
+            -webkit-transition: all 0.5s !important;
+        }
         /* Slide-in animation */
-        .question-row.slide-in {
-            animation: slideIn 0.5s ease forwards;
+        .question-row-innr.slide-in {
+            animation: slideIn 0.5s ease backwards;
         }
 
         /* Slide-out animation */
-        .question-row.slide-active {
-            animation: slideOut 0.5s ease forwards;
+        .question-row-innr.slide-active {
+            animation: slideOut 0.5s ease backwards;
         }
 
         /* Keyframes for slide animations */
         @keyframes slideIn {
             from {
-                transform: translateX(-100%);
+                transform: translateX(100%);
                 opacity: 0;
             }
             to {
@@ -27,7 +33,7 @@
                 opacity: 1;
             }
             to {
-                transform: translateX(100%);
+                transform: translateX(-100%);
                 opacity: 0;
             }
         }
@@ -90,7 +96,7 @@
 
                                         @if($Questionary->question_type == "single") {{-- Single Question Block --}}
                                             @if($Questionary->answer_type == "rating") {{-- Rating Type Question --}}
-                                                <div class="question-row question-row-innr  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
+                                                <div class="question-row-innr  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
                                                         <div class="question-fieldset question-legend">
                                                             <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
@@ -129,7 +135,7 @@
 
 
                                             @elseif($Questionary->answer_type == "dropdown") {{-- Dropdown Type Question --}}
-                                                <div class="question-row question-row-innr clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
+                                                <div class="question-row-innr clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
                                                         <div class="question-multiple-choice">
                                                             <h3 class="screenreader-only">Question Title</h3>
@@ -164,7 +170,7 @@
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix"  tabindex="0">
+                                                    <div class="question-row-innr clearfix"  tabindex="0">
                                                         <div data-question-type="open_ended_essay" data-rq-question-type="open_ended"
                                                             class="question-container">
                                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
@@ -194,7 +200,7 @@
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
 
-                                                <div class="question-row question-row-innr clearfix" tabindex="0">
+                                                <div class="question-row-innr clearfix" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -246,7 +252,7 @@
 
                                                 @elseif ($Questionary->answer_type=="emoji") {{-- emoji Type QUestion --}}
 
-                                                <div class="question-row question-row-innr clearfix" tabindex="0">
+                                                <div class="question-row-innr clearfix" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -343,7 +349,7 @@
                                                 @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"
                                                             style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix" tabindex="-1">
+                                                    <div class="question-row-innr clearfix" tabindex="-1">
                                                         <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                                 data-rq-question-type="single_choice_vertical_two_col"
                                                                 class="question-container">
@@ -383,72 +389,105 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
-
-                                                <div class="question-row question-row-innr clearfix overlay" tabindex="0">
-                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
-                                                            data-rq-question-type="single_choice_vertical_two_col"
+                                                    @elseif ($Questionary->answer_type == "slider") {{-- slider Type Question --}}
+                                                    <div class="question-row-innr clearfix overlay" tabindex="0" style='opacity:1'>
+                                                        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="slider"
                                                             class="question-container">
-                                                        <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
-                                                                data-question-id="617913915"
-                                                                class=" question-single-choice-radio qn question vertical_two_col">
-                                                            <h3 class="screenreader-only">Question Title</h3>
-                                                            <fieldset class=" question-fieldset" data-radio-button-group="">
-                                                                {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
-                                                                <legend class="question-legend">
-                                                                    <h4 class="question-title-container">
-                                                                        <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">Q<span
-                                                                            class="question-dot">.</span></span><span
-                                                                            class="user-generated notranslate">&nbsp;{{$Questionary->question_title}}</span>
-                                                                    </h4>
-                                                                </legend>
-                                                                <div class="question-body question-fileds-input clearfix notranslate ">
-                                                                    <div class="answer-option-colanswer-option-col-2">
-                                                                        <div class="rangeSelect">
-                                                                            @php
-                                                                                #MaxRangeCalculate
-                                                                                $max_range=0;
-                                                                            @endphp
-                                                                            @for($i=1;$i<=11;$i++)
+                                                            <div class="question-single-choice-radio qn question vertical_two_col">
+                                                                <h3 class="screenreader-only">Question Title</h3>
+                                                                <fieldset class="question-fieldset">
+                                                                    <p class="quenstionCountdown">{{ $answer_campaign }} / {{ $total_campaign }}</p>
+                                                                    <legend class="question-legend">
+                                                                        <h4 class="question-title-container">
+                                                                            <span class="required-asterisk notranslate">*</span><span
+                                                                                class="question-number notranslate">Q<span class="question-dot">.</span></span>
+                                                                            <span class="user-generated notranslate">&nbsp;{{$Questionary->question_title}}</span>
+                                                                        </h4>
+                                                                    </legend>
+                                                                    <div class="question-body question-fields-input clearfix">
+                                                                        <div class="answer-option-col-2" style='width:100%'>
+                                                                            <div class="rangeSelect">
                                                                                 @php
-                                                                                    $options ='question_option_'.$i;
+                                                                                    # Max range calculation
+                                                                                    $max_range = 0;
                                                                                 @endphp
-                                                                                @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                @for($i = 1; $i <= 11; $i++)
                                                                                     @php
-                                                                                        $max_range++;
-                                                                                    @endphp                                                                                    
-                                                                                @endif
-                                                                            @endfor
-
-                                                                            <div class="slideContainer">
-                                                                                <div class="rangeInner">
-                                                                                    <h6 class="range d-flex justify-content-between">
-                                                                                        <span>1</span>
-                                                                                        <span>{{$max_range}}</span>
-                                                                                    </h6>
-                                                                                    <input type="range" min="1" max="{{$max_range}}" value="{{($max_range>1)?ceil($max_range/2):$max_range}}"
-                                                                                            class="slider" id="myRange_{{$Questionary->question_position}}">
-
-                                                                                    <input name="question_{{$Questionary->id}}[]"                                                                                                               value=""
-                                                                                            id="question_range_{{$Questionary->question_position}}"
-                                                                                            value=""
-                                                                                            type="hidden"
-                                                                                            class="checkbox-button-input ">
-
+                                                                                        $options = 'question_option_' . $i;
+                                                                                    @endphp
+                                                                                    @if(isset($Questionary->$options) && !empty($Questionary->$options))
+                                                                                        @php
+                                                                                            $max_range++;
+                                                                                        @endphp
+                                                                                    @endif
+                                                                                @endfor
+                                                                                <div class="slideContainer">
+                                                                                    <div class="rangeInner">
+                                                                                        <h6 class="range d-flex justify-content-between">
+                                                                                            <span>1</span>
+                                                                                            <span>{{ $max_range }}</span>
+                                                                                        </h6>
+                                                                                        <input type="range" min="1" max="{{ $max_range }}" value="{{($max_range > 1) ? ceil($max_range / 2) : $max_range}}"
+                                                                                            class="slider" id="myRange_{{ $Questionary->question_position }}">
+                                                                                        <input name="question_{{ $Questionary->id }}[]" value=""
+                                                                                            id="question_range_{{ $Questionary->question_position }}"
+                                                                                            type="hidden" class="checkbox-button-input">
+                                                                                    </div>
+                                                                                    <p class="rangeValue"><span id="demo_{{ $Questionary->question_position }}"></span></p>
                                                                                 </div>
-                                                                                <p class="rangeValue"><span id="demo_{{$Questionary->question_position}}"></span></p>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                </div>
-                                                            </fieldset>
+                                                                </fieldset>
+                                                            </div>
                                                         </div>
+
+                                                        <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok"
+                                                            class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;"
+                                                            value="OK" />
                                                     </div>
 
-                                                     <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="OK" /> 
-                                                </div>
+                                                    <script>
+                                                        $(document).ready(function () {
+                                                            // Set the initial slider value and display it
+                                                            var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
+                                                            var output = document.getElementById("demo_{{ $Questionary->question_position }}");
+                                                            output.innerHTML = slider.value; // Display initial value
+
+                                                            // Update the slider value when the slider is moved
+                                                            slider.oninput = function () {
+                                                                output.innerHTML = this.value;
+                                                                var selectedValue = this.value;
+                                                                $("#question_range_{{ $Questionary->question_position }}").val(selectedValue); // Store selected value
+                                                                // Show the "OK" button once the value is changed
+                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok").removeClass('hide');
+                                                            };
+
+                                                            // Event listener for the "OK" button click
+                                                            $(document).on("click", "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok", function (event) {
+                                                                event.preventDefault(); // Prevent default form submission
+
+                                                                // Optionally, handle the AJAX submission of the form here, e.g.:
+                                                                const actionUrl = $("#questionForm").attr("action");
+                                                                const formData = $("#questionForm").serialize();
+
+                                                                // AJAX request to load the next question or perform any other action
+                                                                $.ajax({
+                                                                    url: actionUrl,
+                                                                    type: "POST",
+                                                                    data: formData,
+                                                                    success: function (response) {
+                                                                        $("#condition-question").html(response);
+                                                                        // Rebind event listeners to new elements if necessary
+                                                                    },
+                                                                    error: function (xhr) {
+                                                                        console.error("Error loading question:", xhr.responseText);
+                                                                    }
+                                                                });
+                                                            });
+                                                        });
+                                                    </script>
+
 
                                                 <script>
                                                     $(document).ready(function () {
@@ -470,9 +509,7 @@
                                                     }
                                                 </script>
 
-                                            
-
-                                                {{-- <script>
+                                                <!-- <script>
                                                     $(document).ready(function () {
                                                         $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on("change", function () {
                                                             var option = $("#myRange_{{$Questionary->question_position}}").val();
@@ -487,7 +524,7 @@
                                                     slider.oninput = function () {
                                                         output.innerHTML = this.value;
                                                     }
-                                                </script> --}}
+                                                </script> -->
 
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
@@ -512,7 +549,7 @@
                                                                     </h4>
                                                                 </legend>
                                                                 <div class="question-body question-fileds-input clearfix notranslate ">
-                                                                    <div class="answer-option-colanswer-option-col-2">
+                                                                    <div class="answer-option-colanswer-option-col-2" style='width:100%'>
                                                                         <div class="recordedAudioWrap">
                                                                             <div class="recordedInner">
                                                                                 <div class="recordAudio">
@@ -551,7 +588,7 @@
 
                                                 @else {{-- single mcq Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix"  tabindex="0">
+                                                    <div class="question-row-innr clearfix"  tabindex="0">
                                                         <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -738,14 +775,16 @@
                             });
                         </script>
 
+
+
 <script>
  $(document).ready(function () {
     // Function to handle slide animation
     function slideToNextQuestion(currentElement) {
-        const currentQuestion = $(currentElement).closest('.question-row');
+        const currentQuestion = $(currentElement).closest('.question-row-innr');
 
         // Remove active class from all questions
-        $('.question-row').removeClass('active');
+        $('.question-row-innr').removeClass('active');
 
         // Add slide-out animation class to the current question
         currentQuestion.addClass('slide-active');
@@ -764,7 +803,7 @@
             newQuestionContainer.html(response);
 
             // Add slide-in animation to the new question
-            const newQuestionRow = newQuestionContainer.find('.question-row').first();
+            const newQuestionRow = newQuestionContainer.find('.question-row-innr').first();
 
             if (newQuestionRow.length > 0) {
                 newQuestionRow.addClass('slide-in');
@@ -838,6 +877,8 @@
             }
         });
     });
+    // Trigger slide-in animation for the first question
+    $(".question-row-innr.active").addClass("slide-in");
 });
 </script> 
 

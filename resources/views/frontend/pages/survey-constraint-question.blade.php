@@ -31,26 +31,34 @@
             line-height: 1;
             display: none;
         }
-        .question-row.active{
+        .question-row-innr{
+            margin: 50px 0;
+            padding: 60px 30px 40px;
+            box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2);
+            border-radius: 20px;
+            transition: all 0.5s;
+        }
+        .question-row-innr.active{
             box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2) !important;
-            /* transform: scale(1.05) !important; */
             transform: inherit !important;
             transition: all 0.5s !important;
+            -ms-transition: all 0.5s !important;
+            -webkit-transition: all 0.5s !important;
         }
         /* Slide-in animation */
-        .question-row.slide-in {
-            animation: slideIn 0.5s ease forwards;
+        .question-row-innr.slide-in {
+            animation: slideIn 0.5s ease backwards;
         }
 
         /* Slide-out animation */
-        .question-row.slide-active {
-            animation: slideOut 0.5s ease forwards;
+        .question-row-innr.slide-active {
+            animation: slideOut 0.5s ease backwards;
         }
 
         /* Keyframes for slide animations */
         @keyframes slideIn {
             from {
-                transform: translateX(-100%);
+                transform: translateX(100%);
                 opacity: 0;
             }
             to {
@@ -65,7 +73,7 @@
                 opacity: 1;
             }
             to {
-                transform: translateX(100%);
+                transform: translateX(-100%);
                 opacity: 0;
             }
         }
@@ -109,6 +117,7 @@
         .question-modal-wrap.modal{
             z-index: 9999 !important;
             background-color: #000;
+            overflow: initial !important;
         }
         .question-modal-wrap .modal-dialog {
             max-width: 1200px !important;
@@ -133,12 +142,12 @@
             padding-top:50px !important;
         } */
         .question-row-innr {
-        margin: 0 !important;
-        background: #fff !important;
-        padding-top: 50px !important;
-        position: relative;
-        z-index: 999999999;
-    }
+            margin: 0 !important;
+            background: #fff !important;
+            padding-top: 50px !important;
+            position: relative;
+            z-index: 999999999;
+        }
         .question-modal-wrap .modal-header {
             padding: 0 !important;
             border: 0;
@@ -167,6 +176,9 @@
         } */
 
         @media(max-width:479px){
+            .question-row-innr {
+                padding: 60px 15px 40px;
+            }
             .question-modal-wrap .modal-header .close {
                 right: 15px;
                 top: -15px;
@@ -181,6 +193,21 @@
             .question-fileds-input input[type=checkbox]+label:before,
             .question-fileds-input input[type=radio]+label:before {
                 left: 15px !important;
+            }
+            .questionAnswerStoreWrap .survey-page h4, .questionAnswerStoreWrap .survey-page .h4 {
+                font-size: 14px;
+                line-height:1.3;
+            }
+            .survey-page-button{
+                margin-top:15px;
+            }
+            /* .question-body.question-fileds-input{
+                position: relative;
+                overflow: hidden;
+            } */
+            .imgSelectQuestion{
+                width: 100%;
+                overflow-y: scroll;
             }
 
         }
@@ -360,7 +387,7 @@
 
                                         @if($Questionary->question_type == "single") {{-- Single Question Block --}}
                                             @if($Questionary->answer_type == "rating") {{-- Rating Type Question --}}
-                                                <div class="question-row question-row-innr active  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
+                                                <div class="question-row-innr active  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
                                                         <div class="question-fieldset question-legend">
                                                             <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
@@ -399,7 +426,7 @@
 
 
                                             @elseif($Questionary->answer_type == "dropdown") {{-- Dropdown Type Question --}}
-                                                <div class="question-row question-row-innr clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
+                                                <div class="question-row-innr clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
                                                         <div class="question-multiple-choice">
                                                             <h3 class="screenreader-only">Question Title</h3>
@@ -434,7 +461,7 @@
 
                                                 @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix"  tabindex="0">
+                                                    <div class="question-row-innr clearfix"  tabindex="0">
                                                         <div data-question-type="open_ended_essay" data-rq-question-type="open_ended"
                                                             class="question-container">
                                                             <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
@@ -464,7 +491,7 @@
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
 
-                                                <div class="question-row question-row-innr clearfix" tabindex="0">
+                                                <div class="question-row-innr clearfix" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -516,7 +543,7 @@
 
                                                 @elseif ($Questionary->answer_type=="emoji") {{-- emoji Type QUestion --}}
 
-                                                <div class="question-row question-row-innr clearfix" tabindex="0">
+                                                <div class="question-row-innr clearfix" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -613,7 +640,7 @@
                                                 @elseif ($Questionary->answer_type=="flash_image") {{-- flash_image Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"
                                                             style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix" tabindex="-1">
+                                                    <div class="question-row-innr clearfix" tabindex="-1">
                                                         <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                                 data-rq-question-type="single_choice_vertical_two_col"
                                                                 class="question-container">
@@ -655,7 +682,7 @@
                                                     </div>
                                                 @elseif ($Questionary->answer_type=="slider") {{-- slider Type QUestion --}}
 
-                                                <div class="question-row question-row-innr clearfix overlay" tabindex="0">
+                                                <div class="question-row-innr clearfix overlay" tabindex="0">
                                                     <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -819,7 +846,7 @@
 
                                                 @else {{-- single mcq Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row question-row-innr clearfix"  tabindex="0">
+                                                    <div class="question-row-innr clearfix"  tabindex="0" style='transition: all 0.5s'>
                                                         <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
@@ -1051,135 +1078,184 @@
 
 <!-- Conditional Question Javascript -->
 <script>
-
-$(document).ready(function () {
-    function isOnScreen(element) {
-        if (!element || !element.getBoundingClientRect) {
-            console.error("Invalid element passed to isOnScreen.");
-            return false;
-        }
-
-        const rect = element.getBoundingClientRect();
-        const windowWidth = window.innerWidth || document.documentElement.clientWidth;
-        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-
-        return (
-            rect.top >= 0 &&
-            rect.left >= 0 &&
-            rect.bottom <= windowHeight &&
-            rect.right <= windowWidth
-        );
-    }
-
-    function switchToNextQuestion(currentElement) {
-        const currentQuestion = $(currentElement).closest(".question-row")[0];
-        if (!isOnScreen(currentQuestion)) {
-            console.error("Current question is not on screen.");
-            return;
-        }
-
-        $(currentQuestion).addClass("slide-active");
-        setTimeout(function () {
-            $(currentQuestion).removeClass("slide-active").addClass("completed");
-        }, 500);
-    }
-
-    $(".auto-submit-input").on("change", function (event) {
-        event.preventDefault(); // For form auto-submit
-
-        const actionUrl = $("#questionForm").attr("action");
-        const formData = $("#questionForm").serialize();
-
-        // Proceed to next question
-        switchToNextQuestion($(this));
-
-        // AJAX request
-        $.ajax({
-            url: actionUrl,
-            type: "POST",
-            data: formData,
-            success: function (response) {
-                $("#condition-question").html(response);
-
-                // Rebind event listeners
-                $(".auto-submit-input").off("change").on("change", function () {
-                    switchToNextQuestion($(this));
-                });
-            },
-            error: function (xhr) {
-                console.error("Error loading question:", xhr.responseText);
-            }
-        });
-    });
-});
-
-</script> 
-
-{{-- <script>
+var windowWidth = $(window).width();
+if (windowWidth <= 767) {
     $(document).ready(function () {
-    // Function to check if an element is on screen
-    function isOnScreen(element) {
-        if (!element || !element.getBoundingClientRect) {
-            console.error("Invalid element passed to isOnScreen.");
-            return false;
+        function isOnScreen(element) {
+            if (!element || !element.getBoundingClientRect) {
+                console.error("Invalid element passed to isOnScreen.");
+                return false;
+            }
+
+            const rect = element.getBoundingClientRect();
+            const windowWidth = window.innerWidth || document.documentElement.clientWidth;
+            const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= windowHeight &&
+                rect.right <= windowWidth
+            );
         }
 
-        const rect = element.getBoundingClientRect();
-        const windowWidth = window.innerWidth || document.documentElement.clientWidth;
-        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        function switchToNextQuestion(currentElement) {
+            const currentQuestion = $(currentElement).closest(".question-row-innr");
+            if (!isOnScreen(currentQuestion[0])) {
+                console.error("Current question is not on screen.");
+                return;
+            }
 
-        return (
-            rect.top >= 0 &&
-            rect.left >= 0 &&
-            rect.bottom <= windowHeight &&
-            rect.right <= windowWidth
-        );
+            // Add slide-out animation
+            currentQuestion.addClass("slide-active");
+
+            // Wait for animation to complete before marking as completed
+            setTimeout(function () {
+                currentQuestion.removeClass("slide-active").addClass("completed").fadeOut();
+                console.log("Slide-out animation completed.");
+            }, 500); // Adjusted duration for smooth animation
+        }
+
+        // Handle change event on input fields
+        $(".auto-submit-input").on("change", function (event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const actionUrl = $("#questionForm").attr("action");
+            const formData = $("#questionForm").serialize();
+
+            // Slide to the next question
+            switchToNextQuestion($(this));
+
+            // AJAX request to submit data and load the next question
+            $.ajax({
+                url: actionUrl,
+                type: "POST",
+                data: formData,
+                success: function (response) {
+                    $("#condition-question").html(response);
+
+                    // Rebind event listeners for dynamically loaded elements
+                    $(".auto-submit-input").off("change").on("change", function () {
+                        switchToNextQuestion($(this));
+                    });
+                },
+                error: function (xhr) {
+                    console.error("Error loading question:", xhr.responseText);
+                }
+            });
+        });
+
+        // Trigger slide-in animation for the first question on page load
+        $(".question-row-innr.active").addClass("slide-in");
+    });
+}
+</script>
+
+<script>
+ $(document).ready(function () {
+    
+    // Function to handle slide animation
+    function slideToNextQuestion(currentElement) {
+        const currentQuestion = $(currentElement).closest('.question-row-innr');
+
+        // Remove active class from all questions
+        $('.question-row-innr').removeClass('active');
+
+        // Add slide-out animation class to the current question
+        currentQuestion.addClass('slide-active');
+
+        // Wait for the slide-out animation to complete
+        setTimeout(function () {
+            currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+        }, 500); // Matches CSS transition duration
     }
 
-    // Function to switch to the next question
-    function switchToNextQuestion(currentElement) {
-        const currentQuestion = $(currentElement).closest(".question-row")[0];
-        if (!isOnScreen(currentQuestion)) {
-            console.error("Current question is not on screen.");
+    // Function to handle new question loading and active class
+    function handleNewQuestion(response) {
+        const newQuestionContainer = $('#condition-question');
+
+        if (response) {
+            newQuestionContainer.html(response);
+
+            // Add slide-in animation to the new question
+            const newQuestionRow = newQuestionContainer.find('.question-row-innr').first();
+
+            if (newQuestionRow.length > 0) {
+                newQuestionRow.addClass('slide-in');
+
+                // Ensure only the current question gets the active class
+                setTimeout(function () {
+                    newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                }, 500); // Matches CSS transition duration
+            } else {
+                console.error("New question element not found in response!");
+            }
+        } else {
+            console.error("Empty response received!");
+        }
+    }
+
+    // Add a debounce mechanism to prevent multiple AJAX calls
+    let isAjaxRunning = false;
+
+    // Avoid multiple event listeners
+    $(document).off("change", ".auto-submit-input").on("change", ".auto-submit-input", function (event) {
+        event.preventDefault();
+
+        // Prevent multiple simultaneous AJAX calls
+        if (isAjaxRunning) {
+            console.log("AJAX call already in progress.");
             return;
         }
 
-        $(currentQuestion).addClass("slide-active");
-        setTimeout(function () {
-            $(currentQuestion).removeClass("slide-active").addClass("completed");
-        }, 500); // Matches the CSS transition duration
-    }
+        const actionUrl = $('#questionForm').attr('action'); // Form action URL
+        const formData = $('#questionForm').serialize(); // Serialize form data
+        const csrfToken = $('meta[name="csrf-token"]').attr('content'); // CSRF token
+        const currentElement = this; // Current input element
+        // const input_val = $('.auto-submit-input').val();
 
-    // Event listener for submit button click
-    $(document).on("click", ".auto-submit-input", function (event) {
-        event.preventDefault(); // Prevent default form submission
+        // alert(input_val);
 
-        // Proceed to the next question
-        switchToNextQuestion($(this));
+        // if (!input_val) {
+        //     console.error("Input value is missing!");
+        //     return;
+        // }
 
-        const actionUrl = $("#questionForm").attr("action");
-        const formData = $("#questionForm").serialize();
+        // Trigger slide-out animation for current question
+        slideToNextQuestion(currentElement);
 
-        // AJAX request to load the next question
+        // Set flag to indicate AJAX call in progress
+        isAjaxRunning = true;
+
+        // Perform AJAX request
         $.ajax({
             url: actionUrl,
-            type: "POST",
+            type: 'POST',
             data: formData,
+            headers: {
+                'X-CSRF-TOKEN': csrfToken
+            },
             success: function (response) {
-                $("#condition-question").html(response);
+                // alert("Ok");
+                // Reset the AJAX running flag
+                isAjaxRunning = false;
 
-                // Rebind event listeners to new elements
-                $(document).off("click", ".auto-submit-input").on("click", ".auto-submit-input", function () {
-                    switchToNextQuestion($(this));
-                });
+                // Handle new question with active class
+                handleNewQuestion(response);
             },
             error: function (xhr) {
-                console.error("Error loading question:", xhr.responseText);
+                // Reset the AJAX running flag
+                isAjaxRunning = false;
+
+                alert('An error occurred. Please try again.');
+                console.error("AJAX Error:", xhr.responseText);
             }
         });
     });
+    // Trigger slide-in animation for the first question
+    $(".question-row-innr.active").addClass("slide-in");
 });
-</script> --}}
+ </script> 
 
 
 
