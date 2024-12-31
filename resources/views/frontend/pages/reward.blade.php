@@ -87,7 +87,7 @@
                         <p class="rewardPoints text-center">Reward Points: 0</p>
 
                         <p class="surveyAttended text-center">
-                            <span class="sItem">
+                            {{-- <span class="sItem">
                                 <span>Survey Attended</span> <span>:</span> <span>0</span>
                             </span>
                             <span class="sItem">
@@ -95,6 +95,13 @@
                             </span>
                             <span class="sItem">
                                 <span>Purchased Gift</span> <span>:</span> <span>0</span>
+                            </span> --}}
+                            <span class="Item">
+                                <span style="margin-top: 7px; margin-left: -7px;"  class="mb-1 note">
+                                    Please
+                                    <a style="color: #CE367F;" href='{{url('/survey-otp')}}'>SIGN UP </a> or
+                                    <a style="color: #CE367F;" href="{{route('survey-login')}}">LOG IN</a>
+                                to get Reward Points! </span>
                             </span>
                         </p>
                     @endif

@@ -166,7 +166,8 @@
                                     <h1 class="bannerTitle">টি টুয়েন্টি? নাকি ওয়ানডে?</h1>
                                     <br>
 
-                                    <a href='{{url("question/bWF6XzI3")}}' type="button" class="btn">Survey</a>
+                                    {{-- <a href='{{url("question/bWF6XzI3")}}' type="button" class="btn">Survey</a> --}}
+                                    <a href='{{url("survey")}}' type="button" class="btn">Survey</a>
 
 
                                     @if(!\Auth::check())
