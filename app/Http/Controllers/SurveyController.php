@@ -67,8 +67,8 @@ class SurveyController extends Controller
                 ->where('campaign_tbl.id', $campaign_id)
                 ->where('campaign_tbl.campaign_status', 1)
                 ->where('campaign_tbl.is_hidden_campaign','!=', 1)
-                ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
-                ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
+                //->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
+                //->whereDate('campaign_tbl.campaign_end_date','>=', $current_date)
                 ->first();
 
 //            $zone_count = explode(",", $campaign_validation->campaign_zone);

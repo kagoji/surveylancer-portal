@@ -53,7 +53,7 @@
                                 value="{{ \Auth::check() && isset($_REQUEST['is_disclose']) && $_REQUEST['is_disclose'] == 1 ? 1 : 0 }}"
                                 type="text">
 
-                            `
+                            
                             <div class="qutionBodyContent">
                                 
 

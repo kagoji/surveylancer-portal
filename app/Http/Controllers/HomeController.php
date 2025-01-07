@@ -154,9 +154,9 @@ class HomeController extends Controller
                     ->Where(function ($query) use ($current_date) {
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.is_kiosk', 0)
-                            ->where('campaign_tbl.is_hidden_campaign','!=', 1)
-                            ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
-                            ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
+                            ->where('campaign_tbl.is_hidden_campaign','!=', 1);
+                            //->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
+                            //->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                         if (\Auth::check()){
                             if ( \Auth::user()->user_role == 'surveyer'){
                                 $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
@@ -216,14 +216,16 @@ class HomeController extends Controller
                     ->orderBy('campaign_tbl.id', 'DESC')
                     ->get();*/
 
+                   
+
                 $campaign_list = Category::where('category_tbl.category_name', 'LIKE', '%' . $categoryName . '%')
                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                     ->Where(function ($query) use ($current_date) {
                         $query->where('campaign_tbl.campaign_status', 1)
                             ->where('campaign_tbl.is_kiosk', 0)
-                            ->where('campaign_tbl.is_hidden_campaign','!=', 1)
-                            ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
-                            ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
+                            ->where('campaign_tbl.is_hidden_campaign','!=', 1);
+                            //->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
+                            //->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                         if (\Auth::check()){
                             if ( \Auth::user()->user_role == 'surveyer'){
                                 $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
@@ -245,6 +247,8 @@ class HomeController extends Controller
                     ->orderBy('campaign_tbl.id', 'DESC')
 //                    ->toSql();
                     ->get();
+
+                    //dd($campaign_list);
                 return $campaign_list;
 
             });

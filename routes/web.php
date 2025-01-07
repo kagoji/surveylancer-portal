@@ -159,9 +159,10 @@ Route::get('/all', function() {
     //$participate_registration_info = \DB::table('participate_tbl')->insertGetId($participate_registration_confirm);
 
     //qprint_r($participate_registration_info);
-
-
-    $campaign_id = base64_decode('bWF6XzMz');
+    $campaign_id='428';
+    $campaign_id=base64_encode('maz_'.$campaign_id);
+    //$campaign_id = base64_decode($campaign_id);
+    echo $campaign_id;
     dd($campaign_id);
 
           /*  if (!strpos($campaign_id, "_")) {
@@ -306,5 +307,23 @@ Route::get('/mail-check',function(){
 });
 
 //END: Cache CLEAR
+
+
+/**
+ * Servey V2 Question & Answer
+ */
+
+#QuestionPage
+// Route::get('/question/{campaign_id}','SurveyController@question')->name('surveyQuestionPage');
+// Route::post('/question/answer/anonymous','SurveyController@surveyQuestionSubmitForAnonymous');
+// Route::post('/question/answer/participate','SurveyController@surveyQuestionSubmitForParticipate');
+// Route::post('/question/answer/process','SurveyController@surveyQuestionAnswerReceived');
+// Route::post('/save-audio','SurveyController@saveAudio');
+
+
+#Conditional Question
+Route::get('/survey/campaign/question/{campaign_id}','SurveyControllerV2@surveyCampaignQuestionPage')->name('surveyCampaignQuestion');
+Route::post('/survey/campaign/answer/process','SurveyControllerV2@surveyCampaignAnswerProcess')->name('surveyCampaignAnserProcess');
+Route::get('/survey/campaign/question/submit','SurveyControllerV2@surveyConstraintQuestionAnswerSubmit')->name('surveyCampaignAnserSubmit');
 
 
