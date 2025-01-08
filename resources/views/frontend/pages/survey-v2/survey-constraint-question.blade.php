@@ -175,21 +175,33 @@
             z-index: 99999999 !important;
             position: absolute;
             right: 0;
-            top: -15px;
+            top: -30px;
             opacity: 1;
         }
+        .ok-button{
+            background:#CE367F;
+            color:#fff;
+        }
+        .questionAnswerStoreWrap .survey-submit-actions.clearfix .btn{
+            background:#CE367F;
+            color:#fff;
+        };
 
         /* .auto-submit-input {
             pointer-events: auto;
         } */
-
+        @media(max-width:767px){
+            .survey-page-button{
+                margin-top:20px !important;
+            }
+        }
         @media(max-width:479px){
             .question-row-innr {
                 padding: 60px 15px 40px;
             }
             .question-modal-wrap .modal-header .close {
                 right: 15px;
-                top: -15px;
+                top: -30px;
             }
             .radio-button-label-text,
             .checkbox-button-label-text {
@@ -207,7 +219,7 @@
                 line-height:1.3;
             }
             .survey-page-button{
-                margin-top:15px;
+                margin-top:20px !important;
             }
             /* .question-body.question-fileds-input{
                 position: relative;
