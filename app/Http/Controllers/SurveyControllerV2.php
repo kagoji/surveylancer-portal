@@ -692,7 +692,7 @@ class SurveyControllerV2 extends Controller
                     //$data['question'] = $survey_question_info;
 
                 } else { //level next question with option
-
+                    $colum_number = $last_answer_question_option;
                     $survey_question_info = CampaignFlow::where('conditional_question_campaign_id', $campaign_id)
                         ->leftJoin('question_tbl as qd', 'campaign_flow_question_tbl.conditional_question_id', '=', 'qd.id')
                         ->select([
