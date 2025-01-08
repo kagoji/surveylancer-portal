@@ -2,26 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use App\CvInfo;
-use App\Model\Campaign;
-use App\Model\CampaignParticipate;
-use App\Model\Common;
-use App\Model\District;
-use App\Model\OTP;
-use App\Model\Participate;
-use App\Model\ParticipateJoinPoint;
-use App\Model\QuestionAnswer;
-use App\Model\Surveyer;
-use App\Model\SurveyerAssign;
-use App\Model\System;
 use App\User;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Redirect;
+use Validator;
+use App\CvInfo;
+use App\Model\OTP;
+use App\Model\Common;
+use App\Model\System;
 use Mockery\Exception;
+use App\Model\Campaign;
+use App\Model\District;
+use App\Model\Surveyer;
+use App\Model\Participate;
+use Illuminate\Http\Request;
+use App\Model\QuestionAnswer;
+use App\Model\SurveyerAssign;
+use App\Model\CampaignParticipate;
+use App\Model\ParticipateJoinPoint;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Artisan;
-use Validator;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Redirect;
 // use Illuminate\Support\Facades\Session;
 
 class AuthController extends Controller
@@ -243,9 +244,20 @@ class AuthController extends Controller
                     \Session::forget('survey_question_received');
                 }
 
+                #SessionCheckAnd AnswerSubmit After Auth
+                if(Session::has('campaign_all_question_answer_data')){
+                    $all_question_answer_data = Session::get('campaign_all_question_answer_data');
+                    System::CustomLogWritter('campaign_survey', 'pcampaign_all_question_answer_data_submit_profile', json_encode($all_question_answer_data));
+                    $answer_submit =CampaignParticipate::getCampaignSessionSubmitQuestionAnswer($all_question_answer_data);
+                    Session::forget('campaign_all_question_answer_data');
+                }
+
+                
+
 
                 $data['all_district'] = District::select('id','district_name')->orderBy('district_name','DESC')->get();
                 $data['page_title'] = $this->page_title;
+                
                return view('frontend.pages.profile', $data);
 
             } else {

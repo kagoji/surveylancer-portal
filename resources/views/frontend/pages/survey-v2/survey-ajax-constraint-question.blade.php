@@ -46,6 +46,7 @@
                             {{ csrf_field() }}
 
                             <input hidden name="campaign_id" value="{{ $campaign_id }}" type="text">
+                            <input hidden name="is_last" value="{{ isset($is_last)?$is_last:0 }}" type="text">
                             <input hidden name="campaign_title"
                                 value="{{ isset($survey_campaign_info['campaign_info']->campaign_name) ? $survey_campaign_info['campaign_info']->campaign_name : '' }}"
                                 type="text">
@@ -746,21 +747,21 @@
                                     <div class="checkboxBody">
                                         <div class="checkboxItem">
                                             <input type="checkbox" id="item11" checked
-                                                name="permission_for_analysis" value="yes">
+                                                name="permission_for_analysis" value="yes" />
                                             <label for="item11">
                                                 I agree to the Privacy Policy and the Terms and
                                                 Conditions
                                             </label>
                                         </div>
                                         <div class="checkboxItem">
-                                            <input type="checkbox" id="item12" value="yes" checked>
+                                            <input type="checkbox" id="item12" value="yes" checked />
                                             <label for="item12">
                                                 I agree to the collection and sharing of data for
                                                 research purpose
                                             </label>
                                         </div>
                                         <div class="checkboxItem">
-                                            <input type="checkbox" id="item13" value="yes" checked>
+                                            <input type="checkbox" id="item13" value="yes" checked />
                                             <label for="item13">
                                                 I agree to the use of third party cookies for
                                                 research
@@ -770,8 +771,8 @@
                                     </div>
                                 </div>
 
-                                <br>
-                                <br>
+                                <br/>
+                                <br/>
 
                                 <div class="text-center">
 
@@ -792,7 +793,7 @@
                                 $('.close2').click(function() {
                                     //Code to be executed when close is clicked
                                     console.log('close');
-                                    var redirect_url = '{{ route('surveyCampaignAnserSubmit') }}';
+                                    var redirect_url = "{{ route('surveyCampaignAnserSubmit') }}";
                                     window.location.href = redirect_url;
                                 });
                                 // Done button
@@ -803,12 +804,15 @@
                                     var aggreeAll = $('#agreeAll').is(':checked');
                     
                                     console.log('aggreeAll',aggreeAll);
+                                    console.log('user_type',user_type);
                     
                                     if(aggreeAll){
+                                        console.log('press',aggreeAll);
                                         if (user_type == 'anonymous') {
-                                            $("#myModal").modal("show");
+                                            $("#questionMainModalCenter").modal('hide');
+                                            $("#myModal").modal('show');
                                         } else {
-                                            var redirect_url = '{{ route('surveyCampaignAnserSubmit') }}';
+                                            var redirect_url = "{{ route('surveyCampaignAnserSubmit') }}";
                                             window.location.href = redirect_url;
                                         }
                                     }else{

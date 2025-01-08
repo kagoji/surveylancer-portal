@@ -324,11 +324,11 @@
                         </div>
                         <div id="question-alert">Question Submitted Successfully</div>
                         <!-- Button trigger modal -->
-                        <button type="button" class="btn btn-primary campain-modal-btn" data-toggle="modal" data-target="#exampleModalCenter">
+                        <button type="button" class="btn btn-primary campain-modal-btn" data-toggle="modal" data-target="#questionMainModalCenter">
                             Campaign Start
                         </button>
                         <!-- Modal -->
-                        <div class="question-modal-wrap modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                        <div class="question-modal-wrap modal fade" id="questionMainModalCenter" tabindex="-1" role="dialog" aria-labelledby="questionMainModalCenter" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" role="document">
                             <div class="modal-content">
                             <div class="modal-header">
@@ -345,6 +345,7 @@
                             {{ csrf_field() }}
 
                             <input hidden name="campaign_id" value="{{ $campaign_id }}" type="text">
+                            <input hidden name="is_last" value="{{ isset($is_last)?$is_last:0 }}" type="text">
                             <input hidden name="campaign_title"
                                 value="{{ isset($survey_campaign_info['campaign_info']->campaign_name) ? $survey_campaign_info['campaign_info']->campaign_name : '' }}"
                                 type="text">
@@ -1123,7 +1124,7 @@
             $('.close2').click(function() {
                 //Code to be executed when close is clicked
                 console.log('close');
-                var redirect_url = '{{ route('surveyCampaignAnserSubmit') }}';
+                var redirect_url = "{{ route('surveyCampaignAnserSubmit') }}";
                 window.location.href = redirect_url;
             });
             // Done button
@@ -1137,9 +1138,12 @@
 
                 if(aggreeAll){
                     if (user_type == 'anonymous') {
-                        $("#myModal").modal("show");
+                        $("#questionMainModalCenter").modal('hide');
+                        $('#myModal').modal('show');
                     } else {
-                        var redirect_url = '{{ route('surveyCampaignAnserSubmit') }}';
+                        
+                        var redirect_url = "{{ route('surveyCampaignAnserSubmit') }}";
+                        console.log('redirect_url');
                         window.location.href = redirect_url;
                     }
                 }else{

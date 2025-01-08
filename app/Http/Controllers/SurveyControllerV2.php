@@ -44,9 +44,6 @@ class SurveyControllerV2 extends Controller
                 session()->forget('campaign_all_question_answer_data');
             }
 
-            //$get = $this->conditionalSingleQuestion($campaign_id);
-
-            //dd();
 
             $campaign_id = base64_decode($campaign_id);
 
@@ -163,7 +160,10 @@ class SurveyControllerV2 extends Controller
                 System::CustomLogWritter('campaign_survey', 'constraint_question_answwer_sessoion', json_encode($all_question_answer_data));
             }else $all_question_answer_data=[];
 
+          
+
             $is_complete=0;
+            $is_last = 0;
 
             #CampaignLevelQuestion
             $app_level_questions = Cache::remember('app_campaign_level_' . $campaign_id, 30, function () use ($campaign_id) {
@@ -298,13 +298,14 @@ class SurveyControllerV2 extends Controller
                     ->where('conditional_question_parent_id', $current_flow_question->conditional_question_id)->first();
 
                 if (!isset($next_flow_question->id)) {
-                    $is_complete = 1;
+                    $is_last = 1;
                 }
             }
                 
             $data['survey_campaign_info'] = $portal_campaign_info;
             $data['campaign_id'] = $campaign_id;
             $data['is_complete'] = $is_complete;
+            $data['is_last'] = $is_last;
             $data['total_campaign'] = $campaign_level;
             $data['answer_campaign'] = $survey_question_info[0]->question_position;
             $data['title_image'] = isset($portal_campaign_info['campaign_info']->campaign_image) ? $portal_campaign_info['campaign_info']->campaign_image : '';
@@ -332,6 +333,7 @@ class SurveyControllerV2 extends Controller
          
             $now = date("Y-m-d H:i:s");
             $all_question_id = $request->answer_question_id;
+            $is_last = $request->is_last;
             $all_answer_flow_id = $request->answer_flow_id;
             $all_question_answer_title = $request->question_answer_title;
             $all_question_type = $request->question_type;
@@ -406,9 +408,20 @@ class SurveyControllerV2 extends Controller
                         Session::put('campaign_all_question_answer_data', $all_question_answer_data);
                         System::CustomLogWritter('campaign_survey', 'constraint_question_answwer_log', json_encode($question_answer_data));
 
-                        $campaign_con_question = $this->conditionalSingleQuestion($campaign_id);
+                        #LastQuestionChecking
+                        if($is_last==1){
+                     
+                            $data['campaign_id'] = $answer_campaign_id;
+                            $data['is_complete'] = 1;
+                            return view('frontend.pages.survey-v2.survey-ajax-constraint-question', $data);
 
-                        return $campaign_con_question;
+                        }else{
+                            #QuestionAvailable
+                            $campaign_con_question = $this->ajaxCampaignSingleQuestion($campaign_id);
+
+                            return $campaign_con_question;
+                        }
+                        
 
                     }else throw new \Exception('Please Answer the given question');
                 }
@@ -428,7 +441,7 @@ class SurveyControllerV2 extends Controller
      */
 
 
-     private function conditionalSingleQuestion($campaign_id){
+     private function ajaxCampaignSingleQuestion($campaign_id){
         try{
 
             $campaign_id = base64_decode($campaign_id);
@@ -552,6 +565,7 @@ class SurveyControllerV2 extends Controller
             //dd($all_question_answer_data);
 
             $is_complete=0;
+            $is_last = 0;
             #CampaignLevelQuestion
             $app_level_questions = Cache::remember('app_campaign_level_' . $campaign_id, 30, function () use ($campaign_id) {
 
@@ -686,13 +700,14 @@ class SurveyControllerV2 extends Controller
                     ->where('conditional_question_parent_id', $current_flow_question->conditional_question_id)->first();
 
                 if (!isset($next_flow_question->id)) {
-                    $is_complete = 1;
+                    $is_last = 1;
                 }
             }
             
             $data['survey_campaign_info'] = $portal_campaign_info;
             $data['campaign_id'] = $campaign_id;
             $data['is_complete'] = $is_complete;
+            $data['is_last'] = $is_last;
             $data['total_campaign'] = $campaign_level;
             $data['answer_campaign'] = $survey_question_info[0]->question_position;
             // $data['title_image'] = isset($portal_campaign_info['campaign_info']->campaign_image) ? $portal_campaign_info['campaign_info']->campaign_image : '';
@@ -712,7 +727,7 @@ class SurveyControllerV2 extends Controller
 
 
 
-    public function surveyConstraintQuestionAnswerSubmit (Request $request)
+    public function surveyCampaignQuestionAnswerSubmit (Request $request)
     {
         try {
 
