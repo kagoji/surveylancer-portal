@@ -266,6 +266,8 @@ class SurveyControllerV2 extends Controller
                     //$data['question'] = $survey_question_info;
                 }
 
+                //dd($survey_question_info);
+
             } else {
                 //$current_level=1;
                 //First Fetch the question based on the level and branch

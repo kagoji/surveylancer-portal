@@ -125,7 +125,8 @@ class HomeController extends Controller
 //            echo '<pre>';
 //            print_r($all_slider);exit;
 
-            return view('home', $data);
+            //return view('home', $data);
+            return view('frontend.pages.survey-v2.home', $data);
 
 
         } catch (\Exception $e) {
@@ -272,7 +273,8 @@ class HomeController extends Controller
 //            exit;
 
 
-            return view('frontend.pages.survey', $data);
+            //return view('frontend.pages.survey', $data);
+            return view('frontend.pages.survey-v2.survey', $data);
 
 
         /*} catch (\Exception $e) {
