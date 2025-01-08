@@ -325,7 +325,7 @@ Route::get('/mail-check',function(){
 #Conditional Question
 Route::get('/survey/campaign/question/{campaign_id}','SurveyControllerV2@surveyCampaignQuestionPage')->name('surveyCampaignQuestion');
 Route::post('/survey/campaign/answer/process','SurveyControllerV2@surveyCampaignAnswerProcess')->name('surveyCampaignAnserProcess');
-Route::get('/survey/campaign/question/submit','SurveyControllerV2@surveyConstraintQuestionAnswerSubmit')->name('surveyCampaignAnserSubmit');
+Route::get('/survey/campaign/question/answer/submit','SurveyControllerV2@surveyCampaignQuestionAnswerSubmit')->name('surveyCampaignAnserSubmit');
 
 Route::get('/import-campaign-flow',function(){
     try{

@@ -316,11 +316,11 @@
                         </div>
                         <div id="question-alert">Question Submitted Successfully</div>
                         <!-- Button trigger modal -->
-                        <button type="button" class="btn btn-primary campain-modal-btn" data-toggle="modal" data-target="#exampleModalCenter">
+                        <button type="button" class="btn btn-primary campain-modal-btn" data-toggle="modal" data-target="#questionMainModalCenter">
                             Campaign Start
                         </button>
                         <!-- Modal -->
-                        <div class="question-modal-wrap modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                        <div class="question-modal-wrap modal fade" id="questionMainModalCenter" tabindex="-1" role="dialog" aria-labelledby="questionMainModalCenter" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" role="document">
                             <div class="modal-content">
                             <div class="modal-header">
@@ -1130,6 +1130,7 @@
 
                 if(aggreeAll){
                     if (user_type == 'anonymous') {
+                        $("#questionMainModalCenter").modal('hide');
                         $('#myModal').modal('show');
                     } else {
                         

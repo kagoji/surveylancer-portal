@@ -44,9 +44,6 @@ class SurveyControllerV2 extends Controller
                 session()->forget('campaign_all_question_answer_data');
             }
 
-            //$get = $this->conditionalSingleQuestion($campaign_id);
-
-            //dd();
 
             $campaign_id = base64_decode($campaign_id);
 
@@ -162,6 +159,8 @@ class SurveyControllerV2 extends Controller
                 $all_question_answer_data = Session::get('campaign_all_question_answer_data');
                 System::CustomLogWritter('campaign_survey', 'constraint_question_answwer_sessoion', json_encode($all_question_answer_data));
             }else $all_question_answer_data=[];
+
+          
 
             $is_complete=0;
             $is_last = 0;
@@ -418,7 +417,7 @@ class SurveyControllerV2 extends Controller
 
                         }else{
                             #QuestionAvailable
-                            $campaign_con_question = $this->conditionalSingleQuestion($campaign_id);
+                            $campaign_con_question = $this->ajaxCampaignSingleQuestion($campaign_id);
 
                             return $campaign_con_question;
                         }
@@ -442,7 +441,7 @@ class SurveyControllerV2 extends Controller
      */
 
 
-     private function conditionalSingleQuestion($campaign_id){
+     private function ajaxCampaignSingleQuestion($campaign_id){
         try{
 
             $campaign_id = base64_decode($campaign_id);
@@ -728,7 +727,7 @@ class SurveyControllerV2 extends Controller
 
 
 
-    public function surveyConstraintQuestionAnswerSubmit (Request $request)
+    public function surveyCampaignQuestionAnswerSubmit (Request $request)
     {
         try {
 
