@@ -77,7 +77,7 @@
                                                         $matrix_size_count=-1;
                                                     }
                                                 }
-                                                dd($Questionary);
+                                           
                                             @endphp
 
                                             <input type="hidden" name="answer_question_id[]"
@@ -121,7 +121,7 @@
                                                             </legend>
 
 
-                                                            <div class="question-body clearfix notranslate ">
+                                                            <div class="question-body question-fileds-input clearfix notranslate ">
                                                                 <div class="answer-option-colanswer-option-col-2">
 
                                                                     @for ($i = 1; $i <= 11; $i++)

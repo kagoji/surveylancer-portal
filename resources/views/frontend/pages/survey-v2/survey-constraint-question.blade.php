@@ -77,6 +77,14 @@
                 opacity: 0;
             }
         }
+        .survey-page .question-container .quenstionCountdown {
+            color: #CE367F;
+            opacity: 1;
+            font-weight: 500;
+        }
+        .question-fileds-input input[type=checkbox]+label:before {
+            top: 13px;
+        }
         .question-fileds-input label{
             padding:12px 20px 10px 50px !important;
             background: #fff;
@@ -411,7 +419,7 @@
                                                                 </legend>
     
     
-                                                                <div class="question-body clearfix notranslate ">
+                                                                <div class="question-body question-fileds-input clearfix notranslate ">
                                                                     <div class="answer-option-colanswer-option-col-2">
     
                                                                         @for ($i = 1; $i <= 11; $i++)
