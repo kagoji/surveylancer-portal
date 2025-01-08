@@ -407,8 +407,7 @@
                                                             <fieldset class=" question-fieldset">
     
                                                                 <p class="quenstionCountdown">
-                                                                    {{ $key+1 }}
-                                                                    / {{ $numOfQuestion }}</p>
+                                                                    {{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                                 <legend class="question-legend">
                                                                     <h4 id="question-title-1046553673"
                                                                         class="question-title-container"><span

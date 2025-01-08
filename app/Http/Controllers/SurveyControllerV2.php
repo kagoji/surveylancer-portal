@@ -40,6 +40,7 @@ class SurveyControllerV2 extends Controller
     {
         try {
 
+            #ClearAll Preve question Session
             if (session()->has('campaign_all_question_answer_data')) {
                 session()->forget('campaign_all_question_answer_data');
             }
@@ -160,7 +161,7 @@ class SurveyControllerV2 extends Controller
                 System::CustomLogWritter('campaign_survey', 'constraint_question_answwer_sessoion', json_encode($all_question_answer_data));
             }else $all_question_answer_data=[];
 
-          
+          //print_r($all_question_answer_data);
 
             $is_complete=0;
             $is_last = 0;
@@ -189,27 +190,41 @@ class SurveyControllerV2 extends Controller
                 $last_question_array= end($all_question_answer_data);
                 $last_answer_campaign_id = isset($last_question_array['answer_campaign_id']) ?$last_question_array['answer_campaign_id'] : '';
                 $last_answer_question_id = isset($last_question_array['answer_question_id']) ?$last_question_array['answer_question_id'] : '';
-                $last_answer_question_option = isset($last_question_array['question_answer_option_key']) ?$last_question_array['question_answer_option_key'] : '';
                 
-                if (empty($last_answer_question_option))
-                    throw new \Exception('Last question answer missing');
+            
+                if($last_question_array['question_answer_type']=='text' || $last_question_array['question_answer_type']=='audio'){
+                    #FindNextCondtionQuestionProcess
+                    $last_flow_ans = CampaignFlow::find($last_question_array['answer_flow_id']);
 
-                if (!isset($last_question_array['answer_flow_id']))
-                    throw new \Exception('Last question flow missing');
+                    if(!isset($last_flow_ans->id))
+                        throw new \Exception('Last question Flow missing');
 
-                $colum_option = 'question_for_option_'.$last_answer_question_option;
-                $colum_number = $last_answer_question_option;
+                    //Next Level
+                    $jump_question = -1;
 
+
+                }else{
+                    $last_answer_question_option = isset($last_question_array['question_answer_option_key']) ?$last_question_array['question_answer_option_key'] : '';
+                    //dd($last_question_array);
+                    if (empty($last_answer_question_option))
+                        throw new \Exception('Last question answer missing');
+
+                    if (!isset($last_question_array['answer_flow_id']))
+                        throw new \Exception('Last question flow missing');
+
+                    $colum_option = 'question_for_option_'.$last_answer_question_option;
+
+                    #FindNextCondtionQuestionProcess
+                    $last_flow_ans = CampaignFlow::find($last_question_array['answer_flow_id']);
+
+                    if(!isset($last_flow_ans->id))
+                        throw new \Exception('Last question Flow missing');
+
+                    //brach_option_check
+                    $jump_question = $last_flow_ans->$colum_option;
+                }
                 
-
-                #FindNextCondtionQuestionProcess
-                $last_flow_ans = CampaignFlow::find($last_question_array['answer_flow_id']);
-
-                if(!isset($last_flow_ans->id))
-                    throw new \Exception('Last question Flow missing');
-
-                //brach_option_check
-                $jump_question = $last_flow_ans->$colum_option;
+                
 
                 if ($jump_question == -1) { //no jump & goto next level
 
@@ -240,7 +255,7 @@ class SurveyControllerV2 extends Controller
                     //$data['question'] = $survey_question_info;
 
                 } else { //level next question with option
-
+                    $colum_number = $last_answer_question_option;
                     $survey_question_info = CampaignFlow::where('conditional_question_campaign_id', $campaign_id)
                         ->leftJoin('question_tbl as qd', 'campaign_flow_question_tbl.conditional_question_id', '=', 'qd.id')
                         ->select([
@@ -266,7 +281,6 @@ class SurveyControllerV2 extends Controller
                     //$data['question'] = $survey_question_info;
                 }
 
-                //dd($survey_question_info);
 
             } else {
                 //$current_level=1;
@@ -291,7 +305,7 @@ class SurveyControllerV2 extends Controller
                 $survey_question_info[0]->question_position = $get_floq_pos->conditional_question_level;
 
             }
-
+           
             #LastQuestionCheck
             $current_flow_question = CampaignFlow::find($survey_question_info[0]->flow_id);
 
@@ -591,7 +605,41 @@ class SurveyControllerV2 extends Controller
                 $last_question_array= end($all_question_answer_data);
                 $last_answer_campaign_id = isset($last_question_array['answer_campaign_id']) ?$last_question_array['answer_campaign_id'] : '';
                 $last_answer_question_id = isset($last_question_array['answer_question_id']) ?$last_question_array['answer_question_id'] : '';
-                $last_answer_question_option = isset($last_question_array['question_answer_option_key']) ?$last_question_array['question_answer_option_key'] : '';
+                
+
+                if($last_question_array['question_answer_type']=='text' || $last_question_array['question_answer_type']=='audio'){
+                    #FindNextCondtionQuestionProcess
+                    $last_flow_ans = CampaignFlow::find($last_question_array['answer_flow_id']);
+
+                    if(!isset($last_flow_ans->id))
+                        throw new \Exception('Last question Flow missing');
+
+                    //Next Level
+                    $jump_question = -1;
+
+
+                }else{
+                    $last_answer_question_option = isset($last_question_array['question_answer_option_key']) ?$last_question_array['question_answer_option_key'] : '';
+                    //dd($last_question_array);
+                    if (empty($last_answer_question_option))
+                        throw new \Exception('Last question answer missing');
+
+                    if (!isset($last_question_array['answer_flow_id']))
+                        throw new \Exception('Last question flow missing');
+
+                    $colum_option = 'question_for_option_'.$last_answer_question_option;
+
+                    #FindNextCondtionQuestionProcess
+                    $last_flow_ans = CampaignFlow::find($last_question_array['answer_flow_id']);
+
+                    if(!isset($last_flow_ans->id))
+                        throw new \Exception('Last question Flow missing');
+
+                    //brach_option_check
+                    $jump_question = $last_flow_ans->$colum_option;
+                }
+                
+                /*$last_answer_question_option = isset($last_question_array['question_answer_option_key']) ?$last_question_array['question_answer_option_key'] : '';
                 
                 if (empty($last_answer_question_option))
                     throw new \Exception('Last question answer missing');
@@ -613,6 +661,7 @@ class SurveyControllerV2 extends Controller
 
                 //brach_option_check
                 $jump_question = $last_flow_ans->$colum_option;
+                */
 
                 if ($jump_question == -1) { //no jump & goto next level
 
@@ -643,7 +692,7 @@ class SurveyControllerV2 extends Controller
                     //$data['question'] = $survey_question_info;
 
                 } else { //level next question with option
-
+                    $colum_number = $last_answer_question_option;
                     $survey_question_info = CampaignFlow::where('conditional_question_campaign_id', $campaign_id)
                         ->leftJoin('question_tbl as qd', 'campaign_flow_question_tbl.conditional_question_id', '=', 'qd.id')
                         ->select([
