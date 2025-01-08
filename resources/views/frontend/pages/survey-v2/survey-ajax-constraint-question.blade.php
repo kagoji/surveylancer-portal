@@ -209,7 +209,7 @@
                                                         <div class="question-multiple-choice">
                                                             <h3 class="screenreader-only">Question Title</h3>
                                                             <fieldset class="question-fieldset">
-                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
+                                                                <p class="quenstionCountdown" style='top:0;right:25px'>{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                                 <legend class="question-legend">
                                                                     <h4 class="question-title-container">
                                                                         <span class="required-asterisk notranslate">*</span>
