@@ -48,7 +48,6 @@ class ImportCampaignFlow extends Command
                 ->where('cp.campaign_status', 1)
                 ->where('cf.conditional_question_campaign_id', null)
                 ->select('cp.*')
-                ->take(1)
                 ->orderBy('cp.id', 'desc')
                 ->get();
            // dd($import_campaign_list);
