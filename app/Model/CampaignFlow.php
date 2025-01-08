@@ -1,10 +1,10 @@
 <?php
 
-namespace App;
+namespace App\Model;
 
-use App\System;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
+use Symfony\Component\Console\Question\Question;
 
 class CampaignFlow extends Model
 {

@@ -321,9 +321,27 @@ Route::get('/mail-check',function(){
 // Route::post('/save-audio','SurveyController@saveAudio');
 
 
+
 #Conditional Question
 Route::get('/survey/campaign/question/{campaign_id}','SurveyControllerV2@surveyCampaignQuestionPage')->name('surveyCampaignQuestion');
 Route::post('/survey/campaign/answer/process','SurveyControllerV2@surveyCampaignAnswerProcess')->name('surveyCampaignAnserProcess');
 Route::get('/survey/campaign/question/submit','SurveyControllerV2@surveyConstraintQuestionAnswerSubmit')->name('surveyCampaignAnserSubmit');
 
+Route::get('/import-campaign-flow',function(){
+    try{
 
+        $import_campaign_list= DB::table('campaign_tbl as cp')
+        ->leftJoin('campaign_flow_question_tbl as cf','cp.id','=','cf.conditional_question_campaign_id')
+        ->where('cp.campaign_status',1)
+        ->where('cf.conditional_question_campaign_id',null)
+        ->orderBy('cp.id','desc')
+        ->take(3)
+        ->get();
+
+        dd($import_campaign_list);
+     
+       
+    }catch(\Exception $e){
+            echo $e->getMessage();
+        }
+});

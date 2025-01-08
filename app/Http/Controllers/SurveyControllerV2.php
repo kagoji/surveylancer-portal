@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\CampaignFlow;
+use App\Model\CampaignFlow;
 use App\User;
 use App\Model\Gift;
 use App\Model\Common;
