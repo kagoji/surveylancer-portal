@@ -337,6 +337,7 @@
                             {{ csrf_field() }}
 
                             <input hidden name="campaign_id" value="{{ $campaign_id }}" type="text">
+                            <input hidden name="is_last" value="{{ isset($is_last)?$is_last:0 }}" type="text">
                             <input hidden name="campaign_title"
                                 value="{{ isset($survey_campaign_info['campaign_info']->campaign_name) ? $survey_campaign_info['campaign_info']->campaign_name : '' }}"
                                 type="text">
@@ -1115,7 +1116,7 @@
             $('.close2').click(function() {
                 //Code to be executed when close is clicked
                 console.log('close');
-                var redirect_url = '{{ route('surveyCampaignAnserSubmit') }}';
+                var redirect_url = "{{ route('surveyCampaignAnserSubmit') }}";
                 window.location.href = redirect_url;
             });
             // Done button
@@ -1129,9 +1130,11 @@
 
                 if(aggreeAll){
                     if (user_type == 'anonymous') {
-                        $("#myModal").modal("show");
+                        $('#myModal').modal('show');
                     } else {
-                        var redirect_url = '{{ route('surveyCampaignAnserSubmit') }}';
+                        
+                        var redirect_url = "{{ route('surveyCampaignAnserSubmit') }}";
+                        console.log('redirect_url');
                         window.location.href = redirect_url;
                     }
                 }else{
