@@ -40,13 +40,13 @@ class SurveyControllerV2 extends Controller
     {
         try {
 
-            // if (session()->has('campaign_all_question_answer_data')) {
-            //     session()->forget('campaign_all_question_answer_data');
-            // }
+            if (session()->has('campaign_all_question_answer_data')) {
+                session()->forget('campaign_all_question_answer_data');
+            }
 
-            $get = $this->conditionalSingleQuestion($campaign_id);
+            //$get = $this->conditionalSingleQuestion($campaign_id);
 
-            dd();
+            //dd();
 
             $campaign_id = base64_decode($campaign_id);
 
@@ -549,7 +549,7 @@ class SurveyControllerV2 extends Controller
                 System::CustomLogWritter('campaign_survey', 'constraint_question_answwer_sessoion', json_encode($all_question_answer_data));
             }else $all_question_answer_data=[];
 
-            
+            //dd($all_question_answer_data);
 
             $is_complete=0;
             #CampaignLevelQuestion
@@ -590,7 +590,7 @@ class SurveyControllerV2 extends Controller
                 #FindNextCondtionQuestionProcess
                 $last_flow_ans = CampaignFlow::find($last_question_array['answer_flow_id']);
 
-                dd($last_flow_ans);
+                
 
                 if(!isset($last_flow_ans->id))
                     throw new \Exception('Last question Flow missing');
@@ -643,13 +643,14 @@ class SurveyControllerV2 extends Controller
                         ->take(1)
                         ->get();
 
+                        //dd($survey_question_info);
+
                     if (!isset($survey_question_info[0]->id))
                         throw new \Exception('Campaign Flow Question missing');
 
                     #PositionSet
                     $get_floq_pos = CampaignFlow::find($survey_question_info[0]->flow_id);
                     $survey_question_info[0]->question_position = $get_floq_pos->conditional_question_level.".".$get_floq_pos->conditional_question_branch;
-
                     //$data['question'] = $survey_question_info;
                 }
 
@@ -697,7 +698,6 @@ class SurveyControllerV2 extends Controller
             // $data['title_image'] = isset($portal_campaign_info['campaign_info']->campaign_image) ? $portal_campaign_info['campaign_info']->campaign_image : '';
             // $data['page_title'] = 'Surveylancer wants to know your opinion';
             $data['survey_campaign_info']['all_question'] = $survey_question_info;
-
 
             return view('frontend.pages.survey-v2.survey-ajax-constraint-question', $data);
 
