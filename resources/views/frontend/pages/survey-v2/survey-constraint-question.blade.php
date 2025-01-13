@@ -1182,6 +1182,8 @@
     </script>
 
 
+
+
 <!-- Conditional Question Javascript -->
 <script>
 var windowWidth = $(window).width();
@@ -1266,6 +1268,7 @@ if (windowWidth <= 767) {
 
         // Remove active class from all questions
         $('.question-row-innr').removeClass('active');
+        console.log('Next Init')
 
         // Add slide-out animation class to the current question
         currentQuestion.addClass('slide-active');
@@ -1273,6 +1276,7 @@ if (windowWidth <= 767) {
         // Wait for the slide-out animation to complete
         setTimeout(function () {
             currentQuestion.removeClass('slide-active').addClass('completed'); // Mark the question as completed
+            console.log('Next Time Out')
         }, 500); // Matches CSS transition duration
     }
 
@@ -1282,6 +1286,7 @@ if (windowWidth <= 767) {
 
         if (response) {
             newQuestionContainer.html(response);
+            console.log('handle Init');
 
             // Add slide-in animation to the new question
             const newQuestionRow = newQuestionContainer.find('.question-row-innr').first();
@@ -1292,6 +1297,7 @@ if (windowWidth <= 767) {
                 // Ensure only the current question gets the active class
                 setTimeout(function () {
                     newQuestionRow.removeClass('slide-in').addClass('active'); // Set the new question as active
+                    console.log('handle timeout');
                 }, 500); // Matches CSS transition duration
             } else {
                 console.error("New question element not found in response!");
@@ -1357,6 +1363,7 @@ if (windowWidth <= 767) {
                 console.error("AJAX Error:", xhr.responseText);
             }
         });
+        
     });
     // Trigger slide-in animation for the first question
     $(".question-row-innr.active").addClass("slide-in");
