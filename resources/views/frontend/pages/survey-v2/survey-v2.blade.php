@@ -181,6 +181,10 @@ $campaign_id_maz=1;
     font-size: 20px;
     line-height: 1.2;
   }
+
+  .port-item-dsc{
+    text-align: center;
+  }
 </style>
 
 @endsection
