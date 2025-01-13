@@ -294,8 +294,8 @@ $campaign_id_maz=1;
                   @else
                     <div class="objects {{ $data->category_name }}  col-lg-4 col-md-4 col-sm-6 col-xs-4">
                       <div class="port-item">
-                        <!-- <img src="{{ !empty($data->campaign_image) ?$data->campaign_image:asset('frontend/image/survey-image-holder.png') }}" alt="image" class="img-fluid w-100"> -->
-                        <img src="{{ asset('frontend/image/survey-image-holder.png') }}" alt="image" class="img-fluid w-100">
+                        <img src="{{ !empty($data->campaign_image) ?$data->campaign_image:asset('frontend/image/survey-image-holder.png') }}" alt="image" class="img-fluid w-100">
+                        
                         <a class="overlay" href="{{route('surveyCampaignQuestion',$campaign_id)}}">
                           <div class="port-item-dsc">
                             <h5>{{ $data->category_name }}</h5>
@@ -310,8 +310,8 @@ $campaign_id_maz=1;
                 @else
                   <div class="objects {{ $data->category_name }}  col-lg-4 col-md-4 col-sm-6 col-xs-4">
                     <div class="port-item">
-                      <!-- <img src="{{ !empty($data->campaign_image) ?$data->campaign_image:asset('frontend/image/survey-image-holder.png') }}" alt="image" class="img-fluid w-100"> -->
-                      <img src="{{ asset('frontend/image/survey-image-holder.png') }}" alt="image" class="img-fluid w-100">
+                      <img src="{{ !empty($data->campaign_image) ?$data->campaign_image:asset('frontend/image/survey-image-holder.png') }}" alt="image" class="img-fluid w-100">
+                    
 
                       <a class="overlay" href="{{route('surveyCampaignQuestion',$campaign_id)}}">
                         <div class="port-item-dsc">
