@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Model\CampaignFlow;
 use App\User;
 use App\Model\Gift;
 use App\Model\Common;
 use App\Model\System;
+use App\Model\Category;
 use App\Model\Surveyer;
+use App\Model\CampaignFlow;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Model\QuestionAnswer;
@@ -29,7 +30,120 @@ class SurveyControllerV2 extends Controller
         System::AccessLogWrite();
     }
 
-   
+   /**
+     * Survey List Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+
+     public function surveyListPage(Request $request)
+     {
+ 
+             #CategoryListWithCount
+             $current_date = date("Y-m-d"); 
+             $survey_category_list_with_count = Cache::remember('survey_category_list_with_count', 30, function () use ($current_date){
+                 //$current_date = date("Y-m-d");
+                 $category_list = Category::where('category_tbl.category_status', 1)
+                     ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                     ->Where(function ($query) use ($current_date) {
+                         $query->where('campaign_tbl.campaign_status', 1)
+                             ->where('campaign_tbl.is_kiosk', 0)
+                             ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                             ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
+                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
+                         if (\Auth::check()){
+                             if ( \Auth::user()->user_role == 'surveyer'){
+                                 $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
+                             }
+                         }
+                         if (\Auth::check()){
+                             if ( \Auth::user()->user_role == 'participate'){
+                                 $query->wherein('campaign_tbl.campaign_for', ['individual','both']);
+                             }
+                         }
+                         /*->where('campaign_target_user','<=', function($query)
+                             {
+                                 $query->select(DB::raw(1))
+                                     ->from('campaign_participate_tbl')
+                                     ->whereRaw('campaign_tbl.id = campaign_participate_tbl.participate_campaign_id')
+                             });*/
+                     })
+                     ->select(\DB::raw('COUNT(campaign_tbl.id) as total_active_campaign'), 'category_tbl.id as category_id', 'category_tbl.category_name', 'category_tbl.category_image')
+                     ->groupBy('category_tbl.id')
+                     ->get();
+                 return $category_list;
+ 
+             });
+ 
+ 
+             #CampaignVisited
+             $is_visited = [];
+             if (\Auth::check()) {
+                 $is_visited = CampaignParticipate::where('campaign_participate_mobile', \Auth::user()->user_mobile)
+                     ->join('campaign_tbl', 'campaign_tbl.id', '=', 'campaign_participate_tbl.participate_campaign_id')
+                     ->join('category_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                     ->orderBy('campaign_participate_tbl.id', 'DESC')
+                     ->pluck('campaign_tbl.id AS campaign_id');
+             }
+ 
+ 
+             #CampaignListBYCategory
+             $categoryName = $request->category_name;
+ 
+            //  if (empty($categoryName)) {
+            //      $categoryName = isset($survey_category_list_with_count[0]->category_name) ? $survey_category_list_with_count[0]->category_name : '';
+            //  }
+ 
+ 
+ 
+             $survey_category_campaign = Cache::remember('survey_category_campaign', 30, function () use ($current_date) {
+  
+                 $campaign_list = Category::leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
+                     ->Where(function ($query) use ($current_date) {
+                         $query->where('campaign_tbl.campaign_status', 1)
+                             ->where('campaign_tbl.is_kiosk', 0)
+                             ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                             ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
+                             ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
+                         if (\Auth::check()){
+                             if ( \Auth::user()->user_role == 'surveyer'){
+                                 $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
+                             }
+                         }
+                         if (\Auth::check()){
+                             if ( \Auth::user()->user_role == 'participate'){
+                                 $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
+                             }
+                         }
+                             
+                     })
+                     ->select('campaign_tbl.id AS campaign_id', 'campaign_tbl.campaign_category', 'campaign_tbl.campaign_title', 'campaign_tbl.campaign_name', 'campaign_tbl.campaign_requester_name', 'campaign_tbl.campaign_start_date', 'campaign_tbl.campaign_end_date', 'campaign_tbl.campaign_image', 'campaign_tbl.campaign_description', 'campaign_tbl.campaign_target_user', 'campaign_tbl.campaign_for', 'campaign_tbl.campaign_status', 'campaign_tbl.is_disclose', 'category_tbl.category_name', 'category_tbl.id AS category_id','campaign_tbl.is_conditional_question')
+                     ->orderBy('campaign_tbl.id', 'DESC')
+ //                    ->toSql();
+                     ->get();
+ 
+                     //dd($campaign_list);
+                 return $campaign_list;
+ 
+             });
+ 
+ //            return $campaign_list;
+ 
+             #SurveyAssignTaskList
+             if(\Auth::check() && \Auth::user()->user_role=='surveyer')
+                 $data['task_assign'] = SurveyerAssign::getSurveyerTaskAssignList(\Auth::user()->user_mobile);
+ 
+             $data['categoryName'] = $categoryName;
+             $data['is_visited'] = $is_visited;
+             $data['all_category'] = $survey_category_list_with_count;
+             $data['categoryContents'] = $survey_category_campaign;
+             $data['page_title'] = $this->page_title;
+ 
+ 
+             //return view('frontend.pages.survey', $data);
+             return view('frontend.pages.survey-v2.survey-v2', $data);
+ 
+ 
+     }
 
     /**
      * Survey Constrain Question Page
