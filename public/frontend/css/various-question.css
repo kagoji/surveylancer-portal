@@ -316,6 +316,12 @@
     }
 }
 
+@media(max-width:575px){
+    .bannerWrap .bannerInner .bannerContent .bannerTitle {
+        margin-bottom: 80px !important;
+    }
+}
+
 @media (max-width: 420px) {
     .likeItem label {
         min-width: auto;

@@ -190,6 +190,14 @@
         /* .auto-submit-input {
             pointer-events: auto;
         } */
+         .question-body.question-fileds-input{
+            position: relative;
+            overflow: hidden;
+         }
+        .imgSelectQuestion{
+            width: 100%;
+            overflow-y: scroll;
+        }
         @media(max-width:767px){
             .survey-page-button{
                 margin-top:20px !important;
