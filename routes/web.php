@@ -18,9 +18,9 @@ Route::get('/home','HomeController@homePage')->name('homePage');
 #404
 Route::get('/404','HomeController@index_404')->name('404');
 
-#SurveyListByCategory
-Route::get('/survey','HomeController@surveyListPage')->name('surveyListPage');
-Route::get('/survey/{category_name}','HomeController@surveyListPage')->name('surveyListCatPage');
+#SurveyListByCategory --13-01-2025
+// Route::get('/survey','HomeController@surveyListPage')->name('surveyListPage');
+// Route::get('/survey/{category_name}','HomeController@surveyListPage')->name('surveyListCatPage');
 
 #NewsPage
 Route::get('/news','HomeController@newsPage')->name('news');
@@ -320,7 +320,8 @@ Route::get('/mail-check',function(){
 // Route::post('/question/answer/process','SurveyController@surveyQuestionAnswerReceived');
 // Route::post('/save-audio','SurveyController@saveAudio');
 
-
+#SurveyListByCategory
+Route::get('/survey','SurveyControllerV2@surveyListPage')->name('surveyListPage');
 
 #Conditional Question
 Route::get('/survey/campaign/question/{campaign_id}','SurveyControllerV2@surveyCampaignQuestionPage')->name('surveyCampaignQuestion');

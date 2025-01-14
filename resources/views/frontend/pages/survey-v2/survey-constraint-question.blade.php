@@ -127,10 +127,9 @@
             background-color: #000;
             overflow: initial !important;
         }
-        .question-modal-wrap .modal-dialog {
+        .question-modal-wrap{
             max-width: 1200px !important;
             width: 100% !important;
-            margin: 1.75rem auto;
         }
         body.modal-open{
             padding-right:0 !important;
@@ -140,9 +139,14 @@
             border-color: #CE367F !important;
             padding: 15px 40px;
             border-radius: 30px;
+            border: 0 !important;
+            color: #fff;
+            font-size: 18px;
+            line-height: 1;
         }
         .campain-modal-btn:focus {
             box-shadow: none !important;
+            outline: none;
         }
         /* .question-row-innr{
             margin:0 !important;
@@ -190,14 +194,6 @@
         /* .auto-submit-input {
             pointer-events: auto;
         } */
-         .question-body.question-fileds-input{
-            position: relative;
-            overflow: hidden;
-         }
-        .imgSelectQuestion{
-            width: 100%;
-            overflow-y: scroll;
-        }
         @media(max-width:767px){
             .survey-page-button{
                 margin-top:20px !important;
@@ -239,6 +235,79 @@
             }
 
         }
+         /* Modal backdrop styling */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 9998;
+        }
+
+        .modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Modal content styling */
+        .custom-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 50%;
+            background:transparent;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            border-radius: 10px;
+            z-index: 9999;
+            transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .custom-modal.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Close button styling */
+        .close-btn {
+            background: #CE367F;
+            color: white;
+            border: none;
+            padding: 10px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            position: absolute;
+            top: -35px;
+            right: 20px;
+            width: 30px;
+            height: 30px;
+            border-radius: 20px;
+        }
+        .close-btn:focus{
+            outline:none;
+        }
+        .close-btn span {
+            display: inline-block;
+            vertical-align: baseline;
+            font-size: 30px;
+            line-height: 29px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+        }
+
+
+
     </style>
 
     <script type="text/javascript" src="{{ asset('frontend/scroll/jquery.min.js') }}"></script>
@@ -343,20 +412,18 @@
                             @endif
                         </div>
                         <div id="question-alert">Question Submitted Successfully</div>
-                        <!-- Button trigger modal -->
-                        <button type="button" class="btn btn-primary campain-modal-btn" data-toggle="modal" data-target="#questionMainModalCenter">
-                            Campaign Start
-                        </button>
+
+                          <!-- Open Modal Button -->
+                        <button class="open-modal-btn campain-modal-btn">Campaign Start</button>
+
+                        <!-- Modal Backdrop -->
+                        <div class="modal-backdrop" id="modalBackdrop"></div>
+
                         <!-- Modal -->
-                        <div class="question-modal-wrap modal fade" id="questionMainModalCenter" tabindex="-1" role="dialog" aria-labelledby="questionMainModalCenter" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered" role="document">
-                            <div class="modal-content">
-                            <div class="modal-header">
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                                </button>
-                            </div>
-                            <div class="modal-body">
+                        <div class="custom-modal question-modal-wrap" id="customModal">
+               
+                            <button class="close-btn" id="closeModalBtn"><span aria-hidden="true">×</span></button>
+
                             <div id="condition-question">
                             <form id="questionForm" class="form-horizontal " role="form"
                             action="{{route('surveyCampaignAnserProcess') }}"
@@ -1026,6 +1093,9 @@
                                 @endif
                             </div>
                             <!-- Default checked -->
+                        </div>
+                        <!----End Of Modal--->
+                            
                         </form>
                                 @if(isset($is_complete)&&($is_complete==1))
                                 <br>
@@ -1377,6 +1447,33 @@ if (windowWidth <= 767) {
     $(".question-row-innr.active").addClass("slide-in");
 });
  </script> 
+
+
+<!-- JavaScript -->
+<script>
+    // Selecting elements
+    const openModalBtn = document.querySelector('.open-modal-btn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const customModal = document.getElementById('customModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    // Open modal
+    openModalBtn.addEventListener('click', () => {
+      modalBackdrop.classList.add('active');
+      customModal.classList.add('active');
+    });
+
+    // Close modal
+    closeModalBtn.addEventListener('click', () => {
+      modalBackdrop.classList.remove('active');
+      customModal.classList.remove('active');
+    });
+
+    // Prevent modal close when clicking outside the modal
+    modalBackdrop.addEventListener('click', (event) => {
+      event.stopPropagation(); // Do nothing
+    });
+  </script>
 
 
 

@@ -144,7 +144,7 @@ class HomeController extends Controller
 
     public function surveyListPage(Request $request)
     {
-//        try {
+
 
             #CategoryListWithCount
             $current_date = date("Y-m-d"); //25-11-2024/KF
@@ -267,22 +267,9 @@ class HomeController extends Controller
             $data['page_title'] = $this->page_title;
 
 
-
-//            echo '<pre>';
-//            print_r($data);
-//            exit;
-
-
             //return view('frontend.pages.survey', $data);
             return view('frontend.pages.survey-v2.survey', $data);
 
-
-        /*} catch (\Exception $e) {
-
-            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
-            System::ErrorLogWrite($message);
-            return redirect('/404')->with('error_message', $message);
-        }*/
 
     }
 
