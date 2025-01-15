@@ -915,7 +915,7 @@ class SurveyControllerV2 extends Controller
                     return redirect('/survey')->with('message', 'Survey successfully completed');
                 else  return redirect('/survey')->with('errormessage', 'Somethign wrong happened!');
 
-            }else  throw new \Exception('Answer data not available');
+            }else return redirect('/survey')->with('message', 'Survey completed!');
 
 
         }catch (\Exception $e) {
