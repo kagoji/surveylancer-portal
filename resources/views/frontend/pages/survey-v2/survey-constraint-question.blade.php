@@ -980,7 +980,7 @@
                                                     </div>
 
                                                      <!-- <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="OK" />  -->
-                                                     <button id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class=" new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;">OK</button>
+                                                     <button type="button" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class=" new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;">OK</button>
                                                 </div>
 
                                                 <script>
