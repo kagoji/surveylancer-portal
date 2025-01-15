@@ -973,6 +973,7 @@
                 'X-CSRF-TOKEN': csrfToken
             },
             success: function (response) {
+                $("#condition-question").html(response);
                 // alert("Ok");
                 // Reset the AJAX running flag
                 isAjaxRunning = false;

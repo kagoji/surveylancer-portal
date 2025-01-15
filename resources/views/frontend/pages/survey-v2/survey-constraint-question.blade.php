@@ -1503,6 +1503,7 @@ if (windowWidth <= 767) {
             success: function (response) {
                 // alert("Ok");
                 // Reset the AJAX running flag
+                $("#condition-question").html(response);
                 isAjaxRunning = false;
 
                 // Handle new question with active class
