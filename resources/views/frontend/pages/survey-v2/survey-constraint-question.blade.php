@@ -961,16 +961,16 @@
                                                                                         <span>{{$max_range}}</span>
                                                                                     </h6>
                                                                                     <input type="range" min="1" max="{{$max_range}}" value="{{($max_range>1)?ceil($max_range/2):$max_range}}"
-                                                                                            class="slider" id="myRange_{{$Questionary->question_position}}">
+                                                                                            class="slider" id="myRange_{{$Questionary->question_position*10}}">
 
                                                                                     <input name="question_{{$Questionary->id}}[]"                                                                                                               value=""
-                                                                                            id="question_range_{{$Questionary->question_position}}"
+                                                                                            id="question_range_{{$Questionary->question_position*10}}"
                                                                                             value=""
                                                                                             type="hidden"
                                                                                             class="checkbox-button-input ">
 
                                                                                 </div>
-                                                                                <p class="rangeValue"><span id="demo_{{$Questionary->question_position}}"></span></p>
+                                                                                <p class="rangeValue"><span id="demo_{{$Questionary->question_position*10}}"></span></p>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -986,15 +986,15 @@
                                                 <script>
                                                     $(document).ready(function () {
                                                         // Set the initial slider value and display it
-                                                        var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
-                                                        var output = document.getElementById("demo_{{ $Questionary->question_position }}");
+                                                        var slider = document.getElementById("myRange_{{ $Questionary->question_position*10 }}");
+                                                        var output = document.getElementById("demo_{{ $Questionary->question_position*10 }}");
                                                         output.innerHTML = slider.value; // Display initial value
 
                                                         // Update the slider value when the slider is moved
                                                         slider.oninput = function () {
                                                             output.innerHTML = this.value;
                                                             var selectedValue = this.value;
-                                                            $("#question_range_{{ $Questionary->question_position }}").val(selectedValue); // Store selected value
+                                                            $("#question_range_{{ $Questionary->question_position*10 }}").val(selectedValue); // Store selected value
                                                             // Show the "OK" button once the value is changed
                                                             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_range_ok").removeClass('hide');
                                                         };
