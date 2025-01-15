@@ -683,13 +683,15 @@
                                                     <script>
                                                     
 
-                                                    <!-- <script>
-                                                        $(document).ready(function () {
-                                                            $(".recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }} .btn").on("click", function () {
-                                                                $("#recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}_ok").removeClass('hide');
-                                                            });
-                                                        });
-                                                    </script>
+                                                //    <script>
+                                                //         $(document).ready(function () {
+                                                //             $(".recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }} .btn").on("click", function () {
+                                                //                 $("#recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}_ok").removeClass('hide');
+                                                //             });
+                                                //         });
+                                                //     </script>
+                                                  
+                                                    
                                                     <input type="submit" id="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
                                                 </div>
 
