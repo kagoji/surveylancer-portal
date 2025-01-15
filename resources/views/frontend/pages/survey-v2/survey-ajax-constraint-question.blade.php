@@ -550,7 +550,7 @@
                                                         </div>
 
                                                         
-                                                        <button type="button" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class=" new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;">OK</button>
+                                                        <button type="button" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_range_ok" class=" new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;">OK</button>
 
                                                     </div>
 
@@ -567,11 +567,11 @@
                                                                 var selectedValue = this.value;
                                                                 $("#question_range_{{ $Questionary->question_position }}").val(selectedValue); // Store selected value
                                                                 // Show the "OK" button once the value is changed
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok").removeClass('hide');
+                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_range_ok").removeClass('hide');
                                                             };
 
                                                             // Event listener for the "OK" button click
-                                                            $(document).on("click", "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok", function (event) {
+                                                            $(document).on("click", "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_range_ok", function (event) {
                                                                 event.preventDefault(); // Prevent default form submission
 
                                                                 // Optionally, handle the AJAX submission of the form here, e.g.:

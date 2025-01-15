@@ -980,75 +980,50 @@
                                                     </div>
 
                                                      <!-- <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="OK" />  -->
-                                                     <button type="button" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class=" new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;">OK</button>
+                                                     <button type="button" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_range_ok" class=" new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;">OK</button>
                                                 </div>
 
                                                 <script>
                                                     $(document).ready(function () {
-                                                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on(
-                                                            "change",
-                                                            function () {
-                                                                console.log("SSSSSS");
-                                                                var option = $("#myRange_{{ $Questionary->question_position }}").val();
-                                                                $("#question_range_{{ $Questionary->question_position }}").val(option + '_' + option);
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok")
-                                                                    .removeClass('hide');
-                                                                    
+                                                        // Set the initial slider value and display it
+                                                        var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
+                                                        var output = document.getElementById("demo_{{ $Questionary->question_position }}");
+                                                        output.innerHTML = slider.value; // Display initial value
+
+                                                        // Update the slider value when the slider is moved
+                                                        slider.oninput = function () {
+                                                            output.innerHTML = this.value;
+                                                            var selectedValue = this.value;
+                                                            $("#question_range_{{ $Questionary->question_position }}").val(selectedValue); // Store selected value
+                                                            // Show the "OK" button once the value is changed
+                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_range_ok").removeClass('hide');
+                                                        };
+
+                                                        // Event listener for the "OK" button click
+                                                        $(document).on("click", "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_range_ok", function (event) {
+                                                            event.preventDefault(); // Prevent default form submission
+
+                                                            // Optionally, handle the AJAX submission of the form here, e.g.:
+                                                            const actionUrl = $("#questionForm").attr("action");
+                                                            const formData = $("#questionForm").serialize();
+
+                                                            // AJAX request to load the next question or perform any other action
+                                                            $.ajax({
+                                                                url: actionUrl,
+                                                                type: "POST",
+                                                                data: formData,
+                                                                success: function (response) {
+                                                                    $("#condition-question").html(response);
+                                                                    // Rebind event listeners to new elements if necessary
+                                                                },
+                                                                error: function (xhr) {
+                                                                    console.error("Error loading question:", xhr.responseText);
+                                                                }
                                                             });
-
-                                                            
-                                                    });
-
-                                                    // Event listener for the "OK" button click
-                                                    $('#customModal').on("click", "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok", function (event) {
-                                                                event.preventDefault(); // Prevent default form submission
-                                                                console.log("SSS4444");
-                                                                // Optionally, handle the AJAX submission of the form here, e.g.:
-                                                                const actionUrl = $("#questionForm").attr("action");
-                                                                const formData = $("#questionForm").serialize();
-
-                                                                console.log(actionUrl);
-
-                                                                // AJAX request to load the next question or perform any other action
-                                                                $.ajax({
-                                                                    url: actionUrl,
-                                                                    type: "POST",
-                                                                    data: formData,
-                                                                    success: function (response) {
-                                                                        $("#condition-question").html(response);
-                                                                        // Rebind event listeners to new elements if necessary
-                                                                        handleNewQuestion(response);
-                                                                    },
-                                                                    error: function (xhr) {
-                                                                        console.error("Error loading question:", xhr.responseText);
-                                                                    }
-                                                                });
-                                                            });
-                                                    var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
-                                                    var output = document.getElementById("demo_{{ $Questionary->question_position }}");
-                                                    output.innerHTML = slider.value;
-    
-                                                    slider.oninput = function () {
-                                                        output.innerHTML = this.value;
-                                                    }
-                                                </script>
-
-                                                {{-- <script>
-                                                    $(document).ready(function () {
-                                                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on("change", function () {
-                                                            var option = $("#myRange_{{$Questionary->question_position}}").val();
-                                                            $("#question_range_{{$Questionary->question_position}}").val(option+'_'+option);
-                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok").removeClass('hide');
                                                         });
                                                     });
-                                                    var slider = document.getElementById("myRange_{{$Questionary->question_position}}");
-                                                    var output = document.getElementById("demo_{{$Questionary->question_position}}");
-                                                    output.innerHTML = slider.value;
-
-                                                    slider.oninput = function () {
-                                                        output.innerHTML = this.value;
-                                                    }
-                                                </script> --}}
+                                                </script>
+                                                    
 
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
