@@ -849,7 +849,12 @@
                                     if(aggreeAll){
                                         console.log('press',aggreeAll);
                                         if (user_type == 'anonymous') {
-                                            $("#customModal").modal('hide');
+                                            
+                                            const modalBackdrop = document.getElementById('modalBackdrop');
+                                            const customModal = document.getElementById('customModal');
+                                            modalBackdrop.classList.remove('active');
+                                            customModal.classList.remove('active');
+
                                             $("#myModal").modal('show');
                                         } else {
                                             var redirect_url = "{{ route('surveyCampaignAnserSubmit') }}";
