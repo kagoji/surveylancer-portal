@@ -192,8 +192,20 @@ $campaign_id_maz=1;
         padding: 5px 10px;
     }
     #portfolio {
-      padding: 0 !important;
-  }
+        padding: 0 !important;
+    }
+    .overlay{
+      height: auto;
+      transform: scale(1);
+      padding:10px;
+    }
+    .port-item:hover .overlay {
+      transform: scale(1);
+      height: 100%;
+    }
+    .port-item-dsc p {
+        margin-bottom: 0;
+    }
   }
 </style>
 

@@ -306,6 +306,11 @@
             transform: translate(-50%,-50%);
         }
 
+        .ratingcountdown{
+            top: 0px !important;
+            right: 15px !important;
+        }
+
 
 
     </style>
@@ -523,7 +528,7 @@
                                                                                                 id="question_{{ $Questionary->id }}_{{ $i }}"
                                                                                                 name="question_{{ $Questionary->id }}[]"
                                                                                                 type="checkbox"
-                                                                                                class="checkbox-button-input "
+                                                                                                class="checkbox-button-input"
                                                                                                 value="{{ $Questionary->$options }}_{{ $i }}"/><label
                                                                                                 class="answer-label checkbox-button-label
                                                                             no-touch touch-sensitive clearfix"
@@ -544,7 +549,7 @@
                                                         </div>
     
                                                     </div>
-                                                    <script>
+                                                    <!-- <script>
                                                         $(document).ready(function () {
                                                             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field input[type=checkbox]")
                                                                 .on("click", function () {
@@ -558,7 +563,59 @@
                                                             id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID"
                                                             class="new-button ok-button user-generated notranslate hide"
                                                             type="submit">OK
+                                                    </button> -->
+                                                    <button
+                                                        id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID"
+                                                        class="new-button ok-button user-generated notranslate hide"
+                                                        type="button">OK
                                                     </button>
+
+                                                    <script>
+                                                        $(document).ready(function () {
+                                                            // Show the OK button when a checkbox is clicked
+                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field input[type=checkbox]")
+                                                                .on("click", function () {
+                                                                    console.log("Checkbox clicked");
+                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID")
+                                                                        .removeClass("hide");
+                                                                });
+
+                                                            // Event listener for the "OK" button click
+                                                            $("#customModal").on(
+                                                                "click",
+                                                                "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID",
+                                                                function (event) {
+                                                                    event.preventDefault(); // Prevent default form submission
+                                                                    console.log("OK button clicked");
+
+                                                                    // Retrieve action URL and form data
+                                                                    const actionUrl = $("#questionForm").attr("action");
+                                                                    const formData = $("#questionForm").serialize();
+
+                                                                    // AJAX request to load the next question or perform any other action
+                                                                    $.ajax({
+                                                                        url: actionUrl,
+                                                                        type: "POST",
+                                                                        data: formData,
+                                                                        success: function (response) {
+                                                                            console.log("AJAX request successful");
+                                                                            $("#condition-question").html(response);
+
+                                                                            // Rebind event listeners if necessary
+                                                                            bindEventListeners();
+                                                                        },
+                                                                        error: function (xhr) {
+                                                                            console.error("Error loading question:", xhr.responseText);
+                                                                            alert("An error occurred. Please try again.");
+                                                                        }
+                                                                    });
+                                                                }
+                                                            );
+
+                                                            
+                                                        });
+                                                    </script>
+                                                    
                                                 </div>
 
 
@@ -568,7 +625,7 @@
                                                 <div class="question-row-innr active  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
                                                         <div class="question-fieldset question-legend">
-                                                            <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
+                                                            <p class="quenstionCountdown ratingcountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                             <h4 class="question-title-container">
                                                                 <span class="required-asterisk notranslate">*</span>
                                                                 <span class="question-number notranslate">&nbsp;Q
@@ -922,7 +979,8 @@
                                                         </div>
                                                     </div>
 
-                                                     <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="OK" /> 
+                                                     <!-- <input type="submit" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class="auto-submit-input new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="OK" />  -->
+                                                     <button id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok" class=" new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;">OK</button>
                                                 </div>
 
                                                 <script>
@@ -930,12 +988,42 @@
                                                         $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on(
                                                             "change",
                                                             function () {
+                                                                console.log("SSSSSS");
                                                                 var option = $("#myRange_{{ $Questionary->question_position }}").val();
                                                                 $("#question_range_{{ $Questionary->question_position }}").val(option + '_' + option);
                                                                 $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok")
                                                                     .removeClass('hide');
+                                                                    
                                                             });
+
+                                                            
                                                     });
+
+                                                    // Event listener for the "OK" button click
+                                                    $('#customModal').on("click", "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok", function (event) {
+                                                                event.preventDefault(); // Prevent default form submission
+                                                                console.log("SSS4444");
+                                                                // Optionally, handle the AJAX submission of the form here, e.g.:
+                                                                const actionUrl = $("#questionForm").attr("action");
+                                                                const formData = $("#questionForm").serialize();
+
+                                                                console.log(actionUrl);
+
+                                                                // AJAX request to load the next question or perform any other action
+                                                                $.ajax({
+                                                                    url: actionUrl,
+                                                                    type: "POST",
+                                                                    data: formData,
+                                                                    success: function (response) {
+                                                                        $("#condition-question").html(response);
+                                                                        // Rebind event listeners to new elements if necessary
+                                                                        handleNewQuestion(response);
+                                                                    },
+                                                                    error: function (xhr) {
+                                                                        console.error("Error loading question:", xhr.responseText);
+                                                                    }
+                                                                });
+                                                            });
                                                     var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
                                                     var output = document.getElementById("demo_{{ $Questionary->question_position }}");
                                                     output.innerHTML = slider.value;
@@ -1262,10 +1350,10 @@
 
 
 
-<!-- Conditional Question Javascript -->
+<!-- Conditional Question Javascript  for mobile screen-->
 <script>
 var windowWidth = $(window).width();
-if (windowWidth <= 767) {
+if (windowWidth <= 767) { 
     $(document).ready(function () {
         function isOnScreen(element) {
             if (!element || !element.getBoundingClientRect) {
@@ -1304,13 +1392,15 @@ if (windowWidth <= 767) {
 
         // Handle change event on input fields
         $(".auto-submit-input").on("change", function (event) {
+
+            console.log("DDDD");
             event.preventDefault(); // Prevent default form submission
 
             const actionUrl = $("#questionForm").attr("action");
             const formData = $("#questionForm").serialize();
 
             // Slide to the next question
-            switchToNextQuestion($(this));
+            //switchToNextQuestion($(this));
 
             // AJAX request to submit data and load the next question
             $.ajax({
@@ -1320,16 +1410,19 @@ if (windowWidth <= 767) {
                 success: function (response) {
                     $("#condition-question").html(response);
 
-                    // Rebind event listeners for dynamically loaded elements
-                    $(".auto-submit-input").off("change").on("change", function () {
-                        switchToNextQuestion($(this));
-                    });
+                    //Rebind event listeners for dynamically loaded elements
+                    // $(".auto-submit-input").off("change").on("change", function () {
+                    //     switchToNextQuestion($(this));
+                    // });
+                    handleNewQuestion(response);
+                    
                 },
                 error: function (xhr) {
                     console.error("Error loading question:", xhr.responseText);
                 }
             });
         });
+
 
         // Trigger slide-in animation for the first question on page load
         $(".question-row-innr.active").addClass("slide-in");
@@ -1388,9 +1481,11 @@ if (windowWidth <= 767) {
     // Add a debounce mechanism to prevent multiple AJAX calls
     let isAjaxRunning = false;
 
-    // Avoid multiple event listeners
+    // Avoid multiple event listeners with input select
     $(document).off("change", ".auto-submit-input").on("change", ".auto-submit-input", function (event) {
         event.preventDefault();
+
+        console.log("CCCCC");
 
         // Prevent multiple simultaneous AJAX calls
         if (isAjaxRunning) {
@@ -1412,7 +1507,7 @@ if (windowWidth <= 767) {
         // }
 
         // Trigger slide-out animation for current question
-        slideToNextQuestion(currentElement);
+        //slideToNextQuestion(currentElement);
 
         // Set flag to indicate AJAX call in progress
         isAjaxRunning = true;
@@ -1443,13 +1538,17 @@ if (windowWidth <= 767) {
         });
         
     });
+
+    
     // Trigger slide-in animation for the first question
     $(".question-row-innr.active").addClass("slide-in");
 });
+
+
  </script> 
 
 
-<!-- JavaScript -->
+<!-- JavaScript for modal-->
 <script>
     // Selecting elements
     const openModalBtn = document.querySelector('.open-modal-btn');

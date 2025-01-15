@@ -138,7 +138,7 @@
                                                                                             id="question_{{ $Questionary->id }}_{{ $i }}"
                                                                                             name="question_{{ $Questionary->id }}[]"
                                                                                             type="checkbox"
-                                                                                            class="checkbox-button-input auto-submit-input"
+                                                                                            class="checkbox-button-input"
                                                                                             value="{{ $Questionary->$options }}_{{ $i }}"/><label
                                                                                             class="answer-label checkbox-button-label
                                                                         no-touch touch-sensitive clearfix"
@@ -157,6 +157,45 @@
                                                             </div>
                                                         </fieldset>
                                                     </div>
+                                                    <script>
+                                                        $(document).ready(function () {
+                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field input[type=checkbox]")
+                                                                .on("click", function () {
+                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID")
+                                                                        .removeClass("hide");
+                                                                });
+
+
+                                                                // Event listener for the "OK" button click
+                                                            $(document).on("click", "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID", function (event) {
+                                                                event.preventDefault(); // Prevent default form submission
+                                                                console.log("WWWW");
+                                                                // Optionally, handle the AJAX submission of the form here, e.g.:
+                                                                const actionUrl = $("#questionForm").attr("action");
+                                                                const formData = $("#questionForm").serialize();
+
+                                                                // AJAX request to load the next question or perform any other action
+                                                                $.ajax({
+                                                                    url: actionUrl,
+                                                                    type: "POST",
+                                                                    data: formData,
+                                                                    success: function (response) {
+                                                                        $("#condition-question").html(response);
+                                                                        // Rebind event listeners to new elements if necessary
+                                                                    },
+                                                                    error: function (xhr) {
+                                                                        console.error("Error loading question:", xhr.responseText);
+                                                                    }
+                                                                });
+                                                            });
+    
+                                                        });
+                                                    </script>
+                                                    <button
+                                                            id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID"
+                                                            class="new-button ok-button user-generated notranslate hide"
+                                                            type="submit">OK
+                                                    </button>
 
                                                 </div>
                                                 
@@ -167,7 +206,7 @@
                                                 <div class="question-row-innr  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
                                                         <div class="question-fieldset question-legend">
-                                                            <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
+                                                            <p class="quenstionCountdown ratingcountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
                                                             <h4 class="question-title-container">
                                                                 <span class="required-asterisk notranslate">*</span>
                                                                 <span class="question-number notranslate">&nbsp;Q
@@ -891,6 +930,7 @@
     // Avoid multiple event listeners
     $(document).off("change", ".auto-submit-input").on("change", ".auto-submit-input", function (event) {
         event.preventDefault();
+        console.log("EEE");
 
         // Prevent multiple simultaneous AJAX calls
         if (isAjaxRunning) {
@@ -912,7 +952,7 @@
         // }
 
         // Trigger slide-out animation for current question
-        slideToNextQuestion(currentElement);
+        //slideToNextQuestion(currentElement);
 
         // Set flag to indicate AJAX call in progress
         isAjaxRunning = true;

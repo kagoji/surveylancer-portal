@@ -381,11 +381,91 @@
                                             <input type="hidden" name="question_points[]"
                                                 value="{{ $Questionary->question_points }}">
 
+                                                @if($Questionary->question_type == 'multi')
+                                            
+                                            <div class="question-row-innr  clearfix" tabindex="0">
+                                                <div data-question-type="multiple_choice_vertical_two_col"
+                                                        data-rq-question-type="multiple_choice_vertical_two_col"
+                                                        class="question-container">
+                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field"
+                                                            data-qnumber="{{ $Questionary->question_position }}"
+                                                            data-qdispnumber="{{ $Questionary->question_position }}"
+                                                            data-question-id="{{ $Questionary->question_position }}1046553673"
+                                                            class=" question-multiple-choice qn question vertical_two_col">
+                                                        <h3 class="screenreader-only">Question Title</h3>
+                                                        <fieldset class=" question-fieldset">
+
+                                                            <p class="quenstionCountdown">
+                                                                {{ $answer_campaign}} / {{ $total_campaign }}</p>
+                                                            <legend class="question-legend">
+                                                                <h4 id="question-title-1046553673"
+                                                                    class="question-title-container"><span
+                                                                            class="question-number notranslate"> Q 
+                                                                        <span class="question-dot">. </span></span><span
+                                                                            class="user-generated notranslate">
+                                                                        {{ $Questionary->question_title }}</span>
+                                                                </h4>
+                                                            </legend>
+
+
+                                                            <div class="question-body question-fileds-input clearfix notranslate ">
+                                                                <div class="answer-option-colanswer-option-col-2">
+
+                                                                    @for ($i = 1; $i <= 11; $i++)
+                                                                        @php
+                                                                            $options = 'question_option_' . $i;
+                                                                        @endphp
+                                                                        @if (isset($Questionary->$options) &&
+                                                                        !empty($Questionary->$options))
+                                                                            <div
+                                                                                    class="answer-option-cell">
+                                                                                <div data-sm-checkbox
+                                                                                        class="checkbox-button-container ">
+                                                                                    <input
+                                                                                            id="question_{{ $Questionary->id }}_{{ $i }}"
+                                                                                            name="question_{{ $Questionary->id }}[]"
+                                                                                            type="checkbox"
+                                                                                            class="checkbox-button-input "
+                                                                                            value="{{ $Questionary->$options }}_{{ $i }}"/><label
+                                                                                            class="answer-label checkbox-button-label
+                                                                        no-touch touch-sensitive clearfix"
+                                                                                            for="question_{{ $Questionary->id }}_{{ $i }}"><span
+                                                                                                class="checkbox-button-display
+                                                                        "></span><span
+                                                                                                class="checkbox-button-label-text
+                                                                        question-body-font-theme user-generated
+                                                                        ">{{ $Questionary->$options }}</span></label>
+                                                                                </div>
+                                                                            </div> @endif
+                                                                    @endfor
+
+
+                                                                </div>
+                                                            </div>
+                                                        </fieldset>
+                                                    </div>
+
+                                                </div>
+                                                <script>
+                                                    $(document).ready(function () {
+                                                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field input[type=checkbox]")
+                                                            .on("click", function () {
+                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID")
+                                                                    .removeClass("hide");
+                                                            });
+
+                                                    });
+                                                </script>
+                                                <button
+                                                        id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID"
+                                                        class="new-button ok-button user-generated notranslate hide"
+                                                        type="submit">OK
+                                                </button>
+                                            </div>        
 
 
 
-
-                                        @if($Questionary->question_type == "single") {{-- Single Question Block --}}
+                                        @elseif($Questionary->question_type == "single") {{-- Single Question Block --}}
                                             @if($Questionary->answer_type == "rating") {{-- Rating Type Question --}}
                                                 <div class="question-row-innr active  clearfix" tabindex="0" id="question_{{$Questionary->question_position}}">
                                                     <div class="question-container">
