@@ -1317,7 +1317,7 @@
 
                 if(aggreeAll){
                     if (user_type == 'anonymous') {
-                        $("#questionMainModalCenter").modal('hide');
+                        $("#customModal").modal('hide');
                         $('#myModal').modal('show');
                     } else {
                         

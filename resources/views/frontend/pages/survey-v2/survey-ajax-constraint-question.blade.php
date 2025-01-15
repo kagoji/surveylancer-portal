@@ -849,7 +849,7 @@
                                     if(aggreeAll){
                                         console.log('press',aggreeAll);
                                         if (user_type == 'anonymous') {
-                                            $("#questionMainModalCenter").modal('hide');
+                                            $("#customModal").modal('hide');
                                             $("#myModal").modal('show');
                                         } else {
                                             var redirect_url = "{{ route('surveyCampaignAnserSubmit') }}";
