@@ -596,25 +596,25 @@
                                                     </script>
 
 
-                                                <script>
-                                                    $(document).ready(function () {
-                                                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on(
-                                                            "change",
-                                                            function () {
-                                                                var option = $("#myRange_{{ $Questionary->question_position }}").val();
-                                                                $("#question_range_{{ $Questionary->question_position }}").val(option + '_' + option);
-                                                                $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok")
-                                                                    .removeClass('hide');
-                                                            });
-                                                    });
-                                                    var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
-                                                    var output = document.getElementById("demo_{{ $Questionary->question_position }}");
-                                                    output.innerHTML = slider.value;
+                                                <!-- <script>
+                                                    // $(document).ready(function () {
+                                                    //     $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on(
+                                                    //         "change",
+                                                    //         function () {
+                                                    //             var option = $("#myRange_{{ $Questionary->question_position }}").val();
+                                                    //             $("#question_range_{{ $Questionary->question_position }}").val(option + '_' + option);
+                                                    //             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok")
+                                                    //                 .removeClass('hide');
+                                                    //         });
+                                                    // });
+                                                    // var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
+                                                    // var output = document.getElementById("demo_{{ $Questionary->question_position }}");
+                                                    // output.innerHTML = slider.value;
     
-                                                    slider.oninput = function () {
-                                                        output.innerHTML = this.value;
-                                                    }
-                                                </script>
+                                                    // slider.oninput = function () {
+                                                    //     output.innerHTML = this.value;
+                                                    // }
+                                                </script> -->
 
                                                 <!-- <script>
                                                     $(document).ready(function () {
