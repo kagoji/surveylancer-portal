@@ -312,6 +312,16 @@
         }
 
 
+        .question-body.question-fileds-input{
+           position: relative;
+           overflow: hidden;
+       }
+       .imgSelectQuestion{
+           width: 100%;
+           overflow-y: scroll;
+       }
+
+
 
     </style>
 

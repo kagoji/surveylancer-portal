@@ -291,8 +291,11 @@
 }
 
 @media (max-width: 767px) {
-    .likeItem label {
+    /*.likeItem label {
         min-width: 55px;
+    }*/
+    .likeItem label {
+        min-width: auto;
     }
 
     html.auto-scroll .question-row {
