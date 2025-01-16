@@ -592,7 +592,7 @@
                                                             });
 
                                                             // Event listener for the "OK" button click
-                                                            $("#customModal").on("click", okButtonSelector, function (event) {
+                                                            $(okButtonSelector).on("click", function (event) {
                                                                 event.preventDefault(); // Prevent default form submission
                                                                 console.log("OK button clicked");
 
