@@ -165,6 +165,7 @@ $campaign_id_maz=1;
     font-size: 16px;
     color: #CE367F;
     font-weight: 400;
+    margin-bottom: 0;
   }
 
   .comIconInner{
@@ -185,6 +186,16 @@ $campaign_id_maz=1;
   .port-item-dsc{
     text-align: center;
   }
+  @media(max-width:767px){
+    .port-item-dsc h4 {
+        font-size: 15px;
+        margin-bottom: 0;
+    }
+    .port-item-dsc h5 {
+      font-size: 14px;
+      margin-bottom: 5px;
+  }
+}
   @media(max-width:575px){
     .portfolioFilter a {
         margin-right: 10px;
