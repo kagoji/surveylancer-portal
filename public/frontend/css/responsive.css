@@ -31,7 +31,7 @@
     border: none;
 }
 
-@media(max-width:991px) {
+/* @media(max-width:991px) {
     .navbar-light .navbar-nav .nav-link {
         margin: 18px;
         color: #222222;
@@ -81,7 +81,7 @@
     .ser-text p {
         padding: 0 45px 6px;
     }
-}
+} */
 
 @media(max-width:575px) {
     #banner {

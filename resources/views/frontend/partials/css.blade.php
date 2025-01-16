@@ -1898,11 +1898,23 @@
     .SurveyResultSliderWrap .SurveyResultSlider .slick-prev {
         left: 50px;
         background: url("{{asset('frontend/image/left_arrow.png')}}") no-repeat scroll center center / 60px auto;
+        transition: all 0.5s;
     }
 
     .SurveyResultSliderWrap .SurveyResultSlider .slick-next {
         right: 50px;
         background: url("{{asset('frontend/image/right_arrow.png')}}") no-repeat scroll center center / 60px auto;
+        transition: all 0.5s;
+    }
+
+    .SurveyResultSliderWrap .SurveyResultSlider .slick-prev:hover {
+        background: url("{{asset('frontend/image/left_arrow-hover.png')}}") no-repeat scroll center center / 60px auto;
+        transition: all 0.5s;
+    }
+
+    .SurveyResultSliderWrap .SurveyResultSlider .slick-next:hover {
+        background: url("{{asset('frontend/image/right_arrow-hover.png')}}") no-repeat scroll center center / 60px auto;
+        transition: all 0.5s;
     }
 
     .SurveyResultSliderWrap .sliderItem {
@@ -2242,8 +2254,19 @@
     }
 
     @media (max-width: 767px) {
-
-
+        .surCatSingleItem .sliderItem .tendingSliderImg {
+            width: 100%;
+        }
+        .bannerWrap .bannerInner .bannerContent .bannerTitle {
+            font-size: 32px;
+            margin-bottom: 75px;
+        }
+        #SurveyCategoryWrap .container.text-center.ourFeatures.secMarginBottom {
+            margin-bottom: 20px !important;
+        }
+        .SurveyApp .SurveyCategoryWrap {
+            padding: 50px 0 30px !important;
+        }
         .profileMainContent {
             padding: 50px 0px 80px;
         }
