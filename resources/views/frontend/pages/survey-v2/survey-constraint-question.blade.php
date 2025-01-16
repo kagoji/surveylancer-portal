@@ -583,47 +583,43 @@
                                                     <script>
                                                         $(document).ready(function () {
                                                             // Show the OK button when a checkbox is clicked
-                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field input[type=checkbox]")
-                                                                .on("click", function () {
-                                                                    console.log("Checkbox clicked");
-                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID")
-                                                                        .removeClass("hide");
-                                                                });
+                                                            const checkboxSelector = `#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field input[type=checkbox]`;
+                                                            const okButtonSelector = `#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID`;
+
+                                                            $(checkboxSelector).on("click", function () {
+                                                                console.log("Checkbox clicked");
+                                                                $(okButtonSelector).removeClass("hide");
+                                                            });
 
                                                             // Event listener for the "OK" button click
-                                                            $("#customModal").on(
-                                                                "click",
-                                                                "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID",
-                                                                function (event) {
-                                                                    event.preventDefault(); // Prevent default form submission
-                                                                    console.log("OK button clicked");
+                                                            $("#customModal").on("click", okButtonSelector, function (event) {
+                                                                event.preventDefault(); // Prevent default form submission
+                                                                console.log("OK button clicked");
 
-                                                                    // Retrieve action URL and form data
-                                                                    const actionUrl = $("#questionForm").attr("action");
-                                                                    const formData = $("#questionForm").serialize();
+                                                                // Retrieve action URL and form data
+                                                                const actionUrl = $("#questionForm").attr("action");
+                                                                const formData = $("#questionForm").serialize();
 
-                                                                    // AJAX request to load the next question or perform any other action
-                                                                    $.ajax({
-                                                                        url: actionUrl,
-                                                                        type: "POST",
-                                                                        data: formData,
-                                                                        success: function (response) {
-                                                                            console.log("AJAX request successful");
-                                                                            $("#condition-question").html(response);
+                                                                // AJAX request to load the next question or perform any other action
+                                                                $.ajax({
+                                                                    url: actionUrl,
+                                                                    type: "POST",
+                                                                    data: formData,
+                                                                    success: function (response) {
+                                                                        console.log("AJAX request successful");
+                                                                        $("#condition-question").html(response);
 
-                                                                            // Rebind event listeners if necessary
-                                                                            bindEventListeners();
-                                                                        },
-                                                                        error: function (xhr) {
-                                                                            console.error("Error loading question:", xhr.responseText);
-                                                                            alert("An error occurred. Please try again.");
-                                                                        }
-                                                                    });
-                                                                }
-                                                            );
-
-                                                            
+                                                                        // Rebind event listeners if necessary
+                                                                        bindEventListeners();
+                                                                    },
+                                                                    error: function (xhr) {
+                                                                        console.error("Error loading question:", xhr.responseText);
+                                                                        alert("An error occurred. Please try again.");
+                                                                    }
+                                                                });
+                                                            });
                                                         });
+
                                                     </script>
                                                     
                                                 </div>
