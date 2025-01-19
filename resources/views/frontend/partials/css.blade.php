@@ -666,7 +666,7 @@
     }
 
     .surCatSingleItem {
-        margin-bottom: 50px;
+        margin-bottom: 30px;
         display: block;
     }
 
@@ -2265,7 +2265,7 @@
             margin-bottom: 20px !important;
         }
         .SurveyApp .SurveyCategoryWrap {
-            padding: 50px 0 30px !important;
+            padding: 30px 0 30px !important;
         }
         .profileMainContent {
             padding: 50px 0px 80px;
@@ -2383,7 +2383,7 @@
         }
 
         .links {
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         .links br {
@@ -2402,6 +2402,7 @@
             flex-direction: column-reverse;
             display: flex;
             padding: 30px 0 0;
+            text-align: center;
         }
 
         .copyright p span.float-right {
@@ -3463,11 +3464,11 @@
     }
 
     .SurveyApp .SurveyCategoryWrap {
-        padding: 50px 0 80px;
+        padding: 50px 0 50px;
     }
 
     #SurveyCategoryWrap .container.text-center.ourFeatures.secMarginBottom {
-        margin-bottom: 80px;
+        margin-bottom: 50px;
     }
 
     .surImg {
@@ -3964,7 +3965,7 @@
 
         .ourFeatures .historyTabContent h5 {
             font-size: 16px;
-            margin-bottom: 50px;
+            margin-bottom: 30px;
             font-weight: 400;
         }
 
@@ -4064,7 +4065,7 @@
         }
 
         .historyTabContent {
-            padding: 50px 0 0;
+            padding: 20px 0 0;
         }
 
         .historyInfoContent .sliderItem img {
