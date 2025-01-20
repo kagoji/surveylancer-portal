@@ -284,12 +284,15 @@ $campaign_id_maz=1;
             </div>
         </div>
           <div class="row">
+            @php
+              $category = isset($_REQUEST['category']) && !empty($_REQUEST['category'])?trim($_REQUEST['category']):'';
+            @endphp
             <div class="portfolioFilter clearfix col-lg-12">
-              <a href="#" data-filter="*" class="current">All</a>
+              <a href="#" data-filter="*" class="{{empty($category)? 'current':''}}">All</a>
 
               @if(isset($all_category) && count($all_category)>0)
                 @foreach($all_category as $key => $data)
-                  <a href="" data-filter=".{{$data->category_name}}">{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</a>
+                  <a href="" class="{{($category==$data->category_name)? 'current':''}}" data-filter=".{{$data->category_name}}">{{$data->category_name}}&nbsp;({{$data->total_active_campaign}})</a>
                 @endforeach
               @endif
             </div>

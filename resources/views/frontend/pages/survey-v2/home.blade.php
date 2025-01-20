@@ -379,7 +379,7 @@
                     @if(count($datas_getCategoryInfo)>0)
                         @foreach($datas_getCategoryInfo as $data)
                             <div class="col-md-3 col-sm-6 col-12 surveyCatagoryItem">
-                                <a href="survey/{{$data->category_name}}/#SurveyCategoryWrap" class="itemInner">
+                                <a href="{{route('surveyListPage')}}?category={{$data->category_name}}" class="itemInner">
 
                                     <div class="surveyCatIcon">
                                         <div class="icon">

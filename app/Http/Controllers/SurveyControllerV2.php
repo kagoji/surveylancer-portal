@@ -111,7 +111,7 @@ class SurveyControllerV2 extends Controller
                          }
                          if (\Auth::check()){
                              if ( \Auth::user()->user_role == 'participate'){
-                                 $query->wherein('campaign_tbl.campaign_for', ['surveyer','both']);
+                                 $query->wherein('campaign_tbl.campaign_for', ['participate','both']);
                              }
                          }
                              
