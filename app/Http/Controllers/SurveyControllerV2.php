@@ -40,7 +40,11 @@ class SurveyControllerV2 extends Controller
  
              #CategoryListWithCount
              $current_date = date("Y-m-d"); 
-             $survey_category_list_with_count = Cache::remember('survey_category_list_with_count', 30, function () use ($current_date){
+
+             #Dynamic Cache Key
+             $cache_key_survey_category_list_with_count = (\Auth::check())? 'survey_category_list_with_count_'.\Auth::user()->user_role:'survey_category_list_with_count';
+
+             $survey_category_list_with_count = Cache::remember($cache_key_survey_category_list_with_count, 30, function () use ($current_date){
                  //$current_date = date("Y-m-d");
                  $category_list = Category::where('category_tbl.category_status', 1)
                      ->leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
@@ -94,8 +98,9 @@ class SurveyControllerV2 extends Controller
             //  }
  
  
- 
-             $survey_category_campaign = Cache::remember('survey_category_campaign', 30, function () use ($current_date) {
+             #Dynamic Cache Key
+             $cache_key_survey_category_campaign = (\Auth::check())? 'survey_category_campaign_'.\Auth::user()->user_role:'survey_category_campaign';
+             $survey_category_campaign = Cache::remember($cache_key_survey_category_campaign, 30, function () use ($current_date) {
   
                  $campaign_list = Category::leftJoin('campaign_tbl', 'campaign_tbl.campaign_category', '=', 'category_tbl.id')
                      ->Where(function ($query) use ($current_date) {
