@@ -100,7 +100,7 @@
                                                 <div data-question-type="multiple_choice_vertical_two_col"
                                                         data-rq-question-type="multiple_choice_vertical_two_col"
                                                         class="question-container">
-                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field"
+                                                    <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field"
                                                             data-qnumber="{{ $Questionary->question_position }}"
                                                             data-qdispnumber="{{ $Questionary->question_position }}"
                                                             data-question-id="{{ $Questionary->question_position }}1046553673"
@@ -159,15 +159,15 @@
                                                     </div>
                                                     <script>
                                                         $(document).ready(function () {
-                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field input[type=checkbox]")
+                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field input[type=checkbox]")
                                                                 .on("click", function () {
-                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID")
+                                                                    $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field_Should_Be_Same_ID")
                                                                         .removeClass("hide");
                                                                 });
 
 
                                                                 // Event listener for the "OK" button click
-                                                            $(document).on("click", "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID", function (event) {
+                                                            $(document).on("click", "#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field_Should_Be_Same_ID", function (event) {
                                                                 event.preventDefault(); // Prevent default form submission
                                                                 console.log("WWWW");
                                                                 // Optionally, handle the AJAX submission of the form here, e.g.:
@@ -192,7 +192,7 @@
                                                         });
                                                     </script>
                                                     <button
-                                                            id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID"
+                                                            id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field_Should_Be_Same_ID"
                                                             class="new-button ok-button user-generated notranslate hide"
                                                             type="submit">OK
                                                     </button>

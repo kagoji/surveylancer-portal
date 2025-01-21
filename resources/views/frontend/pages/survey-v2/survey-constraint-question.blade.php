@@ -500,7 +500,7 @@
                                                     <div data-question-type="multiple_choice_vertical_two_col"
                                                             data-rq-question-type="multiple_choice_vertical_two_col"
                                                             class="question-container">
-                                                        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field"
+                                                        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field"
                                                                 data-qnumber="{{ $Questionary->question_position }}"
                                                                 data-qdispnumber="{{ $Questionary->question_position }}"
                                                                 data-question-id="{{ $Questionary->question_position }}1046553673"
@@ -575,7 +575,7 @@
                                                             type="submit">OK
                                                     </button> -->
                                                     <button
-                                                        id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID"
+                                                        id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field_Should_Be_Same_ID"
                                                         class="new-button ok-button user-generated notranslate hide"
                                                         type="button">OK
                                                     </button>
@@ -583,8 +583,8 @@
                                                     <script>
                                                         $(document).ready(function () {
                                                             // Show the OK button when a checkbox is clicked
-                                                            const checkboxSelector = `#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field input[type=checkbox]`;
-                                                            const okButtonSelector = `#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_question-field_Should_Be_Same_ID`;
+                                                            const checkboxSelector = `#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field input[type=checkbox]`;
+                                                            const okButtonSelector = `#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field_Should_Be_Same_ID`;
 
                                                             $(checkboxSelector).on("click", function () {
                                                                 console.log("Checkbox clicked");
