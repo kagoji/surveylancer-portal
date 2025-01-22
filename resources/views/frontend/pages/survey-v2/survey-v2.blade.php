@@ -41,9 +41,9 @@ $campaign_id_maz=1;
   }
 
   .port-item img {
-    -webkit-transition: all linear .1s;
-    -o-transition: all linear .1s;
-    transition: all linear .1s;
+    -webkit-transition: all linear .3s;
+    -o-transition: all linear .3s;
+    transition: all linear .3s;
     height: 260px;
     width: 100%;
     object-fit: cover;
@@ -64,17 +64,19 @@ $campaign_id_maz=1;
     background-color: rgba(0, 0, 0, 0.80);
     overflow: hidden;
     width: 100%;
-    height: 100%;
-    transform: scale(0);
-    transition: all 0.4s ease-in-out;
+    height: auto;
+    transform: scale(1);
+    transition: all 0.5s ease-in-out;
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    padding: 10px;
   }
-
   .port-item:hover .overlay {
     transform: scale(1);
+    height:100%;
+    transition: all 0.5s;
   }
 
   .portfolioFilter {

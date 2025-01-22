@@ -101,7 +101,10 @@
 .imgSelectQuestion {
     display: flex;
 }
-
+.imgSelectQuestion::-webkit-scrollbar {
+    width: 0 !important;
+    background : transparent !important;
+}
 .imgSelectQuestion .imgSelectItem img {
     height: 75px;
 }
