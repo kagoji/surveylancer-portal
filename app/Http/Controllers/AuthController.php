@@ -78,7 +78,7 @@ class AuthController extends Controller
     {
         $validator = \Validator::make($request->all(), [
             'mobile_number' => 'required|digits:11',
-            'password' => 'required',
+            'password' => 'required|min:6',
         ]);
 
         if ($validator->fails()) {
@@ -1027,7 +1027,7 @@ class AuthController extends Controller
             $rules = array(
                 'surveyer_name' => 'required|max:30',
                 'surveyer_email' => 'required|email',
-                'password' => 'min:4|required_with:confirm_password|same:confirm_password',
+                'password' => 'min:6|required_with:confirm_password|same:confirm_password',
                 'confirm_password' => 'required',
                 'participate_district' => 'required',
             );
@@ -1154,7 +1154,7 @@ class AuthController extends Controller
                 'surveyer_gender' => 'required',
                 'surveyer_religion' => 'required',
                 'surveyer_occupation' => 'required',
-                'password' => 'min:4|required_with:confirm_password|same:confirm_password',
+                'password' => 'min:6|required_with:confirm_password|same:confirm_password',
                 'confirm_password' => 'required',
             );
 
