@@ -80,6 +80,7 @@ $campaign_id_maz=1;
   }
   .comIconInner{
     position: static !important;
+    transform: none !important;
   }
   .portfolioFilter {
     padding-bottom: 20px;
