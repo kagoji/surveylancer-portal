@@ -78,7 +78,9 @@ $campaign_id_maz=1;
     height:100%;
     transition: all 0.5s;
   }
-
+  .comIconInner{
+    position: static !important;
+  }
   .portfolioFilter {
     padding-bottom: 20px;
   }
