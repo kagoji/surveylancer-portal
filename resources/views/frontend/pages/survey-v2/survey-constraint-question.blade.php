@@ -615,7 +615,7 @@
                                                                     const formData = $("#questionForm").serialize();
 
                                                                     // Add slide-out animation to current question
-                                                                    currentQuestion.addClass("slide-active");
+                                                                    //currentQuestion.addClass("slide-active");
 
                                                                     // Wait for the animation to complete before sending AJAX
                                                                     setTimeout(function () {
@@ -633,9 +633,9 @@
                                                                                 const newQuestion = nextQuestionContainer.find(".multi-question-row-innr").first();
                                                                                 newQuestion.addClass("slide-in");
 
-                                                                                setTimeout(function () {
-                                                                                    newQuestion.removeClass("slide-in").addClass("active");
-                                                                                }, 500); // Matches animation duration
+                                                                                //setTimeout(function () {
+                                                                                    //newQuestion.removeClass("slide-in").addClass("active");
+                                                                                //}, 500); // Matches animation duration
 
                                                                                 // Rebind event listeners for newly added elements
                                                                                 bindEventListeners();
