@@ -561,6 +561,12 @@
                                                                 </div>
                                                             </fieldset>
                                                         </div>
+
+                                                        <button
+                                                        id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field_Should_Be_Same_ID"
+                                                        class="new-button ok-button user-generated notranslate hide"
+                                                        type="button">OK
+                                                    </button>
     
                                                     </div>
                                                     <!-- <script>
@@ -578,11 +584,6 @@
                                                             class="new-button ok-button user-generated notranslate hide"
                                                             type="submit">OK
                                                     </button> -->
-                                                    <button
-                                                        id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field_Should_Be_Same_ID"
-                                                        class="new-button ok-button user-generated notranslate hide"
-                                                        type="button">OK
-                                                    </button>
 
                                                     <script>
                                                         $(document).ready(function () {
