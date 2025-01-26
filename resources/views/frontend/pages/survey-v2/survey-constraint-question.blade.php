@@ -31,6 +31,7 @@
             line-height: 1;
             display: none;
         }
+        .multi-question-row-innr,
         .question-row-innr{
             margin: 50px 0;
             padding: 60px 30px 40px;
@@ -38,19 +39,21 @@
             border-radius: 20px;
             transition: all 0.5s;
         }
-        .question-row-innr.active{
+        /* .question-row-innr.active{
             box-shadow: 0px 10px 100px 0px rgb(0 0 0 / 0.2) !important;
             transform: inherit !important;
             transition: all 0.5s !important;
             -ms-transition: all 0.5s !important;
             -webkit-transition: all 0.5s !important;
-        }
+        } */
         /* Slide-in animation */
+        .multi-question-row-innr.slide-in,
         .question-row-innr.slide-in {
             animation: slideIn 0.5s ease backwards;
         }
 
         /* Slide-out animation */
+        .multi-question-row-innr.slide-active,
         .question-row-innr.slide-active {
             animation: slideOut 0.5s ease backwards;
         }
@@ -153,7 +156,8 @@
             background:#fff !important;
             padding-top:50px !important;
         } */
-        .question-row-innr {
+        .multi-question-row-innr,
+        .question-row-innr{
             margin: 0 !important;
             background: #fff !important;
             padding-top: 50px !important;
@@ -496,7 +500,7 @@
 
                                                 @if($Questionary->question_type == 'multi')
                                             
-                                                <div class="question-row-innr  clearfix" tabindex="0">
+                                                <div class="multi-question-row-innr  clearfix" tabindex="0">
                                                     <div data-question-type="multiple_choice_vertical_two_col"
                                                             data-rq-question-type="multiple_choice_vertical_two_col"
                                                             class="question-container">
@@ -582,6 +586,77 @@
 
                                                     <script>
                                                         $(document).ready(function () {
+                                                            function bindEventListeners() {
+                                                                // Show OK button when any checkbox is selected
+                                                                $(".multi-question-row-innr").each(function () {
+                                                                    const questionField = $(this);
+                                                                    const checkboxSelector = questionField.find("input[type=checkbox]");
+                                                                    const okButton = questionField.find(".ok-button");
+
+                                                                    checkboxSelector.on("change", function () {
+                                                                        // Check if at least one checkbox is selected
+                                                                        const hasChecked = questionField.find("input[type=checkbox]:checked").length > 0;
+                                                                        if (hasChecked) {
+                                                                            okButton.removeClass("hide"); // Show OK button
+                                                                        } else {
+                                                                            okButton.addClass("hide"); // Hide OK button
+                                                                        }
+                                                                    });
+                                                                });
+
+                                                                // Handle OK button click for animation and AJAX request
+                                                                $(".ok-button").off("click").on("click", function (event) {
+                                                                    event.preventDefault(); // Prevent default button action
+
+                                                                    const currentQuestion = $(this).closest(".multi-question-row-innr");
+                                                                    const nextQuestionContainer = $("#condition-question");
+                                                                    const actionUrl = $("#questionForm").attr("action");
+                                                                    const formData = $("#questionForm").serialize();
+
+                                                                    // Add slide-out animation to current question
+                                                                    currentQuestion.addClass("slide-active");
+
+                                                                    // Wait for the animation to complete before sending AJAX
+                                                                    setTimeout(function () {
+                                                                        currentQuestion.removeClass("active").addClass("completed");
+
+                                                                        // AJAX request to load the next question
+                                                                        $.ajax({
+                                                                            url: actionUrl,
+                                                                            type: "POST",
+                                                                            data: formData,
+                                                                            success: function (response) {
+                                                                                nextQuestionContainer.html(response);
+
+                                                                                // Add slide-in animation to the new question
+                                                                                const newQuestion = nextQuestionContainer.find(".multi-question-row-innr").first();
+                                                                                newQuestion.addClass("slide-in");
+
+                                                                                setTimeout(function () {
+                                                                                    newQuestion.removeClass("slide-in").addClass("active");
+                                                                                }, 500); // Matches animation duration
+
+                                                                                // Rebind event listeners for newly added elements
+                                                                                bindEventListeners();
+                                                                            },
+                                                                            error: function (xhr) {
+                                                                                console.error("Error loading question:", xhr.responseText);
+                                                                                alert("An error occurred. Please try again.");
+                                                                            }
+                                                                        });
+                                                                    }, 500); // Matches animation duration
+                                                                });
+                                                            }
+
+                                                            // Initialize the first question as active and bind event listeners
+                                                            $(".multi-question-row-innr.active").addClass("slide-in");
+                                                            bindEventListeners();
+                                                        });
+
+                                                    </script>
+
+                                                    <!-- <script>
+                                                        $(document).ready(function () {
                                                             // Show the OK button when a checkbox is clicked
                                                             const checkboxSelector = `#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field input[type=checkbox]`;
                                                             const okButtonSelector = `#campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_question-field_Should_Be_Same_ID`;
@@ -620,7 +695,7 @@
                                                             });
                                                         });
 
-                                                    </script>
+                                                    </script> -->
                                                     
                                                 </div>
 
@@ -989,6 +1064,71 @@
                                                      <button type="button" id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position*10 }}_range_ok" class=" new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;">OK</button>
                                                 </div>
 
+                                                <!-- <script>
+                                                    $(document).ready(function () {
+                                                        // Initialize slider and OK button functionality
+                                                        $(".question-row-innr").each(function () {
+                                                            const questionContainer = $(this);
+                                                            const slider = questionContainer.find(".slider");
+                                                            const sliderValueDisplay = questionContainer.find(".rangeValue span");
+                                                            const okButton = questionContainer.find(".ok-button");
+
+                                                            // Set initial slider value
+                                                            sliderValueDisplay.text(slider.val());
+
+                                                            // Show OK button when slider value changes
+                                                            slider.on("input", function () {
+                                                                const currentValue = $(this).val();
+                                                                sliderValueDisplay.text(currentValue);
+
+                                                                // Set the hidden input value
+                                                                questionContainer.find("input[type=hidden]").val(currentValue);
+
+                                                                // Show the OK button
+                                                                okButton.removeClass("hide");
+                                                            });
+
+                                                            // OK button click event
+                                                            okButton.on("click", function (event) {
+                                                                event.preventDefault();
+
+                                                                // Add slide-out animation to the current question
+                                                                questionContainer.addClass("slide-active");
+
+                                                                setTimeout(function () {
+                                                                    // Hide the current question
+                                                                    questionContainer.removeClass("active").addClass("completed");
+
+                                                                    // Load the next question via AJAX
+                                                                    const actionUrl = $("#questionForm").attr("action");
+                                                                    const formData = $("#questionForm").serialize();
+
+                                                                    $.ajax({
+                                                                        url: actionUrl,
+                                                                        type: "POST",
+                                                                        data: formData,
+                                                                        success: function (response) {
+                                                                            $("#condition-question").html(response);
+
+                                                                            // Initialize new elements
+                                                                            const newQuestion = $("#condition-question").find(".question-row-innr").first();
+                                                                            newQuestion.addClass("slide-in");
+
+                                                                            setTimeout(function () {
+                                                                                newQuestion.removeClass("slide-in").addClass("active");
+                                                                            }, 500); // Matches animation duration
+                                                                        },
+                                                                        error: function (xhr) {
+                                                                            console.error("Error loading question:", xhr.responseText);
+                                                                        }
+                                                                    });
+                                                                }, 500); // Matches animation duration
+                                                            });
+                                                        });
+                                                    });
+
+                                                </script> -->
+
                                                 <script>
                                                     $(document).ready(function () {
                                                         // Set the initial slider value and display it
@@ -1029,6 +1169,7 @@
                                                         });
                                                     });
                                                 </script>
+                                                
                                                     
 
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
@@ -1530,9 +1671,10 @@ if (windowWidth <= 767) {
     // Trigger slide-in animation for the first question
     $(".question-row-innr.active").addClass("slide-in");
 });
-
-
  </script> 
+
+
+
 
 
 <!-- JavaScript for modal-->

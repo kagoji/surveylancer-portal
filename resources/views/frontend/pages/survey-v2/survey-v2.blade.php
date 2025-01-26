@@ -82,6 +82,13 @@ $campaign_id_maz=1;
     position: static !important;
     transform: none !important;
   }
+  .comIconInner p,
+  .comIconInner i {
+    color: #CE367F;
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0 !important;
+}
   .portfolioFilter {
     padding-bottom: 20px;
   }
