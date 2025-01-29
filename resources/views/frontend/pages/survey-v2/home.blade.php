@@ -51,6 +51,33 @@
 
     <header>
         <style>
+            .hm-singup-sec-wrap{
+                background:#fff;
+                border:0 !important;
+                padding-top:70px;
+                padding-bottom:20px;
+            }
+            .hm-singup-wrap {
+                background: #1F1C3A;
+                padding: 20px 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-radius: 5px;
+            }
+            .hm-singup-wrap h3{
+                color:#fff;
+                margin-bottom:0;
+            }
+            .hm-singup-wrap a {
+                display: inline-block;
+                vertical-align: baseline;
+                text-decoration: none;
+                color: #fff;
+                background: #CE367F;
+                padding: 10px 20px;
+                border-radius: 5px;
+            }
             @media(max-width:767px){
                 .carousel-item .carousel-cap .btn {
                     width: 120px;
@@ -58,6 +85,13 @@
                     font-size: 15px;
                 }
             }
+            @media(max-width:479px){
+                .hm-singup-wrap{
+                    display: block;
+                    align-items: center;
+                }
+            }
+            
         </style>
         <div id="indicators" class="carousel slide" data-ride="carousel">
 
@@ -133,6 +167,20 @@
             </div>
         </div>
     </header>
+
+
+ <div class='hm-singup-sec-wrap'>
+    <div class='container'>
+      <div class='row'>
+        <div class='col-md-12'>
+          <div class='hm-singup-wrap'>
+             <h3>Please download for app</h3>
+             <a href='#'>App Download</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
     <div id="mydivs">
         <div class="container">

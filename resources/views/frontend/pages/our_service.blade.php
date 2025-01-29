@@ -1,4 +1,4 @@
-@extends('frontend.layouts.SurveyApp1')
+@extends('frontend.layouts.CommonApp')
 @section('title', 'Our Service')
 @section('content')
 
@@ -50,7 +50,13 @@
       color: #fff;
       text-align: center;
       margin-bottom:20px;
+      transition: all 0.5s;
   }
+  .our-service-grid:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 15px 30px 0px rgba(0, 0, 0, 0.3);
+    transition: all 0.5s;
+}
   .our-service-grid h4{
     margin-top:15px;
   }
@@ -108,24 +114,24 @@
   </div>
 </div> -->
 
-<section class='our__service__sec__wrap'>
+<!-- <section class='our__service__sec__wrap'>
   <div class='our__service__wrap'>
      <h2>Wer rel Are Servrice</h2>
      <p>Questionnaire-based research is a widely used method in various fields, including social sciences, healthcare, marketing, and education.</p>
      <a href='#'>Read More</a>
   </div>
-</section>
+</section> -->
 
 <div class="ourMissionWrap">
   <div class="container text-left surveyCatagory secMarginBottom">
     <div class="row mb-3">
-      <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+      <!-- <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
          <div class='our-service-grid'>
             <img src="{{asset('frontend/image/research-img.png')}}" alt="" class="img-fluid">
             <h4>Questionnaire-Based Research</h4>
             <p>Questionnaire-based research is a widely used method in various fields, including social sciences, healthcare, marketing, and education.</p>
          </div>
-      </div>
+      </div> -->
       <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
          <div class='our-service-grid'>
             <img src="{{asset('frontend/image/analysis.png')}}" alt="" class="img-fluid">
