@@ -82,7 +82,8 @@ Start header
 	color: #fff;
 }
 .resume-sec-wrp{
-	padding-top: 120px;
+	/* padding-top: 120px; */
+	padding-top: 0;
 }
 .pdf-pd-tp-0{
 	padding-top: 0 !important;

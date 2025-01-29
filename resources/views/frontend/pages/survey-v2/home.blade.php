@@ -54,12 +54,12 @@
             .hm-singup-sec-wrap{
                 background:#fff;
                 border:0 !important;
-                padding-top:70px;
-                padding-bottom:20px;
+                padding-top:30px;
+                padding-bottom:5px;
             }
             .hm-singup-wrap {
                 background: #1F1C3A;
-                padding: 20px 20px;
+                padding: 20px 10px 20px 20px;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
@@ -74,9 +74,13 @@
                 vertical-align: baseline;
                 text-decoration: none;
                 color: #fff;
-                background: #CE367F;
+                /* background: #CE367F; */
                 padding: 10px 20px;
                 border-radius: 5px;
+            }
+            .hm-singup-wrap a img{
+                max-width:150px;
+                width: 100%;
             }
             @media(max-width:767px){
                 .carousel-item .carousel-cap .btn {
@@ -88,12 +92,18 @@
             @media(max-width:479px){
                 .hm-singup-wrap{
                     display: block;
-                    align-items: center;
+                    text-align: center;
                 }
             }
             
         </style>
         <div id="indicators" class="carousel slide" data-ride="carousel">
+
+            <ol class="carousel-indicators">
+                <li data-target="#indicators" data-slide-to="0" class="active"></li>
+                <li data-target="#indicators" data-slide-to="1"></li>
+                <li data-target="#indicators" data-slide-to="2"></li>
+            </ol>
 
             <div class="carousel-inner" role="listbox">
                 <!-- Slide One - Set the background image for this slide in the line below -->
@@ -151,7 +161,7 @@
 
 
             </div>
-            <div class="container controlarPoint">
+            <!-- <div class="container controlarPoint">
                 <div class="row">
                     <div class="col-12">
                         <a class="carousel-control-prev" href="#indicators" role="button" data-slide="prev">
@@ -164,7 +174,7 @@
                         </a>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </header>
 
@@ -174,8 +184,8 @@
       <div class='row'>
         <div class='col-md-12'>
           <div class='hm-singup-wrap'>
-             <h3>Please download for app</h3>
-             <a href='#'>App Download</a>
+             <h3>Download the Surveylancer Mobile App for better experience</h3>
+             <a href='https://play.google.com/store/apps/details?id=dynamic.app.survey&hl=en'><img class="img-fluid" src="{{asset('frontend/image/playstore.svg')}}" /></a>
           </div>
         </div>
       </div>

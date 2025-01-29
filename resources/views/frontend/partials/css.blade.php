@@ -1962,8 +1962,8 @@
     }
 
     .carousel-item {
-        height: 420px;
-        min-height: 350px;
+        height: 500px;
+        min-height: 500px;
         background: no-repeat center center scroll;
         -webkit-background-size: cover;
         -moz-background-size: cover;
@@ -2066,8 +2066,11 @@
         text-shadow: 0 3px 3px #e6e6e6, 0 0 0 #000;
     }
 
-    .carousel .carousel-indicators {
+    /* .carousel .carousel-indicators {
         bottom: -40px;
+    } */
+    .carousel .carousel-indicators {
+        bottom: 0;
     }
 
     .carousel-indicators li,
@@ -2079,13 +2082,13 @@
     }
 
     .carousel-indicators li {
-        background: #999;
+        background: #ffc107;
         border-color: transparent;
         box-shadow: inset 0 2px 1px rgba(0, 0, 0, 0.2);
     }
 
     .carousel-indicators li.active {
-        background: #555;
+        background: #CE367F;
         box-shadow: inset 0 2px 1px rgba(0, 0, 0, 0.2);
     }
 

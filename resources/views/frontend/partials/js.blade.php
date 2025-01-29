@@ -116,7 +116,7 @@
                     }
                 },
                     {
-                        breakpoint: 480,
+                        breakpoint: 479,
                         settings: {
                             arrows: false,
                             centerMode: false,
