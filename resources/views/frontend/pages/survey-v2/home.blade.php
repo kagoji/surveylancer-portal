@@ -126,16 +126,17 @@
                 <?php } ?>
 
 
-                <div class="carousel-item active" style="background-image: url('https://surveylancer.com/frontend/image/t20.jpg');">
+                <div class="carousel-item active" style="background-image: url('{{asset("frontend/image/Homeimage-2.png")}}');">
                     <div class="carousel-cap">
                         <div class="container">
                             <div class="row">
                                 <div class="col-12">
-                                    <small style="color: #FFB925;font-size: 20px;" class="display-6"> SPORTS </small>
+                                    <!-- <small style="color: #FFB925;font-size: 20px;" class="display-6"> SPORTS </small>
                                     <h1 class="bannerTitle">টি টুয়েন্টি? নাকি ওয়ানডে?</h1>
+                                    <br> -->
+                                    <h1 class="bannerTitle">মোবাইল হাতে, ঘরে বসে সার্ভে করুন</h1>
                                     <br>
-
-                                    {{-- <a href='{{url("question/bWF6XzI3")}}' type="button" class="btn">Survey</a> --}}
+                                    
                                     <a href='{{url("survey")}}' type="button" class="btn">Survey</a>
 
 
