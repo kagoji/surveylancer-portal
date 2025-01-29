@@ -126,7 +126,7 @@
                 <?php } ?>
 
 
-                <!-- <div class="carousel-item active" style="background-image: url('https://surveylancer.com/frontend/image/t20.jpg');">
+                <div class="carousel-item active" style="background-image: url('https://surveylancer.com/frontend/image/t20.jpg');">
                     <div class="carousel-cap">
                         <div class="container">
                             <div class="row">
@@ -147,7 +147,7 @@
                             </div>
                         </div>
                     </div>
-                </div>-->
+                </div>
 
 
             </div>
