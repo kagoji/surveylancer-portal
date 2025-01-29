@@ -502,15 +502,21 @@
         font-size: 12px;
     }
 
-    .controlarPoint {}
-
     .controlarPoint .carousel-control-prev {
-        right: 40px;
+        left: 48% !important;
+        bottom: -35px !important;
+        z-index: 9999 !important;
+        opacity: 1 !important;
     }
-
+    .carousel-control-next {
+        right: 48%;
+        bottom: -35px !important;
+        z-index: 9999 !important;
+        opacity: 1 !important;
+    }
+    
     .controlarPoint .carousel-control-prev,
     .controlarPoint .carousel-control-next {
-
         left: auto;
         bottom: 60px;
         top: auto;
@@ -531,6 +537,10 @@
 
     .controlarPoint .carousel-control-next .carousel-control-next-icon {
         background-image: url("{{asset('frontend/image/next.png')}}");
+    }
+    .controlarPoint .carousel-control-prev:hover,
+    .controlarPoint .carousel-control-next:hover {
+        opacity: .8;
     }
 
     .SurVsecTitle {
