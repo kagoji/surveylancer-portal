@@ -633,9 +633,9 @@
                                                                                 const newQuestion = nextQuestionContainer.find(".multi-question-row-innr").first();
                                                                                 newQuestion.addClass("slide-in");
 
-                                                                                setTimeout(function () {
-                                                                                    newQuestion.removeClass("slide-in").addClass("active");
-                                                                                }, 500); // Matches animation duration
+                                                                                //setTimeout(function () {
+                                                                                    //newQuestion.removeClass("slide-in").addClass("active");
+                                                                                //}, 500); // Matches animation duration
 
                                                                                 // Rebind event listeners for newly added elements
                                                                                 bindEventListeners();
