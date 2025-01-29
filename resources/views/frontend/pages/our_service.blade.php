@@ -54,7 +54,7 @@
   }
   .our-service-grid:hover {
     transform: translateY(-5px);
-    box-shadow: 0px 15px 30px 0px rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 15px 30px 0px rgba(0, 0, 0, 0.3);
     transition: all 0.5s;
 }
   .our-service-grid h4{
