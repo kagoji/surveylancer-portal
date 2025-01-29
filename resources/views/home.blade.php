@@ -51,6 +51,10 @@
 
     <header>
         <style>
+            .carousel-cap .h1,
+            .carousel-cap h1 {
+                margin-bottom: 20px;
+            }
             @media(max-width:767px){
                 .carousel-item .carousel-cap .btn {
                     width: 120px;

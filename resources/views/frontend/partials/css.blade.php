@@ -2359,9 +2359,15 @@
             width: 100%;
         }
 
+        .input-group input {
+            height: 50px;
+        }
+
         .input-group-append .btn {
-            height: 60px;
+            height: 45px;
             margin-bottom: 0;
+            font-size: 14px;
+            padding: 0 15px;
         }
 
         .input-group input {

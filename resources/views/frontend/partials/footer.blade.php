@@ -69,6 +69,7 @@
       <div class="col-lg-3 col-xs-12 links">
         <h4 class="mt-lg-0 mt-sm-3 ftr-title">Service</h4>
         <ul class="m-0 p-0">
+          <li> <a href="{{route('our_service')}}">Our Service</a></li>
           <li> <a href="{{url('/survey')}}">Freelancer</a></li>
           <li> <a href="https://client.surveylancer.com/login">Clients</a></li>
           <li> <a href="{{route('survey-login')}}">Employee</a></li>
@@ -79,8 +80,8 @@
         <h4 class="mt-lg-0 mt-sm-3 ftr-title">Community</h4>
         <ul class="m-0 p-0">
           <li> <a href="{{url('/survey')}}">Our Product</a></li>
-          <li> <a href="{{route('todo')}}">Documentation</a></li>
-          <li> <a href="{{route('about_us')}}">Company</a></li>
+          <!-- <li> <a href="{{route('todo')}}">Documentation</a></li> -->
+          <!-- <li> <a href="{{route('about_us')}}">Company</a></li> -->
           <li> <a href="{{route('about_us')}}">What we do?</a></li>
         </ul>
       </div>

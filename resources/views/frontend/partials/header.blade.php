@@ -1,4 +1,7 @@
 <style>
+    .mmainNavBar .navbar-nav{
+        line-height:1px !important;
+    }
     @media(max-width:991px){
         .mmainNavBar .navbar-nav .nav-item .nav-lin {
             font-size: 9px;
@@ -37,6 +40,11 @@
         }
         .mmainNavBar .navbar-nav .loginBtn button span {
             font-size: 13px;
+        }
+        .ourFeatureItem .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     }
 </style>

@@ -350,6 +350,24 @@ class HomeController extends Controller
         }
     }
 
+        /**
+     * Our Service Page
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function ourServicePage()
+    {
+        try {
+
+            $data['page_title'] = $this->page_title;
+            return view('frontend.pages.our_service', $data);
+        } catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+    }
+
     /**
      * Privacy Policy Page
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View

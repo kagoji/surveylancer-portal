@@ -615,11 +615,11 @@
                                                                     const formData = $("#questionForm").serialize();
 
                                                                     // Add slide-out animation to current question
-                                                                    currentQuestion.addClass("slide-active");
+                                                                    //currentQuestion.addClass("slide-active");
 
                                                                     // Wait for the animation to complete before sending AJAX
                                                                     setTimeout(function () {
-                                                                        currentQuestion.removeClass("active").addClass("completed");
+                                                                        //currentQuestion.removeClass("active").addClass("completed");
 
                                                                         // AJAX request to load the next question
                                                                         $.ajax({

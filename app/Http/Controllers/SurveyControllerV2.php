@@ -47,7 +47,7 @@ class SurveyControllerV2 extends Controller
                      ->Where(function ($query) use ($current_date) {
                          $query->where('campaign_tbl.campaign_status', 1)
                              ->where('campaign_tbl.is_kiosk', 0)
-                             ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                             ->where('campaign_tbl.is_hidden_campaign','!=', 1);
                              ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
                              ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                          if (\Auth::check()){
@@ -101,7 +101,7 @@ class SurveyControllerV2 extends Controller
                      ->Where(function ($query) use ($current_date) {
                          $query->where('campaign_tbl.campaign_status', 1)
                              ->where('campaign_tbl.is_kiosk', 0)
-                             ->where('campaign_tbl.is_hidden_campaign','!=', 1)
+                             ->where('campaign_tbl.is_hidden_campaign','!=', 1);
                              ->whereDate('campaign_tbl.campaign_start_date','<=', $current_date)
                              ->whereDate('campaign_tbl.campaign_end_date','>=', $current_date);
                          if (\Auth::check()){
