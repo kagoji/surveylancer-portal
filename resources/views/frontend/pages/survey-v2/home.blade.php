@@ -103,7 +103,17 @@
                 <li data-target="#indicators" data-slide-to="0" class="active"></li>
                 <li data-target="#indicators" data-slide-to="1"></li>
                 <li data-target="#indicators" data-slide-to="2"></li>
+                <li data-target="#indicators" data-slide-to="3"></li>
+                <li data-target="#indicators" data-slide-to="4"></li>
             </ol>
+
+            <!-- Dynamic Pagination (Indicators) -->
+            <!-- <ol class="carousel-indicators">
+                <?php foreach ($all_sliders as $index => $all_slider) { ?>
+                    <li data-bs-target="#indicators" data-bs-slide-to="<?= $index ?>" class="<?= $index == 0 ? 'active' : '' ?>"></li>
+                <?php } ?>
+            </ol> -->
+
 
             <div class="carousel-inner" role="listbox">
                 <!-- Slide One - Set the background image for this slide in the line below -->
