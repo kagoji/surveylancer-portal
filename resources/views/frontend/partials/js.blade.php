@@ -112,7 +112,7 @@
                         arrows: true,
                         centerMode: true,
                         centerPadding: '100px',
-                        slidesToShow: 3
+                        slidesToShow: 2
                     }
                 },
                 {

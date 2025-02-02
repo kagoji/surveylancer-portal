@@ -33,14 +33,29 @@
         <br>
 
         <style type="text/css">
-         
-        #share-buttons img {
-          width: 35px;
-          padding: 5px;
-          border: 0;
-          box-shadow: 0;
-          display: inline;
-        }
+          .thumbnail__wrap a {
+              display: inline-block;
+              vertical-align: baseline;
+              text-decoration: none;
+          }
+          .thumbnail__wrap a img{
+              width: 100%;
+          }
+          #share-buttons img {
+            width: 35px;
+            padding: 5px;
+            border: 0;
+            box-shadow: 0;
+            display: inline;
+          }
+          .newwssPageTop {
+              padding: 0 15px;
+          }
+          @media(max-width:575px){
+            .newwssPageTop .secMarginBottom .nTopBody h1 {
+                font-size: 26px;
+            }
+          }
          
         </style>
 
