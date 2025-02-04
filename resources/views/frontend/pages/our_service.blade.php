@@ -136,42 +136,42 @@
          <div class='our-service-grid'>
             <img src="{{asset('frontend/image/analysis.png')}}" alt="" class="img-fluid">
             <h4>Survey Design and Analysis</h4>
-            <p>Questionnaire-based research is a widely used method in various fields, including social sciences, healthcare, marketing, and education.</p>
+            <p>Survey design and analysis is the process of creating surveys to gather data, and then analyzing the results to draw meaningful conclusions</p>
          </div>
       </div>
       <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
          <div class='our-service-grid'>
             <img src="{{asset('frontend/image/insight.png')}}" alt="" class="img-fluid">
             <h4>Insights</h4>
-            <p>Questionnaire-based research is a widely used method in various fields, including social sciences, healthcare, marketing, and education.</p>
+            <p>Insights are deep, actionable understandings derived from data that reveal key trends, patterns, or behaviours. They guide decision-making and help solve problems by offering valuable perspectives.</p>
          </div>
       </div>
       <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
          <div class='our-service-grid'>
             <img src="{{asset('frontend/image/saving.png')}}" alt="" class="img-fluid">
             <h4>Financial Strategy and Services</h4>
-            <p>Questionnaire-based research is a widely used method in various fields, including social sciences, healthcare, marketing, and education.</p>
+            <p>Financial Strategy and Services involve planning and managing financial resources to achieve goals, supported by professional offerings like investment advice.</p>
          </div>
       </div>
       <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
          <div class='our-service-grid'>
             <img src="{{asset('frontend/image/product.png')}}" alt="" class="img-fluid">
             <h4>Product Data Analysis</h4>
-            <p>Questionnaire-based research is a widely used method in various fields, including social sciences, healthcare, marketing, and education.</p>
+            <p>Product Data Analysis is the process of analysing data related to a product’s performance and customer behaviour to inform improvements and strategic decisions.</p>
          </div>
       </div>
       <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
          <div class='our-service-grid'>
             <img src="{{asset('frontend/image/marketing.png')}}" alt="" class="img-fluid">
             <h4>Marketing and Promotion</h4>
-            <p>Questionnaire-based research is a widely used method in various fields, including social sciences, healthcare, marketing, and education.</p>
+            <p>Marketing and Promotion involve strategies and tactics to create awareness, drive demand, and increase sales through various channels like advertising, events, and digital campaigns.</p>
          </div>
       </div>
       <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
          <div class='our-service-grid'>
             <img src="{{asset('frontend/image/auto-responder.png')}}" alt="" class="img-fluid">
             <h4>Online Respondent Surveys</h4>
-            <p>Questionnaire-based research is a widely used method in various fields, including social sciences, healthcare, marketing, and education.</p>
+            <p>Online Respondent Surveys are digital tools used to collect feedback and data from participants, typically through questionnaires, to gain insights into opinions, behaviours, or experiences.</p>
          </div>
       </div>
     </div>

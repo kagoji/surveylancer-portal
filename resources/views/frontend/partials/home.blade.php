@@ -777,14 +777,14 @@
 
 
 
-  <script>
+  <!-- <script>
     $(function() {
       $(document).scroll(function() {
         var $nav = $("#mainNavbar");
         $nav.toggleClass("scrolled", $(this).scrollTop() > $nav.height());
       });
     });
-  </script>
+  </script> -->
 
   <script src="{{asset('/frontend/js/tiny-slider.js')}}"></script>
   <!-- NOTE: prior to v2.2.1 tiny-slider.js need to be in <body> -->

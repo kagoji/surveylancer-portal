@@ -96,7 +96,7 @@
   </div>
 </div>
 
-<div class="ourStrategyWrap">
+<div class="ourStrategyWrap" id='ourstrategy'>
   <div class="container">
     <div class="row">
       <div class="col-sm-6 col-12">
