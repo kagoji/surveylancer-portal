@@ -2156,6 +2156,60 @@
         border-top: 2px solid #ffffff;
     }
 
+    /* New Css Footer */
+    .ftr-col-1{
+        width: 40%;
+        float:left;
+    }
+    .ftr-col-2,
+    .ftr-col-3,
+    .ftr-col-4{
+        width: 20%;
+        float:left;
+        padding-left:50px;
+    }
+    .about-company p{
+        max-width:350px;
+        width: 100%;
+    }
+
+    @media (max-width: 991px){
+        .ftr-col-2,
+        .ftr-col-3,
+        .ftr-col-4 {
+            padding-left: 30px;
+        }
+        .about-company p {
+            padding-right: 20px;
+        }
+    }
+    @media (max-width: 767px){
+        .ftr-col-2,
+        .ftr-col-3,
+        .ftr-col-4 {
+            width: 100%;
+            padding-left: 0;
+        }
+        .ftr-col-1 {
+            width: 100%;
+            float: left;
+        }
+        .about-company p {
+            padding-right: 0;
+            max-width: 100%;
+            margin-bottom: 20px !important;
+        }
+        .links {
+            margin-bottom: 10px !important;
+        }
+        .links h4 {
+            margin-bottom: 10px !important;
+        }
+        .footerContactBox{
+            margin-bottom:0 !important;
+        }
+    }
+
 
     .carousel-cap {
         position: absolute;
