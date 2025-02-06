@@ -107,12 +107,21 @@
                 autoplay: true,
                 autoplaySpeed: 2000,
                 responsive: [{
-                    breakpoint: 991,
+                    breakpoint: 1199,
                     settings: {
                         arrows: true,
                         centerMode: true,
                         centerPadding: '50px',
-                        slidesToShow: 3
+                        slidesToShow: 4
+                    }
+                },
+                {
+                    breakpoint: 991,
+                    settings: {
+                        arrows: false,
+                        centerMode: false,
+                        centerPadding: '0px',
+                        slidesToShow: 2
                     }
                 },
                 {
