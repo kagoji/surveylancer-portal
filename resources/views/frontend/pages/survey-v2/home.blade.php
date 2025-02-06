@@ -187,7 +187,7 @@
       <div class='row'>
         <div class='col-md-12'>
           <div class='hm-singup-wrap'>
-             <h3>Download the Surveylancer Mobile App for better experience</h3>
+             <h3>Download the SurveyLancer Mobile App for better experience.</h3>
              <a href='https://play.google.com/store/apps/details?id=dynamic.app.survey&hl=en'><img class="img-fluid" src="{{asset('frontend/image/google-play-badge.png')}}" /></a>
           </div>
         </div>

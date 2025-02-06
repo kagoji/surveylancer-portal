@@ -101,7 +101,7 @@
         <p class="pt-3">
           <span class="text-white-50">© <?php echo date("Y"); ?> - Live Technologies Ltd. All Rights Reserved.</span><span class="text-white-50 float-right">
             <!--Facebook-->
-            <a style="color: #ffffff;" href="https://www.facebook.com/Surveylancer/" class="fb-ic" role="button"><i class="fab fa-lg fa-facebook-f"></i></a>
+            <a style="color: #ffffff;" href="https://www.facebook.com/Surveylancers/" class="fb-ic" role="button"><i class="fab fa-lg fa-facebook-f"></i></a>
             <!--Twitter-->
             <!-- <a class="tw-ic mr-3" role="button"><i class="fab fa-lg fa-twitter"></i></a>
             <a class="ins-ic mr-3" role="button"><i class="fab fa-lg fa-instagram"></i></a>
