@@ -57,19 +57,35 @@
                 padding-top:30px;
                 padding-bottom:5px;
             }
-            .hm-singup-wrap {
+            /* .hm-singup-wrap {
                 background: #1F1C3A;
                 padding: 20px 10px 20px 20px;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 border-radius: 5px;
+            } */
+            .hm-singup-wrap {
+                padding: 20px 10px 20px 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-radius: 5px;
+                border: 1px solid#CE367F;
+                transition: all 0.5s;
+            }
+            .hm-singup-wrap:hover{
+                background:#CE367F;
             }
             .hm-singup-wrap h3{
-                color:#fff;
+                color:#666666;
                 margin-bottom:0;
+                transition: all 0.5s;
             }
-            .hm-singup-wrap a {
+            .hm-singup-wrap:hover h3{
+                color:#fff;
+            }
+            .hm-singup-wrap a{
                 display: inline-block;
                 vertical-align: baseline;
                 text-decoration: none;
@@ -172,7 +188,7 @@
         <div class='col-md-12'>
           <div class='hm-singup-wrap'>
              <h3>Download the Surveylancer Mobile App for better experience</h3>
-             <a href='https://play.google.com/store/apps/details?id=dynamic.app.survey&hl=en'><img class="img-fluid" src="{{asset('frontend/image/playstore.svg')}}" /></a>
+             <a href='https://play.google.com/store/apps/details?id=dynamic.app.survey&hl=en'><img class="img-fluid" src="{{asset('frontend/image/google-play-badge.png')}}" /></a>
           </div>
         </div>
       </div>

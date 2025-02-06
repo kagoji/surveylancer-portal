@@ -4078,8 +4078,19 @@
         }
 
         .coll2Action {
-            margin-bottom: 50px;
+            margin-bottom: 0;
+            padding-top: 20px;
             text-align: center;
+        }
+        .ourFeatureItem_2 {
+            margin: 0 auto 10px;
+        }
+        .ourFeaturesWrap {
+            padding: 50px 0 10px;
+            margin-bottom: 0;
+        }
+        .SurveyResultSliderWrap .sliderItem {
+            padding-bottom: 20px;
         }
 
         .coll2Action .mstt,
