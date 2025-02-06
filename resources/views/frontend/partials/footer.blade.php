@@ -37,7 +37,7 @@
         <img src="{{asset('frontend/image/number.png')}}" class="img-responsive" style="width:60px;" alt="Image">
       </div>
       <div class="col-sm-3 text-left">
-        <p>01847184424<br>info@live-technologies.net</p>
+        <p>info@live-technologies.net</p>
       </div>
       <div class="col-sm-1 text-right">
         <img src="{{asset('frontend/image/location.png')}}" class="img-responsive" style="width:60px;" alt="Image">
