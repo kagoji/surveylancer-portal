@@ -43,7 +43,7 @@
         <img src="{{asset('frontend/image/location.png')}}" class="img-responsive" style="width:60px;" alt="Image">
       </div>
       <div class="col-md-2 col-sm-12 text-left">
-        <p>Panthapath,&nbsp;Dhaka.</p>
+        <p>Dhaka.</p>
       </div>
       <div class="col-md-5 col-sm-12">
         <form class="form-horizontal" role="form" method="POST" action="{{ url('/survey/email-subscriber/add') }}">
