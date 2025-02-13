@@ -811,74 +811,74 @@
                                                     </button>
                                                 </div>
                                                 <script>
-$(document).ready(function () {
-    function bindEventListeners() {
-        $(".question-row-innr").each(function () {
-            const questionField = $(this);
-            const textArea = questionField.find("textarea");
-            const okButton = questionField.find(".ok-button");
+                                                    $(document).ready(function () {
+                                                        function bindEventListeners() {
+                                                            $(".question-row-innr").each(function () {
+                                                                const questionField = $(this);
+                                                                const textArea = questionField.find("textarea");
+                                                                const okButton = questionField.find(".ok-button");
 
-            // যখন ইউজার Textarea-তে ক্লিক করবে, তখন OK বাটন দেখাবে
-            textArea.off("focus").on("focus", function () {
-                okButton.removeClass("hide").fadeIn(200);
-            });
+                                                                // যখন ইউজার Textarea-তে ক্লিক করবে, তখন OK বাটন দেখাবে
+                                                                textArea.off("focus").on("focus", function () {
+                                                                    okButton.removeClass("hide").fadeIn(200);
+                                                                });
 
-            // যদি Textarea ফাঁকা করে দেওয়া হয়, তাহলে OK বাটন লুকিয়ে যাবে
-            textArea.off("blur").on("blur", function () {
-                if ($(this).val().trim() === "") {
-                    setTimeout(() => {
-                        if (!okButton.is(":hover")) {
-                            okButton.fadeOut(200).addClass("hide");
-                        }
-                    }, 200);
-                }
-            });
+                                                                // যদি Textarea ফাঁকা করে দেওয়া হয়, তাহলে OK বাটন লুকিয়ে যাবে
+                                                                textArea.off("blur").on("blur", function () {
+                                                                    if ($(this).val().trim() === "") {
+                                                                        setTimeout(() => {
+                                                                            if (!okButton.is(":hover")) {
+                                                                                okButton.fadeOut(200).addClass("hide");
+                                                                            }
+                                                                        }, 200);
+                                                                    }
+                                                                });
 
-            // "OK" বাটনে ক্লিক করলে Right থেকে Left smooth slide হবে
-            okButton.off("click").on("click", function (event) {
-                event.preventDefault();
+                                                                // "OK" বাটনে ক্লিক করলে Right থেকে Left smooth slide হবে
+                                                                okButton.off("click").on("click", function (event) {
+                                                                    event.preventDefault();
 
-                const currentQuestion = $(this).closest(".question-row-innr");
-                const nextQuestionContainer = $("#condition-question");
-                const actionUrl = $("#questionForm").attr("action");
-                const formData = $("#questionForm").serialize();
+                                                                    const currentQuestion = $(this).closest(".question-row-innr");
+                                                                    const nextQuestionContainer = $("#condition-question");
+                                                                    const actionUrl = $("#questionForm").attr("action");
+                                                                    const formData = $("#questionForm").serialize();
 
-                // বর্তমান প্রশ্নকে Right থেকে Left স্লাইড আউট করা হবে
-                currentQuestion.animate({ left: "-100%", opacity: 0 }, 300, function () {
-                    $(this).remove(); // পুরাতন প্রশ্ন সরানো হবে
+                                                                    // বর্তমান প্রশ্নকে Right থেকে Left স্লাইড আউট করা হবে
+                                                                    currentQuestion.animate({ left: "-100%", opacity: 0 }, 300, function () {
+                                                                        $(this).remove(); // পুরাতন প্রশ্ন সরানো হবে
 
-                    // AJAX দিয়ে নতুন প্রশ্ন লোড করা হবে
-                    $.ajax({
-                        url: actionUrl,
-                        type: "POST",
-                        data: formData,
-                        success: function (response) {
-                            nextQuestionContainer.html(response);
+                                                                        // AJAX দিয়ে নতুন প্রশ্ন লোড করা হবে
+                                                                        $.ajax({
+                                                                            url: actionUrl,
+                                                                            type: "POST",
+                                                                            data: formData,
+                                                                            success: function (response) {
+                                                                                nextQuestionContainer.html(response);
 
-                            // নতুন প্রশ্ন Right থেকে আসবে
-                            const newQuestion = nextQuestionContainer.find(".question-row-innr").first();
-                            newQuestion.addClass("slide-left");
-                            setTimeout(function () {
-                                newQuestion.addClass("slide-left-active");
-                            }, 10);
+                                                                                // নতুন প্রশ্ন Right থেকে আসবে
+                                                                                const newQuestion = nextQuestionContainer.find(".question-row-innr").first();
+                                                                                newQuestion.addClass("slide-left");
+                                                                                setTimeout(function () {
+                                                                                    newQuestion.addClass("slide-left-active");
+                                                                                }, 10);
 
-                            // নতুন প্রশ্নের জন্য ইভেন্ট লিসেনার আপডেট করা হবে
-                            bindEventListeners();
-                        },
-                        error: function (xhr) {
-                            console.error("Error loading question:", xhr.responseText);
-                            alert("An error occurred. Please try again.");
-                        }
-                    });
-                });
-            });
-        });
-    }
+                                                                                // নতুন প্রশ্নের জন্য ইভেন্ট লিসেনার আপডেট করা হবে
+                                                                                bindEventListeners();
+                                                                            },
+                                                                            error: function (xhr) {
+                                                                                console.error("Error loading question:", xhr.responseText);
+                                                                                alert("An error occurred. Please try again.");
+                                                                            }
+                                                                        });
+                                                                    });
+                                                                });
+                                                            });
+                                                        }
 
-    // ইভেন্ট লিসেনার চালু করানো হলো
-    bindEventListeners();
-});
-</script>
+                                                        // ইভেন্ট লিসেনার চালু করানো হলো
+                                                        bindEventListeners();
+                                                    });
+                                                    </script>
 
 
 
