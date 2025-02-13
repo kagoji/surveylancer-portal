@@ -351,36 +351,116 @@
                                                     </div>
                                                 </div>
 
-                                                @elseif ($Questionary->answer_type=="text") {{-- TextType QUestion --}}
-                                                    {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
-                                                    <div class="question-row-innr clearfix"  tabindex="0">
-                                                        <div data-question-type="open_ended_essay" data-rq-question-type="open_ended"
-                                                            class="question-container">
-                                                            <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
-                                                                data-question-id="617913912" class=" question-essay qn question essay">
-                                                                <h3 class="screenreader-only">Question Title</h3>
-                                                                <div class=" question-fieldset question-legend">
-                                                                    {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                    <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
-                                                                    <h4 id="question-title-617913912" class="question-title-container"><span
-                                                                            class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">Q.<span class="question-dot">.</span></span><span
-                                                                            class="user-generated notranslate">{{ $Questionary->question_title }}</span>
-                                                                    </h4>
-                                                                    <div class="question-body question-fileds-input clearfix notranslate ">
-                                                                        <div class="textarea-container"><textarea class="auto-submit-input"
-                                                                                aria-labelledby="question-title-617913912"
-                                                                                class="form-control"
-                                                                                id="question_{{ $campaign_id }}_{{ $Questionary->question_position }}"
-                                                                                aria-required="true" name="question_{{$Questionary->id}}[]" class="textarea"
-                                                                                spellcheck="true" rows="3" cols="50"
-                                                                                data-sm-textarea></textarea></div>
+                                                @elseif ($Questionary->answer_type=="text") {{-- TextType Question --}}
+                                                <div class="question-row-innr question-row-textarea clearfix" tabindex="0">
+                                                    <div data-question-type="open_ended_essay" data-rq-question-type="open_ended" class="question-container">
+                                                        <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}" data-question-id="617913912" class="question-essay qn question essay">
+                                                            <h3 class="screenreader-only">Question Title</h3>
+                                                            <div class="question-fieldset question-legend">
+                                                                <p class="quenstionCountdown">{{ $answer_campaign }} / {{ $total_campaign }}</p>
+                                                                <h4 id="question-title-617913912" class="question-title-container">
+                                                                    <span class="required-asterisk notranslate">*</span>
+                                                                    <span class="question-number notranslate">Q.<span class="question-dot">.</span></span>
+                                                                    <span class="user-generated notranslate">{{ $Questionary->question_title }}</span>
+                                                                </h4>
+                                                                <div class="question-body question-fileds-input clearfix notranslate">
+                                                                    <div class="textarea-container">
+                                                                        <textarea aria-labelledby="question-title-617913912"
+                                                                            class="form-control auto-submit-input"
+                                                                            id="question_{{ $campaign_id }}_{{ $Questionary->question_position }}"
+                                                                            aria-required="true"
+                                                                            name="question_{{$Questionary->id}}[]"
+                                                                            spellcheck="true"
+                                                                            rows="3" cols="50"
+                                                                            data-sm-textarea></textarea>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        
                                                     </div>
+                                                    <button type="button"
+                                                        id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_text_ok"
+                                                        class="new-button ok-button user-generated notranslate hide"
+                                                        style="padding: 10px 30px; float:right;">
+                                                        OK
+                                                    </button>
+                                                </div>
+                                                <script>
+$(document).ready(function () {
+    function bindEventListeners() {
+        $(".question-row-innr").each(function () {
+            const questionField = $(this);
+            const textArea = questionField.find("textarea");
+            const okButton = questionField.find(".ok-button");
+
+            // যখন ইউজার Textarea-তে ক্লিক করবে, তখন OK বাটন দেখাবে
+            textArea.off("focus").on("focus", function () {
+                okButton.removeClass("hide").fadeIn(200);
+            });
+
+            // যদি Textarea ফাঁকা করে দেওয়া হয়, তাহলে OK বাটন লুকিয়ে যাবে
+            textArea.off("blur").on("blur", function () {
+                if ($(this).val().trim() === "") {
+                    setTimeout(() => {
+                        if (!okButton.is(":hover")) {
+                            okButton.fadeOut(200).addClass("hide");
+                        }
+                    }, 200);
+                }
+            });
+
+            // "OK" বাটনে ক্লিক করলে Right থেকে Left smooth slide হবে
+            okButton.off("click").on("click", function (event) {
+                event.preventDefault();
+
+                const currentQuestion = $(this).closest(".question-row-innr");
+                const nextQuestionContainer = $("#condition-question");
+                const actionUrl = $("#questionForm").attr("action");
+                const formData = $("#questionForm").serialize();
+
+                // বর্তমান প্রশ্নকে Right থেকে Left স্লাইড আউট করা হবে
+                currentQuestion.animate({ left: "-100%", opacity: 0 }, 300, function () {
+                    $(this).remove(); // পুরাতন প্রশ্ন সরানো হবে
+
+                    // AJAX দিয়ে নতুন প্রশ্ন লোড করা হবে
+                    $.ajax({
+                        url: actionUrl,
+                        type: "POST",
+                        data: formData,
+                        success: function (response) {
+                            nextQuestionContainer.html(response);
+
+                            // নতুন প্রশ্ন Right থেকে আসবে
+                            const newQuestion = nextQuestionContainer.find(".question-row-innr").first();
+                            newQuestion.addClass("slide-left");
+                            setTimeout(function () {
+                                newQuestion.addClass("slide-left-active");
+                            }, 10);
+
+                            // নতুন প্রশ্নের জন্য ইভেন্ট লিসেনার আপডেট করা হবে
+                            bindEventListeners();
+                        },
+                        error: function (xhr) {
+                            console.error("Error loading question:", xhr.responseText);
+                            alert("An error occurred. Please try again.");
+                        }
+                    });
+                });
+            });
+        });
+    }
+
+    // ইভেন্ট লিসেনার চালু করানো হলো
+    bindEventListeners();
+});
+</script>
+
+
+
+
+
+
+
                                                 @elseif ($Questionary->answer_type=="image") {{-- image Type QUestion --}}
 
                                                 <div class="question-row-innr clearfix" tabindex="0">
@@ -634,70 +714,7 @@
                                                     </button> -->
 
                                                     </div>
-                                                    <!-- <script>
-                                                    $(document).ready(function () {
-                                                        // Initialize slider and OK button functionality
-                                                        $(".question-row-innr").each(function () {
-                                                            const questionContainer = $(this);
-                                                            const slider = questionContainer.find(".slider");
-                                                            const sliderValueDisplay = questionContainer.find(".rangeValue span");
-                                                            const okButton = questionContainer.find(".ok-button");
-
-                                                            // Set initial slider value
-                                                            sliderValueDisplay.text(slider.val());
-
-                                                            // Show OK button when slider value changes
-                                                            slider.on("input", function () {
-                                                                const currentValue = $(this).val();
-                                                                sliderValueDisplay.text(currentValue);
-
-                                                                // Set the hidden input value
-                                                                questionContainer.find("input[type=hidden]").val(currentValue);
-
-                                                                // Show the OK button
-                                                                okButton.removeClass("hide");
-                                                            });
-
-                                                            // OK button click event
-                                                            okButton.on("click", function (event) {
-                                                                event.preventDefault();
-
-                                                                // Add slide-out animation to the current question
-                                                                questionContainer.addClass("slide-active");
-
-                                                                setTimeout(function () {
-                                                                    // Hide the current question
-                                                                    questionContainer.removeClass("active").addClass("completed");
-
-                                                                    // Load the next question via AJAX
-                                                                    const actionUrl = $("#questionForm").attr("action");
-                                                                    const formData = $("#questionForm").serialize();
-
-                                                                    $.ajax({
-                                                                        url: actionUrl,
-                                                                        type: "POST",
-                                                                        data: formData,
-                                                                        success: function (response) {
-                                                                            $("#condition-question").html(response);
-
-                                                                            // Initialize new elements
-                                                                            const newQuestion = $("#condition-question").find(".question-row-innr").first();
-                                                                            newQuestion.addClass("slide-in");
-
-                                                                            setTimeout(function () {
-                                                                                newQuestion.removeClass("slide-in").addClass("active");
-                                                                            }, 500); // Matches animation duration
-                                                                        },
-                                                                        error: function (xhr) {
-                                                                            console.error("Error loading question:", xhr.responseText);
-                                                                        }
-                                                                    });
-                                                                }, 500); // Matches animation duration
-                                                            });
-                                                        });
-                                                    });
-
-                                                </script> -->
+                                                    
 
                                                 <script>
                                                     $(document).ready(function () {
@@ -740,47 +757,12 @@
                                                     });
                                                 </script>
 
-                                                <!-- <script>
-                                                    // $(document).ready(function () {
-                                                    //     $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on(
-                                                    //         "change",
-                                                    //         function () {
-                                                    //             var option = $("#myRange_{{ $Questionary->question_position }}").val();
-                                                    //             $("#question_range_{{ $Questionary->question_position }}").val(option + '_' + option);
-                                                    //             $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok")
-                                                    //                 .removeClass('hide');
-                                                    //         });
-                                                    // });
-                                                    // var slider = document.getElementById("myRange_{{ $Questionary->question_position }}");
-                                                    // var output = document.getElementById("demo_{{ $Questionary->question_position }}");
-                                                    // output.innerHTML = slider.value;
-    
-                                                    // slider.oninput = function () {
-                                                    //     output.innerHTML = this.value;
-                                                    // }
-                                                </script> -->
-
-                                                <!-- <script>
-                                                    $(document).ready(function () {
-                                                        $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }} input[type=range]").on("change", function () {
-                                                            var option = $("#myRange_{{$Questionary->question_position}}").val();
-                                                            $("#question_range_{{$Questionary->question_position}}").val(option+'_'+option);
-                                                            $("#campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}_range_ok").removeClass('hide');
-                                                        });
-                                                    });
-                                                    var slider = document.getElementById("myRange_{{$Questionary->question_position}}");
-                                                    var output = document.getElementById("demo_{{$Questionary->question_position}}");
-                                                    output.innerHTML = slider.value;
-
-                                                    slider.oninput = function () {
-                                                        output.innerHTML = this.value;
-                                                    }
-                                                </script> -->
+                                            
 
                                                 @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
                                                 {{-- <div class="question-click-shield" tabindex="-1"
                                                         style="height: 201px; width: 840px; display: block;"></div> --}}
-                                                <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row question-row-innr clearfix" tabindex="0">
+                                                <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row-innr clearfix" tabindex="0">
                                                     <div data-question-type="single_choice_vertical_two_col"
                                                             data-rq-question-type="single_choice_vertical_two_col"
                                                             class="question-container">
