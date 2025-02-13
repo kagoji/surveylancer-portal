@@ -453,8 +453,9 @@ class CampaignParticipate extends Model
                     $question_answer_data['question_answer_status']=0;
                     $question_answer_data['updated_at']=$now;
 
-                    if(isset($question['question_option_answer_type']) && ($question['question_option_answer_type']=='text')){
+                    if(isset($question['question_answer_type']) && ($question['question_answer_type']=='text')){
                         $question_answer_data['question_answer_text_value']= $question['question_answer_text_value'];
+                        
                     }else{
                         $option_name = 'question_answer_option_'.$question['question_answer_option_key'];
                         $question_answer_data[$option_name] = $question[$option_name];
