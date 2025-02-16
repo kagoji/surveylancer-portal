@@ -902,6 +902,7 @@ class SurveyControllerV2 extends Controller
             #SessionCheckAnd AnswerInitalize
             if(Session::has('campaign_all_question_answer_data')){
                 $all_question_answer_data = Session::get('campaign_all_question_answer_data');
+                
                 System::CustomLogWritter('campaign_survey', 'constraint_question_answwer_sessoion_submit', json_encode($all_question_answer_data));
             }else{
                 $all_question_answer_data = [];
@@ -910,7 +911,6 @@ class SurveyControllerV2 extends Controller
             if(count($all_question_answer_data)>0){
 
                 $answer_submit =CampaignParticipate::getCampaignSessionSubmitQuestionAnswer($all_question_answer_data);
-
                 Session::forget('campaign_all_question_answer_data');
 
                 if($answer_submit=1)
