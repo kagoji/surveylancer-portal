@@ -1250,43 +1250,35 @@
                                                 
                                                     
 
-                                                @elseif ($Questionary->answer_type=="audio") {{-- audio Type QUestion --}}
-                                                {{-- <div class="question-click-shield" tabindex="-1"
-                                                        style="height: 201px; width: 840px; display: block;"></div> --}}
+                                                @elseif ($Questionary->answer_type=="audio") {{-- Audio Type Question --}}
                                                 <div id="campaign_{{ $campaign_id }}_{{ $Questionary->question_position }}" class="question-row question-row-innr clearfix" tabindex="0">
-                                                    <div data-question-type="single_choice_vertical_two_col"
-                                                            data-rq-question-type="single_choice_vertical_two_col"
-                                                            class="question-container">
-                                                        <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}"
-                                                                data-question-id="617913915"
-                                                                class=" question-single-choice-radio qn question vertical_two_col">
+                                                    <div data-question-type="single_choice_vertical_two_col" data-rq-question-type="single_choice_vertical_two_col" class="question-container">
+                                                        <div data-qnumber="{{ $Questionary->question_position }}" data-qdispnumber="{{ $Questionary->question_position }}" data-question-id="617913915" class="question-single-choice-radio qn question vertical_two_col">
                                                             <h3 class="screenreader-only">Question Title</h3>
-                                                            <fieldset class=" question-fieldset" data-radio-button-group="">
-                                                                {{-- <p class="quenstionCountdown">{{ $Questionary->question_position }} / {{ $numOfQuestion }}</p> --}}
-                                                                <p class="quenstionCountdown">{{ $answer_campaign}} / {{ $total_campaign }}</p>
+                                                            <fieldset class="question-fieldset">
+                                                                <p class="quenstionCountdown">{{ $answer_campaign }} / {{ $total_campaign }}</p>
                                                                 <legend class="question-legend">
                                                                     <h4 class="question-title-container">
-                                                                        <span class="required-asterisk notranslate">*</span><span
-                                                                            class="question-number notranslate">{{ $Questionary->question_position }}<span
-                                                                            class="question-dot">.</span></span><span
-                                                                            class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
+                                                                        <span class="required-asterisk notranslate">*</span>
+                                                                        <span class="question-number notranslate">{{ $Questionary->question_position }}<span class="question-dot">.</span></span>
+                                                                        <span class="user-generated notranslate">&nbsp;{{ $Questionary->question_title }}</span>
                                                                     </h4>
                                                                 </legend>
-                                                                <div class="question-body question-fileds-input clearfix notranslate ">
+                                                                <div class="question-body question-fileds-input clearfix notranslate">
                                                                     <div class="answer-option-colanswer-option-col-2">
                                                                         <div class="recordedAudioWrap">
                                                                             <div class="recordedInner">
                                                                                 <div class="recordAudio">
                                                                                     <audio controls>
-                                                                                        <source src="https://www.w3schools.com/html/horse.ogg"
-                                                                                                type="audio/ogg">
-                                                                                        <source src="https://www.w3schools.com/html/horse.mp3"
-                                                                                                type="audio/mpeg">
+                                                                                        <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+                                                                                        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
                                                                                         Your browser does not support the audio element.
                                                                                     </audio>
                                                                                 </div>
-                                                                                <div class="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}">
-                                                                                    <button class="btn btn-primary" type="button">
+                                                                                
+                                                                                <div class="recordBtnWrap">
+                                                                                    <button class="btn btn-primary record-btn"
+                                                                                        id="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}">
                                                                                         Record
                                                                                     </button>
                                                                                 </div>
@@ -1297,20 +1289,73 @@
                                                             </fieldset>
                                                         </div>
                                                     </div>
-                                                    <script>
-                                                    
 
-                                                    // <script>
-                                                    //     $(document).ready(function () {
-                                                    //         $(".recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }} .btn").on("click", function () {
-                                                    //             $("#recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}_ok").removeClass('hide');
-                                                    //         });
-                                                    //     });
-                                                    // </script>
-
-                                              
-                                                    <input type="submit" id="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}_ok" class="new-button ok-button user-generated notranslate hide" style="padding: 10px 30px;float:right;" value="NEXT" /> -->
+                                                    <button type="button"
+                                                        id="recordBtn_{{ $campaign_id }}_{{ $Questionary->question_position }}_ok"
+                                                        class="new-button ok-button user-generated notranslate hide"
+                                                        style="padding: 10px 30px; float:right; display: none;">
+                                                        OK
+                                                    </button>
                                                 </div>
+
+                                                <script>
+                                                $(document).ready(function () {
+                                                    function bindEventListeners() {
+                                                        $(".question-row-innr").each(function () {
+                                                            const questionField = $(this);
+                                                            const recordButton = questionField.find(".record-btn");
+                                                            const okButton = questionField.find(".ok-button");
+
+                                                            // ✅ "Record" বাটনে ক্লিক করলে "OK" বাটন শো হবে
+                                                            recordButton.off("click").on("click", function () {
+                                                                okButton.removeClass("hide").fadeIn(200);
+                                                            });
+
+                                                            // ✅ "OK" বাটনে ক্লিক করলে বর্তমান প্রশ্ন Slide-Out হবে এবং নতুন প্রশ্ন আসবে
+                                                            okButton.off("click").on("click", function (event) {
+                                                                event.preventDefault();
+
+                                                                const currentQuestion = $(this).closest(".question-row-innr");
+                                                                const nextQuestionContainer = $("#condition-question");
+                                                                const actionUrl = $("#questionForm").attr("action");
+                                                                const formData = $("#questionForm").serialize();
+
+                                                                // ✅ বর্তমান প্রশ্নকে Right থেকে Left স্লাইড আউট করা হবে
+                                                                currentQuestion.animate({ left: "-100%", opacity: 0 }, 300, function () {
+                                                                    $(this).remove(); // পুরাতন প্রশ্ন সরানো হবে
+
+                                                                    // ✅ AJAX দিয়ে নতুন প্রশ্ন লোড করা হবে
+                                                                    $.ajax({
+                                                                        url: actionUrl,
+                                                                        type: "POST",
+                                                                        data: formData,
+                                                                        success: function (response) {
+                                                                            nextQuestionContainer.html(response);
+
+                                                                            // ✅ নতুন প্রশ্ন Right থেকে আসবে
+                                                                            const newQuestion = nextQuestionContainer.find(".question-row-innr").first();
+                                                                            newQuestion.addClass("slide-left");
+                                                                            setTimeout(function () {
+                                                                                newQuestion.addClass("slide-left-active");
+                                                                            }, 10);
+
+                                                                            // ✅ নতুন প্রশ্নের জন্য ইভেন্ট লিসেনার আপডেট করা হবে
+                                                                            bindEventListeners();
+                                                                        },
+                                                                        error: function (xhr) {
+                                                                            console.error("Error loading question:", xhr.responseText);
+                                                                            alert("An error occurred. Please try again.");
+                                                                        }
+                                                                    });
+                                                                });
+                                                            });
+                                                        });
+                                                    }
+
+                                                    // ✅ ইভেন্ট লিসেনার চালু করানো হলো
+                                                    bindEventListeners();
+                                                });
+                                                </script>
 
                                                 @else {{-- single mcq Type QUestion --}}
                                                     {{-- <div class="question-click-shield" tabindex="-1"></div> --}}
