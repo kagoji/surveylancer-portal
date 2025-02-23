@@ -493,7 +493,6 @@ class SurveyControllerV2 extends Controller
             }
 
 
-
             #GivenAnswerProcess
             if (count($all_question_id) > 0) {
 
@@ -502,7 +501,7 @@ class SurveyControllerV2 extends Controller
                     $question_answer_data = [];
                     #GetAnswerOption
                     $question_answer_array = 'question_' . $question;
-
+                    
                     if (isset($request->$question_answer_array) && count($request->$question_answer_array) > 0) {
 
                         $question_answer_data['answer_campaign_id'] = $answer_campaign_id;
@@ -533,9 +532,10 @@ class SurveyControllerV2 extends Controller
                                 $question_answer_data[$option_name] = isset($temp[0]) ? $temp[0] : '';
                                 $question_answer_data['question_answer_option_key'] = $option_key;
                             }
+                            $all_question_answer_data[] = $question_answer_data; //for multi question
                         }
 
-                        $all_question_answer_data[] = $question_answer_data;
+                        //dd($all_question_answer_data);
                         #SessionStoredQuestionAnswer
                         Session::put('campaign_all_question_answer_data', $all_question_answer_data);
                         System::CustomLogWritter('campaign_survey', 'constraint_question_answwer_log', json_encode($question_answer_data));

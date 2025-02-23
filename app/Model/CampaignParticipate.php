@@ -307,7 +307,7 @@ class CampaignParticipate extends Model
                     $total_earn_points = $total_earn_points+$question['question_points'];
                     $question_answer_data['answer_campaign_id']=$question['answer_campaign_id'];
                     $question_answer_data['answer_question_id']=$question['answer_question_id'];
-                    $campaign_participate_data['answer_participate_anonymous']=$campaign_participate_anonymous;
+                    $question_answer_data['answer_participate_anonymous']=$campaign_participate_anonymous;
 
                     if(\Auth::check())
                         $question_answer_data['answer_participate_mobile']=\Auth::user()->user_mobile;
@@ -325,9 +325,31 @@ class CampaignParticipate extends Model
                         $question_answer_data[$option_name] = $question[$option_name];
                     }
 
-                    $question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                    //$question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                    if(\Auth::check()){
+                        $question_answer_submit_insertOrUpdate = QuestionAnswer::updateOrCreate(
+                            [
+                                'answer_participate_mobile' => $question_answer_data['answer_participate_mobile'],
+                                'participate_campaign_id' => $question_answer_data['answer_campaign_id'],
+                                'answer_question_id' => $question_answer_data['answer_question_id']
+                            ],
+                            $question_answer_data
+                        );
+                    }else{
+                        $question_answer_submit_insertOrUpdate = QuestionAnswer::updateOrCreate(
+                            [
+                                'campaign_participate_anonymous' => $campaign_participate_anonymous,
+                                'participate_campaign_id' => $question_answer_data['answer_campaign_id'],
+                                'answer_question_id' => $question_answer_data['answer_question_id']
+                            ],
+                            $question_answer_data
+                        );
+                        
+                    }
 
-                    System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_data));
+                    
+
+                    System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_submit_insertOrUpdate));
                 }
             }
 
@@ -421,7 +443,7 @@ class CampaignParticipate extends Model
     {
         try {
 
-            $now = date("Y-m-d H:is:s");
+            $now = date("Y-m-d H:i:s");
 
             $campaign_participate_anonymous = \Session::getId();
             if(\Auth::check()){
@@ -442,7 +464,7 @@ class CampaignParticipate extends Model
                     $question_answer_data['answer_campaign_id']=$question['answer_campaign_id'];
                     $question_answer_data['answer_flow_id']=$question['answer_flow_id'];
                     $question_answer_data['answer_question_id']=$question['answer_question_id'];
-                    $campaign_participate_data['answer_participate_anonymous']=$campaign_participate_anonymous;
+                    $question_answer_data['answer_participate_anonymous']=$campaign_participate_anonymous;
 
                     if(\Auth::check())
                         $question_answer_data['answer_participate_mobile']=\Auth::user()->user_mobile;
@@ -461,9 +483,30 @@ class CampaignParticipate extends Model
                         $question_answer_data[$option_name] = $question[$option_name];
                     }
 
-                    $question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                    //$question_answer_submit = QuestionAnswer::insert($question_answer_data);
+                   //update for multi question bug fix
+                    if(\Auth::check()){
+                        $question_answer_submit_insertOrUpdate = QuestionAnswer::updateOrCreate(
+                            [
+                                'answer_participate_mobile' => $question_answer_data['answer_participate_mobile'],
+                                'answer_campaign_id' => $question_answer_data['answer_campaign_id'],
+                                'answer_question_id' => $question_answer_data['answer_question_id']
+                            ],
+                            $question_answer_data
+                        );
+                    }else{
+                        $question_answer_submit_insertOrUpdate = QuestionAnswer::updateOrCreate(
+                            [
+                                'answer_participate_anonymous' => $question_answer_data['answer_participate_anonymous'],
+                                'answer_campaign_id' => $question_answer_data['answer_campaign_id'],
+                                'answer_question_id' => $question_answer_data['answer_question_id']
+                            ],
+                            $question_answer_data
+                        );
+                        
+                    }
 
-                    System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_data));
+                    System::EventLogWrite('Insert.QuestionAnswer Table',json_encode($question_answer_submit_insertOrUpdate));
                 }
             }
 
