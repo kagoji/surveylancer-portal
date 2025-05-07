@@ -306,7 +306,7 @@
                                                                             @if(isset($Questionary->$options) && !empty($Questionary->$options))
                                                                                 <input class='auto-submit-input' type="radio" name="question_{{$Questionary->id}}[]"
                                                                                     value="{{$Questionary->$options}}_{{$i}}" id="question_{{$Questionary->id}}_{{$i}}">
-                                                                                <label for="question_{{$Questionary->id}}_{{$i}}">{{$i-1}}</label>
+                                                                                <label for="question_{{$Questionary->id}}_{{$i}}">{{$i}}</label>
                                                                             @endif
                                                                         @endfor
                                                                     </div>
